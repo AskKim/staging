@@ -16,6 +16,10 @@ Staging works best with a `WO:` brief. The work-order reply names the work order
 - **Neutral:** The chat must read the repo anyway. This covers a file that is trivial to write but where the chat must read the repo to place it, or a one-line string change inside a file it must also test and re-lock. Do not add the `staging` step; keep the brief small.
 - **Never use staging:** Work that must run or be seen, or that is not public. This covers code, tests, layout, gates, locks, `App.tsx`, merge-train runs, deploy files, ceilings, and anything private or from a keeper. An untested code patch from staging costs the chat more time than writing it fresh.
 
+## Split a mixed bundle
+
+One packet, one destination. When a job holds both buffy edits and files waiting to land in A3-5, split it before you write it down. Do the buffy edits yourself, straight in `AskKim/buffy`, with your own GitHub tools. Put only the A3-5 files in the packet. Bundling work to be efficient is a fair instinct, and a packet that needs two different landers costs the landing chat more time than splitting it would have.
+
 ## Public limit
 
 Nothing private, nothing from a keeper, no real herd data, no secret and no contact details. Private material goes to `AskKim/pedigree-private` under "in is free, out is her word".
