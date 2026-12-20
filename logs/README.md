@@ -43,8 +43,11 @@ The log is only the fallback. Anything that changes how we work, matters to the 
 
 Both `AskKim/A3-5` and `AskKim/staging` are public, and each assistant can write files with its own GitHub tools. To record a turn, append a short dated entry to the end of the current week's file in your own folder, for example a `## YYYY-MM-DD — <name>` heading and a few plain lines. Rotate when a new ISO week starts: create the new week's file with the sanitize note and delete the oldest file beyond four.
 
-Before you commit an entry, run the check on the file you changed:
+Before you commit an entry, run the scrubber check on the file you changed, or on every log:
 
     node logs/check.mjs logs/<assistant>/<YYYY-Www>.md
+    node logs/check.mjs logs
 
-It fails if the file name is not a week file, if a dated entry falls outside that ISO week, if it contains an email address (the GitHub noreply address is allowed), or if it contains a long token-like string. The check does not catch keeper names or animal data; read the entry over by hand for those.
+It fails, loud, if the file name is not a week file, if a dated entry falls outside that ISO week, if it holds an email address (the GitHub noreply address is allowed), a private key block, a GitHub token, an API key, an AWS key, a Slack token, a Google API key, a bearer token, a long hex or token-like string, or a password or secret value. It names the rule and the line number, never the secret itself. It does not catch keeper names or animal data; read the entry over by hand for those.
+
+The check also runs by itself: `.github/workflows/logs-check.yml` runs it on every push that touches `logs/` and fails the run on a hit. That run comes after the commit, so a secret would already be in history; remove it and rotate or change the secret, do not only delete the line. A scrubber in front of any automatic logger must use the same rules and refuse to write the line it flags (Bea, 2026-12-19: better to fail loud than leak quiet).
