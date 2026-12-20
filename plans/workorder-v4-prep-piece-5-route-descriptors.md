@@ -22,7 +22,7 @@ Start only after Kim has tagged V3. Pieces 3 and 4 are already on main (`cb7fcbb
    - why: "Defining and testing all host/engine contracts inside one repo before the V4 split prevents cross-repo version-bump churn and ships @engine v0.1.0 with a stable public API."
    - invariants: `src/engine/primitives/index.ts` contains `diagnosticSink`, `engineEventBus`, `appConfig`; `src/engine/storage/index.ts` contains `schemaMigrator.interface`; `src/engine/codecs/index.ts` contains `contentCodec.interface`.
 4. Regenerate: `npx tsx scripts/list-modules.ts --write`, `npx tsx scripts/verify-inventory.ts --write`, `npm run knowledge:write`.
-5. Skip the old cleanup step that deleted five `v4-engine-prep` plan files from `docs/plans/`. Those plans live in this staging repo now and are not in A3-5.
+5. Skip the old cleanup step that deleted the `v4-engine-prep` plan files from `docs/plans/`. Those plans live in this staging repo now and are not in A3-5.
 
 ## Checks
 
