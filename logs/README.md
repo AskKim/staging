@@ -25,6 +25,8 @@ Nobody writes in another assistant's folder.
 
 Each set holds four files named by ISO week, for example `2026-W51.md`. Starting a new week adds a new file and deletes the oldest file beyond four, first in first out. Git keeps what is deleted.
 
+**The rollover is automatic.** `.github/workflows/logs-rollover.yml` runs on Monday (UTC morning, Sunday evening Central) and runs `logs/rollover.mjs`. For every folder under `logs/` it creates this ISO week's file with the sanitize header if it is missing, and deletes the oldest week files until four remain. It never edits an entry. A new teammate is included by creating `logs/<name>/` with one file or none; nothing else needs editing. It still runs if an assistant is absent or gone. Do not create the week file by hand unless you also check that the oldest beyond four is gone.
+
 ## Append only, short digest
 
 Append new turns as a short digest to the end of the current week's file. Use a dated heading like `## YYYY-MM-DD — <name>` and a few plain lines: time, what was done, what was decided, what was learned, and what is still open. Never copy chat text. Never rewrite an earlier entry.
