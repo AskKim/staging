@@ -3,7 +3,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 # State page — two-device handoff, 2026-12-19
 
-**Last-Edited Timestamp:** 2026-12-19
+**Last-Edited Timestamp:** 2026-12-20
 **Job:** fresh-eyes look, Shape 13 of `AskKim/buffy` `agent/IDLE_WORK_SHAPES.md`, from Bea, 2026-12-19 03:11 CST.
 **Chat / branch:** Freebuff chat, branch `freebuff/61d61a3395ed8dab67342250`.
 **Base:** fresh `origin/main` at `cb8253e9b7ac0842b1e5852baf204c19c41503f3` (`cb8253e9b`) when fetched on 2026-12-19 UTC. `origin/main` moved to `4deac53332b47c7b23ad325923b48c3f82ce6dd9` (`4deac5333`) during the walk; this docs commit was fast-forwarded onto `4deac5333` before landing. The walked build is `cb8253e9b`.
@@ -69,7 +69,7 @@ Shape 13 asks for the handoff between two devices or two people: a keeper export
 ### Refusals, warnings and choices a keeper meets
 
 - **Sample-data warning.** `586 sample animals will be in this backup` with `Remove sample animals` and `Dismiss`. It does not block export. The `Leave sample animals and sample data out of backups` checkbox is a choice; it stays unchecked by default, so sample data is included unless the keeper ticks it. The backup panel notes that raw `.SQLITE` keeps the full database even when that box is ticked.
-- **Spreadsheet is not a backup.** The Herd CSV feedback says `A CSV opens in any spreadsheet app but cannot restore the workspace; keep a .JSON or .ZIP backup for that.` The backup panel also says only `.JSON` and `.ZIP` archives can be restored; the Exporters section says photos and archived records travel only in the ZIP or SQLite backup.
+- **Spreadsheet is not a backup.** The Herd CSV feedback says `A CSV opens in any spreadsheet app but cannot restore the workspace; keep a .JSON or .ZIP backup for that.` The backup panel also says only `.JSON` and `.ZIP` backups can be restored; the Exporters section says photos and archived records travel only in the ZIP or SQLite backup.
 - **Encryption choice.** `Passphrase-encrypt exported .ZIP & .JSON system backups` is off by default and marked `NOT RECOMMENDED`; no passphrase was needed on either side for this walk.
 - **Onboarding stops at the hub.** Choosing `Import my records` on step 3 does not open a file picker; it finishes setup and opens Import/Export. The keeper must then press `Restore / Replace (.JSON / .ZIP)` or `Merge (.JSON / .ZIP)` and choose the file.
 - **Merge or replace choice.** The two native doors are `Merge (.JSON / .ZIP)` and `Restore / Replace (.JSON / .ZIP)`. This walk chose Restore / Replace on a clean 0-animal workspace. The inspector requires `Confirm & Replace App Data` (or `Cancel`), shows the current-to-incoming impact (`0 → 586 animals, net +586`), and notes a full replace creates a local safety backup first.
@@ -85,7 +85,7 @@ Shape 13 asks for the handoff between two devices or two people: a keeper export
 - **Not two real devices or phones.** Both profiles ran in the same headless cloud browser on the same origin: a clean second context with copied auth cookie and no app storage. There was no second phone, second computer, OS share sheet, phone Files app, AirDrop, cable, or cloud drive.
 - **No real OS Downloads folder check.** Export blobs were captured in the browser and written to a temporary folder for comparison; the actual browser download/chrome and phone Files path was not inspected.
 - **No Windows desktop build, installer, or Tauri shell.** This was the web keeper build served over HTTP in Chromium at 390 × 844; Android/iOS/Windows wrappers were not run.
-- **Not tested:** passphrase-encrypted backup restore, Complete Archive `.ZIP` or raw `.SQLITE` restore, Merge mode into a non-empty second workspace, importing the Herd CSV back into a second profile, HerdBoss import, or real keeper photo sizes (the sample workspace has two 313 B placeholder PNGs; no large or offloaded photos).
+- **Not tested:** passphrase-encrypted backup restore, Complete Backup `.ZIP` or raw `.SQLITE` restore, Merge mode into a non-empty second workspace, importing the Herd CSV back into a second profile, HerdBoss import, or real keeper photo sizes (the sample workspace has two 313 B placeholder PNGs; no large or offloaded photos).
 - **Not tested:** Firefox/Safari, real two-device network transfer, or a keeper with more than two species/large photo libraries.
 
 ### Files changed
