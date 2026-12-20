@@ -53,8 +53,8 @@ Align outdated action tags (`deploy-pages.yml:77-231`, `build-windows-installer.
 
 From the scanner report:
 
-- Confirm the CodeQL alerts recorded as dismissal-class still match the code, with no new findings.
-- AskKim/Pedigree has open dependency alerts (cross-spawn, minimatch) and a historical google_api_key alert on commit `b52a5fe` from a deleted Firebase config. Confirm the key is dead and record the status; do not rewrite history without Kim's word.
+- AskKim/A3-5 has 6 open CodeQL alerts recorded as dismissal-class; confirm the notes still match the code, with no new findings.
+- AskKim/Pedigree has 3 open dependency alerts (cross-spawn, minimatch) and 1 historical google_api_key alert on commit `b52a5fe` from a deleted Firebase config. Confirm the key is dead and record the status; do not rewrite history without Kim's word.
 - `allowed_actions: all` with `sha_pinning_required: false`: propose and land the stricter pinning setting the repo can run with, or record why not.
 - Android release builds fall back to the debug keystore when CI secrets are absent (`android-wrapper/app/build.gradle.kts:138-145`): make release fail closed or clearly mark a debug-signed build so it cannot be shipped as release.
 - `NativeBackupVault.kt` writes unencrypted snapshots on disk: document the risk and propose encryption or a clear in-app warning; get Kim's ruling before changing format.
