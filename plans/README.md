@@ -4,6 +4,10 @@
 Work chats treat it as read-only.
 A plan edit goes on the wire for an assistant to apply.
 
-The claim commands are retired: do not run `npm run plans:claim` or `npm run plans:sync`, and read any `next_action` that still names them as history.
+Claims live in `claims/` on this repo. Read `claims/README.md`: write a claim file before the first edit, update its heartbeat while you work, and delete it when the plan lands. The old `npm run plans:claim` and `npm run plans:sync` commands stay retired; a claim is a small file, not a command.
+
+When a plan lands or is finished, move it to `plans/completed/`. That folder is history for audits and is not picked up for work.
+
+A plan or work order inside an AI Studio folder on `main` belongs to AI Studio only and is not in this pool, so it cannot be claimed.
 
 `plans/ai-studio-secrets-setup-guide.md` is the resume file for the AI Studio secrets and reusable dev repo setup. It moved here from `AskKim/buffy` on 2026-12-19, and this is its only home.
