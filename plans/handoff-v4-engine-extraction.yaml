@@ -32,7 +32,7 @@ constraints:
   - "No type escapes (`as any`, `@ts-ignore`, `@ts-expect-error`). Zero upward imports from `@engine/*`/`@features/*` into `@domain`, `@app`, `src/storage`, `src/hooks`, or `src/components`."
   - "ES2018 older-device floor & zero CDN — extracted Engine targets `ES2018` (`chrome68`/`safari12`/`firefox63`/`edge79`, `verify:browser-floor`), dynamically gates modern OPFS/WASM, hosts assets under `public/`, and updates `DEPENDENCY_PURPOSE` + `THIRD_PARTY_NOTICES.md` + `KNOWLEDGE_BASE.md` in the same commit as any added package."
   - "Native shell & contract parity — keep `android-wrapper/` (`verify:android`), iOS `WKWebView` SQLite routing (`nativeBridgeStorageAdapter.ts`), and `verify:contract` (`docs/contracts/store-contract.md`) unbroken across extraction."
-  - "Claim with `npm run plans:claim -- claim --plan handoff-v4-engine-extraction --mine c<hex6>`, run `npm run plans:sync` at block boundaries, and land each completed slice via `npm run land`."
+  - "Open and claim the plan on the wire; `plans/README.md` retires the old `plans:claim` and `plans:sync` commands, so read any instruction that names them as history. Land each completed slice via `npm run land`."
 decisions:
   - "ONE PACKAGE, NOT TWO — extract engine + features + only genuinely reusable utils; do not publish `src/utils/` as a standalone library."
   - "ADOPT PROVEN LIBS OVER HAND-ROLLED HOOKS — `useAccessibleDialog` and `useVirtualWindow` are replacement candidates; `webPdfActions`, `lazyRoute.tsx`, `webFileActions.ts`, and `es2018Shims.ts` stay app-local."
