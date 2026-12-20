@@ -1,35 +1,35 @@
 goal: "Re-land the 19 branches that the 2026-12-20 triage marked wanted, one landing at a time, so the work parked by the Merge Train reaches main. The triage is AskKim/staging staging/branch-triage-2026-12-20/BRANCH_TRIAGE_2026-12-20.md (commit 4d7674a). Every row below is today's own work (2026-12-20) that is not on main. The 17 landed and 1 superseded rows need nothing. Three branches are not in this order and went to Casey: the old Dependabot dev-dependencies bump, and tmp-merge-train-pairs-2 and tmp-merge-train-pairs-bccb8746e."
 
 status:
-  - [TODO] KINDLE-CHORE — close the expected kindling chore on litter save and log, and raise the dev preview precache ceiling | Branch failed-1797740254916-fc0e845 (+229/-19, 11 files). queue-1797741986319-fc0e845-2 and queue-1797742398173-fc0e845-3 hold the same work; land one only. Home: Tasks/Breeding kindling-chore state in docs/agent/state/SITE_FIELD_GUIDE.md. This is a keeper-visible fix, so land it first.
+  - [TODO] KINDLE-CHORE — close the expected kindling chore on litter save and log, and raise the dev preview precache ceiling | Branch failed-1797740254916-fc0e845. queue-1797741986319-fc0e845-2 and queue-1797742398173-fc0e845-3 hold the same work; land one only. Home: Tasks/Breeding kindling-chore state in docs/agent/state/SITE_FIELD_GUIDE.md. This is a keeper-visible fix, so land it first.
 
-  - [TODO] VISIBLE-LABELS — visible labels on the task, care and birth-date fields | Branch failed-1797739849375-0fb26a67d (+301/-203, 25 files with screenshots) and failed-1797749863135-5a330f759 (+147/-119, 24 files, the same work with extra care-entry labels). Compare the two on current main and land the fuller one. Home: the visible-label row in docs/agent/findings/TASKS_CARE_BREEDING_KEEPER_WALK_2026-12-19.md.
+  - [TODO] VISIBLE-LABELS — visible labels on the task, care and birth-date fields | Branch failed-1797739849375-0fb26a67d (with screenshots) and failed-1797749863135-5a330f759 (the same work with extra care-entry labels). Compare the two on current main and land the fuller one. Home: the visible-label row in docs/agent/findings/TASKS_CARE_BREEDING_KEEPER_WALK_2026-12-19.md.
 
-  - [TODO] HEALTH-WIKI-TAG-FIX — match health wiki species tags by whole name or alias, with tests | Branch failed-1797757116998-33208b2 (+223/-13, 31 files, findings and after-fix screenshots). Keeper-visible bug fix; check it against current main, where the tag matching may have changed. Home: docs/agent/findings/HEALTH_REFERENCE_SPECIES_WALK_2026-12-20.md.
+  - [TODO] HEALTH-WIKI-TAG-FIX — match health wiki species tags by whole name or alias, with tests | Branch failed-1797757116998-33208b2 (findings and after-fix screenshots). Keeper-visible bug fix; check it against current main, where the tag matching may have changed. Home: docs/agent/findings/HEALTH_REFERENCE_SPECIES_WALK_2026-12-20.md.
 
-  - [TODO] HEALTH-WALK-FINDINGS — the species-walk findings page and its screenshots | Branch failed-1797755971699-a04fa304c (+106/-0, 25 files). Land it before or with HEALTH-WIKI-TAG-FIX if that row names the page, otherwise on its own.
+  - [TODO] HEALTH-WALK-FINDINGS — the species-walk findings page and its screenshots | Branch failed-1797755971699-a04fa304c. Land it before or with HEALTH-WIKI-TAG-FIX if that row names the page, otherwise on its own.
 
-  - [TODO] R4-REVIEW-PAGE — the R4 screen-tests code review findings page | Branch failed-1797756519502-53f94caad (+341/-1, 6 files). New page docs/agent/findings/CODE_REVIEW_R4_SCREEN_TESTS_2026-12-20.md.
+  - [TODO] R4-REVIEW-PAGE — the R4 screen-tests code review findings page | Branch failed-1797756519502-53f94caad. New page docs/agent/findings/CODE_REVIEW_R4_SCREEN_TESTS_2026-12-20.md.
 
-  - [TODO] R4-TEST-CLEANUP — delete 23 dead screen test files and move single assertions into staying tests | Branch failed-1797759174863-db3b44c (+391/-1878, 36 files). Land after R4-REVIEW-PAGE; it updates that page.
+  - [TODO] R4-TEST-CLEANUP — delete dead screen test files and move single assertions into staying tests | Branch failed-1797759174863-db3b44c. Land after R4-REVIEW-PAGE; it updates that page.
 
-  - [TODO] R2-REVIEW-PAGE — the R2 storage chunk optimization review findings page | Branch failed-1797759261701-3c30c97 (+245/-0, 4 files). New page docs/agent/findings/CODE_REVIEW_R2_STORAGE_2026-12-20.md.
+  - [TODO] R2-REVIEW-PAGE — the R2 storage chunk optimization review findings page | Branch failed-1797759261701-3c30c97. New page docs/agent/findings/CODE_REVIEW_R2_STORAGE_2026-12-20.md.
 
-  - [TODO] R2-TEST-CLEANUP — delete 53 low-value storage tests and move protections into staying tests | Branch failed-1797760858175-ef24de3c9 (+596/-829, 32 files). Land after R2-REVIEW-PAGE.
+  - [TODO] R2-TEST-CLEANUP — delete low-value storage tests and move protections into staying tests | Branch failed-1797760858175-ef24de3c9. Land after R2-REVIEW-PAGE.
 
-  - [TODO] R3-REVIEW-PAGE — the R3 hooks test review findings page | Branch failed-1797760514332-d67bd56 (+185/-1, 6 files). New page docs/agent/findings/CODE_REVIEW_R3_HOOKS_2026-12-20.md.
+  - [TODO] R3-REVIEW-PAGE — the R3 hooks test review findings page | Branch failed-1797760514332-d67bd56. New page docs/agent/findings/CODE_REVIEW_R3_HOOKS_2026-12-20.md.
 
-  - [TODO] DUP-HELPERS-1-5 — duplicate-code helper refactors and singleton guard test | Branch failed-1797757574426-bad3bf144 (+162/-381, 17 files). Home: docs/agent/state/w7-duplicate-helpers-2026-12-19.md and the R1 review Section 1.
+  - [TODO] DUP-HELPERS-1-5 — duplicate-code helper refactors and singleton guard test | Branch failed-1797757574426-bad3bf144. Home: docs/agent/state/w7-duplicate-helpers-2026-12-19.md and the R1 review Section 1.
 
-  - [TODO] DUP-HELPERS-6-10 — extend the duplicate-code guard through groups 6 to 10 and refactor the helpers | Branch failed-1797759285854-0cf0cd34a (+257/-1225, 36 files). Land after DUP-HELPERS-1-5.
+  - [TODO] DUP-HELPERS-6-10 — extend the duplicate-code guard through groups 6 to 10 and refactor the helpers | Branch failed-1797759285854-0cf0cd34a. Land after DUP-HELPERS-1-5.
 
-  - [TODO] DUP-HELPERS-11-18 — extend the duplicate-code source check to groups 11 to 18 and delete 16 low-value tests | Branch failed-1797761946498-2f054209b (+1109/-1906, 81 files). Largest code row; land last among the code rows. Check the deleted tests against the known-red list in the rules.
+  - [TODO] DUP-HELPERS-11-18 — extend the duplicate-code source check to groups 11 to 18 and delete low-value tests | Branch failed-1797761946498-2f054209b. Largest code row; land last among the code rows. Check the deleted tests against the known-red list in the rules.
 
-  - [TODO] OWNER-REGISTER-ROWS — add the Windows EXE, No breed phone check and Dependabot branch rows to the owner register | Branch failed-!0-72f7bce9f (+63/-3, 2 files); failed-1797749211894-e9ed7426f is the same work. Home: docs/agent/state/owner-register-digest-2026-12-17.md. Regenerate KNOWLEDGE_BASE.md if its numbers move.
+  - [TODO] OWNER-REGISTER-ROWS — add the Windows EXE, No breed phone check and Dependabot branch rows to the owner register | Branch failed-!0-72f7bce9f; failed-1797749211894-e9ed7426f is the same work. Home: docs/agent/state/owner-register-digest-2026-12-17.md. Regenerate KNOWLEDGE_BASE.md if its numbers move.
 
-  - [TODO] MEMORY-MAP-FIXES — the MEMORY_MAP reproducibility, commit, setup and metadata fixes | Branch failed-1797755136191-98f0d71a3 (+141/-11, 7 files; its findings page already landed as ff48108dd). Home: docs/agent/state/MEMORY_MAP.md.
+  - [TODO] MEMORY-MAP-FIXES — the MEMORY_MAP reproducibility, commit, setup and metadata fixes | Branch failed-1797755136191-98f0d71a3; its findings page already landed as ff48108dd. Home: docs/agent/state/MEMORY_MAP.md.
 
-  - [TODO] MERGE-INTEGRITY-LANDING-MERGE — replace the full-history merge-integrity scan with a landing-merge check | Branch failed-1797761333890-55d303560 (+618/-33, 17 files including ci.yml and land-queue.yml). This one changes the Merge Train and CI, so land it last, with verify:gates PASS, and bring its wording to Bea first if any gate message changes. Home: row 1 of docs/agent/findings/STANDING_CHECKS_2026-12-20.md.
+  - [TODO] MERGE-INTEGRITY-LANDING-MERGE — replace the full-history merge-integrity scan with a landing-merge check | Branch failed-1797761333890-55d303560 (including ci.yml and land-queue.yml). This one changes the Merge Train and CI, so land it last, with verify:gates PASS, and bring its wording to Bea first if any gate message changes. Home: row 1 of docs/agent/findings/STANDING_CHECKS_2026-12-20.md.
 
 constraints:
   - "One work chat only: Dana and one A3-5 work chat, no second chat on this project."
