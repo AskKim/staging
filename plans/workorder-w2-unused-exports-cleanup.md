@@ -11,9 +11,9 @@ Read first, on fresh `origin/main`: `docs/agent/state/spaghetti-w2-unused-export
 
 ## What to change
 
-1. The 9 plain-delete exports: no read inside or outside their file. Delete the declaration.
-2. The 108 un-export-only symbols: read only inside their own file. Remove the `export` keyword and keep the code as it is.
-3. The 25 keep items: leave them alone. They are 23 dynamic importers (8 production, 15 tests) and 2 test-title mentions (`PlatformBridge`, `saveShowAction`). Do not delete or un-export any of them.
+1. The plain-delete exports: no read inside or outside their file. Delete the declaration.
+2. The un-export-only symbols: read only inside their own file. Remove the `export` keyword and keep the code as it is.
+3. The keep items: leave them alone. They are dynamic importers (production and test) and test-title mentions (`PlatformBridge`, `saveShowAction`). Do not delete or un-export any of them.
 
 No new tests for this. No test move is needed: no candidate has a direct test reader. Update the W2 state page numbers only if the report itself says a number changed.
 
