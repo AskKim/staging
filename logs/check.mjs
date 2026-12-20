@@ -2,13 +2,18 @@
 // Scrubber and check for the recovery logs.
 //   node logs/check.mjs logs/bo/2026-W51.md     one file
 //   node logs/check.mjs logs                    every week file under logs/*/
+//   node logs/check.mjs --clean [--write] <file|dir>   scrub a hand-written file: hits become [removed]
 // Fails loud, and never prints the secret itself: only the rule and the line number.
 import fs from 'node:fs';
 import path from 'node:path';
 
-const target = process.argv[2];
+const args = process.argv.slice(2);
+const cleanMode = args.includes('--clean');
+const writeMode = args.includes('--write');
+const target = args.find((a) => !a.startsWith('--'));
 if (!target) {
   console.error('usage: node logs/check.mjs logs/<assistant>/<YYYY-Www>.md   or   node logs/check.mjs logs');
+  console.error('       add --clean [--write] to scrub a hand-written file in place');
   process.exit(2);
 }
 
@@ -65,6 +70,41 @@ const rules = [
   ['long token-like string', /\b[A-Za-z0-9_-]{80,}\b/g],
   ['password or secret value', /\b(?:password|passwd|passcode|passphrase|secret|api[ _-]?key|access[ _-]?token|auth[ _-]?token|private[ _-]?key)\b\s*(?:is|=|:)\s*["']?[^\s"'`]{4,}/gi],
 ];
+
+// Scrub a hand-written file: every hit becomes [removed]. Only with --clean.
+if (cleanMode) {
+  const emailPattern = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
+  for (const file of files) {
+    const lines = fs.readFileSync(file, 'utf8').split('\n');
+    let hits = 0;
+    const out = lines.map((line, i) => {
+      let next = line.replace(emailPattern, (m) => {
+        if (m.endsWith('@users.noreply.github.com')) return m;
+        hits++;
+        console.log(`[logs:scrub] ${file}: line ${i + 1}: removed email address`);
+        return '[removed]';
+      });
+      for (const [name, pattern] of rules) {
+        pattern.lastIndex = 0;
+        next = next.replace(pattern, () => {
+          hits++;
+          console.log(`[logs:scrub] ${file}: line ${i + 1}: removed ${name}`);
+          return '[removed]';
+        });
+      }
+      return next;
+    });
+    if (hits === 0) {
+      console.log(`[logs:scrub] ${file}: nothing to remove.`);
+    } else if (writeMode) {
+      fs.writeFileSync(file, out.join('\n'));
+      console.log(`[logs:scrub] ${file}: ${hits} item(s) replaced with [removed]. Run the check again.`);
+    } else {
+      console.log(`[logs:scrub] ${file}: ${hits} item(s) found. Dry run only; add --write to scrub the file.`);
+    }
+  }
+  process.exit(0);
+}
 
 let failed = false;
 for (const file of files) {
