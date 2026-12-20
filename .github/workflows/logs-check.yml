@@ -1,0 +1,26 @@
+name: Recovery log scrubber check
+
+# Fails loud when any week file under logs/ holds an email address, a password,
+# a secret, a key or a token. Better a red run than a quiet leak.
+
+on:
+  push:
+    paths:
+      - 'logs/**'
+  pull_request:
+    paths:
+      - 'logs/**'
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Check every log file
+        run: node logs/check.mjs logs
