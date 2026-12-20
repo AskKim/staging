@@ -16,4 +16,4 @@ constraints:
   - "No new dependency, no budget raise and no gate change. A transfer route that needs a native shell capability stays behind the existing bridge contract."
   - "Never claim a phone-to-phone browser transfer: the fairgrounds answer is a hotspot or the share sheet."
   - "Replace the 25 percent estimate with measured ladder numbers; do not quote the estimate again anywhere."
-next_action: "After `0.1.0-alpha.3` is released, claim with `npm run plans:claim -- claim --plan workorder-mvp-transfer-importers-and-photos --mine c<hex6>`, run `npm run plans:sync`, and take T1 first: one shape per landing, starting with the single-animal transfer file. The plain "Bring in my old records" door and the 2A / 2B words from keeper finding 1 are wording calls waiting on the owner."
+next_action: "After `0.1.0-alpha.3` is released, take T1 first: one shape per landing, starting with the single-animal transfer file. The plain "Bring in my old records" door and the 2A / 2B words from keeper finding 1 are wording calls waiting on the owner."

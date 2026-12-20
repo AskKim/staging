@@ -37,4 +37,4 @@ constraints:
   - "One row per test file, one landing per row; a row whose named signal is the wrong one is rewritten before it is taken, never dropped."
   - "A generated data set lives in `/tmp` or `out/` and is deleted before the report; nothing under `src/` or `public/` carries sample data made for a test."
   - "No gate, floor, allowlist or boot-lock change, and no new dependency."
-next_action: "After `0.1.0-alpha.3` is released, claim with `npm run plans:claim -- claim --plan workorder-test-signals-and-fixtures --mine c<hex6>`, run `npm run plans:sync`, and take F18 first: the import case is the one a keeper notices when it flakes."
+next_action: "After `0.1.0-alpha.3` is released, take F18 first: the import case is the one a keeper notices when it flakes."
