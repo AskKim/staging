@@ -6,7 +6,7 @@ A plan edit goes on the wire for an assistant to apply.
 
 Claims live in `claims/` on this repo. Read `claims/README.md`: write a claim file before the first edit, update its heartbeat while you work, and delete it when the plan lands. The old `npm run plans:claim` and `npm run plans:sync` commands stay retired; a claim is a small file, not a command.
 
-When a plan lands or is finished, move it to `plans/completed/`. That folder is history for audits and is not picked up for work.
+**Every work order ends with the same two steps, and its last section says so:** when the plan lands, delete its claim file in `claims/`, then move the plan to `plans/completed/`. That folder is history for audits and is not picked up for work.
 
 A plan or work order inside an AI Studio folder on `main` belongs to AI Studio only and is not in this pool, so it cannot be claimed.
 
