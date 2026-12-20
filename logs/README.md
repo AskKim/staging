@@ -29,6 +29,10 @@ Each set holds four files named by ISO week, for example `2026-W51.md`. Starting
 
 Append new turns as a short digest to the end of the current week's file. Use a dated heading like `## YYYY-MM-DD — <name>` and a few plain lines: time, what was done, what was decided, what was learned, and what is still open. Never copy chat text. Never rewrite an earlier entry.
 
+## When to append
+
+Append before you end a turn in which something happened, and at the latest on your next poll. A thin day still gets one line. The log is not a special job; it is the last minute of the turn you just did.
+
 ## The second pass
 
 The log is only the fallback. Anything that changes how we work, matters to the team, or belongs to a future assistant goes into its own durable file where others can find it without reading a log: a decision row, a state page, a rules page, the wire, the ask line. The lifted note is the durable record; the log entry stays behind as backup.
