@@ -158,3 +158,62 @@ Two small code improvements are worth doing only when someone next touches those
 `verify:gates` failure, so the one existing per-branch gate column cannot name the inner gate. A small
 fix job should add a test with the real `ccaf079` description and make the cell name `verify:wire`,
 using the `failed-*` branches already on GitHub as the fixture texts.
+
+## Refusals counted from real `failed-*` status texts (2026-12-21)
+
+**Window:** `failed-*` branches visible on `origin` at 2026-12-21T01:46Z whose branch-name
+timestamp falls from 2026-12-20T01:45:00Z to 2026-12-21T01:45:00Z (24 hours). Read with
+`git ls-remote --heads origin 'failed-*'` and the GitHub commit-status API for each tip. There were
+**58 branches** (55 distinct SHAs; three branches share one SHA and two share another). Branches
+auto-cleaned from `origin` before this read are not counted, so this is a lower bound.
+
+**Per gate / stage, counted by branch:**
+
+| Refusal | Branches | Cause read from the status text |
+| --- | ---: | --- |
+| `verify:bundle-budget` | 22 | **Something else: budget number.** 12 dev-preview precache overruns (4955–4958 KiB against the budget) and 10 keeper boot-closure overruns (1214–1238 KiB against 1213 KiB). Whether the branch added the weight or other chats' bytes did, the text does not say. |
+| merge conflict | 21 | **Something else: merge / overlap.** 18 posted by `merge-train` (`conflict in <file>`), plus 3 branches with only a `queue-preflight` failure `preflight: merge conflict with origin/main`. Most name `docs/README.md`, `docs/agent/README.md`, `LIVE_DOCS.txt` or a shared rule/state page. |
+| `verify:gates` → `verify:wire` | 6 | **Reads like a real defect in branch content.** The text names the inner gate but cuts the detail at 140 chars, so the exact rule is unknown. |
+| `verify:gates` → `verify:merge-integrity` | 3 | **Unknown.** A merge-history check failed; the text does not say whether a merge dropped a file or hit a process edge. |
+| `preflight:lint` | 1 | **Reads like a real defect in branch content** (`PREFLIGHT_LINT_FAILED (1 issues)`), detail cut. |
+| push to main rejected | 1 | **Something else: flaky run** (GitHub `Internal Server Error`, request ID). |
+| no `merge-train` status | 4 | **Unknown.** 2 branches have no status at all; 2 have a passing `queue-preflight` and no `merge-train` status. (The other 3 of the 7 status-less branches are the 3 preflight conflicts counted above.) |
+
+Read plainly: **10 of 58** refusals name a content or rule check and read like real branch defects
+(`verify:wire` 6, `verify:merge-integrity` 3, `preflight:lint` 1); **44 of 58** read as something
+else or unknown (budget 22, conflict 21, flaky 1, no record 4). Only 4 are truly `unknown` because
+the status is missing; the other 10 real-looking ones have their detail cut at 140 chars.
+
+**Every branch in the window, grouped:**
+
+- `verify:bundle-budget` dev preview precache (12): `failed-1797733304232-41206474e`, `failed-1797739849375-0fb26a67d`, `failed-1797749211894-e9ed7426f`, `failed-1797749863135-5a330f759`, `failed-1797775449304-d634b8ab0`, `failed-1797777307245-ca155d2c5`, `failed-1797777701639-daaa4945e`, `failed-1797785144264-f22ca9b`, `failed-1797785538359-b5b9118`, `failed-1797799736118-fc3b65880`, `failed-1797805397707-6537ff7a0`, `failed-1797805764759-06e2e6392`.
+- `verify:bundle-budget` keeper boot closure (10): `failed-1797740254916-fc0e845`, `failed-1797741986319-fc0e845-2`, `failed-1797742398173-fc0e845-3`, `failed-1797757116998-33208b2`, `failed-1797757574426-bad3bf144`, `failed-1797759285854-0cf0cd34a`, `failed-1797761946498-2f054209b`, `failed-1797782306865-705df77`, `failed-1797784464948-4a181fe`, `failed-1797812460657-5963952`.
+- merge conflict, `merge-train` (18): `failed-1797739265077-2f5ca505c`, `failed-1797740308758-a66301060`, `failed-1797752255649-e83e845`, `failed-1797752783498-628c574`, `failed-1797753038858-9458dbc`, `failed-1797753752073-fe6cba2`, `failed-1797755971699-a04fa304c`, `failed-1797756519502-53f94caad`, `failed-1797759174863-db3b44c`, `failed-1797759261701-3c30c97`, `failed-1797760514332-d67bd56`, `failed-1797760858175-ef24de3c9`, `failed-1797761333890-55d303560`, `failed-1797772469759-8fbbfb5`, `failed-1797786362235-82cdb0bd8`, `failed-1797790415183-220edde7f`, `failed-1797809950343-97589a925`, `failed-1797816023022-ce6e580ff`.
+- merge conflict, `queue-preflight` only (3): `failed-1797785816663-2a5de44`, `failed-1797805048302-42319d679`, `failed-1797812400000-d5a4dd078`.
+- `verify:wire` (6): `failed-1797737865971-bbeca6ce9`, `failed-1797739624365-562508384`, `failed-1797761669077-edef170`, `failed-1797813049087-9c9699c`, `failed-1797813533294-9c9699c`, `failed-1797814764519-ccaf079`.
+- `verify:merge-integrity` (3): `failed-1797739950000-923acac`, `failed-1797752055971-cee02a0`, `failed-1797774722349-4e59cdb`.
+- `preflight:lint` (1): `failed-1797786730913-e55f80c`.
+- push to main rejected (1): `failed-1797803839720-82b7034`.
+- no `merge-train` status, cause unknown (4): `failed-1797736156137-f27b84a57`, `failed-1797755136191-98f0d71a3`, `failed-1797805549841-777c9676e`, `failed-1797813551440-235e0ea`.
+
+## Are the expensive gates also the noisy ones? No
+
+- The three most expensive gates in the timing table — `verify:extraction` (8.53 s), `lint`
+  (4.23 s), `verify:audit-budget -- --build` (4.19 s) — had **0 refusals** in the 24-hour window.
+- The noisiest items are **not in the 57-entry gate list** or are among its cheapest:
+  `verify:bundle-budget` (22 refusals) is a separate Merge Train build step (`runBuildChecks`, about
+  6 s warm per the 2026-12-20 audit; not in `scripts/gates.json`); merge conflict (21) is not a gate;
+  `verify:wire` (6) costs 0.49 s inside `verify:gates`; `verify:merge-integrity` (3) is no longer in
+  `scripts/gates.json` (it is the deep package-only audit); `preflight:lint` (1) is about 0.17 s.
+- **What this changes for shape 15:** cutting seconds from small text gates does not cut the
+  refusals. The cost of a red gate is mainly the branch rework and quarantine time, and that lands on
+  budget numbers, merge overlap and one cheap wire check. A shape 15 proposal should weigh refusal
+  count beside wall time, and the first target is the budget/conflict path, not the 57 small gates.
+
+## Next job this revealed
+
+The 22 `verify:bundle-budget` refusals are the largest single group, and `LANDING.md` says the train
+measures the merged tree, which carries other chats' bytes. Take the recent refused branches and run
+`verify:bundle-budget` on each branch alone on fresh `origin/main`: if a branch passes alone, its red
+is train-tree context, not the branch, and the budget message should say so or the check should
+measure the branch delta.
