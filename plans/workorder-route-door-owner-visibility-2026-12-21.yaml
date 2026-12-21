@@ -1,4 +1,0 @@
-goal: "Make routeDoors.test.ts count route visibility with the real MODULE_STATUS + MODULE_OWNERS rule: an Admin-owned route is not shipped while admin is hidden. Red-first check on isShipped, then mark the Admin door rows with gatedBy: admin so the hidden-route rule stays true."
-
-status:
-  - [OPEN] SHAPE-18-ROUTE-DOOR-OWNER — route door gate counts Admin children as shipped in a keeper build because isShipped reads MODULE_STATUS alone and ignores MODULE_OWNERS; add a red-first check on the real visibility rule, then fix the gate and its Admin door rows. | OPEN 2026-12-21 by dana (chat freebuff/921aa61fc817085100474f4a)

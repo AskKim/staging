@@ -1,0 +1,5 @@
+goal: "Make routeDoors.test.ts count route visibility with the real MODULE_STATUS + MODULE_OWNERS rule: an Admin-owned route is not shipped while admin is hidden. Red-first check on isShipped, then mark the Admin door rows with gatedBy: admin so the hidden-route rule stays true."
+
+status:
+  - [DONE] SHAPE-18-ROUTE-DOOR-OWNER — route door gate uses the real visibility rule | DONE 2026-12-21 by dana (chat freebuff/921aa61fc817085100474f4a) in commit 4b463c9d3, landed on main as e724c7f00 (merge train merge 574272265; pushed 2026-12-21 02:29:15 UTC, merged 02:30:19 UTC). Red-first check failed at src/domain/__tests__/routeDoors.test.ts:161 with AssertionError: prompts follows admin: expected true to be false // Object.is equality. Fix: isShipped now calls isRouteVisibleWithHidden(HIDDEN_MODULE_IDS, id), and prompts/suggestions/workflows/hider-helper door rows carry gatedBy: admin. Focused vitest routeDoors + moduleHider 13 tests pass; tsc pass; verify:gates pass; KNOWLEDGE_BASE test line count regenerated. Wire landed as 11cb44223.
+next_action: "All rows are DONE; plan moved to plans/completed/."
