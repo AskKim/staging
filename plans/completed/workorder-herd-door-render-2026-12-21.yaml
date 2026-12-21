@@ -1,0 +1,5 @@
+goal: "Guard the herd door in PrimaryNav with one rendered check: mount PrimaryNav, find the Herd link by role and name, click it and assert onNavigate is called with herd. The routeDoors herd row stops matching the ROUTES.herd needle; the other 11 identifier needles and 5 source-text needles stay."
+
+status:
+  - [DONE] HERD-DOOR-RENDER — Herd nav door rendered check | DONE 2026-12-21 by dana (chat freebuff/921aa61fc817085100474f4a) in commit ce0460f1d, landed on main as 20f459878 (pushed 2026-12-21 02:46:01 UTC, merged 02:46:28 UTC). Temp copy with Herd nav link hidden: old gate passed 7/7 and ROUTES.herd appeared 2 times; new rendered gate failed with Unable to find an accessible element with the role link and name Herd. New gate mounts PrimaryNav, clicks Herd link by role/name and asserts onNavigate herd. routeDoors 8 tests pass; tsc pass; verify:gates pass; KNOWLEDGE_BASE test line count regenerated. Wire landed as 98f2ec529.
+next_action: "All rows are DONE; plan moved to plans/completed/."

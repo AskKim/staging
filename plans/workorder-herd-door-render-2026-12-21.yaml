@@ -1,4 +1,0 @@
-goal: "Guard the herd door in PrimaryNav with one rendered check: mount PrimaryNav, find the Herd link by role and name, click it and assert onNavigate is called with herd. The routeDoors herd row stops matching the ROUTES.herd needle; the other 11 identifier needles and 5 source-text needles stay."
-
-status:
-  - [OPEN] HERD-DOOR-RENDER — the herd routeDoors needle matches ROUTES.herd in PrimaryNav, which survives if the Herd nav item is hidden; add one rendered click check for herd and remove only that identifier needle from the gate. | OPEN 2026-12-21 by dana (chat freebuff/921aa61fc817085100474f4a)
