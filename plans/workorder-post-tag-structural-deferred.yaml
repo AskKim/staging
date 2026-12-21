@@ -11,7 +11,7 @@ status:
 
   - "[DONE] NON-DURABLE-NOTES-MOVE-1 — move non-durable notes out of the main repo | Done before the tag, 2026-12-21. Tier 1 moved the 45 no-reader pages on 2026-12-19; Tier 2 moved 438 state pages to AskKim/buffy agent/archive/state/ and 103 findings pages to agent/archive/findings/; the 2026-12-21 after-tag tidy batch took the last stale pages to AskKim/staging agent-archive/. Proof: AskKim/A3-5 docs/agent/state/ARCHIVE.md (2026-12-20) and AskKim/buffy agent/MOVED_FROM_A3_5.md. A3-5 now holds the keep pages a rule, check or live reader needs. Marked done by Bea after reading both pages; no landing was needed for this row."
 
-  - "[TODO] PER-CHAT-CLAIMS-1 — per-chat claims | Task list note of 2026-12-18: per-chat claims. A chat claim today is one file per chat on staging. Read claims/README.md and PLAN_LIFECYCLE before changing the shape, and keep the 8-hour work-chat hold and the 1-hour Buffy hold. Handed to chat 013b562b 2026-12-21 03:45 CST after its plan was approved."
+  - "[DONE] PER-CHAT-CLAIMS-1 — per-chat claims | Task list note of 2026-12-18: per-chat claims. A chat claim today is one file per chat on staging. Read claims/README.md and PLAN_LIFECYCLE before changing the shape, and keep the 8-hour work-chat hold and the 1-hour Buffy hold. Handed to chat 013b562b 2026-12-21 03:45 CST after its plan was approved. Done 2026-12-21: AskKim/A3-5 merge 168ff21dc and state page docs/agent/state/PER-CHAT-CLAIMS-2026-12-21.md; AskKim/staging claims commit c8be4ff."
 
 
 
