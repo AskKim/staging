@@ -109,3 +109,20 @@ The three birth inputs sit inside `.aad-date` (`AnimalEditorModal.tsx:1486`, `mi
 
 - **What cuts:** the Tailwind `truncate` class (nowrap, hidden overflow, ellipsis) on `src/components/pedigree/PedigreeCanvas.tsx:228` (`button.ped-name`) and on the detail lines at `:278` (`div.ped-id`) and `:330` (compact `div.ped-id`). The wrap override in `src/index.css:704-712` applies only at `@media (max-width: 40rem)`, so at 1280 the desktop card keeps the cut inside its fixed card width. Wait for Kim's choice before any edit.
 - **Effort:** depends on Kim's choice. If she picks wrapping at desktop only, it is one landing in those lines and one CSS media rule; **checks that prove it:** a 1280 Pedigree walk with 0 cut `.ped-name` and `.ped-id` lines (`scrollWidth <= clientWidth`), the 390 walk still 0, `npm run verify:gates`, `npm run build`, `git diff --check`. If she changes the card text itself, Bea also reads the new words first.
+
+## 11. P3 batch fixed — A11Y-P3-BATCH-1, 2026-12-21
+
+**Base:** fresh `AskKim/A3-5` `origin/main` `da7eb6ae8` (`0.1.0-alpha.4`). Code commit `79bfdac6a`, merge `201038be1`. No keeper-visible words changed. Row 4 (menu arrows) was fixed earlier in `A11Y-P3-ARROW-KEYS-1`.
+
+**Rows fixed (P3):**
+
+- **Finding 5 — Pedigree heading order.** `src/components/pedigree/PedigreeCanvas.tsx:678`: the stacked-tree generation headings changed from `h3` to `h2` (`Subject (Gen 0)`, `Parents (Gen 1)`, `Grandparents (Gen 2)`, `Great-Grandparents (Gen 3)`), so they sit under the page `h1`. Walked at 390: `h1 Pedigree`, then four `h2` generation headings, 0 `h3`. At 1280 the sideways canvas has no generation headings; still `h1 Pedigree`, 0 `h3`.
+- **Finding 6 — Edit animal results list Tab stop.** `src/components/SearchableParentPicker.tsx:376`: the scrollable Sire/Dam results list (`role="listbox"`) now has `tabIndex={-1}`, so Chromium's scrollable-container Tab stop is gone; arrows still stay on the search field through `aria-activedescendant`. Walked at 1280 and 390: with the Sire results open, Tab from `Search Sire` goes to `Clear`, then `Search Dam (Doe)`, then `Clear`, then `More details (optional) — genetics`; the listbox is skipped. It is still open (DOM `role="listbox"` with `tabindex="-1"`).
+
+**Rows skipped:**
+
+- **Finding 7 — 390 px at 400% zoom (accepted, `ZOOM-CLIP-320-1`):** needs copy or design choices; left out.
+- **Category 1 (P3 control under 24 × 24 on desktop):** none left — P2 plan row 1 covers every failing control found.
+- **Category 3 (P3 contrast or focus colour/outline only):** none — the audit found 0 contrast failures; the date focus ring is P2 row 2.
+
+**Tests and checks:** red first — pedigree heading test failed (h3 found, exit 1), parent-picker listbox `tabindex` test failed (`null` vs `-1`, exit 1). After the fixes: 4 focused files / 68 tests pass (exit 0); `npx tsc --noEmit` 0; `npm run verify:gates` 0; `npm run verify:bundle-budget` 0 (both directions, 115 chunks / 673 edges); `npm run build` 0; `git diff --check` 0. Keyboard walks at 1280 and 390: 0 page errors.
