@@ -1,0 +1,35 @@
+# WO: HUMAN-QUEUE-TIDY-1, a work order from Kim's words of 2026-12-21 08:09 Central.
+#
+# Kim: "go into it, deduplicate it, find anything that we no longer need to do, then sort it into
+# category." The human queue is Kim's task list of the never-ending 400 things she needs to do.
+# A decision already made does not go in it. So the queue should hold only what Kim still has to do.
+
+target_release: "any time. This is the owner queue, not code. It can land before or after the V4 tag."
+
+goal: "HUMAN-QUEUE-TIDY-1: tidy the owner queue (`src/domain/humanAttentionRegister.ts`, 78 rows on 2026-12-21) so every row is one thing Kim still has to do. Three jobs: drop rows that are done or no longer needed, merge duplicate or overlapping rows, and sort the rows into clear categories. Every row that stays keeps an evidence anchor that the gate checks."
+
+what_the_queue_is: |
+  - The owner queue is the list of things only Kim can do. She calls it her task list of the never-ending 400 things.
+  - A row is either `hard` (something blocks or risks a lockout) or `soft` (a decision, proof, preference or review; it never blocks a build).
+  - A decision Kim has already made is a record, not a task. It does not go in the queue. This was Kim's word on 2026-12-21.
+  - Rows live in `src/domain/humanAttentionRegister.ts` and are rendered on the Buffy admin screen. `scripts/verify-human-register.ts` checks each row has all fields and at least one evidence path whose anchor text is still in the repo.
+
+status:
+  - "[TODO] H1 — drop rows that are done or no longer needed. Check each row against fresh `origin/main`, the staging plans and the release pages before removing it. Samples to check, not a fixed list: `decision-v3-tag-start-gate` (the tag was cut 2026-12-21; the row asks whether the alpha.3 tag meets the gate); `decision-v4-start` (V4 prep has landed and tag-gated work is open; check whether the decision is already made); any row whose own words say the change landed and only asks for a nod (`decision-shows-elegs-door-and-certificate-entry` reads that way; confirm). A row stays when Kim still has to act, and goes when the thing is done or when the row is agent work an agent may do without her."
+  - "[TODO] H2 — merge duplicate and overlapping rows into one row each. Candidates to read and decide on: the three release-day rows (`release-final-go-no-go`, `release-dispatch`, `release-branch`) overlap; check whether they are three real steps or one checklist. The search-engine verification rows (`account-verification-strings`, `account-search-console`, `account-bing`) all describe one setup. The branch and folder cleanup calls (`decision-misc-staging-folders`, `decision-backup-branches-and-screenshot-rule`, `decision-dependabot-dev-dependencies-branch`) are three of one kind. The eight `decision-reports-*` rows and the seven `decision-shows-*` rows each describe one screen family. Merge only where the action and done-when are truly the same; keep separate rows that need separate choices. Keep the old id in the surviving row's `note` so a keeper's saved tick is not lost."
+  - "[TODO] H3 — sort the rows into clear categories. Today there are five groups: Before the release, Decisions only you can make, Accounts and secrets, Repository and policy settings, Proofs that need a device. The decisions group holds about 43 rows on many topics. Split it by topic so a reader can find their kind of task: for example release and version calls, build and budget, engine and V4, herd screen, shows and e-legs, reports and economics, imports and backups, offline and updates, housekeeping calls. Use the names Kim would use. Do not leave a group with one stray row if it fits another."
+  - "[TODO] H4 — update what counts and names the rows. The admin screen intro and any doc page that prints the row count or group names (search `HUMAN_REGISTER`, the register section titles, `docs/README.md`, admin pages and the register tests) must match the new file. Reconcile the `HUMAN_REGISTER_REVIEWED_ON` date."
+
+constraints:
+  - "Work only in AskKim/A3-5 on fresh origin/main; never touch the live repo AskKim/Pedigree."
+  - "Only `src/domain/humanAttentionRegister.ts`, its tests, and the docs that print its counts or group names. No app behavior change, no src/App.tsx, no boot lock, no ceiling or budget file, no release or deploy file."
+  - "Every surviving row keeps at least one evidence anchor that still passes. When an anchor moved, point it at the real file; do not invent one."
+  - "A row may be dropped only with its reason written in the landing commit and in the state page. When in doubt whether Kim still needs a row, keep it."
+  - "Keeper-visible words get Bea's read."
+  - "The register change lands through the Merge Train on fresh origin/main, one commit. Delete the claim in staging and move this plan to `plans/completed/` when it lands."
+
+decisions: "Written by Casey on 2026-12-21 from Kim's words at 08:09 Central. The row counts (78 rows, five groups) come from Casey's read of main that morning. The sample lists are leads for checking, not a finished cull."
+
+verified: "unrun (plan only; not started)"
+
+next_action: "A work chat claims the file and starts at H1."
