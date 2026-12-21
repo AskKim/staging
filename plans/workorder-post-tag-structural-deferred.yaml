@@ -3,15 +3,15 @@ goal: "Track the post-tag and V4 structural items that lived only on Bea's task 
 status:
   - "[TODO] START GATE — V3 tag | No row below starts until the V3 tag is cut and the tag commit is on main. The tag is Kim's call alone. When it is cut, write the tag commit in the state page of the row that starts, so a later reader knows what main the row was measured on."
 
-  - "[TODO] TRAIN-BATCH-QUEUE-1 — batch queue: one Merge Train run can carry several branches | Task list note of 2026-12-18: remaining pre-tag structural work, batch queue (one train run several branches). Pick up only after the tag. Read scripts/merge-train.ts and its README first; keep the integrity guard and every gate. No change to release.yml, deploy-pages.yml, the live repo or any ceiling."
+  - "[TODO] TRAIN-BATCH-QUEUE-1 — batch queue: one Merge Train run can carry several branches | Task list note of 2026-12-18: remaining pre-tag structural work, batch queue (one train run several branches). Pick up only after the tag. Read scripts/merge-train.ts and its README first; keep the integrity guard and every gate. No change to release.yml, deploy-pages.yml, the live repo or any ceiling. Handed to the Beam chat 2026-12-21 03:45 CST."
 
-  - "[TODO] VERIFY-SCRIPTS-GROUP-1 — group the small verify scripts | Task list note of 2026-12-18: group small verify scripts. Look at how many tiny scripts package.json runs one by one, and group the smallest into fewer entries without dropping any check. A check that disappears is a failure of this row. No ceiling or gate-list change beyond adding or merging the grouped script."
+  - "[DONE] VERIFY-SCRIPTS-GROUP-1 — group the small verify scripts | Done 2026-12-21 by the Beam chat. `verify:*` scripts in `package.json` went 75 to 67 and all npm scripts 129 to 121, with no check dropped. Fix commit `0f1412ad4`, preflight manifest fix `2a6917077`, merged to main as `dcab96a23`. Proof: `AskKim/A3-5` `docs/agent/state/VERIFY-SCRIPTS-GROUP-2026-12-21.md`."
 
-  - "[TODO] UNIT-SUITE-TWO-SHARD-1 — two-shard unit suite, two workers at most | Task list note of 2026-12-18: post-tag/V4 deferred, two-shard unit suite (2 workers max). Measure the suite time before and after on the same commit and say both numbers with the command. Two workers is a cap, not a target to raise."
+  - "[TODO] UNIT-SUITE-TWO-SHARD-1 — two-shard unit suite, two workers at most | Task list note of 2026-12-18: post-tag/V4 deferred, two-shard unit suite (2 workers max). Measure the suite time before and after on the same commit and say both numbers with the command. Two workers is a cap, not a target to raise. Held back on 2026-12-21: its suite timing must not run beside another suite job."
 
   - "[DONE] NON-DURABLE-NOTES-MOVE-1 — move non-durable notes out of the main repo | Done before the tag, 2026-12-21. Tier 1 moved the 45 no-reader pages on 2026-12-19; Tier 2 moved 438 state pages to AskKim/buffy agent/archive/state/ and 103 findings pages to agent/archive/findings/; the 2026-12-21 after-tag tidy batch took the last stale pages to AskKim/staging agent-archive/. Proof: AskKim/A3-5 docs/agent/state/ARCHIVE.md (2026-12-20) and AskKim/buffy agent/MOVED_FROM_A3_5.md. A3-5 now holds the keep pages a rule, check or live reader needs. Marked done by Bea after reading both pages; no landing was needed for this row."
 
-  - "[TODO] PER-CHAT-CLAIMS-1 — per-chat claims | Task list note of 2026-12-18: per-chat claims. A chat claim today is one file per chat on staging. Read claims/README.md and PLAN_LIFECYCLE before changing the shape, and keep the 8-hour work-chat hold and the 1-hour Buffy hold."
+  - "[TODO] PER-CHAT-CLAIMS-1 — per-chat claims | Task list note of 2026-12-18: per-chat claims. A chat claim today is one file per chat on staging. Read claims/README.md and PLAN_LIFECYCLE before changing the shape, and keep the 8-hour work-chat hold and the 1-hour Buffy hold. Handed to chat 013b562b 2026-12-21 03:45 CST after its plan was approved."
 
 
 
@@ -21,8 +21,8 @@ rules:
   - "A row that changes keeper-visible words or layout gets Bea's read on the words. A row that touches stored data gets Bo's read."
   - "Nothing in this file is a promise to Kim. A row starts when a chat takes it or Bea hands it out."
 
-decisions: "Moved from Bea's task list on 2026-12-21 so the items are tracked as work orders, not as one assistant's notes. The same items also sat in AskKim/A3-5 REMAINING_WORK or in the V4 handoffs where a row already existed; this file only carries the ones that had no work order anywhere, checked against AskKim/staging plans/ and plans/completed/ on 2026-12-21. NON-DURABLE-NOTES-MOVE-1 was closed 2026-12-21 by Bea: the archive pages show the move finished, so no chat was needed."
+decisions: "Moved from Bea's task list on 2026-12-21 so the items are tracked as work orders, not as one assistant's notes. The same items also sat in AskKim/A3-5 REMAINING_WORK or in the V4 handoffs where a row already existed; this file only carries the ones that had no work order anywhere, checked against AskKim/staging plans/ and plans/completed/ on 2026-12-21. NON-DURABLE-NOTES-MOVE-1 was closed 2026-12-21 by Bea: the archive pages show the move finished, so no chat was needed. VERIFY-SCRIPTS-GROUP-1 was closed 2026-12-21 by Bea from its state page and the chat reply that named the merge."
 
-verified: "unrun (plan only; the rows that remain have not started; NON-DURABLE-NOTES-MOVE-1 is closed by the ARCHIVE.md record, not by a run)"
+verified: "unrun (plan only; the rows that remain have not started; NON-DURABLE-NOTES-MOVE-1 and VERIFY-SCRIPTS-GROUP-1 are closed by their proof pages, not by a run here)"
 
 next_action: "Wait for the V3 tag. A free chat may take a [TODO] row after the tag; nothing else waits on Kim."
