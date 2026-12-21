@@ -13,7 +13,7 @@ Do not mark the V3 tag as cut. The tag stays Kim's call alone.
 ## Open in chunks (Bea hands these out)
 
 1. `ZOOM-REFLOW-390-1` — Pedigree at 200 percent, and certificate and print preview at 200 and 400 percent.
-2. `ZOOM-REFLOW-200-400-1` — clipped controls at 200 and 400 percent.
+2. `ZOOM-REFLOW-200-400-1` — per-control 200/400 percent walk DONE on A3-5: merge `2b3486891`; findings page `docs/agent/findings/ZOOM-CONTROL-WALK-2026-12-21.md`; 195 controls checked (690 checks), 81 clipped checks across 55 controls. Controls that stay open (no app code changed): home hub buttons at 390 px 400% (`Open All species Memo Pad`, `Open Hub`, `View Breeding Record`, `Open Memo Pad`, `Close Rabbit memo reminder`); the `Species` select, task Copy/Delete buttons, `Record Weaning`, `Back to Rabbit Hub` and `Last` filter at 390 px 400%; Add Rabbit hint text and `Sire (Buck)` / `Dam (Doe)` / `Herd Status` selects; pedigree `Species` and `Choose a rabbit` selects; Birth Cert and print preview panel hidden overflow (also the two 200 px inputs) and print preview style options at 1280 px 200%.
 3. `NEW-KEEPER-WALK-12-17-1` — DONE on main (merge `14e512731`, commit `e329cc12a`); state page `docs/agent/state/NEW-KEEPER-WALK-12-17-2026-12-21.md`.
 
 ## Done, already on main
