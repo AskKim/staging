@@ -68,4 +68,44 @@ Rows: 7 (P1 = 0, P2 = 3, P3 = 4). Table cap is 30 rows; I saw 0 more findings.
 
 ## 8. Fixed after the audit (2026-12-21)
 
-- Finding 4 (menu arrows) fixed in `A11Y-P3-ARROW-KEYS-1` on `0.1.0-alpha.4` (code `a6a2760b7`, merge `bfb0c255f`): the sample-data removal menu now moves focus with ArrowDown and ArrowUp (wrapping, like `BreedPicker`), Home and End, opens on the first item (or the last on ArrowUp), picks with Enter or Space, closes on Tab, and closes on Escape with focus back on the button. Walked with the keyboard at 390; a real screen reader check is still needed (see above).
+- Finding 4 (menu arrows) fixed in `A11Y-P3-ARROW-KEYS-1` on `0.1.0-alpha.4` (code `a6a2760b7`, merge `bfb0c255f`): the sample-data removal menu now moves focus with ArrowDown and ArrowUp (wrapping, like `BreedPicker`), Home and End, opens on the first item (or the last on ArrowUp), picks with Enter or Space, closes on Tab, and closes on Escape with focus back on the button. Walked with the keyboard at 390; a real screen reader check is still needed (see above). The `BreedPicker` stepping is copied locally in `SampleDataNotice.tsx`, not imported from `utils/comboboxNav.ts`: the first land imported the shared helper and the Merge Train quarantined it on the dev chunk budget (674 edges against the 673 ceiling); the local copy keeps 673 edges and landed clean.
+
+## 10. P2 fix plan (read-only) — A11Y-P2-FIX-PLAN-1, 2026-12-21
+
+**Base:** fresh `AskKim/A3-5` `origin/main` `da7eb6ae8` (`0.1.0-alpha.4`); live `/pedigree` is `0.1.0-alpha.3` at `baadeb2` and was not walked. Read-only: no A3-5 file changed, deleted or committed. Sizes re-measured in headless Chromium at 1280 × 900 on the sample Rabbit herd. No ruling on order yet; this makes each P2 row a one-shot when Bea rules.
+
+### 10.1 Finding 1 — desktop targets under 24 × 24 px
+
+All sizes at 1280 × 900. The touch rule `@media (hover: none)` in `src/index.css:269-300` gives `button[class]`, `summary[class]`, `a[href][class]` and `input` a 44 px minimum at 390, so adding a min-height or min-width class for desktop leaves every 390 touch size at 44 px. **No control needs a layout change.** All reach 24 × 24 inside their existing rows by a class edit.
+
+| File | Line | Control (instances) | Now | Smallest change |
+| --- | --- | --- | --- | --- |
+| `src/App.tsx` (boot-locked) | 1436-1444 (button 1440) | `Dismiss save notice` (1) | 42 × 14.7 | add `inline-flex items-center min-h-[24px]` to its className |
+| `src/App.tsx` (boot-locked) | 1564-1568 | `Shortcuts (?)` (1, on 7 screens) | 82 × 16.5 | add `min-h-[24px]` to its className (already `inline-flex items-center`); the sibling `Docs & Species Guides` button (1559-1563) has the same class and should get the same class if it shows |
+| `src/components/HomeSpeciesScreen.tsx` | 632-648 (className 637) | `Week Ahead — Next 7 Days` (1) | 460 × 20 (377 × 20 with fewer tasks) | add `min-h-[24px]` to its className (already `flex items-center`) |
+| `src/components/speciesDashboard/TaskRowChrome.tsx` | 97-103 (className 100) | Dashboard task-row animal-name buttons (`Copper Creek Crimson Clover`, 5 in the sample herd) | 169 × 16 | add `inline-flex items-center min-h-[24px]` to the className; the same link in `TasksScreen.tsx:637` already has `min-h-[28px]` and passes |
+| `src/components/breeding/KindlingCsvImportCard.tsx` | 70 | `Import Litter Records Spreadsheet (CSV)` summary (1) | 1198 × 20 | add `min-h-[24px] leading-[24px]` to the className; keep the default summary display so the disclosure marker stays (do not use flex) |
+| `src/components/SearchableParentPicker.tsx` | 347-355 (className 351) | `Clear` chip in the Edit animal Sire and Dam pickers (2) | 29 × 14.7 | add `inline-flex items-center min-h-[24px]` to the className |
+| `src/components/AnimalEditorModal.tsx` | 1487-1499 (className 1498) | Birth month input (1) | 20 × 20 | add `min-h-[24px] min-w-[24px]` to the className |
+| `src/components/AnimalEditorModal.tsx` | 1502-1514 (className 1513) | Birth day input (1) | 20 × 20 | add `min-h-[24px] min-w-[24px]` to the className |
+| `src/components/AnimalEditorModal.tsx` | 1517-1529 (className 1528) | Birth year input (1) | 36 × 20 | add `min-h-[24px]` to the className |
+
+The three birth inputs sit inside `.aad-date` (`AnimalEditorModal.tsx:1486`, `min-h-[42px]`), so their growth fits with no layout change. They use `outline-none` and share the wrapper's `focus-within` ring; leave that unchanged. The report row named month and day; the year input fails the same height rule and sits in the same wrapper, so it is listed here.
+
+**Count:** row 1 names 7 kinds of control; rendered at 1280 on the sample herd that is **14 controls**: 1 Dismiss + 1 Shortcuts + 1 Week Ahead + 5 task-row name buttons + 1 CSV summary + 2 Clear chips + 3 birth inputs. One note for Bea: the two links live in boot-locked `src/App.tsx`, so that file needs the boot-lock relock in the same landing; the rest are plain class edits.
+
+**Effort:** minutes. One landing can cover one file as asked, or one landing for all of them; `App.tsx` needs the relock line in any landing that touches it. **Checks that prove it:** focused render tests for each touched component, `npx tsc --noEmit`, `npm run verify:gates` (covers the boot-lock checksum), `npm run build`, `git diff --check`, one 1280 scan showing 0 controls under 24 × 24 on the walked screens, and one 390 scan showing 0 controls under 44 × 44. `npm run verify:bundle-budget` only if a new import or chunk edge is added (none of these edits add one).
+
+### 10.2 Finding 2 — date focus ring
+
+- **Cause (one sentence):** the app's only focus ring is the global `:focus-visible` rule (`src/index.css:195-198`), and on the fourth Tab stop of a native date field focus sits on the browser's own calendar-picker button inside the input's shadow DOM, so the input host stops matching `:focus-visible` and no outline draws.
+- **Files and lines:** global rule `src/index.css:195-198`; the date fields that show this are `src/components/CalendarImportModal.tsx:711` (From date) and `:722` (To date), and `src/components/breeding/PairingLoggerSection.tsx:387` (Breeding Date). None of the three has its own focus class.
+- **Fix in one sentence:** add `input[type='date']:focus-within:not(:focus-visible) { outline: 2px solid var(--workspace-sage); outline-offset: 2px; }` after `src/index.css:198` — our CSS only, no wrapper or JSX change, and it draws the same 2 px sage ring only on the inner picker stop where the host stops matching `:focus-visible`, leaving the first three stops unchanged.
+- **Proof on a standalone page:** in a headless Chromium probe with the app's rule, stops 1-3 matched `:focus-visible`; stop 4 gave `:focus-visible` false and `:focus-within` true; the added selector gave the outline only on stop 4. Not yet applied to the app.
+- **Browsers reached:** all current Chromium, Firefox and Safari support `:focus-within`, so every browser gets an outer outline whenever focus is inside a date field. The four-stop shadow-DOM walk is Chromium's; Firefox and Safari have different inner focus moves, so a keyboard check in each is still needed.
+- **Effort:** minutes. One landing in `src/index.css`. **Checks that prove it:** keyboard Tab walk through Calendar import (`From date`, `To date`) and Breeding Date showing a visible ring on every stop, `npx tsc --noEmit`, `npm run verify:gates`, `npm run build`, `git diff --check`.
+
+### 10.3 Finding 3 — Pedigree cut text at 1280 (no fix plan; Kim picks the card text)
+
+- **What cuts:** the Tailwind `truncate` class (nowrap, hidden overflow, ellipsis) on `src/components/pedigree/PedigreeCanvas.tsx:228` (`button.ped-name`) and on the detail lines at `:278` (`div.ped-id`) and `:330` (compact `div.ped-id`). The wrap override in `src/index.css:704-712` applies only at `@media (max-width: 40rem)`, so at 1280 the desktop card keeps the cut inside its fixed card width. Wait for Kim's choice before any edit.
+- **Effort:** depends on Kim's choice. If she picks wrapping at desktop only, it is one landing in those lines and one CSS media rule; **checks that prove it:** a 1280 Pedigree walk with 0 cut `.ped-name` and `.ped-id` lines (`scrollWidth <= clientWidth`), the 390 walk still 0, `npm run verify:gates`, `npm run build`, `git diff --check`. If she changes the card text itself, Bea also reads the new words first.
