@@ -21,6 +21,8 @@ Do not mark the V3 tag as cut. The tag stays Kim's call alone.
 
 ## Still held
 
+- The V3 tag start gate — Kim's call alone.
+- The `workorder-browser-libs-audit-size-and-c4.yaml` split (C4) — a true block (Kim, 2026-12-20 21:48 CST). It needs the engine repo created, and the split cannot go live before the tag. Wait for the tag.
 - `DB-TIDY-1` — waits for the tag and needs Bo's read.
 - `WEBKIT_SELECT_AND_VIEWPORT_2026-12-16` — needs real devices.
 - `PEDIGREE-CARD-TEXT-1` — stopped for Kim's call.
