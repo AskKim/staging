@@ -1,6 +1,6 @@
 # WO: SCANNER-POSTTAG-1 — scanner cleanup and hardening after the V3 tag
 
-**POST V3 TAG. DO NOT START ANY ROW BEFORE THE V3 TAG HAS LANDED AND KIM HAS SAID GO.** This header is deliberately loud so an agent who finds this file on its own knows it waits.
+**POST V3 TAG. DO NOT START ANY ROW BEFORE THE V3 TAG HAS LANDED.** This header is deliberately loud so an agent who finds this file on its own knows it waits.
 
 **Target release:** V4 engine work, after V3 (0.1.0-alpha.3).
 **Source:** code scanner report from Kim's Antigravity, 2026-12-17 22:08 CST, saved in `plans/a3-5/scanner-2026-12-17.md`.
@@ -54,10 +54,10 @@ Align outdated action tags (`deploy-pages.yml:77-231`, `build-windows-installer.
 From the scanner report:
 
 - AskKim/A3-5 has 6 open CodeQL alerts recorded as dismissal-class; confirm the notes still match the code, with no new findings.
-- AskKim/Pedigree has 3 open dependency alerts (cross-spawn, minimatch) and 1 historical google_api_key alert on commit `b52a5fe` from a deleted Firebase config. Confirm the key is dead and record the status; do not rewrite history without Kim's word.
+- AskKim/Pedigree has 3 open dependency alerts (cross-spawn, minimatch) and 1 historical google_api_key alert on commit `b52a5fe` from a deleted Firebase config. Confirm the key is dead and record the status; do not rewrite history.
 - `allowed_actions: all` with `sha_pinning_required: false`: propose and land the stricter pinning setting the repo can run with, or record why not.
 - Android release builds fall back to the debug keystore when CI secrets are absent (`android-wrapper/app/build.gradle.kts:138-145`): make release fail closed or clearly mark a debug-signed build so it cannot be shipped as release.
-- `NativeBackupVault.kt` writes unencrypted snapshots on disk: document the risk and propose encryption or a clear in-app warning; get Kim's ruling before changing format.
+- `NativeBackupVault.kt` writes unencrypted snapshots on disk: document the risk and propose encryption or a clear in-app warning; do not change the backup format in this row.
 - Threat model egress drift: add `api.github.com` and `login.microsoftonline.com` to `docs/THREAT_MODEL.md` section 4, matching `scripts/vite-plugin-csp.ts:27-36` and `desktop-wrapper/src-tauri/tauri.conf.json:13`.
 - `unzip.yml:100-134` does not reject symlink entries: add a symlink check before extracting or copying.
 - `.npmrc:2` sets `audit=false` locally while CI runs `npm audit`: remove the local suppression or record why it stays.
