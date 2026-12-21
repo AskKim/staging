@@ -19,12 +19,12 @@ baseline: "The review read AskKim/A3-5 main 2432b5342 on 2026-12-20. Every line 
 
 duplicate_rows:
   rows: 29
-  fixed: 14
+  fixed: 15
   kept_by_decision: 2
-  open: 13
-  note: "Count taken on tip 08eacae590bd50d706c1c00e2814e17de08e30c9, 2026-12-21. Row 6 landed as 562a4b483ae8ee2fa044de785e3635e4d817574f, row 10 landed as 66e4f9547, and row 15 landed as fd2bb1d3530198d041c1bb2281f05df90b8c6de8; all are in fixed_rows. The 13 open rows still duplicate."
+  open: 12
+  note: "Count taken on tip 498a54665dbe98c89af846c5e6a9d9d6a6009256, 2026-12-21. Row 6 landed as 562a4b483ae8ee2fa044de785e3635e4d817574f, row 10 landed as 66e4f9547, row 15 landed as fd2bb1d3530198d041c1bb2281f05df90b8c6de8, and row 24 landed as 498a54665dbe98c89af846c5e6a9d9d6a6009256; all are in fixed_rows. The 12 open rows still duplicate."
 
-fixed_rows: [3, 4, 5, 6, 7, 8, 9, 10, 13, 15, 23, 25, 26, 27]
+fixed_rows: [3, 4, 5, 6, 7, 8, 9, 10, 13, 15, 23, 24, 25, 26, 27]
 kept_by_decision:
   - row: 12
     why: "Android OAuth redirect constant. The copies are equal, but a value import into cloudAppFolderSync.ts rebuilds the pedigreeAppWiring <-> storage-sqlite <-> storage-sync chunk cycle, and main sits on the 673-edge ceiling. The copy stays at src/storage/cloudAppFolderSync.ts:47."
@@ -92,12 +92,6 @@ open_rows:
     copies: "src/utils/__tests__/webFileActionsBranches.test.ts:37-98; src/utils/__tests__/webFileActionsRefusals.test.ts:38-103"
     keep: "One fixture: buildOpfs from webFileActionsRefusals.test.ts:38-52 (takes overrides) and installShareApi from webFileActionsBranches.test.ts:37-48 (takes options). The browser setup and removeShareApi also repeat."
     note: "Tests only. Keep every test case identical."
-  - row: 24
-    area: "utils tests"
-    group: "Fake image loader classes"
-    copies: "src/utils/__tests__/canvasUtilsBranches.test.ts:164-180,196-212,227-243; src/utils/__tests__/webPdfActions.test.ts:26-46"
-    keep: "ControlledImage from webPdfActions.test.ts:26-46 (one class with a fail flag); extract one fixture."
-    note: "Tests only."
   - row: 28
     area: "native tests"
     group: "Native bridge DOM and native stubs"
