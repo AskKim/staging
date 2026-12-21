@@ -19,12 +19,12 @@ baseline: "The review read AskKim/A3-5 main 2432b5342 on 2026-12-20. Every line 
 
 duplicate_rows:
   rows: 29
-  fixed: 17
+  fixed: 18
   kept_by_decision: 2
-  open: 10
-  note: "Count taken on tip a97cc75fc1bdbc13c834753a55e9d1978efc1af5, 2026-12-21. Row 6 landed as 562a4b483ae8ee2fa044de785e3635e4d817574f, row 10 landed as 66e4f9547, row 15 landed as fd2bb1d3530198d041c1bb2281f05df90b8c6de8, row 22 landed as bace1f2cf62ce11fa71e44b3fdd67041cf80a976 (fix 85d629e96aa1b97f1e72665228c7e3d3600e960b), row 24 landed as 498a54665dbe98c89af846c5e6a9d9d6a6009256, and row 28 landed as 15a3dd5e93fa92c31505d774a25cd0fa5a3bc600 (fix aa0a5045e373c3c6dd9daef5c06af2f129c6e6f8); all are in fixed_rows. The 10 open rows still duplicate."
+  open: 9
+  note: "Count taken on tip 712710efabdf71c78fba007e530b8c21ab4d7e43, 2026-12-21. Row 6 landed as 562a4b483ae8ee2fa044de785e3635e4d817574f, row 10 landed as 66e4f9547, row 15 landed as fd2bb1d3530198d041c1bb2281f05df90b8c6de8, row 22 landed as bace1f2cf62ce11fa71e44b3fdd67041cf80a976 (fix 85d629e96aa1b97f1e72665228c7e3d3600e960b), row 24 landed as 498a54665dbe98c89af846c5e6a9d9d6a6009256, row 28 landed as 15a3dd5e93fa92c31505d774a25cd0fa5a3bc600 (fix aa0a5045e373c3c6dd9daef5c06af2f129c6e6f8), and row 29 landed as 712710efabdf71c78fba007e530b8c21ab4d7e43 (fix 9717f4da6ca7676a2e9119742ef2b3aeec9c9171); all are in fixed_rows. The 9 open rows still duplicate."
 
-fixed_rows: [3, 4, 5, 6, 7, 8, 9, 10, 13, 15, 22, 23, 24, 25, 26, 27, 28]
+fixed_rows: [3, 4, 5, 6, 7, 8, 9, 10, 13, 15, 22, 23, 24, 25, 26, 27, 28, 29]
 kept_by_decision:
   - row: 12
     why: "Android OAuth redirect constant. The copies are equal, but a value import into cloudAppFolderSync.ts rebuilds the pedigreeAppWiring <-> storage-sqlite <-> storage-sync chunk cycle, and main sits on the 673-edge ceiling. The copy stays at src/storage/cloudAppFolderSync.ts:47."
@@ -86,12 +86,6 @@ open_rows:
     copies: "src/utils/staleShell.ts:58-85,91-111; src/components/AdminBuildStamp.tsx:72-103,129-133"
     keep: "The staleShell.ts exported helpers (runningShellCommit, runningShellEntry, baseName, compareShellBuild). AdminBuildStamp adds only the could-not-check mapping."
     note: ""
-  - row: 29
-    area: "native tests"
-    group: "Adapter cast and envelope/diagnostic helpers"
-    copies: "Adapter cast: src/native/__tests__/pedigreeBridgePlatformCalls.test.ts:25-35 and pedigreeBridgeArms.test.ts:22-30; envelope parse: PlatformCalls:135-141 and Arms:108-115; diagnostics: PlatformCalls:143-144, Arms:154-155, DeadArms:48-50"
-    keep: "Keep the PlatformCalls helper set in one shared test module."
-    note: "Tests only."
 
 other_sections:
   section_2_files_nothing_references: "0 files. No production file in the chunk met both tests. src/engine/sync/index.ts, src/features/index.ts, src/engine/codecs/contentCodec.interface.ts and src/engine/storage/schemaMigrator.interface.ts each have a documented public-surface role; do not delete them as dead."
