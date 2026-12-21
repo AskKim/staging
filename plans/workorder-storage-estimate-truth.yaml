@@ -1,0 +1,25 @@
+# WO: STORAGE-FULL-ESTIMATE-MISMATCH-1, from the W1 storage-near-full walk.
+# One row only. Settings must stop presenting a percentage of browser-reported
+# space as proof of free space, and must show the app's known full state after a refusal.
+id: STORAGE-FULL-ESTIMATE-MISMATCH-1
+title: "Settings storage summary must tell the truth when storage is full"
+files:
+  - src/components/settings-sync/useSettingsSyncBindings.tsx
+  - src/components/SettingsAndSyncScreen.tsx
+  - src/hooks/useWorkspaceStore.ts (reuse the existing full-storage banner state; no second notion of full)
+  - storage marker helper using scopeStorageKey(...) and getSafeLocalStorage() with typed storage failures contained
+  - existing Settings/workspace tests for this area plus one new focused test file
+  - docs/agent/state/STORAGE-ESTIMATE-2026-12-21.md, docs/README.md, docs/agent/README.md, docs/agent/LIVE_DOCS.txt
+acceptance:
+  - Settings keeps real numbers (used bytes, photo count, pixel setting, preset) and changes only the space phrase.
+  - When the app knows a refusal happened and no save has succeeded since, the summary says `Storage is full. Export a backup or free some space.` in place of the percentage and keeps the rest of the line.
+  - Otherwise the phrase is `about <computed N>% of the space this browser reports`; the bare `N% of browser space` form disappears from every keeper-visible copy, tooltip and Help text.
+  - When full is known, one plain second line reads `The browser's reported space can be higher than what it lets this app write.`
+  - The full marker persists in a small scoped key through scopeStorageKey(...) and getSafeLocalStorage(), with try/catch on every read and write; it is set on quota/refusal errors from save, import and backup, read at boot so Settings and the banner agree after reload, and cleared on the next successful save or successful import commit.
+  - Red-first tests cover the old-percentage failure and new full sentence, the estimate wording, and the marker lifecycle including storage throwing; one new focused test file only.
+  - Browser check at 390 x 844 and 1280 px shows the full sentence and the estimate phrase; boot budget, precache, gates, ceilings, release files and the master prompt do not change.
+status:
+  - [TODO] src/components/settings-sync/useSettingsSyncBindings.tsx, src/components/SettingsAndSyncScreen.tsx, src/hooks/useWorkspaceStore.ts, storage marker helper, existing Settings/workspace tests plus one new focused test file, docs/agent/state/STORAGE-ESTIMATE-2026-12-21.md and docs index rows | STORAGE-FULL-ESTIMATE-MISMATCH-1 — At about 748 MiB used, real OPFS writes were refused with QuotaExceededError, while navigator.storage.estimate() reported 10 GiB free (its quota grows with usage) and Settings read `0.1% of browser space · 0 photos · 1280px · Crisp & Lean`. A keeper who wants to know why a save failed looks at Settings and is told there is plenty of room. The truth has to win on that screen. Reuse the existing full-storage state that drives the top banner; do not invent a second, parallel notion of full. Persist the known full state so Settings and the banner agree after reload. No fix outside this row; no other wording changes.
+brief: >-
+  At about 748 MiB used, real OPFS writes were refused with QuotaExceededError, while navigator.storage.estimate() reported 10 GiB free (its quota grows with usage) and Settings read `0.1% of browser space · 0 photos · 1280px · Crisp & Lean`. A keeper who wants to know why a save failed looks at Settings and is told there is plenty of room. The truth has to win on that screen. Build one landing: the Settings storage summary must stop presenting a percentage of browser-reported space as if it were known free space, and it must show the app's own known full state when the app has seen a refusal. Reuse the existing banner state. Change only the space phrase; otherwise use `about <computed>% of the space this browser reports`; in the known full state use `Storage is full. Export a backup or free some space.` and add `The browser's reported space can be higher than what it lets this app write.` Persist the state in a scoped key; red-first tests; browser check at 390 x 844 and 1280 px; docs state page.
+next_action: "Claimed by chat freebuff/fe8d9cbecb3b299bb8af82e1; build the Settings truth fix, tests, browser check and landing."
