@@ -12,12 +12,13 @@ Do not mark the V3 tag as cut. The tag stays Kim's call alone.
 
 ## Open in chunks (Bea hands these out)
 
-1. `ZOOM-CLIP-320-1` — handed to the Beam chat 2026-12-21 02:15 CST. Fix every control that `docs/agent/findings/ZOOM-CONTROL-WALK-2026-12-21.md` lists as clipped at 1280 px and 400% (320 CSS px), the standard reflow width: 9 of 170 checks. Keep 44 px tap targets and readable labels. Re-walk those controls at the same four settings and say what still clips. One landing, with the state page and wire entry the rules ask for.
+1. `VERIFY-SCRIPTS-GROUP-1` — handed to the Beam chat 2026-12-21 03:05 CST. Pulled from the post-tag structural rows under Kim's 2026-12-15 permission to pull small post-tag rows when the pre-tag list is empty. Group the smallest verify scripts that `package.json` runs one by one into fewer entries without dropping any check. A check that disappears fails this row. No ceiling or gate-list change beyond adding or merging the grouped script. One landing.
 
 The zoom rows themselves are done: `ZOOM-REFLOW-390-1` landed on main as `376220c03`; `ZOOM-REFLOW-200-400-1` landed as `fd4985207`. State pages: `docs/agent/state/ZOOM-REFLOW-390-2026-12-21.md` and `docs/agent/state/ZOOM-REFLOW-200-400-1-2026-12-21.md`.
 
 ## Done, already on main
 
+- `ZOOM-CLIP-320-1` — done on main: fixes commit `c30a939d0`, merge `613c10c14`, main tip `5ac8d902b`; state page `docs/agent/state/ZOOM-CLIP-320-2026-12-21.md`. The finding page's 9 listed controls at 1280 px / 400% went from 3 clipped to 0. Still open and needing Kim: Add Rabbit Weight hint at 1280/400, and the 390 px clips listed in the state page.
 - `FIRST-IMPORT-COPY-1` — done on main: merge `f55c211812ea3746a8c8bd2a427796728ccbc51e` (commit `f8c1f357dc13247ba327a458f286d2ac817c828e`); state page `docs/agent/state/FIRST-IMPORT-COPY-2026-12-21.md`.
 - `NEW-KEEPER-WALK-12-17-1` — done on main: merge `14e512731` (commit `e329cc12a`); state page `docs/agent/state/NEW-KEEPER-WALK-12-17-2026-12-21.md`.
 - `QADD-NIT-1` — done on main: merge `fb328843ed5fda73842b15a882c9993bb170ac7f` (commit `de486734e481086389487e2a9bc48f2dfe611d65`); reset toast reads `Database connection reset. Your N animals and P photos are safe.`
