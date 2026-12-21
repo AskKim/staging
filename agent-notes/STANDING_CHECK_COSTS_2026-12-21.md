@@ -179,10 +179,10 @@ auto-cleaned from `origin` before this read are not counted, so this is a lower 
 | push to main rejected | 1 | **Something else: flaky run** (GitHub `Internal Server Error`, request ID). |
 | no `merge-train` status | 4 | **Unknown.** 2 branches have no status at all; 2 have a passing `queue-preflight` and no `merge-train` status. (The other 3 of the 7 status-less branches are the 3 preflight conflicts counted above.) |
 
-Read plainly: **10 of 58** refusals name a content or rule check and read like real branch defects
-(`verify:wire` 6, `verify:merge-integrity` 3, `preflight:lint` 1); **44 of 58** read as something
-else or unknown (budget 22, conflict 21, flaky 1, no record 4). Only 4 are truly `unknown` because
-the status is missing; the other 10 real-looking ones have their detail cut at 140 chars.
+Read plainly: **7 of 58** refusals name a branch-content rule and read like real defects
+(`verify:wire` 6, `preflight:lint` 1); their detail is cut at 140 chars, so the exact rule is not in
+the text. **3 of 58** (`verify:merge-integrity`) are unknown. **48 of 58** read as something else or
+unknown: budget 22, conflict 21, flaky 1, no status 4.
 
 **Every branch in the window, grouped:**
 
