@@ -19,12 +19,12 @@ baseline: "The review read AskKim/A3-5 main 2432b5342 on 2026-12-20. Every line 
 
 duplicate_rows:
   rows: 29
-  fixed: 12
+  fixed: 13
   kept_by_decision: 2
-  open: 15
-  note: "Count taken on tip abb5d93845801aca3d4732f6895a743e8e303fd7, 2026-12-21. Row 6 landed as 562a4b483ae8ee2fa044de785e3635e4d817574f and is in fixed_rows. All 15 open rows were re-found as still duplicated."
+  open: 14
+  note: "Count taken on tip 08eacae590bd50d706c1c00e2814e17de08e30c9, 2026-12-21. Row 6 landed as 562a4b483ae8ee2fa044de785e3635e4d817574f and row 15 landed as fd2bb1d3530198d041c1bb2281f05df90b8c6de8; both are in fixed_rows. The 14 open rows still duplicate."
 
-fixed_rows: [3, 4, 5, 6, 7, 8, 9, 13, 23, 25, 26, 27]
+fixed_rows: [3, 4, 5, 6, 7, 8, 9, 13, 15, 23, 25, 26, 27]
 kept_by_decision:
   - row: 12
     why: "Android OAuth redirect constant. The copies are equal, but a value import into cloudAppFolderSync.ts rebuilds the pedigreeAppWiring <-> storage-sqlite <-> storage-sync chunk cycle, and main sits on the 673-edge ceiling. The copy stays at src/storage/cloudAppFolderSync.ts:47."
@@ -62,12 +62,6 @@ open_rows:
     copies: "src/features/csv-importer/csvParser.ts:45-159 (parseCsvTable); src/engine/codecs/archiveAndCsvUtils.ts:441-609 (parseDelimitedTable)"
     keep: "archiveAndCsvUtils.ts:441, the fuller copy with preamble, overflow warnings, blank-row count and key guard. Keep the feature's maxRows and maxBytes limits in a wrapper."
     note: "This row moves real parsing behaviour. Prove with the existing CSV suites before and after."
-  - row: 15
-    area: "features/engine"
-    group: "Header normalizer"
-    copies: "src/features/csv-importer/csvParser.ts:27-32 (normalizeHeaderKey); src/engine/codecs/archiveAndCsvUtils.ts:615-620 (normalizeColumnKey)"
-    keep: "archiveAndCsvUtils.ts:615. Already exported and byte-identical."
-    note: "Smallest row in the list, safe to take first."
   - row: 16
     area: "features/engine"
     group: "Date validation and normalization"
