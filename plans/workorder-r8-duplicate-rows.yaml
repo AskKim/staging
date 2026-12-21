@@ -19,12 +19,12 @@ baseline: "The review read AskKim/A3-5 main 2432b5342 on 2026-12-20. Every line 
 
 duplicate_rows:
   rows: 29
-  fixed: 19
+  fixed: 20
   kept_by_decision: 2
-  open: 8
-  note: "Count taken on tip a21538bfff599aaf76d431e1b844a939ea749018, 2026-12-21. Row 6 landed as 562a4b483ae8ee2fa044de785e3635e4d817574f, row 10 landed as 66e4f9547, row 15 landed as fd2bb1d3530198d041c1bb2281f05df90b8c6de8, row 22 landed as bace1f2cf62ce11fa71e44b3fdd67041cf80a976 (fix 85d629e96aa1b97f1e72665228c7e3d3600e960b), row 24 landed as 498a54665dbe98c89af846c5e6a9d9d6a6009256, row 28 landed as 15a3dd5e93fa92c31505d774a25cd0fa5a3bc600 (fix aa0a5045e373c3c6dd9daef5c06af2f129c6e6f8), row 29 landed as 712710efabdf71c78fba007e530b8c21ab4d7e43 (fix 9717f4da6ca7676a2e9119742ef2b3aeec9c9171), and row 20 landed as a21538bfff599aaf76d431e1b844a939ea749018 (fix 56a7a0d4951e04426d8184c7f048c0a1f2fa9d76); all are in fixed_rows. The 8 open rows still duplicate."
+  open: 7
+  note: "Count taken on tip 1c7fc07ccc0ed4b186b515f8e58d1d5cadcb1006, 2026-12-21. Row 6 landed as 562a4b483ae8ee2fa044de785e3635e4d817574f, row 10 landed as 66e4f9547, row 15 landed as fd2bb1d3530198d041c1bb2281f05df90b8c6de8, row 22 landed as bace1f2cf62ce11fa71e44b3fdd67041cf80a976 (fix 85d629e96aa1b97f1e72665228c7e3d3600e960b), row 24 landed as 498a54665dbe98c89af846c5e6a9d9d6a6009256, row 28 landed as 15a3dd5e93fa92c31505d774a25cd0fa5a3bc600 (fix aa0a5045e373c3c6dd9daef5c06af2f129c6e6f8), row 29 landed as 712710efabdf71c78fba007e530b8c21ab4d7e43 (fix 9717f4da6ca7676a2e9119742ef2b3aeec9c9171), row 20 landed as a21538bfff599aaf76d431e1b844a939ea749018 (fix 56a7a0d4951e04426d8184c7f048c0a1f2fa9d76), and row 1 landed as 1c7fc07ccc0ed4b186b515f8e58d1d5cadcb1006 (fix ffa9e6ac1cb9e1a6a4812e6e84dae216b8102cd9); all are in fixed_rows. The 7 open rows still duplicate."
 
-fixed_rows: [3, 4, 5, 6, 7, 8, 9, 10, 13, 15, 20, 22, 23, 24, 25, 26, 27, 28, 29]
+fixed_rows: [1, 3, 4, 5, 6, 7, 8, 9, 10, 13, 15, 20, 22, 23, 24, 25, 26, 27, 28, 29]
 kept_by_decision:
   - row: 12
     why: "Android OAuth redirect constant. The copies are equal, but a value import into cloudAppFolderSync.ts rebuilds the pedigreeAppWiring <-> storage-sqlite <-> storage-sync chunk cycle, and main sits on the 673-edge ceiling. The copy stays at src/storage/cloudAppFolderSync.ts:47."
@@ -32,12 +32,6 @@ kept_by_decision:
     why: "Keeper action field and reader. A value import of utils/keeperActionField.tsx into WipedStorageRecoveryModal.tsx adds 4 static edges (627 to 631) and grows the boot closure from 23 to 24 chunks. The copy stays at src/components/WipedStorageRecoveryModal.tsx:49-62."
 
 open_rows:
-  - row: 1
-    area: "engine primitives"
-    group: "Browser user-agent and major-version parsing"
-    copies: "src/engine/primitives/deviceCapabilityProfile.ts:98-126,138-152; src/engine/primitives/browserRuntimeSurfaces.ts:198-239,256-287,312-327"
-    keep: "browserRuntimeSurfaces.ts:198-327, the brand-aware copy that uses client hints and already reuses parseIosMajorVersion. Have deviceCapabilityProfile.ts call it."
-    note: "Lines moved by cddb9a55f. The device profile now takes iOS and Android majors from deviceCapabilityTiers, but Chrome, Firefox and Safari parsing still repeats."
   - row: 2
     area: "engine primitives"
     group: "Browser feature-gap and heavy-ZIP messages"
