@@ -105,3 +105,33 @@ python3 -c "import json; d=json.load(open('docs/agent/known-red-tests.json')); p
 ```
 
 The list at `docs/agent/known-red-tests.json` has 0 entries. Of those, 0 test files still exist and 0 are older than 2026-12-15.
+
+## 7. TEST-WEIGHT-CUT-LAND-1
+
+Bea's ruling, one line: "drop the duplicate arm in each of the ten repeated pairs and keep every named behaviour at least once, one landing each with the suite green and both suite times before and after; leave the two residual binding files in place and do not merge them; cut a dated-file arm only when no rule, gate or open plan row cites the file it checks."
+
+Removed duplicate arms (ten pairs, keep side untouched):
+1. tierARecoveryAndEditor.render.test.tsx — "closes without saving when cancelled"
+2. tierARecoveryAndEditor.render.test.tsx — "renders nothing while closed"
+3. storageBacklogResiduals2.test.ts — "refuses a folder handle that cannot write files"
+4. webSqliteAdapterDarkPaths.test.ts — "treats an empty batch as a no-op instead of a write"
+5. cloudAppFolderSync.test.ts — "clears the pending record and explains a native cancel, mismatch or expiry"
+6. remindersPort.test.ts — "swaps and restores the active port" (empty describe block removed too)
+7. calendarImportSettings.test.ts — "pre-picks the only species in the herd"
+8. orphanDocsRetiredCards.test.ts — "never publishes in a dry run and marks the report as a dry run"
+9. teamAskPerAuthor.test.ts — "fails on a hand-edited index and passes again after the helper runs"
+10. rollingBackupActions.test.ts — "skips the safety snapshot after a wiped-storage recovery"
+
+Residual binding files left in place. No dated-file arm was cut.
+
+Suite numbers:
+- Before: 210.88 s, 9,756 tests.
+- After landing 1 (nine arms): 203.13 s; Test Files 2 failed | 871 passed | 1 skipped (874); Tests 2 failed | 9,746 passed | 5 skipped (9,753).
+- After pair 6 (one arm): 187.65 s; Test Files 2 failed | 877 passed | 1 skipped (880); Tests 2 failed | 9,761 passed | 5 skipped (9,768).
+
+Both after runs showed the same two known-red failures (animalEditorModal.render.test.tsx, openTaskRule.test.ts) and nothing new. The second run was on a later origin/main tip, so file and test counts differ.
+
+Landings:
+- Landing 1: commit 43715503e, merge 758b40ad9, wait 51 s.
+- Pair 6: commit d1feae44d, merge 8e4a6877b, wait 50 s.
+- Wire line: commit e913df440, merge 983f6ea91, wait 66 s.
