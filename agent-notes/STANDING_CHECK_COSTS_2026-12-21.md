@@ -81,3 +81,80 @@ The repo keeps no tally of why a gate went red on past landings, so "fails often
 reason" is counted from prose mentions in wire entries and findings, not measured. Add a per-gate
 failure-cause tally to the Merge Train landing log (or a small append-only file the next shape 15
 run can read), so the next ranking uses counts instead of grep.
+
+## Where a gate refusal is recorded today (read on `161336db5`)
+
+`scripts/merge-train.ts` records a refusal in three places, all keyed on the incoming branch:
+
+- **GitHub commit status** on the incoming SHA, written by `quarantineBranch` (lines 730–760):
+  `{ sha: incomingSha, state: 'failure', context: 'merge-train', description: \`${failedBranch}: ${reason}\`.slice(0, 140) }`.
+  GitHub stores `context`, `state`, `description`, `target_url` (null here), `created_at`. The `reason`
+  comes from `runCheckSteps`: `"<step.label>: <first line matching FAIL|error|Error:|✕>"`, cut to 140 chars.
+- **Quarantine branch** `failed-<id>` at the incoming SHA. The `DrainItemResult` fields are
+  `branch`, `incomingSha`, `outcome` (`quarantined`), `failedBranch`, `reason`; `DrainSummary` holds
+  `processed`, `landed`, `quarantined`, `lost`.
+- **Run log and step summary**: the log prints `[merge-train] QUARANTINED <branch> -> <failedBranch> (<reason>)`
+  and `[merge-train] NOT GREEN: quarantined <branch> as <failedBranch>: <reason>`; `GITHUB_STEP_SUMMARY`
+  gets a markdown table `| Branch | Outcome | Target | Reason |` with the same reason text.
+  `queue-preflight` can also fail on the same SHA with `preflight: [verify:gates] FAIL <gate>`.
+
+Downstream, `scripts/report-failed-branches.ts` reads the `merge-train` failure description with
+`extractFailedGate` and puts one `failedGate` cell per still-open `failed-*` branch on the
+`failed-branch-cleanup` issue. Its regex matches only the first `verify:*` word, so a failure of an
+inner gate is reported as `verify:gates`; the inner entry (`verify:wire`) sits only in free text.
+There is no `cause` field and no file that tallies refusals.
+
+**Real example (status API, 2026-12-21):** branch `queue-1797814764519-ccaf079`, SHA
+`ccaf079d61eead76f5fde5f29b89f8b17afa0744`.
+- `merge-train` status: `state: failure`, `created_at: 2026-12-21T01:00:41Z`,
+  `description: "failed-1797814764519-ccaf079: verify:gates: [verify:gates] FAIL verify:wire"`.
+- `queue-preflight` status on the same SHA at `2026-12-21T01:00:06Z`: `state: failure`,
+  `description: "preflight: [verify:gates] FAIL verify:wire"`.
+- Branch `failed-1797814764519-ccaf079` still points at that SHA.
+- Another recent one: `failed-1797816023022-ce6e580ff` at `2026-12-21T01:21:37Z`,
+  `description: "conflict in docs/V3_SHIPPABLE_SURFACE.md, docs/agent/V3_TAG.md"`.
+In the three hours before 01:30Z there were 6 distinct failed branches: 2 budget overruns, 2
+`verify:wire`, 2 conflicts.
+
+## Smallest field set proposal
+
+One record per refusal, with four fields:
+
+| Field | Values | Filled by |
+| --- | --- | --- |
+| `gate` | inner gate or stage: `verify:wire`, `verify:bundle-budget`, `gen-preflight`, `merge-conflict`, `queue-preflight:verify:wire` | `scripts/merge-train.ts`, from the failing `step.label` or the inner `[verify:gates] FAIL <entry>` text |
+| `cause` | `real-defect`, `stale-generated`, `merge-render`, `flaky`, `unknown` | the chat or person that rescues or deletes the `failed-*` branch; default `unknown` |
+| `branch` + `sha` | the `queue-*` name and incoming SHA | already in `DrainItemResult` and the commit status; no new field needed |
+| `refused_at` | UTC timestamp | GitHub status `created_at`; no new field needed |
+
+Only two items are new: the **inner `gate`** (auto) and the **`cause`** label (manual). No machine can
+fill `cause` when the red happens; only the person who sees the log or fixes the branch can tell a
+stale generated file or a merge render from a real defect.
+
+**Where the fields would sit, cheapest first:** the manual `cause` fits a fixed-shape line in the
+rescuing chat's wire entry, next to the fix it already reports:
+`RED: verify:wire | cause=stale-generated | branch=failed-1797814764519-ccaf079`. The automatic
+`gate` fits the existing status description as a prefix after the branch name, so
+`extractFailedGate` can read it without nested parsing.
+
+## Is it worth the change?
+
+**No new tally pipeline or file is worth building now.** The refusal count is small (6 in the recent
+three hours), the existing commit status and daily failed-branch report already carry the gate name
+in text, and changing `merge-train.ts` touches the critical landing path and its 140-character status
+budget for data that a single `RED:` line per rescued branch can supply. The simpler habit is that
+one `RED:` line in the wire entry; a reader can then count per gate and per cause with `grep`.
+
+Two small code improvements are worth doing only when someone next touches those files:
+1. `extractFailedGate` should return the inner gate (`verify:wire`) from
+   `verify:gates: [verify:gates] FAIL verify:wire`, not `verify:gates`; add a unit test from the real
+   status text above.
+2. If `RED:` counts later show a gate red mostly from stale generated files, then put `gate=` at the
+   front of the `merge-train` status description as the automatic half.
+
+## Next job this revealed
+
+`extractFailedGate` in `scripts/report-failed-branches.ts` reports `verify:gates` for every
+`verify:gates` failure, so the one existing per-branch gate column cannot name the inner gate. A small
+fix job should add a test with the real `ccaf079` description and make the cell name `verify:wire`,
+using the `failed-*` branches already on GitHub as the fixture texts.
