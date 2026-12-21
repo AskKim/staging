@@ -12,9 +12,7 @@ Do not mark the V3 tag as cut. The tag stays Kim's call alone.
 
 ## Open in chunks (Bea hands these out)
 
-1. `ZOOM-REFLOW-390-1` — Pedigree at 200 percent, and certificate and print preview at 200 and 400 percent.
-2. `ZOOM-REFLOW-200-400-1` — per-control 200/400 percent walk DONE on A3-5: merge `2b3486891`; findings page `docs/agent/findings/ZOOM-CONTROL-WALK-2026-12-21.md`; 195 controls checked (690 checks), 81 clipped checks across 55 controls. Controls that stay open (no app code changed): home hub buttons at 390 px 400% (`Open All species Memo Pad`, `Open Hub`, `View Breeding Record`, `Open Memo Pad`, `Close Rabbit memo reminder`); the `Species` select, task Copy/Delete buttons, `Record Weaning`, `Back to Rabbit Hub` and `Last` filter at 390 px 400%; Add Rabbit hint text and `Sire (Buck)` / `Dam (Doe)` / `Herd Status` selects; pedigree `Species` and `Choose a rabbit` selects; Birth Cert and print preview panel hidden overflow (also the two 200 px inputs) and print preview style options at 1280 px 200%.
-3. `NEW-KEEPER-WALK-12-17-1` — DONE on main (merge `14e512731`, commit `e329cc12a`); state page `docs/agent/state/NEW-KEEPER-WALK-12-17-2026-12-21.md`.
+No agent row from this waiver is open. `ZOOM-REFLOW-390-1` landed on main as `376220c03`; `ZOOM-REFLOW-200-400-1` landed as `fd4985207`. State pages: `docs/agent/state/ZOOM-REFLOW-390-2026-12-21.md` and `docs/agent/state/ZOOM-REFLOW-200-400-1-2026-12-21.md`.
 
 ## Done, already on main
 
@@ -33,8 +31,7 @@ Do not mark the V3 tag as cut. The tag stays Kim's call alone.
 - The `workorder-browser-libs-audit-size-and-c4.yaml` split (C4) — a hard block (Kim, 2026-12-20 21:48 CST). It needs the engine repo created, and the split cannot go live before the tag. Wait for the tag.
 - `DB-TIDY-1` — needs Bo's read before it lands.
 - `WEBKIT_SELECT_AND_VIEWPORT_2026-12-16` — needs real devices.
-- `PEDIGREE-CARD-TEXT-1` — stopped for Kim's call.
-- `CSV-IMPORT-CLICKS-1` — needs Kim's call on current vs incoming default.
+- `PEDIGREE-CARD-TEXT-1`, `CSV-IMPORT-CLICKS-1` and the repeat-import duplicate-skip rule for `ICS-RT-11`/`ICS-RT-12` — owner decisions. No work order carries them; queue rows were sent on 2026-12-21 01:45 CST and are under way.
 - `workorder-scanner-posttag.md` — task-list OCR is not a plan now.
 - `workorder-mvp-transfer-importers-and-photos.yaml` T2 — Evans and Everbreed importers come after V3.
 - `workorder-durable-backup-now-1.yaml` D2 — import and restore from the rescue area stays after the tag.
