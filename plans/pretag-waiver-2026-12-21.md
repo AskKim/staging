@@ -12,7 +12,9 @@ Do not mark the V3 tag as cut. The tag stays Kim's call alone.
 
 ## Open in chunks (Bea hands these out)
 
-No agent row from this waiver is open. `ZOOM-REFLOW-390-1` landed on main as `376220c03`; `ZOOM-REFLOW-200-400-1` landed as `fd4985207`. State pages: `docs/agent/state/ZOOM-REFLOW-390-2026-12-21.md` and `docs/agent/state/ZOOM-REFLOW-200-400-1-2026-12-21.md`.
+1. `ZOOM-CLIP-320-1` — handed to the Beam chat 2026-12-21 02:15 CST. Fix every control that `docs/agent/findings/ZOOM-CONTROL-WALK-2026-12-21.md` lists as clipped at 1280 px and 400% (320 CSS px), the standard reflow width: 9 of 170 checks. Keep 44 px tap targets and readable labels. Re-walk those controls at the same four settings and say what still clips. One landing, with the state page and wire entry the rules ask for.
+
+The zoom rows themselves are done: `ZOOM-REFLOW-390-1` landed on main as `376220c03`; `ZOOM-REFLOW-200-400-1` landed as `fd4985207`. State pages: `docs/agent/state/ZOOM-REFLOW-390-2026-12-21.md` and `docs/agent/state/ZOOM-REFLOW-200-400-1-2026-12-21.md`.
 
 ## Done, already on main
 
