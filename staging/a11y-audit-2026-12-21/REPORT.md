@@ -65,3 +65,7 @@ Rows: 7 (P1 = 0, P2 = 3, P3 = 4). Table cap is 30 rows; I saw 0 more findings.
 - Light theme and the other three theme presets (contrast walk used the default dark theme only).
 - Safari and Firefox, Android WebView, print dialogs, hidden modules (Growth & Survival, Shows, Reports), long records beyond the sample herd, and physical keyboard on a phone.
 - The dev banner in this dev build says "the repo moved on since this page was built" because `/build.json` compares the 7-character `commit` with the 9-character `repoHead` of the same commit `a45ca8fe`; that is a dev-build strip, not a keeper screen, and is not in the table.
+
+## 8. Fixed after the audit (2026-12-21)
+
+- Finding 4 (menu arrows) fixed in `A11Y-P3-ARROW-KEYS-1` on `0.1.0-alpha.4` (code `a6a2760b7`, merge `bfb0c255f`): the sample-data removal menu now moves focus with ArrowDown and ArrowUp (wrapping, like `BreedPicker`), Home and End, opens on the first item (or the last on ArrowUp), picks with Enter or Space, closes on Tab, and closes on Escape with focus back on the button. Walked with the keyboard at 390; a real screen reader check is still needed (see above).
