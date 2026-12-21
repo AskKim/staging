@@ -1,0 +1,4 @@
+goal: "Guard the Bench door on the Herd screen with one rendered check: mount the Herd route, find the Bench button by role and name, click it and assert it navigates to bench. The routeDoors gate for bench stops matching the onOpenBench identifier; the other door needles stay."
+
+status:
+  - [OPEN] BENCH-DOOR-RENDER — the bench routeDoors needle matches onOpenBench, which survives in HerdScreen.tsx even if the Bench button is gone; add one rendered click check for bench and remove only that identifier needle from the gate. | OPEN 2026-12-21 by dana (chat freebuff/921aa61fc817085100474f4a)
