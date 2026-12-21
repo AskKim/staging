@@ -9,7 +9,7 @@ status:
 
   - "[TODO] UNIT-SUITE-TWO-SHARD-1 — two-shard unit suite, two workers at most | Task list note of 2026-12-18: post-tag/V4 deferred, two-shard unit suite (2 workers max). Measure the suite time before and after on the same commit and say both numbers with the command. Two workers is a cap, not a target to raise."
 
-  - "[TODO] NON-DURABLE-NOTES-MOVE-1 — move non-durable notes out of the main repo | Task list note of 2026-12-18: move non-durable notes out of main repo. Same rule as rule 9 in AskKim/buffy agent/WORKING_TOGETHER.md: a file stays in A3-5 only if the build, a check or a poll reads it there. Public staging is AskKim/staging; nothing private goes there."
+  - "[DONE] NON-DURABLE-NOTES-MOVE-1 — move non-durable notes out of the main repo | Done before the tag, 2026-12-21. Tier 1 moved the 45 no-reader pages on 2026-12-19; Tier 2 moved 438 state pages to AskKim/buffy agent/archive/state/ and 103 findings pages to agent/archive/findings/; the 2026-12-21 after-tag tidy batch took the last stale pages to AskKim/staging agent-archive/. Proof: AskKim/A3-5 docs/agent/state/ARCHIVE.md (2026-12-20) and AskKim/buffy agent/MOVED_FROM_A3_5.md. A3-5 now holds the keep pages a rule, check or live reader needs. Marked done by Bea after reading both pages; no landing was needed for this row."
 
   - "[TODO] PER-CHAT-CLAIMS-1 — per-chat claims | Task list note of 2026-12-18: per-chat claims. A chat claim today is one file per chat on staging. Read claims/README.md and PLAN_LIFECYCLE before changing the shape, and keep the 8-hour work-chat hold and the 1-hour Buffy hold."
 
@@ -21,8 +21,8 @@ rules:
   - "A row that changes keeper-visible words or layout gets Bea's read on the words. A row that touches stored data gets Bo's read."
   - "Nothing in this file is a promise to Kim. A row starts when a chat takes it or Bea hands it out."
 
-decisions: "Moved from Bea's task list on 2026-12-21 so the items are tracked as work orders, not as one assistant's notes. The same items also sat in AskKim/A3-5 REMAINING_WORK or in the V4 handoffs where a row already existed; this file only carries the ones that had no work order anywhere, checked against AskKim/staging plans/ and plans/completed/ on 2026-12-21."
+decisions: "Moved from Bea's task list on 2026-12-21 so the items are tracked as work orders, not as one assistant's notes. The same items also sat in AskKim/A3-5 REMAINING_WORK or in the V4 handoffs where a row already existed; this file only carries the ones that had no work order anywhere, checked against AskKim/staging plans/ and plans/completed/ on 2026-12-21. NON-DURABLE-NOTES-MOVE-1 was closed 2026-12-21 by Bea: the archive pages show the move finished, so no chat was needed."
 
-verified: "unrun (plan only; nothing has started)"
+verified: "unrun (plan only; the rows that remain have not started; NON-DURABLE-NOTES-MOVE-1 is closed by the ARCHIVE.md record, not by a run)"
 
 next_action: "Wait for the V3 tag. A free chat may take a [TODO] row after the tag; nothing else waits on Kim."
