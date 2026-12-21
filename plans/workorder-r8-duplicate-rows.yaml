@@ -19,12 +19,12 @@ baseline: "The review read AskKim/A3-5 main 2432b5342 on 2026-12-20. Every line 
 
 duplicate_rows:
   rows: 29
-  fixed: 23
+  fixed: 24
   kept_by_decision: 3
-  open: 3
-  note: "Count taken on tip 8abbac3f39f639438a1facacd6aff0d478330beb, 2026-12-21. Row 6 landed as 562a4b483ae8ee2fa044de785e3635e4d817574f, row 10 landed as 66e4f9547, row 15 landed as fd2bb1d3530198d041c1bb2281f05df90b8c6de8, row 22 landed as bace1f2cf62ce11fa71e44b3fdd67041cf80a976 (fix 85d629e96aa1b97f1e72665228c7e3d3600e960b), row 24 landed as 498a54665dbe98c89af846c5e6a9d9d6a6009256, row 28 landed as 15a3dd5e93fa92c31505d774a25cd0fa5a3bc600 (fix aa0a5045e373c3c6dd9daef5c06af2f129c6e6f8), row 29 landed as 712710efabdf71c78fba007e530b8c21ab4d7e43 (fix 9717f4da6ca7676a2e9119742ef2b3aeec9c9171), row 20 landed as a21538bfff599aaf76d431e1b844a939ea749018 (fix 56a7a0d4951e04426d8184c7f048c0a1f2fa9d76), row 1 landed as 1c7fc07ccc0ed4b186b515f8e58d1d5cadcb1006 (fix ffa9e6ac1cb9e1a6a4812e6e84dae216b8102cd9), row 17 landed as c0531e85c43b8514363620b85375b8a9016433de (fix 4f5274cd37fb24031e33f82505c679f0174cdd6b), row 19 landed as a7bf6a1e5c940a0fb6446b2a122dca41e1cb9009 (fix c3839c86d986bc73689f854b25c5e3868d7c2778), row 11 landed as e878ac720190fe0eb84c387138cd4de06d78cf16 (fix 20d4e9ad45aab4e8758cadd07888b3e39b52a449); all are in fixed_rows. The 3 open rows still duplicate."
+  open: 2
+  note: "Count taken on tip 03e3b554be2490c54a333af75e1373d0a2b44ab5, 2026-12-21. Row 6 landed as 562a4b483ae8ee2fa044de785e3635e4d817574f, row 10 landed as 66e4f9547, row 15 landed as fd2bb1d3530198d041c1bb2281f05df90b8c6de8, row 22 landed as bace1f2cf62ce11fa71e44b3fdd67041cf80a976 (fix 85d629e96aa1b97f1e72665228c7e3d3600e960b), row 24 landed as 498a54665dbe98c89af846c5e6a9d9d6a6009256, row 28 landed as 15a3dd5e93fa92c31505d774a25cd0fa5a3bc600 (fix aa0a5045e373c3c6dd9daef5c06af2f129c6e6f8), row 29 landed as 712710efabdf71c78fba007e530b8c21ab4d7e43 (fix 9717f4da6ca7676a2e9119742ef2b3aeec9c9171), row 20 landed as a21538bfff599aaf76d431e1b844a939ea749018 (fix 56a7a0d4951e04426d8184c7f048c0a1f2fa9d76), row 1 landed as 1c7fc07ccc0ed4b186b515f8e58d1d5cadcb1006 (fix ffa9e6ac1cb9e1a6a4812e6e84dae216b8102cd9), row 17 landed as c0531e85c43b8514363620b85375b8a9016433de (fix 4f5274cd37fb24031e33f82505c679f0174cdd6b), row 19 landed as a7bf6a1e5c940a0fb6446b2a122dca41e1cb9009 (fix c3839c86d986bc73689f854b25c5e3868d7c2778), row 11 landed as e878ac720190fe0eb84c387138cd4de06d78cf16 (fix 20d4e9ad45aab4e8758cadd07888b3e39b52a449), row 16 landed as f53bb31c1b9b2ae667ea3e53592f8ac01548972c (fix 936728f581b3150b7202f107903a067b16abcf27); all are in fixed_rows. The 2 open rows still duplicate."
 
-fixed_rows: [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 20, 22, 23, 24, 25, 26, 27, 28, 29]
+fixed_rows: [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 16, 17, 19, 20, 22, 23, 24, 25, 26, 27, 28, 29]
 kept_by_decision:
   - row: 12
     why: "Android OAuth redirect constant. The copies are equal, but a value import into cloudAppFolderSync.ts rebuilds the pedigreeAppWiring <-> storage-sqlite <-> storage-sync chunk cycle, and main sits on the 673-edge ceiling. The copy stays at src/storage/cloudAppFolderSync.ts:47."
@@ -46,12 +46,6 @@ open_rows:
     copies: "src/features/csv-importer/csvParser.ts:45-159 (parseCsvTable); src/engine/codecs/archiveAndCsvUtils.ts:441-609 (parseDelimitedTable)"
     keep: "archiveAndCsvUtils.ts:441, the fuller copy with preamble, overflow warnings, blank-row count and key guard. Keep the feature's maxRows and maxBytes limits in a wrapper."
     note: "This row moves real parsing behaviour. Prove with the existing CSV suites before and after."
-  - row: 16
-    area: "features/engine"
-    group: "Date validation and normalization"
-    copies: "src/features/csv-importer/csvParser.ts:161-174,199-241; src/engine/codecs/archiveAndCsvUtils.ts:622-636,642-720"
-    keep: "archiveAndCsvUtils.ts:642 (normalizeFlexibleDateIso). formatUtcYmd is byte-identical to the private validateAndFormatYmd."
-    note: "The feature copy omits the engine's dot day-first branch and uses UTC getters on the Date.parse fallback. Preserve that intended behaviour with a test before replacing it."
 
 other_sections:
   section_2_files_nothing_references: "0 files. No production file in the chunk met both tests. src/engine/sync/index.ts, src/features/index.ts, src/engine/codecs/contentCodec.interface.ts and src/engine/storage/schemaMigrator.interface.ts each have a documented public-surface role; do not delete them as dead."
