@@ -2,6 +2,10 @@
 
 Built 2026-12-21 from `AskKim/A3-5` `main` `5250ac88e`, run 18: https://github.com/AskKim/A3-5/actions/runs/50705710325
 
+- **A build needs no Windows device:** run 18 was built on the GitHub `windows-latest` runner and succeeded; every check in this file needs a real Windows 11 device, but building does not.
+- **Runtime that ships with both artifacts:** x64 Fixed Version WebView2 Runtime, manifest `webview2-fixed-runtime/159.0.4402.55.manifest`.
+- **What the artifacts contain (Linux inspection 2026-12-21; MSI not inspected):** portable zip: 260 entries — `pedigree-desktop.exe` (17,995,264 bytes), `portable.marker` (text `portable`), 258 `webview2-fixed-runtime/` files; NSIS payload: 264 files — the same `pedigree-desktop.exe`, 258 `webview2-fixed-runtime/` entries, 5 `$PLUGINSDIR` installer files, no `portable.marker`. Both exes carry version `0.1.0-alpha.3` and embed `index-C6zw20Hc.js` and `desktop-print.html`.
+
 Download from that run:
 - `windows-installer-nsis` → `Free Pedigree Project_0.1.0-alpha.3_x64-setup.exe` (unsigned; if SmartScreen says "Windows protected your PC", choose **More info**, then **Run anyway**).
 - `windows-portable-zip` → `pedigree-desktop.exe`, `portable.marker`, `webview2-fixed-runtime/` (unzip to a folder, run `pedigree-desktop.exe` from there).
