@@ -1,0 +1,5 @@
+goal: "Guard the Bench door on the Herd screen with one rendered check: mount the Herd route, find the Bench button by role and name, click it and assert it navigates to bench. The routeDoors gate for bench stops matching the onOpenBench identifier; the other door needles stay."
+
+status:
+  - [DONE] BENCH-DOOR-RENDER — Bench door rendered check | DONE 2026-12-21 by dana (chat freebuff/921aa61fc817085100474f4a) in commit ecaac473e, landed on main as a897a5944 (pushed 2026-12-21 02:39:49 UTC, merged 02:40:29 UTC). Temp copy with Bench button hidden: old gate passed 6/6 and onOpenBench appeared 4 times; new rendered gate failed with Unable to find role button and name Bench. New gate mounts the Herd route, clicks Bench by role/name and asserts navigate bench. routeDoors 7 tests pass (jsdom); tsc pass; verify:gates pass; KNOWLEDGE_BASE test line count regenerated. Wire landed as 2bcd96ce3.
+next_action: "All rows are DONE; plan moved to plans/completed/."
