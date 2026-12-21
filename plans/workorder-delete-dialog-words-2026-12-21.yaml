@@ -1,4 +1,0 @@
-goal: "Pair 1 only: make the Delete animal dialog state what Delete keeps and what it clears today, and keep the Archive path wording. One red-first check pins the sentence a keeper reads in the dialog."
-
-status:
-  - [OPEN] DELETE-DIALOG-WORDS — Delete dialog says Delete moves the animal to Archived while Archive keeps records restorable; add one rendered sentence check, then make only the Delete dialog wording match the store and adapter. | OPEN 2026-12-21 by dana (chat freebuff/921aa61fc817085100474f4a)

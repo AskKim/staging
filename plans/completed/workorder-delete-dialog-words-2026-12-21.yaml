@@ -1,0 +1,4 @@
+goal: "Pair 1 only: make the Delete animal dialog state what Delete keeps and what it clears today, and keep the Archive path wording. One red-first check pins the sentence a keeper reads in the dialog."
+
+status:
+  - [DONE] DELETE-DIALOG-WORDS — Delete dialog now states what Delete clears and that a deleted marker stays in Archived; one red-first check pins the confirmed sentence. Landed on main as 942a49d after merge a7096684e (commit 5ac05b1, 2026-12-21T03:03:04Z). | DONE 2026-12-21 by dana (chat freebuff/921aa61fc817085100474f4a)
