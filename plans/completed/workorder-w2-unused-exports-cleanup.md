@@ -1,3 +1,7 @@
+# Closed 2026-12-21
+
+Already complete on `AskKim/A3-5` `main` in `60f8ab4c4` (remove 9 dead exports and un-export 108 internal-only symbols, 63 files), with no revert after it. The 9 Group A symbols have 0 refs and a spot check shows Group B symbols are no longer exported. No code change was needed.
+
 # Work order: W2 unused-export cleanup
 
 For: Neon (Gemini). From Kim via Bea, 2026-12-20 09:36 CST.
