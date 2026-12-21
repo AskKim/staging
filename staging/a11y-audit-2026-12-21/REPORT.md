@@ -72,6 +72,8 @@ Rows: 7 (P1 = 0, P2 = 3, P3 = 4). Table cap is 30 rows; I saw 0 more findings.
 
 ## 10. P2 fix plan (read-only) — A11Y-P2-FIX-PLAN-1, 2026-12-21
 
+**Status (2026-12-21 4:35pm):** both findings in this section were executed after Bea's ruling and landed. Desktop targets: `A11Y-P2-DESKTOP-TARGETS-1`, code `6f9e21d46`, merge `fc47c54ff`. Date focus ring: `A11Y-P2-DATE-FOCUS-RING-1`, code `37e3b13b9`, merge `f4c45e484`. Both are ancestors of main and §14 re-walked them. Sections 10.1 to 10.3 stay as written, as the plan of record.
+
 **Base:** fresh `AskKim/A3-5` `origin/main` `da7eb6ae8` (`0.1.0-alpha.4`); live `/pedigree` is `0.1.0-alpha.3` at `baadeb2` and was not walked. Read-only: no A3-5 file changed, deleted or committed. Sizes re-measured in headless Chromium at 1280 × 900 on the sample Rabbit herd. No ruling on order yet; this makes each P2 row a one-shot when Bea rules.
 
 ### 10.1 Finding 1 — desktop targets under 24 × 24 px
@@ -99,15 +101,15 @@ The three birth inputs sit inside `.aad-date` (`AnimalEditorModal.tsx:1486`, `mi
 ### 10.2 Finding 2 — date focus ring
 
 - **Cause (one sentence):** the app's only focus ring is the global `:focus-visible` rule (`src/index.css:195-198`), and on the fourth Tab stop of a native date field focus sits on the browser's own calendar-picker button inside the input's shadow DOM, so the input host stops matching `:focus-visible` and no outline draws.
-- **Files and lines:** global rule `src/index.css:195-198`; the date fields that show this are `src/components/CalendarImportModal.tsx:711` (From date) and `:722` (To date), and `src/components/breeding/PairingLoggerSection.tsx:387` (Breeding Date). None of the three has its own focus class.
+- **Files and lines:** global rule `src/index.css:195-198`; the date fields that show this are `src/components/CalendarImportModal.tsx:711` (From date) and `:722` (To date), and `src/components/breeding/PairingLoggerSection.tsx:390` (Breeding Date). None of the three has its own focus class.
 - **Fix in one sentence:** add `input[type='date']:focus-within:not(:focus-visible) { outline: 2px solid var(--workspace-sage); outline-offset: 2px; }` after `src/index.css:198` — our CSS only, no wrapper or JSX change, and it draws the same 2 px sage ring only on the inner picker stop where the host stops matching `:focus-visible`, leaving the first three stops unchanged.
-- **Proof on a standalone page:** in a headless Chromium probe with the app's rule, stops 1-3 matched `:focus-visible`; stop 4 gave `:focus-visible` false and `:focus-within` true; the added selector gave the outline only on stop 4. Not yet applied to the app.
+- **Proof on a standalone page:** in a headless Chromium probe with the app's rule, stops 1-3 matched `:focus-visible`; stop 4 gave `:focus-visible` false and `:focus-within` true; the added selector gave the outline only on stop 4. It was executed: `A11Y-P2-DATE-FOCUS-RING-1`, code `37e3b13b9`, merge `f4c45e484`, see §12 and §14.
 - **Browsers reached:** all current Chromium, Firefox and Safari support `:focus-within`, so every browser gets an outer outline whenever focus is inside a date field. The four-stop shadow-DOM walk is Chromium's; Firefox and Safari have different inner focus moves, so a keyboard check in each is still needed.
 - **Effort:** minutes. One landing in `src/index.css`. **Checks that prove it:** keyboard Tab walk through Calendar import (`From date`, `To date`) and Breeding Date showing a visible ring on every stop, `npx tsc --noEmit`, `npm run verify:gates`, `npm run build`, `git diff --check`.
 
 ### 10.3 Finding 3 — Pedigree cut text at 1280 (no fix plan; Kim picks the card text)
 
-- **What cuts:** the Tailwind `truncate` class (nowrap, hidden overflow, ellipsis) on `src/components/pedigree/PedigreeCanvas.tsx:228` (`button.ped-name`) and on the detail lines at `:278` (`div.ped-id`) and `:330` (compact `div.ped-id`). The wrap override in `src/index.css:704-712` applies only at `@media (max-width: 40rem)`, so at 1280 the desktop card keeps the cut inside its fixed card width. Wait for Kim's choice before any edit.
+- **What cuts:** the Tailwind `truncate` class (nowrap, hidden overflow, ellipsis) on `src/components/pedigree/PedigreeCanvas.tsx:228` (`button.ped-name`) and on the detail lines at `:278` (`div.ped-id`) and `:330` (compact `div.ped-id`). The wrap override in `src/index.css:740-743` applies only at `@media (max-width: 40rem)`, so at 1280 the desktop card keeps the cut inside its fixed card width. Wait for Kim's choice before any edit.
 - **Effort:** depends on Kim's choice. If she picks wrapping at desktop only, it is one landing in those lines and one CSS media rule; **checks that prove it:** a 1280 Pedigree walk with 0 cut `.ped-name` and `.ped-id` lines (`scrollWidth <= clientWidth`), the 390 walk still 0, `npm run verify:gates`, `npm run build`, `git diff --check`. If she changes the card text itself, Bea also reads the new words first.
 
 ## 11. P3 batch fixed — A11Y-P3-BATCH-1, 2026-12-21
@@ -140,7 +142,7 @@ input[type='date']:focus-within:not(:focus-visible) {
 }
 ```
 
-That is the whole diff in `src/index.css` (plus a short comment). No JSX, no wrapper, no per-field class, no new component or import. It covers every native date field, including Calendar import `From date` (`CalendarImportModal.tsx:711`) and `To date` (`:722`) and Breeding Date (`PairingLoggerSection.tsx:387`).
+That is the whole diff in `src/index.css` (plus a short comment). No JSX, no wrapper, no per-field class, no new component or import. It covers every native date field, including Calendar import `From date` (`CalendarImportModal.tsx:711`) and `To date` (`:722`) and Breeding Date (`PairingLoggerSection.tsx:390`).
 
 **Red check first:** new test in `src/components/__tests__/calendarImportModal.render.test.tsx` — "keeps the sage focus ring on the inner date-picker stop where the host stops matching :focus-visible". It renders the modal, checks both date inputs carry no `focus-visible` / `focus-within` class, and pins the new selector after the global rule with the same 2 px sage outline and 2 px offset. Red run before the fix: failed with `expected -1 to be greater than 7471` (exit 1). After the fix: passed.
 
@@ -248,6 +250,6 @@ No page scrolled sideways on Home, Dashboard, Breeding or the animal edit modal 
 
 Every Tab stop drew a visible ring. **Pass.**
 
-**5. Full unit suite on `712710efa`:** `npm test` (vitest run) — Test Files 886 passed, 1 failed, 1 skipped (888 total); Tests 9798 passed, 1 failed, 5 skipped (9804 total); Duration 237.86 s. The single failure is unrelated to the two accessibility fixes: `src/components/__tests__/sampleDataNudges.render.test.tsx` → `brings the confirmation into view when a species option opens it` (scrollIntoView assertion; passes when the file is run alone — a timing/order flake).
+**5. Full unit suite on `712710efa`:** `npm test` (vitest run) — Test Files 886 passed, 1 failed, 1 skipped (888 total); Tests 9798 passed, 1 failed, 5 skipped (9804 total); Duration 237.86 s. The single failure is unrelated to the two accessibility fixes: `src/components/__tests__/sampleDataNudges.render.test.tsx` → `brings the confirmation into view when a species option opens it` (scrollIntoView assertion; passes when the file is run alone — a timing/order flake). The flake is gone: `SAMPLE-NUDGES-FLAKE-1` moved the confirmation scroll into `useLayoutEffect` (`src/components/SampleDataNotice.tsx`, code `1307b8711`, merge `0877863`), the assertion was kept, and a full `npx vitest run` on `e8e98b7` reads 9847 passed, 0 failed, 1 skipped. The last failure in that run was a test that read the import receipt before React flushed it, fixed test-side in `IMPORTER-PANEL-FLUSH-1` (`5fef88dfb`, merge `e8e98b7`).
 
 **Verdict:** neither fix fails the re-walk. The date focus ring draws on every Tab stop of all three date fields, and all seven desktop targets meet their 24 px (desktop) / 44 px (touch) floors. The one suite failure is a pre-existing timing flake in an unrelated test.
