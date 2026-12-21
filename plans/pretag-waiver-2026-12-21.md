@@ -1,14 +1,16 @@
-# Pre-tag waiver: after-tag rows opened for work tonight
+# Pre-tag waiver: after-tag rows open for work tonight
 
-Kim, via Bea, 2026-12-20 21:45 CST. Written because the five seats need steady work tonight, and the tag is not cut yet.
+Kim, via Bea, 2026-12-20 21:50 CST. Updated 21:50: the V3 tag is now a soft block. Bea hands rows out in chunks.
 
 ## What this means
 
-These rows normally wait for the V3 tag (the START GATE in `workorder-after-tag-tidy.yaml`). Kim waived that gate for them tonight. A chat may take one of these rows now, on fresh `origin/main`, through the Merge Train, under the normal rules: no live deploy, no ceiling change, no prompt change, no `AskKim/Pedigree` write, one row per chat and one landing per row.
+These rows normally say they wait for the V3 tag. That tag condition is removed from them: it is a soft block, not a hard one. Bea hands them out in chunks, one row per chat, so the work moves steady without piling onto main at once.
+
+A chat takes a row only when Bea hands it over, or when this file names it open and no claim holds it. Work happens on fresh `origin/main`, through the Merge Train, under the normal rules: no live deploy, no ceiling change, no prompt change, no `AskKim/Pedigree` write, one landing per row.
 
 Do not mark the V3 tag as cut. The tag stays Kim's call alone.
 
-## Open now (pre-tag work tonight)
+## Open in chunks (Bea hands these out)
 
 1. `FIRST-IMPORT-COPY-1` — first-import copy from `workorder-after-tag-tidy.yaml`. Copy only; one plain sentence per item.
 2. `QADD-NIT-1` and `QADD-NIT-2` — Admin Quick Add nits. For the reset toast wording, use: `Database connection reset. Your N animals and P photos are safe.` No new ceiling.
@@ -19,14 +21,14 @@ Do not mark the V3 tag as cut. The tag stays Kim's call alone.
 7. `PHONE-WIDTH-PEDIGREE-1` — the 44 px toolbar buttons and the subject picker clip. The fit-on-open preview default stays held for Kim's call.
 8. `IMPORT-EXPORT-HUB-WORDS-1` — the rest of the row (matched photo names, and the schema registry footer move, settled by Bea: move it to the Developer screen).
 
-## Still held
+## Still truly held
 
-- The V3 tag start gate — Kim's call alone.
-- The `workorder-browser-libs-audit-size-and-c4.yaml` split (C4) — a true block (Kim, 2026-12-20 21:48 CST). It needs the engine repo created, and the split cannot go live before the tag. Wait for the tag.
-- `DB-TIDY-1` — waits for the tag and needs Bo's read.
+- The V3 tag itself — Kim's call alone.
+- The `workorder-browser-libs-audit-size-and-c4.yaml` split (C4) — a hard block (Kim, 2026-12-20 21:48 CST). It needs the engine repo created, and the split cannot go live before the tag. Wait for the tag.
+- `DB-TIDY-1` — needs Bo's read before it lands.
 - `WEBKIT_SELECT_AND_VIEWPORT_2026-12-16` — needs real devices.
 - `PEDIGREE-CARD-TEXT-1` — stopped for Kim's call.
 - `CSV-IMPORT-CLICKS-1` — needs Kim's call on current vs incoming default.
-- `workorder-scanner-posttag.md` — post-tag, and task-list OCR is not a plan now.
+- `workorder-scanner-posttag.md` — task-list OCR is not a plan now.
 - `workorder-mvp-transfer-importers-and-photos.yaml` T2 — Evans and Everbreed importers come after V3.
 - `workorder-durable-backup-now-1.yaml` D2 — import and restore from the rescue area stays after the tag.
