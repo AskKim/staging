@@ -157,6 +157,31 @@ That is the whole diff in `src/index.css` (plus a short comment). No JSX, no wra
 
 **Checks:** `npx tsc --noEmit` 0; focused tests 3 files / 37 tests 0; `npm run verify:gates` 0 (after `npm run knowledge:write`); `npm run verify:bundle-budget` 0 (dev 107 chunks / 627 static edges; keeper and dev under ceiling); `npm run build` 0; `git diff --check` 0.
 
+### 12.1 P2 row 1 fixed — A11Y-P2-DESKTOP-TARGETS-1, 2026-12-21
+
+**Base:** fresh `AskKim/A3-5` `origin/main` `6954c1f82` (`0.1.0-alpha.4`); live `/pedigree` is `0.1.0-alpha.3` at `baadeb2` and was not walked. Code commit `6f9e21d46`, follow-up `3cc78785e` after merging `origin/main` `7e7362ba5`, merge `fc47c54ff` (queue `queue-1797881224377-3cc7878`). Enqueued 19:27:04Z, merge committed 19:27:53Z (49 s wait). No keeper-visible words changed, no rename, no new component, no formatting sweep, no gate/ceiling/budget/deploy file touched. This paragraph sits inside section 12 because the row 2 chat had already opened section 12; both P2 fixes stay under the one section 12 heading.
+
+**Finding 1 — desktop targets under 24 × 24 px (P2 row 1) is fixed.** All seven control kinds grow inside their existing rows at 1280 with no layout change. Tailwind `min-h-6` / `min-w-6` / `leading-6` set the same 24 px; the shared `APP_FOOTER_LINK` class constant keeps the two footer links together in boot-locked `src/App.tsx` (relocked: `src/App.tsx` SHA-256 `f8f4acc177dc53e9df3691c1bec9ab791cb1c893d5deba65c5c2c515c60c5c52`). No import, chunk or edge was added: `verify:bundle-budget` passed both directions (dev preview 115 chunks / 673 edges / boot 1216 KiB; keeper 107 chunks / 627 edges / boot 1213 KiB). An earlier draft of the same class edit measured 21 B over the keeper boot ceiling; shorter tokens plus the shared footer class constant brought it back under without raising any ceiling.
+
+**Measured at 1280 × 900 (before → after):**
+
+| Control (instances) | Before | After |
+| --- | --- | --- |
+| `Dismiss save notice` (1) | 40.3 × 14.7 | 40.3 × 24 |
+| `Shortcuts (?)` (1; sibling `Docs & Species Guides` shares the class) | 83 × 16.5 | 83 × 24 |
+| `Week Ahead — Next 7 Days` (1) | 448.7 × 20 | 448.7 × 24 |
+| Dashboard task-row animal-name buttons (5) | 170.8 × 16 each | 170.8 × 24 each |
+| `Import Litter Records Spreadsheet (CSV)` summary (1) | 1188 × 20 | 1188 × 24 |
+| `Clear` chips in Edit animal Sire/Dam pickers (2) | 27.8 × 14.7 each | 27.8 × 24 each |
+| Birth month / day inputs (2) | 21 × 20 each | 24 × 24 each |
+| Birth year input (1) | 37.8 × 20 | 37.8 × 24 |
+
+**Measured at 390 × 844 (touch emulation, `hover: none` true) — unchanged before and after:** `Dismiss save notice` 44 × 44; `Shortcuts (?)` hidden (0 × 0); `Week Ahead` 322 × 44; 5 task-row name buttons 112 × 44 each; CSV summary 322 × 44; 2 `Clear` chips 44 × 44 each; birth month/day/year 44 × 44 each; modal `scrollWidth` 390, no sideways overflow.
+
+**Skipped:** none. Every control in row 1 grew without a layout change, including birth year listed in section 10.1.
+
+**Tests and checks:** new source-guard test `src/components/__tests__/desktopTargetSizes.test.ts` (2 tests: all seven classes plus the shared footer class at 24 px); focused 6 files / 121 tests pass (exit 0); `npx tsc --noEmit` 0; `npm run verify:gates` 0; `npm run verify:bundle-budget` 0; `npm run build` 0; `git diff --check` 0; `npm run verify:landing-tree` 0; `gen-preflight` manifest in sync. Screenshots in A3-5 `docs/screenshots/a11y-p2-desktop-targets-2026-12-21/`: `after-1280.png` (1280 × 1177 full page) and `after-390.png` (390 × 844). The browser walk used headless Chromium at 1280 × 900 and 390 × 844 on the sample Rabbit herd with the final build; a real phone and screen reader were not checked.
+
 ## 13. A11Y-RING-XBROWSER-NOTE-1 — 2026-12-21 (staging only, no code)
 
 **Cross-browser status of the date focus ring fix.** The fix in `src/index.css` (`input[type='date']:focus-within:not(:focus-visible)`) is verified in Chromium only. Firefox and WebKit were not walked.
