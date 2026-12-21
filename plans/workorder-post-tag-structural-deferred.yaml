@@ -1,0 +1,30 @@
+goal: "Track the post-tag and V4 structural items that lived only on Bea's task list, so a work chat can pick each one up instead of a reminder in one assistant's notes. Nothing here starts before the V3 tag is cut, and each row is its own landing. Written 2026-12-21 by Bea from her task list entries of 2026-12-18; no row was changed, only moved here."
+
+status:
+  - "[TODO] START GATE — V3 tag | No row below starts until the V3 tag is cut and the tag commit is on main. The tag is Kim's call alone. When it is cut, write the tag commit in the state page of the row that starts, so a later reader knows what main the row was measured on."
+
+  - "[TODO] TRAIN-BATCH-QUEUE-1 — batch queue: one Merge Train run can carry several branches | Task list note of 2026-12-18: remaining pre-tag structural work, batch queue (one train run several branches). Pick up only after the tag. Read scripts/merge-train.ts and its README first; keep the integrity guard and every gate. No change to release.yml, deploy-pages.yml, the live repo or any ceiling."
+
+  - "[TODO] VERIFY-SCRIPTS-GROUP-1 — group the small verify scripts | Task list note of 2026-12-18: group small verify scripts. Look at how many tiny scripts package.json runs one by one, and group the smallest into fewer entries without dropping any check. A check that disappears is a failure of this row. No ceiling or gate-list change beyond adding or merging the grouped script."
+
+  - "[TODO] UNIT-SUITE-TWO-SHARD-1 — two-shard unit suite, two workers at most | Task list note of 2026-12-18: post-tag/V4 deferred, two-shard unit suite (2 workers max). Measure the suite time before and after on the same commit and say both numbers with the command. Two workers is a cap, not a target to raise."
+
+  - "[TODO] NON-DURABLE-NOTES-MOVE-1 — move non-durable notes out of the main repo | Task list note of 2026-12-18: move non-durable notes out of main repo. Same rule as rule 9 in AskKim/buffy agent/WORKING_TOGETHER.md: a file stays in A3-5 only if the build, a check or a poll reads it there. Public staging is AskKim/staging; nothing private goes there."
+
+  - "[TODO] PER-CHAT-CLAIMS-1 — per-chat claims | Task list note of 2026-12-18: per-chat claims. A chat claim today is one file per chat on staging. Read claims/README.md and PLAN_LIFECYCLE before changing the shape, and keep the 8-hour work-chat hold and the 1-hour Buffy hold."
+
+  - "[TODO] GROWTH-CHART-DECISION — Kim's call on the growth chart | Task list note of 2026-12-18: after the tag, growth-chart decision. This is Kim's call, not a coding row. Ask Kim when she is ready; until then leave it open."
+
+  - "[TODO] STORAGE-STRESS-WORDING — Kim's call on the storage-stress wording | Task list note of 2026-12-18: after the tag, storage-stress wording. This is Kim's call, not a coding row. The Storage Stress Clear safety fix STRESS-KEEPER-1 landed 2026-12-17; only the words wait."
+
+rules:
+  - "Never touch the live repo, AskKim/Pedigree, release.yml, deploy-pages.yml, the master prompt, the scorecard or any size ceiling unless Kim rules it."
+  - "Each row is one landing through the Merge Train on fresh origin/main, with a state page under docs/agent/state/ and the wire entry the landing rules ask for."
+  - "A row that changes keeper-visible words or layout gets Bea's read on the words or Kim's call if it is taste. A row that touches stored data gets Bo's read."
+  - "Nothing in this file is a promise to Kim. A row starts when a chat takes it or Bea hands it out."
+
+decisions: "Moved from Bea's task list on 2026-12-21 so the items are tracked as work orders, not as one assistant's notes. The same items also sat in AskKim/A3-5 REMAINING_WORK or in the V4 handoffs where a row already existed; this file only carries the ones that had no work order anywhere, checked against AskKim/staging plans/ and plans/completed/ on 2026-12-21."
+
+verified: "unrun (plan only; nothing has started)"
+
+next_action: "Wait for the V3 tag. A free chat may take a [TODO] row after the tag; the two Kim-call rows wait on her word alone."
