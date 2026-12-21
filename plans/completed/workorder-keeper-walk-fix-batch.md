@@ -1,3 +1,7 @@
+# Closed 2026-12-21
+
+Already complete on `AskKim/A3-5` `main`. The state tables at the top of the three keeper-walk findings pages mark every finding fixed or closed by decision, and the fix commits they name are on `origin/main`. No code change was needed, and the plan was never claimed.
+
 # Work order: keeper-walk findings fix batch
 
 For: Neon (Gemini). From Kim via Bea, 2026-12-20 09:36 CST.
