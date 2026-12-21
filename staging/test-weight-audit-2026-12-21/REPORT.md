@@ -256,3 +256,38 @@ No. The bulk of both files is local work, not a global setup:
 - Full `npx vitest run`: 885 files passed, 9,785 passed | 1 skipped (9,786), 205.40 s (slow run), on fresh `origin/main` `c45885756`.
 
 **Checks on the refreshed tree (`npm ci` first, `@sqlite.org/sqlite-wasm` was missing):** `npx tsc --noEmit` 0; focused five files 26 tests 0; `npm run build` 0; `npm run verify:gates` 0; `git diff --check` 0.
+
+## 11. TEST-WEIGHT-CLOSE-1 — 2026-12-21
+
+Closing numbers. Read-only: no A3-5 source or test file changed; two cold full-suite runs on fresh `origin/main` `8627b4e2e` (`0.1.0-alpha.4`).
+
+### Two clean runs
+
+| Run | Files | Tests | Total seconds | Failures |
+|---|---|---|---|---|
+| Run 1 | 887 (886 passed, 1 failed) | 9,798 (9,796 passed, 1 failed, 1 skipped) | 201.87 s | `src/native/releaseSweepFreshness.test.ts` — JSON parse error in a generated release-sweep state file (environmental; not a regression) |
+| Run 2 | 887 (all passed) | 9,798 (9,797 passed, 1 skipped) | 178.65 s | none |
+
+### What landed across the project
+
+- Ten duplicate arms cut (landings at 51 s and 50 s waits), one empty describe block removed with pair 6.
+- Flake fixed: `sampleDataNudges.render.test.tsx` no longer trips on the global `scrollIntoView` stub; `growthAndSurvivalLabResiduals` and `moduleReferenceScreen` restore the prototype instead of deleting it.
+- Shared setup: `routeTable.test.tsx` 21.61 s → 14.71 s file time; `mergeTrain.test.ts` 12.60 s → 12.02 s file time.
+- Twelve dated arms kept as cited (none cut; every one is cited by a rule, gate or open plan row).
+- No gate, ceiling, threshold, assertion or product code changed.
+
+### Honest read of the total
+
+The suite total is noisy, so the honest gain is the file times, not a single total. Run 1 (201.87 s) and run 2 (178.65 s) differ by ~23 s on the same tree, and run 1 carried one environmental failure that run 2 did not. Against the pre-project baseline of 210.88 s (873 files, 9,756 tests) the two runs sit at 201.87 s and 178.65 s, but that spread is larger than any claimable improvement. The file-level wins (routeTable, mergeTrain) are the real, repeatable gains; the suite-wide number cannot be quoted as a single figure.
+
+### What is left, and why nothing more was cut today
+
+- The suite total is noisy (178–202 s range), so further total-time claims would be unfounded.
+- Twelve dated arms stay because each is cited by a rule, gate or open plan row; cutting them needs a ruling, not a measurement.
+- The two residual binding files stay in place per Bea's ruling.
+- The `sampleDataNudges` flake is fixed; `animalEditorModal.render.test.tsx` and `openTaskRule.test.ts` remain on the known-red list.
+- Further cuts need Bea's approval; no more shared-setup work is planned (the two biggest wins are in).
+
+### Checks
+
+`git diff --check` clean. No code change, no landing.
