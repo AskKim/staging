@@ -31,7 +31,7 @@ No agent row from this waiver is open. `ZOOM-REFLOW-390-1` landed on main as `37
 - The `workorder-browser-libs-audit-size-and-c4.yaml` split (C4) — a hard block (Kim, 2026-12-20 21:48 CST). It needs the engine repo created, and the split cannot go live before the tag. Wait for the tag.
 - `DB-TIDY-1` — needs Bo's read before it lands.
 - `WEBKIT_SELECT_AND_VIEWPORT_2026-12-16` — needs real devices.
-- `PEDIGREE-CARD-TEXT-1`, `CSV-IMPORT-CLICKS-1` and the repeat-import duplicate-skip rule for `ICS-RT-11`/`ICS-RT-12` — owner decisions. No work order carries them; queue rows were sent on 2026-12-21 01:45 CST and are under way.
+- `PEDIGREE-CARD-TEXT-1`, `CSV-IMPORT-CLICKS-1` and the repeat-import duplicate-skip rule for `ICS-RT-11`/`ICS-RT-12` — owner decisions. No work order carries them; queue rows landed on main as `f9286f84ec` (soft rows `decision-pedigree-card-text`, `decision-csv-conflict-default`, `decision-repeat-import-duplicate-skip`).
 - `workorder-scanner-posttag.md` — task-list OCR is not a plan now.
 - `workorder-mvp-transfer-importers-and-photos.yaml` T2 — Evans and Everbreed importers come after V3.
 - `workorder-durable-backup-now-1.yaml` D2 — import and restore from the rescue area stays after the tag.
