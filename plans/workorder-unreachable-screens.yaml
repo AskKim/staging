@@ -21,7 +21,7 @@ status:
   - [TODO] docs/agent/team/ | V1 — the teamwork viewer. The plain content files are in `docs/agent/team/` now (`README.md`, `DECISIONS.md`) and in `AskKim/buffy` `agent/team/` (`STATE_OF_PLAY.md`, `OWNERSHIP.md`, `LANDED.md`); the admin-owned viewer module that reads them comes after the tag, in the Admin room, and no keeper route lists it. Acceptance: the Admin room shows all the team files from the repo's own copies, and no keeper-facing route names the viewer. Waits for `0.1.0-alpha.3`.
 constraints:
   - "DO NOT TOUCH: `src/main.tsx`, `src/App.tsx`, `index.html`, `prompts/master_system_prompt.md`, `release`, `.github/workflows/deploy-pages.yml`."
-  - "Do not turn a module on without the owner's word; one word in `MODULE_STATUS` per module, with its changelog line."
+  - "Do not turn any module on in this order; one word in `MODULE_STATUS` per module, with its changelog line."
   - "Do not add a door to a hidden screen. It cannot be seen, and it fights `MODULE_HIDER_BEHAVIOUR` and the omission gates."
   - "`REFLOW_AUDIT=1` must never become the default, and a normal run must never mention the audit build."
   - "Admin is a developer room, looked at only in an audit build through `pedigree.dev.moduleStatusOverrides.v1` in the test browser, never by turning it on in a keeper build."
