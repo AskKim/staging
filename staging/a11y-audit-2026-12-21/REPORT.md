@@ -156,3 +156,28 @@ That is the whole diff in `src/index.css` (plus a short comment). No JSX, no wra
 **Browsers reached:** the selector uses `:focus-within` and `:not(:focus-visible)`, which current Chromium, Firefox and Safari all support, so every browser gets the outer sage ring whenever focus is inside a date field. The inner-stop walk above is Chromium only (the number and order of inner stops differ in Firefox and Safari); a keyboard check in those two engines is still needed.
 
 **Checks:** `npx tsc --noEmit` 0; focused tests 3 files / 37 tests 0; `npm run verify:gates` 0 (after `npm run knowledge:write`); `npm run verify:bundle-budget` 0 (dev 107 chunks / 627 static edges; keeper and dev under ceiling); `npm run build` 0; `git diff --check` 0.
+
+## 13. A11Y-RING-XBROWSER-NOTE-1 — 2026-12-21 (staging only, no code)
+
+**Cross-browser status of the date focus ring fix.** The fix in `src/index.css` (`input[type='date']:focus-within:not(:focus-visible)`) is verified in Chromium only. Firefox and WebKit were not walked.
+
+**Why not walked.** The work chat has no Firefox or WebKit binary and no system browser. The sandbox cannot install host libraries (no root or sudo; `libglib-2.0.so.0`, `libmanette`, `libenchant` and friends are missing), and `npx playwright install firefox webkit` fails on host requirements. The cloud browser cannot reach the dev server either (`localhost`/`127.0.0.1` is blocked and the preview hostname needs sign-in). The Chromium headless shell itself also cannot launch here for the same library reason. So no engine could be driven; no screenshots or stop counts were produced for Firefox or WebKit, and none are claimed.
+
+**Chromium fix stays as it is.** `input[type='date']:focus-within:not(:focus-visible)` remains in `src/index.css` unchanged. No CSS candidate was landed and none will be landed without a real Safari or Firefox keyboard check, because an unverified change would be worse than the gap.
+
+**CSS candidates named but not landed (unverified):**
+1. Add a `box-shadow` fallback alongside the outline for WebKit, in case Safari suppresses or clips `outline` on the native host.
+2. Keep `:focus` coverage for the first three stops so a browser that never reaches `:focus-within` still shows a ring.
+3. If Safari still clips the host, move the ring to a wrapping element styled with `:focus-within`.
+
+**What a real Safari or Firefox keyboard check needs.** At 1280 × 900 and 390 × 844, open Calendar import (Settings → Open All → Load the sample calendar) and the Breeding Date field in Breeding. Tab through each date field and, for every stop, record: (a) whether the host shows the 2 px sage ring at 2 px offset, (b) whether focus stays inside the field, (c) how many stops the field takes. Repeat by clicking into each field, not only Tab, since `:focus-within` applies on a click too. Save one screenshot per browser per stop that matters. A pass: every stop shows the ring, focus never leaves the field, and the inner calendar-picker stop is reachable and announced.
+
+### Human queue row (recorded here; mirror into `src/domain/humanAttentionRegister.ts` when a code chat runs)
+
+- **id:** `a11y-date-ring-cross-browser`
+- **title:** Real two-browser keyboard check of the date focus ring (Firefox + Safari/WebKit)
+- **kind:** soft (review; never blocks a build)
+- **action:** At 1280 × 900 and 390 × 844, open Calendar import (Settings → Open All → Load the sample calendar) and the Breeding Date field. Tab through `From date`, `To date` and `Breeding Date`; click into each field too. For every stop record whether the host shows the 2 px sage ring at 2 px offset, whether focus stays inside the field, and how many stops the field takes. Save one screenshot per browser per stop that matters.
+- **done-when:** Firefox and Safari/WebKit both show the ring on every stop (including the inner calendar-picker stop), focus never leaves the field, and the picker stop is reachable and announced. Result is written back into section 13 of this report; if a stop shows no ring, the smallest CSS-only fix is named here before any code lands.
+- **evidence anchor:** `src/index.css` rule `input[type='date']:focus-within:not(:focus-visible)`; section 12 of this report; screenshots `date-ring-*-stop4.png`.
+- **blocks landing:** no. The Chromium fix stays as it is until this check runs.
