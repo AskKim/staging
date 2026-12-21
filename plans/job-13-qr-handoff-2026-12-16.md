@@ -66,9 +66,13 @@ phone shows.* Look and record only — **no code, copy, gate, ceiling, count or 
 
 - Added `docs/app/admin/QR_HANDOFF_2026-12-16.md`.
 - Added this state page and 20 fresh image files under
-  `docs/agent/state/job-13-qr-handoff-2026-12-16/`. The screenshot cleanup (`cba13e83d`) later
-  deleted the 7 unreferenced seller 1280 screenshots; 13 image files remain (3 QR PNGs, 3 buyer
-  card screenshots, 5 buyer screenshots, 2 keeper screenshots).
+  `docs/agent/state/job-13-qr-handoff-2026-12-16/` (was 20 at commit `66ab73187`;
+  `git ls-tree -r --name-only 66ab73187 docs/agent/state/job-13-qr-handoff-2026-12-16/ | wc -l`
+  prints 20). The screenshot cleanup (`cba13e83d`) later deleted the 7 unreferenced seller 1280
+  screenshots (`git show --name-status --format= cba13e83d -- docs/agent/state/job-13-qr-handoff-2026-12-16/ | grep -c '^D'`
+  prints 7); 13 image files remain on fresh `origin/main` `93d6defa8`
+  (`git ls-files docs/agent/state/job-13-qr-handoff-2026-12-16/ | wc -l` prints 13; 3 QR PNGs,
+  3 buyer card screenshots, 5 buyer screenshots, 2 keeper screenshots).
 - Added two rows to `docs/README.md` (findings page and this state page).
 - Appended one wire entry signed `bo` with `npm run wire:append -- --author bo ...` and ran
   `npm run wire:index`.
