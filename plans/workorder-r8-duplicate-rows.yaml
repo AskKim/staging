@@ -19,10 +19,10 @@ baseline: "The review read AskKim/A3-5 main 2432b5342 on 2026-12-20. Every line 
 
 duplicate_rows:
   rows: 29
-  fixed: 11
+  fixed: 12
   kept_by_decision: 2
   open: 15
-  note: "Last tip the count was taken on: 44f8f2ee3, 2026-12-21. Row 6 landed after that count, so the running count on the tip must be re-taken."
+  note: "Count taken on tip abb5d93845801aca3d4732f6895a743e8e303fd7, 2026-12-21. Row 6 landed as 562a4b483ae8ee2fa044de785e3635e4d817574f and is in fixed_rows. All 15 open rows were re-found as still duplicated."
 
 fixed_rows: [3, 4, 5, 6, 7, 8, 9, 13, 23, 25, 26, 27]
 kept_by_decision:
