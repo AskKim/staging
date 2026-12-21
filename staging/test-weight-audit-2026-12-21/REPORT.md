@@ -62,3 +62,46 @@ Result of that run: 873 test files (870 passed, 2 failed, 1 skipped), 9756 tests
 | 10 | skips the safety snapshot after a wiped-storage recovery | restoreOrchestrator.test.ts | rollingBackupActions.test.ts | restore orchestrator owns recovery; backup actions repeat it |
 
 No test was changed by this audit.
+
+## 5. Tests that only check a dated file exists
+
+Command used to find candidates (grep across `src/` for arms whose body only asserts file/folder existence, a date, a version stamp or a line count):
+
+```
+grep -rn "existsSync\|readFileSync" src --include='*.test.*'
+```
+
+Each row below is a test arm whose assertion is only that a file, page or folder exists, or that a page carries a date, version stamp or line count. Cited counts are `docs/` or `plans/` files that name the test file.
+
+| # | Test file | Test name | What it checks | Cited |
+|---|---|---|---|---|
+| 1 | src/domain/__tests__/pathScopedTable.test.ts | passes every row whose file is in the tree | file existence | no |
+| 2 | src/domain/__tests__/verifyLiveDocs.test.ts | passes once the same page is deleted | file existence | no |
+| 3 | src/domain/__tests__/moveNoReaderDocs.test.ts | skips a page already in the buffy map as a known skip and moves the next page | file existence | yes (1) |
+| 4 | src/domain/__tests__/windowsGates.test.ts | checks out every text file with LF through .gitattributes | file existence | yes (1) |
+| 5 | src/native/releaseSweepFreshness.test.ts | names only scripts that exist | file existence | yes (2) |
+| 6 | src/domain/__tests__/releaseReadiness.test.ts | keeps v0.1.0-alpha.4 synchronized across package.json, version.json, upgradeGate, Android Gradle & Fastlane | version stamp | yes (2) |
+| 7 | src/domain/__tests__/regenAgentConfig.test.ts | re-measures the skip-table figures from the ledgers on disk | line count | yes (1) |
+| 8 | src/domain/__tests__/regenAgentConfig.test.ts | re-measures the survey page tables, totals and every current-size sentence | line count | yes (1) |
+| 9 | src/domain/__tests__/skipTable.test.ts | reports nothing when every figure matches its file | line count | yes (1) |
+| 10 | src/domain/__tests__/skipTable.test.ts | catches a hand-edited figure in a row that is not one of the named ledgers | line count | yes (1) |
+| 11 | src/domain/__tests__/knowledgeBaseLinks.test.ts | resolves every relative link it carries | file existence | no |
+| 12 | src/domain/__tests__/agentDocLinks.test.ts | fails closed when a doc folder it reads is gone, instead of silently checking nothing | folder existence | no |
+| 13 | src/domain/__tests__/orphanDocsRetiredCards.test.ts | lists only docs pages with no inbound link and no index mention | file existence | yes (1) |
+| 14 | src/domain/__tests__/generatedFilesCheck.test.ts | names each stale file, its fix command and the tree SHA in the issue | file existence | yes (1) |
+| 15 | src/domain/__tests__/teamWirePerAuthor.test.ts | fails on a hand-edited index and passes again after the helper runs | file existence | yes (1) |
+| 16 | src/domain/__tests__/teamAskPerAuthor.test.ts | fails on a hand-edited index and passes again after the helper runs | file existence | yes (2) |
+| 17 | src/domain/__tests__/keeperFailureSentences.test.ts | finds no failure sentence without a way out | doc sentence | yes (5) |
+| 18 | src/domain/__tests__/engineNamePolicy.test.ts | passes an empty tree | file existence | no |
+| 19 | src/domain/__tests__/exporterLabelsMatchFiles.test.ts | runs every exporter and records the file it made | file existence | yes (3) |
+| 20 | src/components/__tests__/windowsShellUpdater.test.ts | names only scripts that exist | file existence | yes (2) |
+
+## 6. Known-red list
+
+Command used:
+
+```
+python3 -c "import json; d=json.load(open('docs/agent/known-red-tests.json')); print(len(d['tests']))"
+```
+
+The list at `docs/agent/known-red-tests.json` has 0 entries. Of those, 0 test files still exist and 0 are older than 2026-12-15.
