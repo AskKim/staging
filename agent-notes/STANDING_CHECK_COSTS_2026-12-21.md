@@ -217,3 +217,42 @@ measures the merged tree, which carries other chats' bytes. Take the recent refu
 `verify:bundle-budget` on each branch alone on fresh `origin/main`: if a branch passes alone, its red
 is train-tree context, not the branch, and the budget message should say so or the check should
 measure the branch delta.
+
+## Shared-tree test on five `verify:bundle-budget` refusals (2026-12-21)
+
+The wall time and the noise live in different places: the three slowest gates had zero refusals,
+and the half-second `verify:wire` caught six. This section stays separate from that finding and
+tests the shared-tree theory on the budget refusals.
+
+**Five of the 22 budget refusals, by branch timestamp:** the two oldest, the middle (11th of 22),
+and the two newest:
+
+| Branch | Time (UTC) | What the train status said | Branch tree alone | Branch merged on fresh `origin/main` |
+| --- | --- | --- | --- | --- |
+| `failed-1797733304232-41206474e` | 02:21 | dev preview precache 4960 KiB > 4955 KiB | **FAIL** — dev precache 4960 KiB > 4955 KiB (exit 1) | Merge conflict (deleted plan-run files). |
+| `failed-1797739849375-0fb26a67d` | 04:10 | dev preview precache 4957 KiB > 4955 KiB | **PASS** — dev precache 4952 KiB ≤ 4955 KiB; keeper boot 1213 KiB ≤ 1213 KiB (exit 0) | Merge conflict (`NewTaskForm.tsx`). |
+| `failed-1797761946498-2f054209b` | 10:19 | keeper boot closure 1216 KiB > 1213 KiB | **FAIL** — dev preview chunk count 116 > 115 (exit 1); dev preview fails before keeper is measured | Merge conflict (`tasksScreenPrint.ts`). |
+| `failed-1797805764759-06e2e6392` | 22:29 | dev preview precache 4958 KiB > 4957 KiB | **FAIL** — dev precache 4958 KiB > 4957 KiB (exit 1) | Merge clean; **PASS** — dev precache 4957 KiB ≤ 4957 KiB; keeper boot 1212 KiB ≤ 1213 KiB. |
+| `failed-1797812460657-5963952` | 00:21 | keeper boot closure 1215 KiB > 1213 KiB | **FAIL** — dev preview chunk count 117 > 115 (exit 1); dev preview fails before keeper is measured | Merge conflict (`speciesRecordBreakdown.ts`). |
+
+**Method:** each failed branch tip was checked out in a temp git worktree with the repo's
+`node_modules` linked, and `npm run verify:bundle-budget` was run unchanged (the same command the
+Merge Train runs), then the worktree was removed. A second run merged each branch commit into fresh
+`origin/main` `2aafddd7f` and ran the same command; four of the five merges conflict (listed above),
+so the tip-alone run is the branch's own tree for those four. Branch tips are based on older `main`,
+which is why two standalone runs fail a dev-preview chunk-count ceiling that newer `main` had
+already handled.
+
+**What the pattern means:** **2 of 5 pass alone** (branches 2 and 4) — for those the refusal came
+from other branches' bytes on the merged train tree (branch 2 measured 5 KiB lower alone; branch 4
+measured 1 KiB lower and passes on fresh `main`). **3 of 5 fail alone** (branches 1, 3 and 5): their
+own trees are genuinely over a ceiling, though for branches 3 and 5 the first failing ceiling is the
+dev-preview chunk count, not the keeper boot line the train refused. So the shared-tree theory holds
+for part of the group, not all of it: most of the five still fail alone, and the check is right that
+those trees are over. The honest fix is **not** a tighter ceiling.
+
+**What I would change in the check's message:** name the context beside the number. The refusal line
+already says direction, ceiling, measured value, overage and the biggest file; make it also say
+"measured on the merged train tree with other queued branches" and that a branch alone can measure
+lower. That stops a chat reading a 1–5 KiB overage as its own growth when branch 2 or branch 4
+shows the tree contribution. Keep the ceilings and keep the check.
