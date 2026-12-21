@@ -206,3 +206,48 @@ That is the whole diff in `src/index.css` (plus a short comment). No JSX, no wra
 - **done-when:** Firefox and Safari/WebKit both show the ring on every stop (including the inner calendar-picker stop), focus never leaves the field, and the picker stop is reachable and announced. Result is written back into section 13 of this report; if a stop shows no ring, the smallest CSS-only fix is named here before any code lands.
 - **evidence anchor:** `src/index.css` rule `input[type='date']:focus-within:not(:focus-visible)`; section 12 of this report; screenshots `date-ring-*-stop4.png`.
 - **blocks landing:** no. The Chromium fix stays as it is until this check runs.
+
+## 14. Fresh-eyes re-walk — A11Y-FRESH-EYES-1, 2026-12-21
+
+**Walk date/time (UTC):** 2026-12-21 20:27:51. **Main commit read:** `712710efa` (`AskKim/A3-5` `origin/main`, fetched this run). **Browser:** headless Chromium 159.0.8154.6, driven via Playwright with `LD_LIBRARY_PATH` pointing at the cached pw-libs (no install). Dev server: `npm run dev` on port 3000, sample herd loaded (293 animals).
+
+**1. Ancestor checks (both fixes are ancestors of main — TRUE for all four commits):**
+- Date focus ring: `37e3b13b9` → merged as `f4c45e484`. Both ancestors of `712710efa`. **true.**
+- Desktop target pass: `6f9e21d46` → merged as `fc47c54ff`. Both ancestors of `712710efa`. **true.**
+
+**2. Desktop 1280 × 900 — `getBoundingClientRect().height` on the seven controls touched by the target pass (failure = any under 24 px):**
+| Control | Height |
+|---|---|
+| Dismiss save notice | 24 px |
+| Shortcuts (?) | 24 px |
+| Week Ahead — Next 7 Days | 24 px |
+| Dashboard task-row animal-name buttons | 24 px |
+| CSV import summary (Kindling CSV `<summary>`) | 24 px |
+| Edit animal `Clear` chips | 24 px |
+| Birth month / day / year inputs | 24 px / 24 px / 24 px |
+
+All seven >= 24 px. **Pass.**
+
+**3. Touch 390 × 844 — same seven heights (Playwright context `hasTouch: true` so `@media (hover: none)` applies; failure = any under 44 px):**
+| Control | Height |
+|---|---|
+| Dismiss save notice | 44 px |
+| Shortcuts (?) | not rendered (footer is `hidden md:flex`) — N/A on phone |
+| Week Ahead — Next 7 Days | 44 px |
+| Dashboard task-row animal-name buttons | 44 px |
+| CSV import summary | 44 px |
+| Edit animal `Clear` chips | 44 px |
+| Birth month / day / year inputs | 44 px / 44 px / 44 px |
+
+No page scrolled sideways on Home, Dashboard, Breeding or the animal edit modal (`scrollWidth == 390` on all four). All rendered controls >= 44 px. **Pass.**
+
+**4. Keyboard walk of the date fields (Chromium, desktop 1280 × 900):**
+- Calendar import `From date`: 4 Tab stops, all draw the 2 px sage ring (steps 0–2 match `:focus-visible`; step 3, the inner calendar-picker, matches `:focus-within` only). No stop without a ring.
+- Calendar import `To date`: 4 Tab stops, all draw the ring. No stop without a ring.
+- Breeding Date: 4 Tab stops, all draw the ring (step 3 inner picker via `:focus-within`). No stop without a ring.
+
+Every Tab stop drew a visible ring. **Pass.**
+
+**5. Full unit suite on `712710efa`:** `npm test` (vitest run) — Test Files 886 passed, 1 failed, 1 skipped (888 total); Tests 9798 passed, 1 failed, 5 skipped (9804 total); Duration 237.86 s. The single failure is unrelated to the two accessibility fixes: `src/components/__tests__/sampleDataNudges.render.test.tsx` → `brings the confirmation into view when a species option opens it` (scrollIntoView assertion; passes when the file is run alone — a timing/order flake).
+
+**Verdict:** neither fix fails the re-walk. The date focus ring draws on every Tab stop of all three date fields, and all seven desktop targets meet their 24 px (desktop) / 44 px (touch) floors. The one suite failure is a pre-existing timing flake in an unrelated test.
