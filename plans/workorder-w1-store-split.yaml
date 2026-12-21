@@ -1,0 +1,34 @@
+# W1 — split the long function bodies named by the 2026-12-13 spaghetti-audit shape pass.
+# The owner said yes on 2026-12-21 to starting row W1 of workorder-spaghetti-shape-residuals
+# (owner row decision-w1-store-split in AskKim/A3-5 src/domain/humanAttentionRegister.ts).
+# The split runs here, under its own gates, and no source moves until those gates exist.
+target_release: v0.1.0-alpha.3
+goal: "Split the three long function bodies that npm run audit:long-functions prints (useWorkspaceStore at src/hooks/useWorkspaceStore.ts:174, buildSampleDataForSpecies at src/domain/sampleData.ts:467, LitterOutcomeModal at src/components/breeding/LitterOutcomeModal.tsx:124; measured 2026-12-21 on 751fed43b: 1,474 / 1,051 / 951 lines) into smaller functions with no behaviour change, and land no source move until the proof gates exist and pass."
+
+status:
+  - [TODO] src/hooks/useWorkspaceStore.ts + src/domain/sampleData.ts + src/components/breeding/LitterOutcomeModal.tsx + src/hooks/__tests__/ + docs/agent/state/ | P1 — BUILD THE PROOF GATES FIRST (no source move). Add a recorded-replay gate: record keeper flows against current main and commit the fixtures — fresh workspace boot, add and save an animal, log a breeding, save a litter outcome that closes the expected-kindling chores, export a full backup JSON, restore it, import a CSV, and one cross-tab commit over `pedigree_tab_sync_v1`. Each flow records the ordered store calls and the persisted keys/bytes it writes; the replay re-runs the sequence after a refactor and asserts the same final persisted bytes and the same written-key order. Keep `storeContract.test.ts` (`storeContract.keys.json` unchanged) and `storeSliceBoundary.test.ts` as they stand. The only files added or changed in this row are tests, fixtures and the state page; nothing in the three named source files changes.
+
+  - [TODO] src/hooks/__tests__/ + docs/agent/state/ | P2 — PROVE THE GATES CAN FAIL before trusting them. On a scratch branch, reorder one call or move one state read inside a copy of a target body, confirm the P1 replay gate goes red and names the flow it caught, then restore it and confirm green. Record the red output on the state page. A gate that cannot be made red is rewritten before P4 starts.
+
+  - [TODO] docs/agent/state/ | P3 — BASELINE before any move. Run `npm run audit:long-functions` and record the three figures with the command and commit; run the focused suites, `npm run verify` and `npm run build`; browser walk at 390x844 and 1280x900 with the console open over boot, add and save an animal, breeding and litter outcome, backup export and restore, and a reload. Record what was seen on the state page.
+
+  - [TODO] src/hooks/useWorkspaceStore.ts + src/hooks/workspaceStore/ | P4 — SLICE 1, the workspace store hook body (1,474 lines). Move still-inline policy or callbacks out only where the P1 replay gate and the focused suites prove the same result; keep state setters, the `sliceCorePorts` bundle, the per-slice wiring calls and the 205-key return literal in place, and do not reopen the closed `workspaceStore/` slice boundary. One landing through the Merge Train; then re-run the P1/P2 gates, focused suites, `tsc`, `build`, `verify:chunks`, and one browser walk, and record the new `audit:long-functions` figure with its command.
+
+  - [TODO] src/domain/sampleData.ts | P5 — SLICE 2, `buildSampleDataForSpecies` (1,051 lines). Same gates and one-landing rule as P4; the seeded sample records must come out byte-identical (the replay gate and `sampleData*.test.ts` suites must pass without a changed assertion).
+
+  - [TODO] src/components/breeding/LitterOutcomeModal.tsx | P6 — SLICE 3, `LitterOutcomeModal` (951 lines). Same gates and one-landing rule as P4; the component's rendered output and its callbacks stay the same, proven by its render suites and a 390x844 browser look at the modal.
+
+  - [TODO] src/hooks/useWorkspaceStore.ts + src/domain/sampleData.ts + src/components/breeding/LitterOutcomeModal.tsx | P7 — CLOSE on the goal: re-run `npm run audit:long-functions` and the P1 replay gates on the landed tip, record the before and after figures with the command and commit, and move this plan to `plans/completed/`. If any slice cannot be proved by the P1 gates, park that slice here with the reason and land nothing for it.
+
+constraints:
+  - "No source move in `src/hooks/useWorkspaceStore.ts`, `src/domain/sampleData.ts` or `src/components/breeding/LitterOutcomeModal.tsx` until P1, P2 and P3 are [DONE] and green on `main`."
+  - "No gate, floor, threshold, allowlist, lock checksum or bundle budget may move to make a row land; no `as any`, `@ts-ignore` or `@ts-expect-error`."
+  - "DO NOT TOUCH: `src/main.tsx`, `src/App.tsx`, `index.html`, `prompts/**`, `release`, `.github/workflows/deploy-pages.yml`, `.github/workflows/release.yml`, the Pages settings, `AskKim/Pedigree`."
+  - "A row that would need a test assertion loosened is parked, not landed: say why in the closing report; `docs/agent/known-red-tests.json` stays empty."
+  - "One slice per landing through the Merge Train; `storeContract.keys.json` and the 80-line `storeSliceBoundary` rule stay unchanged."
+
+decisions: "The owner said yes on 2026-12-21 to starting W1 (owner row `decision-w1-store-split`). A split moves state, closures and call order, so no diff can prove it unchanged: the proof is a recorded replay of keeper flows plus the existing contract gates, written and mutation-checked before any source moves. The `src/hooks/workspaceStore/` slices are already extracted and their boundary is closed (2026-12-01); this order moves only what is still inline in the three named functions."
+
+verified: "Not started: P1 is the first row. Owner yes recorded 2026-12-21. Target figures measured 2026-12-21 with `npm run audit:long-functions` on 751fed43b: useWorkspaceStore 1,474 lines, buildSampleDataForSpecies 1,051 lines, LitterOutcomeModal 951 lines."
+
+next_action: "Start P1: read `src/hooks/__tests__/storeContract.test.ts`, `src/hooks/__tests__/storeSliceBoundary.test.ts` and `src/hooks/workspaceStore/README.md`, then write the recorded-replay gate and its keeper-flow fixtures; move no source in the three named files until P1, P2 and P3 are DONE on main."
