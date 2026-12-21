@@ -4,7 +4,7 @@
 target_release: v0.1.0-alpha.4 or later
 goal: "LISTBOX-ONE-TAB-1: on the Edit animal form, the Sire list and the Dam list each become one Tab stop. ArrowDown and ArrowUp move through the options, and Enter or Space picks the focused option. The 292 option buttons leave the Tab order, so the Edit animal form drops from 328 Tab stops to 38. No keeper-visible change to the look or the text."
 status:
-  - [TODO] Edit animal form, the Sire and Dam listbox component and its tests | LISTBOX-ONE-TAB-1 — one Tab stop per list, Arrow keys inside the list, Enter or Space to pick, focus stays visible, screen reader roles and labels kept. Prove the new Tab count at 390 and 1280 and that the picked value still saves. State page under docs/agent/state/, wire entry as dana.
+  - [DONE] Edit animal form, the Sire and Dam listbox component and its tests | LISTBOX-ONE-TAB-1 — one Tab stop per list, Arrow keys inside the list, Enter or Space to pick, focus stays visible, screen reader roles and labels kept. Prove the new Tab count at 390 and 1280 and that the picked value still saves. State page under docs/agent/state/, wire entry as dana. | DONE 2026-12-21 by dana — landed on A3-5 main as merge eff398f4a (tip 826c6b3aa); code commit 3de1c1bba plus f931c2c75; red-first test in parentPickerCases.render.test.tsx; tsc, focused tests 7/7, verify:gates, build, git diff --check pass; browser walk at 390x844 and 1280x900, 38 stops, Sire 23 then Dam 26, picked values saved and persisted.
 constraints:
   - "Work only in AskKim/A3-5 on fresh origin/main; never touch AskKim/Pedigree."
   - "Keep the option text, the labels and the list look unchanged at 390 and 1280."
