@@ -15,8 +15,7 @@ Do not mark the V3 tag as cut. The tag stays Kim's call alone.
 1. `ZOOM-REFLOW-390-1` — Pedigree at 200 percent, and certificate and print preview at 200 and 400 percent.
 2. `ZOOM-REFLOW-200-400-1` — clipped controls at 200 and 400 percent.
 3. `NEW-KEEPER-WALK-12-17-1` — new-keeper copy and layout fixes.
-4. `PHONE-WIDTH-PEDIGREE-1` — the 44 px toolbar buttons and the subject picker clip. The fit-on-open preview default stays held for Kim's call.
-5. `IMPORT-EXPORT-HUB-WORDS-1` — the rest of the row (matched photo names, and the schema registry footer move, settled by Bea: move it to the Developer screen).
+4. `IMPORT-EXPORT-HUB-WORDS-1` — the rest of the row (matched photo names, and the schema registry footer move, settled by Bea: move it to the Developer screen).
 
 ## Done, already on main
 
@@ -24,6 +23,7 @@ Do not mark the V3 tag as cut. The tag stays Kim's call alone.
 - `QADD-NIT-1` — done on main: merge `fb328843ed5fda73842b15a882c9993bb170ac7f` (commit `de486734e481086389487e2a9bc48f2dfe611d65`); reset toast reads `Database connection reset. Your N animals and P photos are safe.`
 - `QADD-NIT-2` — done on main: merge `af78547330fd0c75f272415accca11e4ad7b12fd` (commit `1037c2172c86bf21e00320f70f1ac73dd03f4cac`); Add Rabbit Record header is smaller with Admin Quick Add open.
 - `ICS-IMPORT-FIXES-1` — parts 1 to 3 done on main: part 1 merge `75df0ccb9af4dffcc89627c78f40668ddf31e641` (commit `51f9e881c7d5bafa9cd9295dde89586e8f562033`), RT-10 merge `ea520b8749fcc904cb91d57bffc7d6b824b75a5e` (commit `1c400e163a65f2764e83ae9efbef394f8a99e011`), third slice merge `8733dde14b589d583113a3daaa7732ee209d3d97` (commit `1be192579b4ada5153b1824a0c199dd5e646e207`); state page `docs/agent/state/ICS-IMPORT-FIXES-2026-12-21.md`. `ICS-RT-11` (skip already-imported ICS breedings) and `ICS-RT-12` (skip duplicate own-CSV rows) still wait on Kim's duplicate-skip matching rule (`Needs from Kim` item 5); no new matcher and no guessed parent.
+- `PHONE-WIDTH-PEDIGREE-1` — done on main: 44 px toolbar controls in commit `867851c60c5bbeee71e4e0054511b10d064785a0` (merge `0be80263a3a969dc6f979f155dae7369e57d5fbd`) and the phone subject picker full-label helper in commit `b14087c7f4c63086e5e77be9ed079b1afc069b2f` (merge `e2cce7dff8b8bb32a683316a1b9c7f6a42cf0992`); state page `docs/agent/state/PHONE-WIDTH-PEDIGREE-2026-12-21.md` landed as merge `d7fe7f346` (commit `68a7e1c28f41c5dd567280fc31165c2b1206d3d2`). Fit-on-open preview default stays held for Kim's call.
 
 ## Still truly held
 
