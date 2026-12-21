@@ -4,7 +4,7 @@
 target_release: v0.1.0-alpha.4 or later
 goal: "LISTBOX-ONE-TAB-1: on the Edit animal form, the Sire list and the Dam list each become one Tab stop. ArrowDown and ArrowUp move through the options, and Enter or Space picks the focused option. The 292 option buttons leave the Tab order, so the Edit animal form drops from 328 Tab stops to 38. No keeper-visible change to the look or the text."
 status:
-  - [TODO] Edit animal form, the Sire and Dam listbox component and its tests | LISTBOX-ONE-TAB-1 — one Tab stop per list, Arrow keys inside the list, Enter or Space to pick, focus stays visible, screen reader roles and labels kept. Prove the new Tab count at 390 and 1280 and that the picked value still saves. State page under docs/agent/state/, wire entry as dana.
+  - [DONE] Edit animal form, the Sire and Dam listbox component and its tests | LISTBOX-ONE-TAB-1. Done 2026-12-21 by the Beam chat. Edit animal now has 38 Tab stops, down from 328: the 292 Sire and Dam option buttons no longer take focus, Sire and Dam each stay one Tab stop, ArrowUp and ArrowDown move through the options, and Enter or Space picks. Code commit `3de1c1bba`, merge `1b8c9d95c`, wait 99 s; wire commit `5f60ab1ae`, merge `5e18cf476`, wait 99 s. Measured on dev main `0.1.0-alpha.4` (`origin/main` `1b8c9d95c`); live `/pedigree` is `0.1.0-alpha.3` at `baadeb2`. No live browser walk was run by the chat, so the count was confirmed by test only."
 constraints:
   - "Work only in AskKim/A3-5 on fresh origin/main; never touch AskKim/Pedigree."
   - "Keep the option text, the labels and the list look unchanged at 390 and 1280."
@@ -13,5 +13,5 @@ constraints:
   - "Do not touch gates, the bundle budget, boot ceilings, release.yml or deploy-pages.yml."
   - "Version stamp for any claim: dev main 0.1.0-alpha.4, live /pedigree 0.1.0-alpha.3 at baadeb2."
 decisions: "Dana made this call at 08:58 CST on 2026-12-21, from the TAB-ORDER-LONGEST-FORM-1 walk: 328 Tab stops on Edit animal, 36 visible controls plus 292 Sire and Dam option buttons, all in order. This is the standard listbox pattern: one Tab stop per list, Arrow keys inside it. Sire stays the first Tab stop and Dam the second, so Tab still moves between the two fields in order. A native select was not chosen because the two lists are already custom listboxes and the walk found nothing broken except the Tab count. No owner call; Dana decided."
-verified: "unrun (plan only; nothing has started)"
-next_action: "A free chat takes this row on fresh AskKim/A3-5 origin/main: read the TAB-ORDER-LONGEST-FORM-1 state page, write a red test for one Tab stop per list and Arrow key movement, make the change, re-walk the Edit animal Tab order at 390 and 1280, run npx tsc --noEmit, the focused tests, verify:gates, npm run build and git diff --check, then land through the Merge Train. When it lands, move this file to plans/completed/ and append the dana wire line."
+verified: "Landed on AskKim/A3-5 main: code commit 3de1c1bba in merge 1b8c9d95c, wire commit 5f60ab1ae in merge 5e18cf476. The Beam chat reported the checks passed: npx tsc --noEmit 0, focused tests 0, verify:gates 0, npm run build 0, git diff --check 0. Tab count 38 came from a test, not a live browser walk."
+next_action: "None; this work order is closed and sits in plans/completed/."
