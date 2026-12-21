@@ -3,6 +3,7 @@
 **Job:** `T1-HANDOFF-8-PREP-1`, read-only, 2026-12-21, for Bo's ruling before the HANDOFF-8 slice.
 **Base:** fresh `AskKim/A3-5` `origin/main` `da7eb6ae8` (`0.1.0-alpha.4`). No A3-5 file changed. Live `/pedigree` is `0.1.0-alpha.3` at `baadeb2`.
 **Question for Bo:** on an import into a buyer's workspace, should the seller's species memo land at all, or should it be held back?
+**Ruling (Bo, 2026-12-21 2:22pm) and slice `T1-HANDOFF-8-SLICE-1`:** the memo must not write into a buyer's Memo Pad; it lands as a labelled note on the imported animal's record, labelled by where it came from, and both notes stay when the record already has its own, each labelled. Delivered in code `a0b276281`, merge `0e8942aaa` (2026-12-21): the species Memo Pad is left untouched by a transfer file; the memo text goes to the imported animal's notes under the line `Species memo from the transfer file:`, with the animal's own notes kept and labelled `Animal notes:` when present.
 
 ## 1. Where the species memo lives today
 
