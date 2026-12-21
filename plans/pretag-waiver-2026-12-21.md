@@ -12,14 +12,18 @@ Do not mark the V3 tag as cut. The tag stays Kim's call alone.
 
 ## Open in chunks (Bea hands these out)
 
-1. `FIRST-IMPORT-COPY-1` — first-import copy from `workorder-after-tag-tidy.yaml`. Copy only; one plain sentence per item.
-2. `QADD-NIT-1` and `QADD-NIT-2` — Admin Quick Add nits. For the reset toast wording, use: `Database connection reset. Your N animals and P photos are safe.` No new ceiling.
-3. `ZOOM-REFLOW-390-1` — Pedigree at 200 percent, and certificate and print preview at 200 and 400 percent.
-4. `ZOOM-REFLOW-200-400-1` — clipped controls at 200 and 400 percent.
-5. `ICS-IMPORT-FIXES-1` — calendar-import fixes, no new matcher, never guess a parent.
-6. `NEW-KEEPER-WALK-12-17-1` — new-keeper copy and layout fixes.
-7. `PHONE-WIDTH-PEDIGREE-1` — the 44 px toolbar buttons and the subject picker clip. The fit-on-open preview default stays held for Kim's call.
-8. `IMPORT-EXPORT-HUB-WORDS-1` — the rest of the row (matched photo names, and the schema registry footer move, settled by Bea: move it to the Developer screen).
+1. `ZOOM-REFLOW-390-1` — Pedigree at 200 percent, and certificate and print preview at 200 and 400 percent.
+2. `ZOOM-REFLOW-200-400-1` — clipped controls at 200 and 400 percent.
+3. `NEW-KEEPER-WALK-12-17-1` — new-keeper copy and layout fixes.
+4. `PHONE-WIDTH-PEDIGREE-1` — the 44 px toolbar buttons and the subject picker clip. The fit-on-open preview default stays held for Kim's call.
+5. `IMPORT-EXPORT-HUB-WORDS-1` — the rest of the row (matched photo names, and the schema registry footer move, settled by Bea: move it to the Developer screen).
+
+## Done, already on main
+
+- `FIRST-IMPORT-COPY-1` — done on main: merge `f55c211812ea3746a8c8bd2a427796728ccbc51e` (commit `f8c1f357dc13247ba327a458f286d2ac817c828e`); state page `docs/agent/state/FIRST-IMPORT-COPY-2026-12-21.md`.
+- `QADD-NIT-1` — done on main: merge `fb328843ed5fda73842b15a882c9993bb170ac7f` (commit `de486734e481086389487e2a9bc48f2dfe611d65`); reset toast reads `Database connection reset. Your N animals and P photos are safe.`
+- `QADD-NIT-2` — done on main: merge `af78547330fd0c75f272415accca11e4ad7b12fd` (commit `1037c2172c86bf21e00320f70f1ac73dd03f4cac`); Add Rabbit Record header is smaller with Admin Quick Add open.
+- `ICS-IMPORT-FIXES-1` — parts 1 to 3 done on main: part 1 merge `75df0ccb9af4dffcc89627c78f40668ddf31e641` (commit `51f9e881c7d5bafa9cd9295dde89586e8f562033`), RT-10 merge `ea520b8749fcc904cb91d57bffc7d6b824b75a5e` (commit `1c400e163a65f2764e83ae9efbef394f8a99e011`), third slice merge `8733dde14b589d583113a3daaa7732ee209d3d97` (commit `1be192579b4ada5153b1824a0c199dd5e646e207`); state page `docs/agent/state/ICS-IMPORT-FIXES-2026-12-21.md`. `ICS-RT-11` (skip already-imported ICS breedings) and `ICS-RT-12` (skip duplicate own-CSV rows) still wait on Kim's duplicate-skip matching rule (`Needs from Kim` item 5); no new matcher and no guessed parent.
 
 ## Still truly held
 
