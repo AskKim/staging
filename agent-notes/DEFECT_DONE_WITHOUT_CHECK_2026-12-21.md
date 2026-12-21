@@ -115,11 +115,21 @@ hidden module omission).
   `src/components/AnimalEditorModal.tsx:1554-1580`; `rg "Turn on the Economics" src/` (no match).
 - No browser was opened. Recorded walk numbers are quoted from the rows and state pages.
 
+## What happened next (2026-12-21)
+
+Kim's rule from tonight: most checks stay manual. The repo had about 8,800 tests for 4,000 files,
+so a new check has to earn its place.
+
+- **M5 taken and pinned.** Fix job landed as `78847aa30` (merge `9d250ded7`,
+  2026-12-21T02:20:18Z): `scripts/verify-indexability.ts` now reports
+  `404.html: no viewport meta, so a phone lays it out at 980 px.` when the meta is absent, with two
+  red-first tests in `src/domain/__tests__/verifyIndexability.test.ts`.
+- **M9 and C6 left as written notes only.** No check was added for either. A keeper cannot hit
+  either today, and pinning them would cost more test machinery than they are worth. M9's open
+  `Parents` section is a layout fact that would need a DOM test for the open form; C6's removed
+  sentence is gone and the economics panel stays hidden, so it would need a negative text assertion
+  for one old string.
+
 ## Next job this revealed
 
-**Fix job (failing check first): give M5's 404 viewport meta a standing check.** Extend
-`scripts/verify-indexability.ts` (or its test) so `404.html` must carry
-`<meta name="viewport" content="width=device-width, initial-scale=1">`, prove the check fails on a
-copy with the meta removed, and record it on M5. The same pass can add a test that the `Parents`
-section stays outside the folded `More details` group (M9) and that the removed economics sentence
-stays gone (C6), so all three soft rows have a pin.
+None from this sweep: M5 is now pinned, and M9 and C6 are deliberately left as notes above.
