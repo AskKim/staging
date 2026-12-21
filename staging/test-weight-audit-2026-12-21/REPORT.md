@@ -135,3 +135,100 @@ Landings:
 - Landing 1: commit 43715503e, merge 758b40ad9, wait 51 s.
 - Pair 6: commit d1feae44d, merge 8e4a6877b, wait 50 s.
 - Wire line: commit e913df440, merge 983f6ea91, wait 66 s.
+
+## 9. TEST-WEIGHT-SLOW-FILES-1
+
+### A. `src/components/__tests__/routeTable.test.tsx` — 18.56 s, 36 tests
+
+Test times (worst first; 26 route-metadata tests are 0 ms each and are listed as one row):
+
+| Time | Test | What it does |
+|---|---|---|
+| 9320 ms | page heading > gives every route exactly one <h1> | mounts all 27 lazy screens in one loop and counts headings |
+| 1258 ms | route renders > mounts the E-Legs screen | mounts real workspace, renders e-legs, checks owner |
+| 1091 ms | route renders > mounts the prompts directory | mounts real workspace, renders prompts, checks owner |
+| 950 ms | route renders > mounts the Calendar screen | mounts real workspace, renders calendar, checks owner |
+| 877 ms | route renders > mounts the tasks screen | mounts real workspace, renders tasks, checks owner |
+| 861 ms | route renders > mounts the suggestions backlog | mounts real workspace, renders suggestions, checks owner |
+| 790 ms | route renders > mounts the module-switched helper page | mounts real workspace, renders hider-helper, checks owner |
+| 3 ms | route table > spells every route the same way in all three maps | compares ROUTES, ROUTE_VIEWS, ROUTE_LABELS |
+| 1 ms | route table > home names itself and renders | checks one route's metadata (it.each, 27 routes) |
+| 0 ms | route table > keeps the route ids unique | checks id uniqueness |
+| 0 ms | 26 route-metadata assertions | ROUTES/ROUTE_VIEWS/ROUTE_LABELS equality and label text |
+
+Where the time goes:
+- Lines 119-158: the page-heading test loops over all 27 routes, renders each lazy screen inside `<Suspense>` and waits for the chunk to resolve before counting `<h1>` elements. This is 9.32 s of lazy import and render work.
+- Lines 42-75: `mountWorkspace()` renders the real store with `buildFullPredefinedSampleSnapshot()` and waits for load. Lines 170, 185, 200, 213, 227, 241 call it once per mount test, at 0.79-1.26 s each.
+- Line 14: `import 'fake-indexeddb/auto'` is paid once per file, not per test.
+
+Could it share setup:
+- Yes for the six mount tests. One `beforeAll` workspace (lines 42-75) reused across lines 169-244 would remove about 5 s, leaving one 1 s mount and the six renders. Each test already unmounts its screen; the store would stay alive.
+- No for the page-heading loop. Its 9.3 s is lazy chunk loading for all 27 routes, not repeated setup. Removing it means dropping the all-routes heading check.
+- Rough estimate: shared workspace saves ~5 s; file drops from 18.56 s to about 13.5 s.
+
+What must stay in its own test:
+- The all-routes heading check (line 119) proves exactly one `<h1>` per route.
+- Each mount test (lines 169-244) proves that screen's module owner and its way back to Admin.
+- The metadata tests prove the three route maps agree; they cost 0 ms.
+
+### B. `src/domain/__tests__/mergeTrain.test.ts` — 17.73 s, 28 tests
+
+Test times (worst first):
+
+| Time | Test | What it does |
+|---|---|---|
+| 4729 ms | writes no success status when the origin/main proof cannot be fetched | reproduces a failed proof fetch via a locked remote-tracking ref |
+| 1098 ms | bisects a failing 4-branch batch so clean halves land together | drains a 4-branch batch and bisects the failing half |
+| 473 ms | falls back one-by-one when batched fast gates fail | drains, then quarantines only the failing branch |
+| 416 ms | falls back one-by-one when combined build checks fail | same fallback for build-check failure |
+| 386 ms | drains clean branches ahead of preflight-failing branches | reorders clean before failing branches |
+| 351 ms | quarantines a real source conflict to failed-* | drains a real conflict and keeps later clean branches |
+| 316 ms | skips build checks on strictly non-bundled docs diffs | checks isNonBundlePath-style gating |
+| 290 ms | drains two non-conflicting queue-* branches in FIFO order | basic two-branch drain |
+| 288 ms | runs build checks once across multiple clean branches | one build pass for many branches |
+| 285 ms | lands additive rows in docs/README.md | additive-row merge path |
+| 284 ms | lands a branch whose only conflict is a regenerated render | regenerated render keeps merged copy |
+| 282 ms | lands additive rows in docs/agent/README.md | additive-row merge path |
+| 263 ms | asks for one publish for two landings in one drain | one Pages publish for two landings |
+| 219 ms | quarantines an additive-row conflict that tries to edit an existing line | conflict quarantine |
+| 211 ms | deduplicates queue branches pointing at the same commit SHA | dedup path |
+| 208 ms | resolves a regenerated file deleted on main | deleted-regenerated-file path |
+| 202 ms | quarantines a README conflict that adds a malformed row | conflict quarantine |
+| 202 ms | quarantines an additive-row conflict that tries to delete an existing line | conflict quarantine |
+| 193 ms | quarantines a README conflict that adds non-row text | conflict quarantine |
+| 190 ms | (stdout-heavy) quarantines a README conflict that adds non-row text | same test, stderr line |
+| 182 ms | asks for one dev Pages publish per drain | single publish path |
+| 181 ms | leaves main untouched and quarantines a branch that fails a gate | gate-failure quarantine |
+| 178 ms | keeps the landing and marks the commit when the dev Pages publish is refused | refused publish path |
+| 151 ms | lands a retried commit already on main as already-landed | retry path |
+| 6 ms | retries transient network errors and fails immediately on non-transient errors | retryTransient helper |
+| 0 ms | keeps a drain that landed every branch green | summary helper |
+| 0 ms | reports a run that quarantined a branch as non-green | summary helper |
+| 0 ms | reports a run that left a queue branch unlanded as non-green | summary helper |
+| 0 ms | skips verify:extraction only when no extractable layer or config files changed | helper |
+| 0 ms | writes no success status ... (second assertion line) | same as 4729 ms test |
+
+Where the time goes:
+- Lines 37-78: `setupBareFixture()` creates a temp directory, `git init --bare`, two clones, config, writes six seed files, commits and pushes, then clones the train repo and symlinks `node_modules`. Every one of the 24 git-heavy tests calls it at line 83 (`describe` body, each `it`), so most of the 17.7 s is process and filesystem work, not assertions.
+- Lines 371-410: the 4729 ms test installs a `post-receive` hook that locks the train's remote-tracking ref, so the proof fetch fails. The wait is the deliberate retry/timeout path of that test.
+- Lines 24-29: the `git()` helper uses `spawnSync` for every git call, so each fixture and each test pays process startup.
+
+Could it share setup:
+- Yes in part. The four pure-helper tests (`retryTransient`, `isNonBundlePath`, `needsExtractionCheck`, `summariseRun`) do not need a git fixture; separating them would save about 0.5-1 s.
+- The git-heavy tests mutate their repos (branches, files, hooks), so they cannot safely share one fixture without a reset. A shared base fixture plus per-test branch setup could save roughly 10 s (the fixture cost of about 0.4 s across 24 tests), but it adds reset code and cross-test coupling.
+- The 4729 ms test must keep its own fixture and hook; that wait is the behaviour under test.
+- Rough estimate: splitting pure helpers saves ~1 s; a shared base fixture saves ~10 s; file drops from 17.7 s to about 7 s. The 4.7 s test stays.
+
+What must stay in its own test:
+- Each quarantine case (real conflict, gate failure, malformed row, deleted line, non-row text, refused publish) proves a distinct failure mode and its quarantine result.
+- The already-landed retry test proves a retried commit is not reported as a failed empty commit.
+- The 4729 ms test proves no `success` status is written when the origin/main proof cannot be fetched.
+- The summary-helper tests prove `summariseRun` exit codes; they are cheap and can move.
+
+### Suite-level cost
+
+No. The bulk of both files is local work, not a global setup:
+- `vitest.setup.jsdom.ts` runs `cleanup()` after each jsdom test. For routeTable that is 36 calls, a few milliseconds total, not seconds.
+- mergeTrain runs in the node project, which has no setup file at all.
+- Neither file uses fake timers or a per-test global reset that costs seconds.
+- The 4.7 s in mergeTrain is a deliberate lock-and-retry wait inside one test, and the 9.3 s in routeTable is lazy loading inside one test.
