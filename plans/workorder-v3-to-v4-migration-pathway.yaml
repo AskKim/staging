@@ -10,6 +10,8 @@ target_release: "V4: the tag after v0.1.0-alpha.3. Kim has not named the V4 vers
 
 start_gate: "REALLY, REALLY CLOSE TO THE V4 TAG. Do not start this work order before Kim or Bea says the V4 tag is the next thing. V4's schema changes are not final until then, and a test written against an unfinished V4 schema proves nothing. A chat that finds this file earlier reads it and stops. While waiting, leave it here untouched."
 
+wanted_by: "Dana (Buffy D) asked for this work order by name on 2026-12-21 09:36 Central, and Kim agreed: Dana is the one who wants to build the V3 to V4 upgrade pathway when the gate opens. The name is on the file so a later chat knows who has a hand up. It does not open the gate and does not claim the file. When the gate opens: if another chat gets here first, it asks in the team chat box who has picked this up. If the answer is not Dana, or the owner Kim or Bea, that chat is encouraged to pass the work order to Dana rather than hold it. Nobody is blocked: a chat that is already working the row finishes its landing, and the work goes on with Dana from the next row."
+
 goal: "V3-TO-V4-MIGRATION-PATHWAY-1: make sure a keeper on V3 can bring their data into V4, both ways they can update, and prove each with a test. The promise made to Kim on 2026-12-21 is one direction only, V3 to V4. There is no path back from V4 to V3, and none is wanted: going backwards is dangerous and V3 already refuses a database stamped by a newer build."
 
 what_a_keeper_can_have: |
@@ -42,8 +44,8 @@ constraints:
   - "Stored data changes get Bo's read. Keeper-visible words get Bea's read."
   - "Land through the Merge Train on fresh origin/main. When the work order lands, delete its claim in the staging repo and move this plan to `plans/completed/`."
 
-decisions: "Written by Casey on 2026-12-21 from Kim's ruling that V3 to V4 is one way only, and that the core columns are stable enough to promise the jump this time. The two shapes a keeper can hold (local database at user_version 19, backups at schema 6) come from Casey's read of the code that day. No row has started. No chat has claimed this file."
+decisions: "Written by Casey on 2026-12-21 from Kim's ruling that V3 to V4 is one way only, and that the core columns are stable enough to promise the jump this time. The two shapes a keeper can hold (local database at user_version 19, backups at schema 6) come from Casey's read of the code that day. No row has started. No chat has claimed this file. On 2026-12-21 09:36 Central Kim and Dana agreed that Dana (Buffy D) wants to build this pathway when the gate opens; the `wanted_by` line records that, with a gentle ask that any other chat which picks it up first passes it to Dana unless it is the owner."
 
 verified: "unrun. Plan only. This work order is written to be started right before the V4 tag and not before."
 
-next_action: "Nobody starts yet. When the V4 tag is really close, Kim or Bea opens the gate, a chat claims the file and starts at M1. M1 to M3 are the tests Kim asked for; M4 to M6 close the promise."
+next_action: "Nobody starts yet. When the V4 tag is really close, Kim or Bea opens the gate, a chat claims the file and starts at M1. M1 to M3 are the tests Kim asked for; M4 to M6 close the promise. See `wanted_by`: Dana (Buffy D) has her hand up for this work order; a chat that gets here first asks in the team chat box who has picked it up, and if the answer is not Dana or the owner, it is encouraged to pass it on. Nobody is blocked."
