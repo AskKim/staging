@@ -126,3 +126,33 @@ The three birth inputs sit inside `.aad-date` (`AnimalEditorModal.tsx:1486`, `mi
 - **Category 3 (P3 contrast or focus colour/outline only):** none — the audit found 0 contrast failures; the date focus ring is P2 row 2.
 
 **Tests and checks:** red first — pedigree heading test failed (h3 found, exit 1), parent-picker listbox `tabindex` test failed (`null` vs `-1`, exit 1). After the fixes: 4 focused files / 68 tests pass (exit 0); `npx tsc --noEmit` 0; `npm run verify:gates` 0; `npm run verify:bundle-budget` 0 (both directions, 115 chunks / 673 edges); `npm run build` 0; `git diff --check` 0. Keyboard walks at 1280 and 390: 0 page errors.
+
+## 12. P2 row 2 fixed — A11Y-P2-DATE-FOCUS-RING-1, 2026-12-21
+
+**Base:** fresh `AskKim/A3-5` `origin/main` `564483b84` (`0.1.0-alpha.4`); live `/pedigree` is `0.1.0-alpha.3` at `baadeb2` and was not walked. Code commit `37e3b13b9`, merge `f4c45e484`, tip `2d4d9bcb8`; wire `a85877b91`. Ready→tip wait 70 s (enqueued 18:13:13Z, tip 18:14:23Z); land reported 98 s. No keeper-visible words changed and no layout changed.
+
+**Finding 2 — date focus ring (P2 row 2) is fixed.** Cause: the app's only focus ring is the global `:focus-visible` rule (`src/index.css:195-198`), and on the inner calendar-picker stop of a native date field the input host stops matching `:focus-visible`, so no outline draws. Fix, one rule after that global rule in `src/index.css`:
+
+```css
+input[type='date']:focus-within:not(:focus-visible) {
+  outline: 2px solid var(--workspace-sage);
+  outline-offset: 2px;
+}
+```
+
+That is the whole diff in `src/index.css` (plus a short comment). No JSX, no wrapper, no per-field class, no new component or import. It covers every native date field, including Calendar import `From date` (`CalendarImportModal.tsx:711`) and `To date` (`:722`) and Breeding Date (`PairingLoggerSection.tsx:387`).
+
+**Red check first:** new test in `src/components/__tests__/calendarImportModal.render.test.tsx` — "keeps the sage focus ring on the inner date-picker stop where the host stops matching :focus-visible". It renders the modal, checks both date inputs carry no `focus-visible` / `focus-within` class, and pins the new selector after the global rule with the same 2 px sage outline and 2 px offset. Red run before the fix: failed with `expected -1 to be greater than 7471` (exit 1). After the fix: passed.
+
+**Browser walk (headless Chromium, dev server):** clicked into each date field, then pressed Tab through its stops and read `getComputedStyle` on the host at each stop. On the first two stops the host matches `:focus-visible` (ring from the global rule). On the third Tab — the fourth Tab stop overall, the inner calendar-picker button — the host has `:focus-visible` false and `:focus-within` true, and the outline is `solid 2px rgb(141, 214, 163)` (sage) at offset 2 px. Same result at 1280 × 900 and 390 × 844 for `From date`, `To date` and `Breeding Date` (6 fields, 0 misses). Screenshots at the picker stop:
+
+- `date-ring-1280-from-date-stop4.png`
+- `date-ring-1280-to-date-stop4.png`
+- `date-ring-1280-breeding-date-stop4.png`
+- `date-ring-390-from-date-stop4.png`
+- `date-ring-390-to-date-stop4.png`
+- `date-ring-390-breeding-date-stop4.png`
+
+**Browsers reached:** the selector uses `:focus-within` and `:not(:focus-visible)`, which current Chromium, Firefox and Safari all support, so every browser gets the outer sage ring whenever focus is inside a date field. The inner-stop walk above is Chromium only (the number and order of inner stops differ in Firefox and Safari); a keyboard check in those two engines is still needed.
+
+**Checks:** `npx tsc --noEmit` 0; focused tests 3 files / 37 tests 0; `npm run verify:gates` 0 (after `npm run knowledge:write`); `npm run verify:bundle-budget` 0 (dev 107 chunks / 627 static edges; keeper and dev under ceiling); `npm run build` 0; `git diff --check` 0.
