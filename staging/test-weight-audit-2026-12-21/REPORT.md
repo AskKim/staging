@@ -106,6 +106,8 @@ python3 -c "import json; d=json.load(open('docs/agent/known-red-tests.json')); p
 
 The list at `docs/agent/known-red-tests.json` has 0 entries. Of those, 0 test files still exist and 0 are older than 2026-12-15.
 
+**Dated-arm re-check (TEST-WEIGHT-DATED-ARMS-CUT-1, 2026-12-21):** the five free arms Beam listed were all kept — each one checks a file that a rule, a gate or an open plan row cites (see section 10).
+
 ## 7. TEST-WEIGHT-CUT-LAND-1
 
 Bea's ruling, one line: "drop the duplicate arm in each of the ten repeated pairs and keep every named behaviour at least once, one landing each with the suite green and both suite times before and after; leave the two residual binding files in place and do not merge them; cut a dated-file arm only when no rule, gate or open plan row cites the file it checks."
@@ -232,3 +234,25 @@ No. The bulk of both files is local work, not a global setup:
 - mergeTrain runs in the node project, which has no setup file at all.
 - Neither file uses fake timers or a per-test global reset that costs seconds.
 - The 4.7 s in mergeTrain is a deliberate lock-and-retry wait inside one test, and the 9.3 s in routeTable is lazy loading inside one test.
+
+## 10. TEST-WEIGHT-DATED-ARMS-CUT-1 — 2026-12-21
+
+**Base:** fresh `AskKim/A3-5` `origin/main` `c45885756` (`0.1.0-alpha.4`). No A3-5 source or test file changed: no arm passed the re-check, so there is no code commit and no code merge. Wire line and this staging note landed.
+
+**Re-check (Bea's rule, 11:25):** cut a dated-file arm only when no rule, gate or open plan row cites the file it checks. Each arm was searched by its own file name and by the file it checks in `AGENTS.md`, `GEMINI.md`, `prompts/`, `docs/agent/rules/`, `scripts/gates.json`, `package.json`, `.github/workflows/`, `scripts/`, `docs/agent/state/` and the plan files in `AskKim/staging` `plans/`.
+
+| # | Arm (test file) | File it checks | Cited at | Verdict |
+|---|---|---|---|---|
+| 1 | `src/domain/__tests__/pathScopedTable.test.ts` — "passes every row whose file is in the tree" | path-scoped rows via `scripts/lib/path-scoped-table.ts`; real page `docs/agent/rules/PLATFORM_RULES_FINDINGS.md` | rule `docs/agent/rules/READING_CYCLE.md:99`; state page `docs/agent/state/repeat-questions-2026-12-16.md:184`; gate `verify:agent-config` (`scripts/gates.json:32`) reads the page through `scripts/verify-agent-config.ts:957` | kept |
+| 2 | `src/domain/__tests__/knowledgeBaseLinks.test.ts` — "resolves every relative link it carries" | `KNOWLEDGE_BASE.md` | gate `verify:knowledge-base` (`scripts/gates.json:24`, `package.json:31`, `ci.yml:201`); rules `docs/agent/rules/AGENT_READING_MAP.md:83`, `MEASURING.md:214`, `LANDING.md:335`, `RULE_DETAILS.md:47`; open plans `v4-engine-prep-set-1-of-5-boundary-hooks.md`, `workorder-unlanded-branches-2026-12-20.yaml` | kept |
+| 3 | `src/domain/__tests__/agentDocLinks.test.ts` — "fails closed when a doc folder it reads is gone, instead of silently checking nothing" | gate `scripts/verify-agent-doc-links.ts` and the folders `docs/knowledge`, `docs/agent`, `docs/decisions` | gate `verify:agent-doc-links` (`scripts/gates.json:33`, `package.json:70`, `ci.yml`); rules `docs/agent/rules/MEASURING.md`, `DOC_INDEX_ROWS.md`, `WEEKLY_DOC_SWEEP.md`, `FULL_SWEEP_RUNBOOK.md`, `NIGHTLY_UPKEEP.md`; `docs/knowledge` in rules `AGENT_READING_MAP.md`, `FULL_SWEEP_RUNBOOK.md` and open plan `handoff-v4-package-shell-and-gate-split.yaml:10` | kept |
+| 4 | `src/domain/__tests__/teamWirePerAuthor.test.ts` — "fails on a hand-edited index and passes again after the helper runs" | `scripts/lib/teamWire.ts` and `docs/agent/team/wire/INDEX.md` | rule `AGENTS.md:30-31` (wire `INDEX.md` generated, `wire:append`); gates `verify:wire` and `verify:wire-index` (`scripts/gates.json:40-41`, `package.json:106-107`) | kept |
+| 5 (fifth free arm in section 5, row 18) | `src/domain/__tests__/engineNamePolicy.test.ts` — "passes an empty tree" | `src/domain/engineNamePolicy.ts` (empty input only; no repository file) | gate `verify:naming` (`scripts/gates.json:4`, `package.json:49`) runs `scripts/verify-engine-name.ts`, which imports the module (`:26`); state pages `docs/agent/state/VERIFY-SCRIPTS-GROUP-2026-12-21.md:75`, `spaghetti-w2-unused-exports-2026-12-20.md:108` | kept (also a fixture-only arm) |
+
+**Verdict:** 0 of 5 cut. All five kept; every other arm in the five files is untouched. `teamWirePerAuthor` is also named in wire history (`docs/agent/team/wire/bo.md:1753`, `casey.md:94`) and a completed plan, not a rule, gate or open plan row; it still stays because `scripts/lib/teamWire.ts` and the wire index it checks are cited by the rule `AGENTS.md` and the two wire gates.
+
+**Numbers (no arm cut, so before and after are the same tree):**
+- Focused run of the five files: 5 files / 26 tests pass, 1.05 s (fast run).
+- Full `npx vitest run`: 885 files passed, 9,785 passed | 1 skipped (9,786), 205.40 s (slow run), on fresh `origin/main` `c45885756`.
+
+**Checks on the refreshed tree (`npm ci` first, `@sqlite.org/sqlite-wasm` was missing):** `npx tsc --noEmit` 0; focused five files 26 tests 0; `npm run build` 0; `npm run verify:gates` 0; `git diff --check` 0.
