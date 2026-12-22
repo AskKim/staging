@@ -1,0 +1,44 @@
+# ERROR-MESSAGES-ROOM-2026-12-22
+
+Read-only measure. Read `AskKim/A3-5` origin/main at commit `938e48574fed1e9909b4de7f2250734c4a195bb5`, 2026-12-22. Engine paths read at submodule `packages/engine` commit `99f8df2cf727d8065fcbd942a5ea7be1649b47a1`. No code, test, gate or work order changed.
+
+Keeper boot room from `ERROR-MESSAGES-ROOM-1`: 21 chunks / 1,216,965 B used, 25,147 B free under the 1,213 KiB (1,242,112 B) cap. Drafts checked on `ERROR-MESSAGES-DRAFTS-2026-12-22.md`.
+
+State of the 22 rows from `ERROR-MESSAGES-2026-12-21.md`: 8 are already plain (rows 1, 2, 4, 5, 7, 13, 19, 20). Row 14 is partly plain: three of its four headlines are plain, and the Safe-Harbor headline is still there. 14 rows still contain the old words (the 13 rows below marked "still there" plus row 14).
+
+| # | Old keeper message | On fresh main | Draft byte cost to keeper boot |
+|---|---|---|---|
+| 1 | `Cloud Sync Paused (HTTP 403 Quota Exceeded)` | Already plain. Old title is gone; the toast now reads "Cloud Sync is paused because your storage is full. Free up space, then try again." at src/storage/cloudAppFolderSync.ts:1316. | — |
+| 2 | `Cloud sync HTTP 404 response.` | Already plain. Gone; src/domain/cloudAppFolderSync.ts:456 now says "The cloud folder was not found, so sync did not finish. Try sync again." | — |
+| 3 | `Cloud storage or quota ceiling reached (HTTP 403). Automated cloud sync is paused.` | Still there: src/domain/cloudAppFolderSync.ts:475 (fallback when no reason is passed). | no draft |
+| 4 | `res.error` raw provider string on cloud sign-in | Already plain. Gone; src/hooks/workspaceStore/useCloudOAuthCallbackEffect.ts:44 shows "Cloud sign-in did not finish. Try signing in again." (raw error logged at :43). | — |
+| 5 | `result.error` raw Google error string | Already plain. Gone; src/hooks/workspaceStore/useWorkspaceShellEffects.ts:104 shows "Google Calendar did not connect. Try connecting again." (raw error logged at :103). | — |
+| 6 | `HTTP 404` detail under "GitHub returned an answer this page could not read." | Still there: src/app/installerBuilds.ts:531 (detail line `HTTP ${response.status}`). | no draft |
+| 7 | `HTTP 404` thrown on prompts directory | Already plain. Gone; src/components/PromptsDirectoryScreen.tsx:115 now says "The prompts folder could not be found. Check the folder path." | — |
+| 8 | `Image "photo" (1200x900 px) exceeds the safe pixel resolution limit (…px / 100 MP).` | Still there: src/storage/webImageOptimizer.ts:320. | no draft |
+| 9 | `Local database size (… records) exceeds this … device's ~…-record comfort limit.` | Old words still there: packages/engine/src/engine/primitives/deviceCapabilityTiers.ts:577. The same sentence now adds a next step (Compact media, fewer attachments, keep backups). | no draft |
+| 10 | `… exceeds this Tier 2 device's 50 MB comfort ceiling.` | Old words still there: src/components/hub/HubImportsPanel.tsx:362-365. "Close other browser tabs first, or proceed anyway?" is now added after it. | no draft |
+| 11 | `result.skipReason \|\| result.error` raw reason | Still there: src/hooks/workspaceStore/useSyncActions.ts:328 ("Cloud sync paused." is only the fallback when both are empty). | no draft |
+| 12 | `res.skipReason \|\| res.error` raw reason | Still there: src/components/CloudAppFolderSyncPanel.tsx:143 ("Cloud sync could not run." is only the fallback when both are empty). | no draft |
+| 13 | `${error.name}: ${error.message}` above the plain words | Already plain. Gone; src/components/CrashErrorBoundary.tsx:335 now says "This screen stopped. Reload the page to continue." Machine detail stays behind "Show technical details". | — |
+| 14 | `Safe-Harbor Archive & Re-Import Required` (siblings: `Blocked Revoked Release`, `Verified Pre-Upgrade Backup Required`, `App Updates Temporarily Paused`) | Partly plain. Safe-Harbor headline still there at src/domain/upgradeGate.ts:207; siblings are plain at :151, :172 and :221. | no draft (for the Safe-Harbor headline) |
+| 15 | `Persistent folder pointers (showDirectoryPicker) are not supported in this browser.` | Still there: src/storage/vetDocsFolder.ts:609. | no draft |
+| 16 | `SQLite inspection is unavailable in this browser.` / `SQLite import is unavailable in this browser.` | Still there: src/hooks/workspaceStore/useBackupFileTransfers.ts:137 and :167 (the inspection throw is noted as mapped by the restore door in the keeper-failure test). | no draft |
+| 17 | `Sync IndexedDB is unavailable in this browser context.` | Still there: src/storage/localSyncFolderHandles.ts:166. | no draft |
+| 18 | `Blob binary reader is unavailable in this browser.` | Still there: src/utils/es2018Shims.ts:82 and packages/engine/src/engine/storage/opfsStream.ts:153. | no draft |
+| 19 | `res.error \|\| Native export failed for "${filename}".` | Already plain. Gone from the keeper throw; src/utils/webFileActions.ts:126 shows "Export did not finish. Try saving again." Old text stays only in the support log at :123. | — |
+| 20 | `sanitized.error` raw validation text | Already plain. Gone from the keeper throw; src/storage/capturedIdeasStore.ts:358 now says "This idea could not be saved. Check the text and try again." Raw text stays only in the log at :356. | — |
+| 21 | `Cloud provider returned HTTP 403 Quota / Rate Limit Exceeded. Automated cloud sync paused immediately to protect local edits and prune old cloud backups.` | Still there: src/domain/cloudAppFolderSync.ts:433. Siblings at :391, :402 and :444 still carry HTTP or code wording. | no draft |
+| 22 | `res.error \|\| res.skipReason \|\| 'Retry halted.'` | Still there: src/components/CloudAppFolderSyncPanel.tsx:156. | no draft |
+
+All rows still there say "no draft": the drafts page holds no unlanded sentence for any of them. The five below are my proposed sentences, checked for word count and boot cost. Byte figures use the current keeper boot map (21 chunks) from the last build; a fresh build was not run.
+
+## Next five that fit in the 25,147 B room, worst first
+
+1. **Row 21** (`src/domain/cloudAppFolderSync.ts:433`, boot chunk `domain-foundations`). Today: "Cloud provider returned HTTP 403 Quota / Rate Limit Exceeded. Automated cloud sync paused immediately to protect local edits and prune old cloud backups." After: "Cloud storage is full, so automatic sync paused. Free up space, then sync again." 14 words, 80 B against 153 B, about **-73 B** keeper boot.
+2. **Row 14, Safe-Harbor headline** (`src/domain/upgradeGate.ts:207`, boot chunk `pedigreeAppWiring`). Today: "Safe-Harbor Archive & Re-Import Required" on the boot update gate. After: "This update needs a fresh start. Make a backup, then update the app." 13 words, 68 B against 40 B, **+28 B** keeper boot.
+3. **Row 3** (`src/domain/cloudAppFolderSync.ts:475`, boot chunk `domain-foundations`). Today: "Cloud storage or quota ceiling reached (HTTP 403). Automated cloud sync is paused." After: "Cloud storage is full, so automatic sync is paused. Free up space, then try again." 15 words, 82 B against a 99 B template, about **-17 B** keeper boot.
+4. **Row 10** (`src/components/hub/HubImportsPanel.tsx:362-365`, lazy chunk `ImportExportHubScreen`). Today: `"<file>" exceeds this Tier 2 device's 50 MB comfort ceiling. Close other browser tabs first, or proceed anyway?` After: `"<file>" is large for this device. Close other browser tabs first, or continue anyway.` 13 words, 77 B against 104 B, **0 B** keeper boot (lazy chunk only).
+5. **Row 8** (`src/storage/webImageOptimizer.ts:320`, lazy chunk `webImageOptimizer`). Today: `Image "photo" (1200x900 px) exceeds the safe pixel resolution limit (…px / 100 MP).` After: "This photo is too large to add. Choose a smaller photo, or resize it and try again." 17 words, 83 B against 88 B, **0 B** keeper boot (lazy chunk only).
+
+Total boot change for these five: about **-62 B**. They fit inside the 25,147 B room with room to spare (about 25,209 B left), and no chunk move is needed.
