@@ -3,17 +3,24 @@ status: open
 tier: small
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
-goal: one table names every script in scripts/, what calls it, and the ones nothing calls.
-source: scripts/ holds 160 files; scripts/README.md and scripts/gates.json exist.
+goal: the map at scripts/SCRIPT_GATE_MAP.md names every script in scripts/, what calls it, and the ones nothing calls.
+note: |
+  Written before the map existed. The map is already on main at 61392c026 as scripts/SCRIPT_GATE_MAP.md, so this row
+  is an update, not a first build. Checked by Nora (Buffy E) on 2026-12-22 and rechecked by Dana (Buffy D): the map is
+  one file behind (scripts/coverage-area.mjs landed after it in f2ccc830a) and the map does not list itself, so 183
+  table rows plus 10 uncalled lines cover 193 of the 195 files. Count the files again at the start; do not trust 160 or
+  195 from any note, including this one.
+source: scripts/SCRIPT_GATE_MAP.md on main at 61392c026, plus package.json and scripts/gates.json.
 steps:
   1_map: |
-    Build the map from package.json, scripts/gates.json and imports into scripts/README.md or a linked table:
-    script, called by, one-line purpose. List scripts nothing calls in a short list of their own. Delete nothing.
+    Update scripts/SCRIPT_GATE_MAP.md, do not create a new table elsewhere: script, called by, one-line purpose, and a
+    short list of the scripts nothing calls. Add the files that landed since the map (start with scripts/coverage-area.mjs)
+    and the map file itself, and correct any row its own script now contradicts. Delete no script.
   2_land: |
     Check every file under scripts/ is in the table or the uncalled list and the counts match main. Run
     `npm run verify:gates`, `npm run verify:landing-tree`; land through the Merge Train.
 done_when:
-  - Every file under scripts/ appears once; counts match.
+  - Every file under scripts/ appears once, including the map file itself; counts match.
   - No script deleted or changed; checks pass and the work is on main.
 out_of_scope:
   - No script deletion, rename or gate change. No app code, test, cap, ceiling or deploy file change.
