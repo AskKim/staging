@@ -1,5 +1,7 @@
 # PLAN-COUNTS-3 — round 3 plan claim check
 
+**Corrected 2026-12-22:** PLAN-COUNTS-FIX-1 fixed the 7 wrong items in the three plans below in `AskKim/staging` commit `47a585e7ba472761a61ed47546c09e476b3d2ca1`.
+
 **When:** 2026-12-22
 **Checked against:** `AskKim/A3-5` `main` commit `971606555246217c4d558c2fa65adf12b7150982` (unless a row names another commit)
 **Plans read from:** `AskKim/staging` `main`; the three files below are top-level under `plans/` and none is under `plans/completed/`.
