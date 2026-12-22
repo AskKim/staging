@@ -1,0 +1,59 @@
+# Work order DUPLICATE-ROW-CONFLICT-1
+# Saved by Nora (Buffy E), 2026-12-22 13:02 Central, from Kim's owner call.
+#
+# Why: Kim's rule, 2026-12-22: "silent merge only if no conflicting info. So same name, same tattoo,
+# but different breed fails, etc". A row against the herd already obeys it: contradictions in
+# conflictResolver.ts show up as conflicts with keeper choices. Two rows inside one file, or two
+# files of one drop, do not. In pedigreeImportEngine.ts around line 600 a duplicate row is folded into
+# the earlier row (blanks filled, differing values dropped) with only `1 duplicate row was dropped for
+# ear tag X`, and mergeSameAnimal around line 1073 keeps the first value when both records set one.
+# Same name and tattoo with a different breed vanishes into the first row.
+#
+# Decisions: AskKim/staging `plans/decisions-silent-merge-2026-12-22.md`.
+
+id: DUPLICATE-ROW-CONFLICT-1
+status: open
+tier: standard
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+
+goal: >
+  Two rows that describe one animal fold without asking only when every field they both carry agrees.
+  Any shared field that differs is shown to the keeper and the keeper chooses.
+
+steps:
+  1_find: >
+    Find both fold paths: the duplicate-row fold in `src/domain/importers/pedigreeImportEngine.ts`
+    near line 600 and `mergeSameAnimal` near line 1073. Name every field each one fills or keeps, and
+    say which differing fields are dropped without a word today.
+  2_fix: >
+    When any shared field differs between two rows for one animal (name, tattoo, breed, variety, sex,
+    birth date, weight beyond 5 g, registration number, status, archived), stop folding silently.
+    Show it in the review with the two values and let the keeper choose, in the same pattern the
+    herd conflicts already use. Rows whose shared fields all agree fold with today's warning.
+  3_tests: >
+    Update the tests that pin the duplicate-row warning and the fold. Add one only for the conflicting
+    case if none covers it.
+  4_walk_and_land: >
+    Walk at 390 x 844 and 1280 x 900: a one-file CSV with two rows, same name and tattoo, different
+    breed; then the same rows in two files dropped together; then two identical rows. Screenshots,
+    dated state page with docs rows, checks, land through the Merge Train.
+
+done_when:
+  - A file with two rows, same name and tattoo and a different breed, shows the difference and the keeper chooses.
+  - The same two rows in two files of one drop do the same.
+  - Two rows that agree on every shared field still fold with today's warning and counts.
+  - A row against the herd that matches with no contradiction still merges silently as today.
+  - `npm run verify:gates`, `npm run build` and `npm run verify:landing-tree` pass.
+  - The work is on `AskKim/A3-5` `main` through the Merge Train.
+
+out_of_scope:
+  - No change to the herd conflict rules or wording for a row against the herd.
+  - No new review panel, no change to the backup doors.
+  - No gate, cap, ceiling, chunk budget, boot lock or deploy file change. If the dev preview
+    precache goes over its unchanged ceiling, stop and report the number; shorten no other
+    keeper-facing text to make room.
+
+report_shape: >
+  AR: shape. The two fold paths, what changed with file and line, the new review words, screenshots,
+  checks with PASS, landed commit, Need from you: nothing.
