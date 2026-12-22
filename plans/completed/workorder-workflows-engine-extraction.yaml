@@ -1,0 +1,36 @@
+goal: Repair A3-5 GitHub workflows for the extracted packages/engine submodule (paths, submodules: recursive, and AI Studio sync-back warning); engine and starter repos verified clean.
+
+scope_note:
+  - AskKim/A3-5: 9 workflow files need targeted fixes (blocks 1-3 below).
+  - AskKim/offline-pwa-engine: verified clean (only .github/workflows/pages.yml exists; no submodules; no cloned A3-5 workflows).
+  - AskKim/offline-pwa-starter: verified clean (only .github/workflows/pages.yml exists; already sets submodules: recursive; no cloned A3-5 workflows).
+
+constraints:
+  - NEVER edit release.yml, deploy-pages.yml, or Pages settings (live-protected; both already set submodules: recursive).
+  - NEVER run workflows or push tags/releases; only edit the named workflow YAML files and run local gates.
+  - Keep every edit minimal and exact; land each top-level block on A3-5 main via `npm run verify:gates` then `npm run land` before starting the next block.
+  - Do NOT add `packages/engine/*` to `is_runtime_path` in ai-studio-2-sync-back-pr.yml; `packages/engine` is a submodule pointer in A3-5, so warn instead of copying files over it.
+
+status:
+  # Block 1: Fix stale src/engine/ and src/features/ path references
+  - [DONE] AskKim/A3-5/.github/workflows/ci.yml | L423 schema-globs: replace `src/engine/storage/sqliteWasmStorageAdapter.ts,src/engine/storage/sqliteOpfsVfsAdapter.ts` with `packages/engine/src/engine/storage/sqliteWasmStorageAdapter.ts,packages/engine/src/engine/storage/sqliteOpfsVfsAdapter.ts` — landed on AskKim/A3-5 main as e81e8603f, merge 99c2ca61a.
+  - [DONE] AskKim/A3-5/.github/workflows/queue-preflight.yml | L114 extraction regex: replace `src/engine/|src/features/` with `packages/engine$|packages/engine/src/` so submodule pointer bumps run `verify:extraction` instead of `--skip-extraction` — landed on AskKim/A3-5 main as f5db09ce5, merge 4e9498326.
+  - [DONE] block-1-land | run `npm run verify:gates` in AskKim/A3-5 and land Block 1 on main via `npm run land` — landed via Merge Train merges 99c2ca61a and 4e9498326.
+
+  # Block 2: Add `submodules: recursive` to build, test, and reusable release workflows
+  - [DONE] AskKim/A3-5/.github/workflows/build-android-apk.yml | L60 `actions/checkout`: add `with:` / `submodules: recursive` (runs `npm test`, `npm run verify:gates`, `npm run build`) — landed on AskKim/A3-5 main as bae3b2453, merge d4a699078.
+  - [DONE] AskKim/A3-5/.github/workflows/reusable-android-apk.yml | L72-74 `actions/checkout`: add `submodules: recursive` under `with:` (runs `npm ci` + `npm run build -- --base=/`) — landed on AskKim/A3-5 main as cfd490b98, merge d4a699078.
+  - [DONE] AskKim/A3-5/.github/workflows/reusable-platform-setup.yml | L57 `actions/checkout`: add `with:` / `submodules: recursive` (runs `npm test` + `npm run verify:gates`) — landed on AskKim/A3-5 main as a35d05239, merge d4a699078.
+  - [DONE] AskKim/A3-5/.github/workflows/reusable-web-extras.yml | L77-79 `actions/checkout`: add `submodules: recursive` under `with:` (runs `npm run build`) — landed on AskKim/A3-5 main as 8e007df66, merge d4a699078.
+  - [DONE] AskKim/A3-5/.github/workflows/reusable-release.yml | L73, L114, L181 `actions/checkout`: add `submodules: recursive` under `with:` on all 3 jobs (called by release.yml; do not edit release.yml itself) — landed on AskKim/A3-5 main as 4785e1480, merge d4a699078.
+  - [DONE] block-2-land | run `npm run verify:gates` in AskKim/A3-5 and land Block 2 on main via `npm run land` — landed via Merge Train merge d4a699078.
+
+  # Block 3: Doc-audit submodule checkout, AI Studio Part 2 engine-edit warning, and final check
+  - [DONE] AskKim/A3-5/.github/workflows/doc-index-check.yml | L46-49 `actions/checkout`: add `submodules: recursive` (`scripts/audit-docs.ts` walks `packages/engine/src`) — landed on AskKim/A3-5 main as 97bd079ef, merge c3124f053.
+  - [DONE] AskKim/A3-5/.github/workflows/ai-studio-2-sync-back-pr.yml | L331-360 `extract` step: emit `::warning::` when `CHANGED_FILES` touches `packages/engine/` so edits to vendored engine files are not silently ignored — landed on AskKim/A3-5 main as 396e8e2d5, merge c3124f053.
+  - [DONE] AskKim/offline-pwa-engine & AskKim/offline-pwa-starter | confirm `.github/workflows/pages.yml` remains the only workflow in each repo (no patches needed) — confirmed on fresh main of both repos; no patches needed.
+  - [DONE] block-3-land | run `npm run verify:gates` in AskKim/A3-5, land Block 3 on main via `npm run land`, then delete this finished work order from AskKim/staging/plans/ — landed via Merge Train merge c3124f053; removed from AskKim/staging plans/ in commit 41d95285d; archived in plans/completed/.
+
+decisions: Engine/starter repos have no cloned A3-5 workflows (only pages.yml each); `packages/engine` edits in AI Studio warn in Part 2 rather than writing into the submodule directory.
+verified: verify:gates PASS for Block 3 changes; Merge Train landed all three blocks (merges 99c2ca61a, 4e9498326, d4a699078, c3124f053). tsc/test/build not run separately by this record.
+next_action: Complete. All three blocks landed on AskKim/A3-5 main; no further action.
