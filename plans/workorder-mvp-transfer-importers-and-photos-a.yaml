@@ -1,0 +1,25 @@
+# Child of workorder-mvp-transfer-importers-and-photos.yaml (row group T4, storage and photo hardening).
+# Written 2026-12-22 17:58 by Dana from Kim's word; facts checked on main at 29c996d25.
+id: PHOTO-PERSIST-HARDENING-1
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+goal: two small storage changes with no new screen: unused photos are freed after an animal delete, and the browser is asked to keep storage once after the keeper's first real save.
+source: Kim 2026-12-22 17:58; parked rows ORPHAN-PHOTO-CLEANUP-1 and PERSIST-AT-FIRST-SAVE-1 in plans/parked-rows-2026-12-22.md.
+steps:
+  0_read: |
+    Read these first and name them in your report: `src/domain/photoMaintenance.ts` (pure function `removeOrphanPhotosFromSnapshotPure(snapshot)`, line about 163), `src/hooks/workspaceStore/useAnimalsCrud.ts` (`deleteAnimal`, line about 658), `src/hooks/workspaceStore/useDiagnosticsMaintenance.ts` (how the Diagnostics card calls the pruner), and whichever file calls `navigator.storage.persist()` (run `grep -rn "storage.persist" src`).
+  1_orphan: |
+    If `deleteAnimal` already removes orphan photos, change nothing here and say so in the report. If it does not, call the same pure function on the snapshot the delete saves, count the photos removed, and show one toast only when the count is above zero, with these exact words: `Freed N unused photos.` (N is the count). Show no new words when the count is zero. The toast string is copy and gets Bea's read before landing.
+  2_persist: |
+    Make `navigator.storage.persist()` run once after the keeper's first real save: the first animal saved or the first record saved, whichever comes first. Call it only when `navigator.storage.persist` exists, and ignore its answer. Do not call it at first run and do not add any screen or words; the storage card already reads `navigator.storage.persisted()`.
+  3_land: |
+    Add two focused tests: a delete that leaves an orphan photo removes it and the count is right; the first real save calls persist once when the function exists. Run those two test files, then `npm run verify:gates` and `npm run verify:landing-tree`. Write a dated state page under `docs/agent/state/` naming the files and lines changed. Land through the Merge Train and time the wait in seconds.
+done_when:
+  - An animal delete that leaves an unused photo frees it and shows `Freed N unused photos.` only when N is above zero.
+  - The first real save calls `navigator.storage.persist()` once; nothing new appears at first run.
+  - Both tests, `verify:gates` and `verify:landing-tree` pass, and the work is on main.
+out_of_scope:
+  - No new screen, no new setting, no other keeper wording, no dependency, no cap, ceiling, gate, boot lock or deploy file change. Copy gets Bea's read before landing.
+report_shape: AR: shape. What each step changed, the toast quoted once, checks PASS, landed commit, wait in seconds, Need from you: nothing. Six lines at most.
