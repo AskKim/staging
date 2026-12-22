@@ -1,5 +1,6 @@
 id: STARTER-TEMPLATE-2A-1
-status: open
+status: done
+landed: "2026-12-22, Buffy, commit 878093bfa, merge e114e40ce, queued 2026-12-22T22:09:03Z, merged 2026-12-22T22:09:48Z, wait 45 s, state page docs/agent/state/starter-template-2a-2026-12-22.md"
 tier: small
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
