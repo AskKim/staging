@@ -1,0 +1,30 @@
+id: OFFLINE-SW-PRECACHE-1
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+goal: with Manual Offline Mode on, a waiting offline helper does not download the next build's files.
+source: AskKim/A3-5 docs/agent/state/SHAPE-45-OFFLINE-SILENCE-2026-12-22.md (defect OFFLINE-SW-PRECACHE-1). Ungated call src/sw.ts:188 precacheAndRoute(self.__WB_MANIFEST); the switch itself is read by isManualOffline() at src/sw.ts:263, which reads the cache entry pedigree-manual-offline / __manual-offline.
+steps:
+  1_repeat: |
+    Build a keeper copy, serve it, turn Manual Offline Mode on, then publish a second build and reload once.
+    Count the requests for the newer build's files and confirm the shape 45 number: 1 index.html plus 80
+    /assets/*.js, 81 files, precache 125 to 206 entries. If the number differs, report it instead of fixing.
+  2_gate: |
+    Stop that download while the switch is on. The install moment is the only place it can be stopped, and the
+    switch can only be read asynchronously (src/sw.ts:263), so pick the smallest honest way: read the flag
+    before the install finishes and either skip the fetch or let the old build keep serving until the switch
+    goes off, then take the update on the next check. Write down which way you took and why. Change no
+    sentence, no screen, no gate, cap or ceiling, and keep the offline open of every screen working.
+  3_proof: |
+    Repeat step 1 on the fixed build: the 81 files do not download with the switch on, and after the switch
+    goes off the app does pick up the newer build. Write the dated state page with both counts, walk one
+    screen offline at 390 and 1280, run `npm run verify:gates`, `npm run build`,
+    `npm run verify:landing-tree`, land through the Merge Train and close this file into `plans/completed/`.
+done_when:
+  - With the switch on, no file of the newer build is fetched, and that count is on the page.
+  - With the switch off the update still arrives; screens still open offline at both widths.
+  - Checks pass and the change is on `main`.
+out_of_scope:
+  - No change to what the switch holds back today, no new screen, sentence, setting, gate, cap, ceiling, boot lock or deploy file. Stop and report a number.
+report_shape: AR: shape. What was fetched before and after, which way the gate works and why, the update path with the switch off, checks PASS, landed commit, Need from you: nothing.

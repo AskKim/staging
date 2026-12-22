@@ -1,0 +1,28 @@
+id: OFFLINE-NOTE-STALE-1
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+goal: the Manual Offline Mode note lists what can still use the network today, and nothing false.
+source: AskKim/A3-5 docs/agent/state/SHAPE-45-OFFLINE-SILENCE-2026-12-22.md (defect OFFLINE-NOTE-STALE-1). The note is src/components/development/RuntimeSyncWorkspace.tsx:173-190; it reads "These five can still use the network while it is on" and one bullet says "Every page open asks the app's server for a newer page before it uses the copy on this phone."
+steps:
+  1_check: |
+    Walk each of the five bullets with the switch on at 390 and 1280 and write, per bullet, whether it is true
+    today and the request count that proves it. The shape 45 page already says page opens make 0 requests
+    (src/sw.ts:287 answers from the copy while the switch is on) and that a reload with a newer build on the
+    server fetches 1 index.html plus 80 /assets/*.js while the waiting helper installs (src/sw.ts:188).
+  2_rewrite: |
+    Rewrite only the note's list so every line is true today: drop the page-open line, and name the newer-build
+    download and the missing update notice in plain words a keeper reads on a phone. Keep the short
+    airplane-mode line. Keep the "What Manual Offline Mode does not hold back" label. This is the Development
+    screen, not a keeper screen, so the words are ours; keep them under 15 words a line.
+  3_proof: |
+    Show the note at 390 and 1280 with the switch on and quote each line, then run `npm run verify:gates`,
+    `npm run build`, `npm run verify:landing-tree`, write the dated state page, land through the Merge Train
+    and close this file into `plans/completed/`.
+done_when:
+  - Every line of the note is true against the walk in step 1, at both widths.
+  - No other screen, sentence, gate, cap, ceiling or deploy file changed; checks pass and the work is on main.
+out_of_scope:
+  - No change to what the switch does. No new panel or setting. No keeper-facing screen touched.
+report_shape: AR: shape. Per-bullet true or false with the count, the new lines quoted, checks PASS, landed commit, Need from you: nothing.
