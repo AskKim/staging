@@ -1,0 +1,51 @@
+# Work order CONFLICT-WORDS-1
+# Saved by Nora (Buffy E), 2026-12-22 12:12 Central, from shape 32.
+#
+# Why: when two tabs edit the same animal, tab two is stopped with
+# `This animal changed in another tab.` / `Your typed entries are kept.` / `Changed here too: Name.`
+# and two buttons, `Reload This Animal` and `Overwrite With My Edits`. The walk in shape 32 found that
+# pressing `Reload This Animal` throws away the name they typed, while the line above it says
+# `Your typed entries are kept.` The keeper believes their words are safe and then loses them.
+#
+# Source page: AskKim/A3-5 `docs/agent/state/SHAPE-32-TWO-TABS-2026-12-22.md`, "Silent win and loss".
+
+id: CONFLICT-WORDS-1
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+
+goal: >
+  A keeper who loses a save to another tab reads words that are true for each button, and never
+  loses typed words after reading that they are kept.
+
+steps:
+  1_find: >
+    Find the conflict panel: the three lines (`This animal changed in another tab.`,
+    `Your typed entries are kept.`, `Changed here too: ...`) and both buttons, with file and line.
+    Say in the report what each button actually does to the typed entries today.
+  2_decide_and_copy: >
+    Make the words true. Keep `Your typed entries are kept.` only where it holds. Give
+    `Reload This Animal` its own line that says what reload does to what the keeper typed, and keep
+    the button names as they are. Plain short sentences in the same voice as the screens around
+    them. Change no behaviour, no button and no order; copy only.
+  3_tests: >
+    Update the tests that pin these sentences. Add none.
+  4_walk_and_land: >
+    Walk the conflict at 390 and 1280 with two tabs, one screenshot per state, write the dated
+    state page with its docs rows, run the checks and land through the Merge Train.
+
+done_when:
+  - No line in the conflict panel claims typed entries are kept when a button then drops them.
+  - The panel at 390 wide with long names cuts no line and wraps cleanly.
+  - `npm run verify:gates`, `npm run build` and `npm run verify:landing-tree` pass.
+  - The work is on `AskKim/A3-5` `main` through the Merge Train.
+
+out_of_scope:
+  - No change to the lock, the write checks, the buttons or what they do.
+  - No gate, cap, ceiling, chunk budget, boot lock or deploy file changes. If the dev preview
+    precache goes over its unchanged ceiling, stop and report the number.
+
+report_shape: >
+  AR: shape. Old and new lines with file and line, what each button does, screenshots, checks with
+  PASS, landed commit, Need from you: nothing.
