@@ -1,0 +1,14 @@
+# ERROR-MESSAGES-DRAFTS-2026-12-22
+
+Source: `docs/agent/state/ERROR-MESSAGES-2026-12-21.md` (22 rows). 8 picked: the ones where a keeper has the least idea what happened or what to do next (raw provider strings, bare HTTP codes, machine phrases on crash and on boot). Proposed words follow Bea's plain-language rules: short sentences, common words, active voice, one idea per sentence, what happened then what to do, no codes, no HTTP numbers, no file words, no "error occurred", about 20 words or fewer. Drafts only; no code changed.
+
+| File and line | Words today (exact) | Words I propose | Way out (button or instruction) | What a keeper will understand |
+|---|---|---|---|---|
+| src/domain/cloudAppFolderSync.ts:454 | `Cloud sync HTTP 404 response.` | "The cloud folder was not found, so sync did not finish. Try sync again." | Press "Sync Cloud App-Folder Now" to retry. | Sync stopped because the cloud folder could not be found; retrying may finish it. |
+| src/hooks/workspaceStore/useCloudOAuthCallbackEffect.ts:43 | `res.error` (raw provider string, e.g. `Google refused the token exchange (400).`) | "Cloud sign-in did not finish. Try signing in again." | Try signing in to the cloud again. | Sign-in stopped; retrying sign-in may finish it. |
+| src/hooks/workspaceStore/useWorkspaceShellEffects.ts:103 | `result.error` (raw Google error string) | "Google Calendar did not connect. Try connecting again." | Open Settings, then Google Calendar, and press Connect again. | Calendar connection stopped; retrying may connect it. |
+| src/components/PromptsDirectoryScreen.tsx:106 | `HTTP 404` (thrown, not caught into a sentence) | "The prompts folder could not be found. Check the folder path." | Open Settings, then Prompts folder, and check the path. | Prompts did not load because the folder could not be found. |
+| src/components/CrashErrorBoundary.tsx:335 | `${error.name}: ${error.message}` (machine error shown above the plain words) | "This screen stopped. Reload the page to continue." | Press "Reload", or refresh the page. | The screen stopped unexpectedly; reloading starts it again. |
+| src/domain/upgradeGate.ts:207 | `Safe-Harbor Archive & Re-Import Required` (family: `Blocked Revoked Release`, `Verified Pre-Upgrade Backup Required`, `App Updates Temporarily Paused`) | "This update needs a backup first. Make a backup, then update the app." | Export a backup, then press Update. | The update is paused until a backup exists; backing up unblocks it. |
+| src/utils/webFileActions.ts:315 | `res.error \|\| Native export failed for "${filename}".` (thrown) | "Export did not finish. Try saving again." | Press Export again. | Export stopped; retrying may finish it. |
+| src/storage/capturedIdeasStore.ts:353 | `sanitized.error` (raw) | "This idea could not be saved. Check the text and try again." | Fix the problem text, then press Save. | The idea did not save because of a problem in the text; fixing it may save. |
