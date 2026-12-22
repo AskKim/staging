@@ -1,0 +1,59 @@
+# Work order RESTORE-KEEPS-OFFLOADED-1
+# Saved by Nora (Buffy E), 2026-12-22 12:15 Central, from shape 41.
+#
+# Why: the shape 41 fire drill backed up a herd with 4 animals (3 active, 1 offloaded Sold), wiped the
+# app and restored the ZIP and the JSON, warm and cold, at 390 and 1280. Every record came back and
+# every other count matched, but the offloaded animal lost its state. `Offloaded animals (1 · 1 animal)`
+# became `Offloaded animals (0)`, and `Fire Drill Retired` (FD-004) came back as an ordinary Archived
+# animal without `offloadedColdKey`, `offloadedAtIso` or `needsFixLater:false`. Herd Archived went 0
+# to 1 and showed `Active hides 1 archived.` A keeper who sells or offloads an animal and restores a
+# backup loses that decision, and the app shows the animal as archived instead.
+#
+# Source page: AskKim/A3-5 `docs/agent/state/SHAPE-41-FIRE-DRILL-2026-12-22.md`.
+
+id: RESTORE-KEEPS-OFFLOADED-1
+status: open
+tier: standard
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+
+goal: >
+  A backup and restore keeps an offloaded animal offloaded: same flags, same Hub and Herd counts, warm
+  and cold, and the same on the JSON and the ZIP door.
+
+steps:
+  1_find: >
+    Find where the offloaded state is written (`offloadedColdKey`, `offloadedAtIso`, `needsFixLater`)
+    and where each backup door reads and writes records: the ZIP, the JSON and the .SQLITE door if it
+    shares the path. Say in the report which writer drops the fields and why the reader shows the
+    animal as Archived.
+  2_fix: >
+    Carry the offloaded fields through export and import on every door. A restored offloaded animal
+    must show under `Offloaded animals` with the same Hub count, and must not appear as an ordinary
+    Archived animal. Keep the restore sentence shape as it is unless the counts change with the fix.
+  3_proof: >
+    Seed a herd with one active, one archived and one offloaded animal, plus photos, a breeding, tasks
+    and care logs. Back up, wipe, restore, and compare counts and flags before and after, warm and
+    cold, ZIP and JSON, at 390 x 844 and 1280 x 900. Write the dated state page with the before and
+    after tables and screenshots.
+  4_land: >
+    Update the tests that pin the backup fields if one exists, add none. Run the checks and land
+    through the Merge Train.
+
+done_when:
+  - After a restore, `Offloaded animals` shows the same count as before the backup, on the ZIP and the JSON door.
+  - A restored offloaded animal keeps `offloadedColdKey`, `offloadedAtIso` and `needsFixLater`.
+  - No record appears as an ordinary Archived animal after a restore unless it was archived before.
+  - Every other count matches before and after, warm and cold, at both widths.
+  - `npm run verify:gates`, `npm run build` and `npm run verify:landing-tree` pass.
+  - The work is on `AskKim/A3-5` `main` through the Merge Train.
+
+out_of_scope:
+  - No change to what offloading means, no new control, no change to the Herd dropdown.
+  - No gate, cap, ceiling, chunk budget, boot lock or deploy file changes. If the dev preview
+    precache goes over its unchanged ceiling, stop and report the number.
+  - The one-photo `storedBytes` shift of 2 bytes and the fresh export timestamps are not defects.
+
+report_shape: >
+  AR: shape. Which writer dropped the fields, the fix with file and line, before and after counts for
+  both doors, screenshots, checks with PASS, landed commit, Need from you: nothing.
