@@ -1,5 +1,5 @@
 id: DOC-VERDICT-INDEX-1
-status: open
+status: done
 tier: small
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
@@ -21,3 +21,14 @@ done_when:
 out_of_scope:
   - Do not edit or move any existing page. No app code, test, gate, cap, ceiling or deploy file change.
 report_shape: AR: shape. Rows, where the rule line went, checks PASS, landed commit, Need from you: nothing.
+#
+# Closed 2026-12-22 16:30 Central.
+# The index was landed earlier the same day (rule sentence at `docs/agent/rules/DOC_INDEX_ROWS.md:27`, landing `fd3ce3e7e`)
+# and listed 38 of the 41 pages dated 2026-12-22. Nora finished the row on Kim's build-branch prompt, with her own
+# tools, on branch `nora-doc-verdict-index-1` in `AskKim/A3-5` (head `bf86ad5bd`, based on `9a3ecaba0`): three page
+# lines and one build-log line in `docs/agent/state/INDEX-2026-12-22.md` only.
+# Sign-off: Dana at 16:23, rechecked against this order at that head; Bo signed it a second time at 16:26.
+# Merge: work chat "Merge: state index three missing pages", merge commit `1f74966f14ee86d7907f1c29af722300691068e0`,
+# first-parent diff one file, 4 insertions. Checks on the branch and again in the merge chat: `preflight:lint`,
+# `gen-preflight --check`, `verify:gates`, `verify:live-docs`, `verify:agent-index`, `verify:landing-tree`, all PASS.
+# Claim `claims/nora-doc-verdict-index-1.md` deleted with this commit.
