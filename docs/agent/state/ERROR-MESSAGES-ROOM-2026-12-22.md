@@ -66,3 +66,31 @@ Byte result (keeper build, measured before and after on fresh main `2e1f2ed56`):
 - Change: **-249 B** keeper boot, no chunk move, under the 1,218 KiB boot ceiling. Keeper precache 126 entries / 4,633 KiB. Dev preview boot 21 chunks / 1,192 KiB.
 - Checks: `tsc --noEmit` PASS, `verify:chunks` PASS, `verify:bundle-budget` PASS both directions, `verify:gates -- --skip-build` PASS, 5 focused test files / 95 tests PASS.
 - 390 px: every changed string is shorter than the old one except the row 14 headline; that headline sits in the update-gate banner text block, which wraps text (no nowrap or truncate class). The screens were not viewed in a browser.
+
+### ERROR-MESSAGES-FIX-4, landed 2026-12-22
+
+The rest of the measured page landed on `AskKim/A3-5` `main` in commit `770c1140694b331783b52d8dd0c9b34b25ba2600` (merge `689d87f5c18e6ee3bfc65cbbbc20f056bae32f53`) as ERROR-MESSAGES-FIX-4.
+
+Landed rows:
+- **Row 6** (`src/app/installerBuilds.ts:531`): the `HTTP <status>` detail is cut; the screen keeps its plain message and the Check again button.
+- **Row 11** (`src/hooks/workspaceStore/useSyncActions.ts:328`): now shows "Cloud sync did not run. Check your sign-in and connection, then try sync again." instead of the raw reason.
+- **Row 12** (`src/components/CloudAppFolderSyncPanel.tsx:143`): same plain sentence instead of the raw reason.
+- **Row 15** (`src/storage/vetDocsFolder.ts:609`): "This browser cannot keep a folder link for vet PDFs. Save a folder path note, or pick PDF files directly instead." The separate disabled note in `HealthReferencePanel.tsx:697` is not one of the 22 measured lines and is unchanged.
+- **Row 16** (`src/hooks/workspaceStore/useBackupFileTransfers.ts:137,167`): "This browser cannot check this database backup before restore. Restore a JSON or ZIP backup instead." and "This browser cannot load this database backup. Restore a JSON or ZIP backup instead." These stay internal throws mapped by the restore door. The old `NOT_KEEPER_COPY` key in `keeperFailureSentences.test.ts` was removed because the new sentences name their next step.
+- **Row 17** (`src/storage/localSyncFolderHandles.ts:166`): "This browser cannot keep sync data here. Try another browser, or keep exporting backups."
+- **Row 18, app side** (`src/utils/es2018Shims.ts:82`): "This browser cannot read this file. Try again, or use another browser." The engine copy at `packages/engine/src/engine/storage/opfsStream.ts:153` is **not touched**: it needs an engine submodule change, and the engine repo is Kim's call, the same as row 9.
+- **Row 22** (`src/components/CloudAppFolderSyncPanel.tsx:156`): "Retry did not finish. Check your sign-in and connection, then try again." instead of the raw reason.
+
+Test assertions for each changed string were updated in the existing test files; one small case was added to `CloudAppFolderSyncPanel.test.tsx` for rows 12 and 22. No gate, test path, control or screen changed.
+
+Left open:
+- **Row 9** stays out and was not touched: it needs an engine submodule change (`packages/engine/src/engine/primitives/deviceCapabilityTiers.ts:577`), and the engine repo is Kim's call.
+- **Row 18, engine copy** at `packages/engine/src/engine/storage/opfsStream.ts:153` waits for the same engine decision as row 9.
+
+Byte result (keeper build, measured before and after on fresh main `b100868cf`):
+- Before: 21 boot chunks / 1,216,735 B.
+- After: 21 boot chunks / 1,216,917 B.
+- Change: **+182 B** keeper boot, no chunk move, under the 1,218 KiB boot ceiling. Keeper precache 126 entries / 4,633 KiB.
+- Wait: commit-ready 11:59:01 UTC, merged 12:01:29 UTC = **148 s** (100 s in the train after enqueue).
+- Checks: `tsc --noEmit` PASS, `verify:chunks` PASS, `verify:bundle-budget` PASS both directions, `verify:gates -- --skip-build` PASS, 12 focused test files / 289 tests PASS.
+- 390 px: the new sentences sit in wrapping alert and error text blocks (no nowrap or truncate class on them). The screens were not viewed in a browser.
