@@ -1,5 +1,8 @@
 # Work order RESTORE-KEEPS-OFFLOADED-1
 # Saved by Nora (Buffy E), 2026-12-22 12:15 Central, from shape 41.
+# CLOSED by Nora (Buffy E), 2026-12-22 13:42 Central: the fix is on `AskKim/A3-5` main. The writer that dropped the
+# fields was `releaseRestoredColdStoreFlags` in `src/domain/backupStatus.ts`; change landed on branch `c437add98`
+# and merged on `main` by `ea31285fd` (main tip at landing `fa7af4139`); wire release `165bdfed3` on main `c27be3554`.
 #
 # Why: the shape 41 fire drill backed up a herd with 4 animals (3 active, 1 offloaded Sold), wiped the
 # app and restored the ZIP and the JSON, warm and cold, at 390 and 1280. Every record came back and
@@ -12,7 +15,7 @@
 # Source page: AskKim/A3-5 `docs/agent/state/SHAPE-41-FIRE-DRILL-2026-12-22.md`.
 
 id: RESTORE-KEEPS-OFFLOADED-1
-status: open
+status: done
 tier: standard
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
@@ -57,3 +60,7 @@ out_of_scope:
 report_shape: >
   AR: shape. Which writer dropped the fields, the fix with file and line, before and after counts for
   both doors, screenshots, checks with PASS, landed commit, Need from you: nothing.
+
+closing_note: >
+  Torn down: the claim was released on the wire by the chat, and this plan now sits in `plans/completed/`.
+  Kim's note of 2026-12-22 13:32 stands: a completed plan needs no further checks.
