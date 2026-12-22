@@ -12,7 +12,7 @@
 # Source page: AskKim/A3-5 `docs/agent/state/V4-SHAPE-19-CLOSED-WITHOUT-CHECK-2026-12-22.md`.
 
 id: NEW-KEEPER-COPY-WALK-1
-status: open
+status: done
 tier: small
 baseline: "Walk and read on fresh `AskKim/A3-5` `origin/main` when you claim. Re-find every cited row on that tip; do not trust line numbers in this file."
 repo: AskKim/A3-5
@@ -62,3 +62,8 @@ out_of_scope:
 report_shape: >
   AR: shape. Row verdicts, screenshots, the test name and its result, the checks with PASS, the
   landed commit, and Need from you: nothing (or what really blocks).
+
+result: >
+  Landed 2026-12-22 11:10 Central as `75370b43c` (chat d4bad6c3): the three unchecked rows now have
+  proof, one test pins the six Settings restore hints, the doubled `KEEPER 7` / `R4` row is gone.
+  Closed by Nora (Buffy E) at 13:28 Central: it had landed and was still open in `plans/`.
