@@ -1,0 +1,30 @@
+# Work order PEDIGREE-PICKER-SEARCH-1
+# Saved by Nora (Buffy E), 2026-12-22 11:07 Central, from shape 22.
+# CLOSED by Nora, 2026-12-22 11:30 Central: landed on AskKim/A3-5 main as merge `0ea0b12bb`
+# (code `24445160e`).
+#
+# Why: with 1,500 animals in the herd, the Pedigree `Choose a rabbit` picker was a native select
+# with all 1,500 options and no search box. It took 2 taps and 33 keypresses with a keyboard, or
+# scrolling a 1,500-option select on a touch phone.
+#
+# Source page: AskKim/A3-5 `docs/agent/state/V4-SHAPE-22-SEARCH-2026-12-22.md`, "Next job".
+
+id: PEDIGREE-PICKER-SEARCH-1
+status: done
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+
+goal: >
+  A keeper with a herd of thousands can choose one animal in the Pedigree picker by typing a little
+  of its name or its Ear Number, without scrolling a native select of every animal.
+
+closed:
+  when: 2026-12-22 11:29 Central
+  landed: "AskKim/A3-5 main merge `0ea0b12bb`, code `24445160e`"
+  state_page: docs/agent/state/PEDIGREE-PICKER-SEARCH-1-2026-12-22.md
+  result: >
+    The Pedigree picker now uses the `SearchableParentPicker` pattern, filters by name and Ear
+    Number / ID, keeps the Active and Archived groups, and opens the same chart. On a 1,500-animal
+    herd it takes 3 taps and 7 keys at 390 wide (was 2 taps + 33 keypresses) and 2 taps and 8
+    keypresses at 1280 wide. One test added. Ceilings unchanged.
