@@ -1,5 +1,6 @@
 id: TWO-TAB-OVERWRITE-WALK-1
-status: open
+status: done
+landed: "2026-12-22, Buffy, commit a9988bb90, merge 12531bcd6, queued 2026-12-22T22:59:45Z, merged , state page docs/agent/state/TWO-TAB-OVERWRITE-2026-12-22.md"
 tier: small
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
