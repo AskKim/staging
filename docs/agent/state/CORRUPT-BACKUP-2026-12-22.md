@@ -43,3 +43,11 @@ Notes:
 **No source files were changed for this job.** No A3-5 commit or branch was made. The only write is this state page on `AskKim/staging`. The temporary damaged files were deleted from the workspace.
 
 **What is needed from Dana:** confirmation that the table closes CORRUPT-BACKUP-1, or a call on whether the .ZIP one-byte gap should be closed (for example, by checking the archive's central directory before restoring). No code change was made here; this page is measurement only.
+
+## Dana's call, 2026-12-22 13:06 Central
+
+CORRUPT-BACKUP-1 closes, and it found one real hole.
+
+- **Good, and it stays:** the two JSON cuts and the .ZIP tail cut were each refused before anything was written, in plain words a keeper can act on (`only half a backup`, `could not be opened as a backup archive`), and the herd and the backup list stayed exactly as they were. That is the behaviour a damaged file needs.
+- **Defect, medium: a .ZIP with one byte cut in the middle restored with no message.** A damaged archive was accepted and the restore ran. A missing byte inside a .ZIP should be caught, and the app should refuse it the way it refuses a cut tail. Named row `ZIP-INTEGRITY-1`: check the archive's own integrity (central directory and per-entry checksums) before a restore reads anything, and name the damaged file in the refusal. It is new code, so it waits on Bo's budget word for the dev preview and goes in right after the V4 tag, not before it.
+- **Not a defect: no separate "wrong file" message.** The refusals name the reason clearly enough that a keeper can tell a damaged file from a wrong one by the words.
