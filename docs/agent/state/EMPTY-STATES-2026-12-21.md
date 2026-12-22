@@ -1,3 +1,6 @@
+Five of five failing empty-state screens are fixed as of 2026-12-22; each merge took 23 to 41 seconds.
+A browser look at the screens is still not done.
+
 Read: AskKim/A3-5 at commit cfabe5d07a06ec82375d7df38c38c8a96ba5d569 (origin/main), 2026-12-21.
 
 | Screen | Keeper sees when empty | What is missing |
@@ -26,14 +29,14 @@ Read: AskKim/A3-5 at commit cfabe5d07a06ec82375d7df38c38c8a96ba5d569 (origin/mai
 | Client CRM clients (empty) | "No buyer contacts yet." + "Save repeat show homes..." + Add First Client | good |
 | Client CRM reservations (empty) | "No reservations yet." + purpose + Create First Reservation | good |
 | Client CRM waitlist (empty) | "No waitlist inquiries yet." + purpose + Add First Waitlist Inquiry | good |
-| Shows (no animals entered) | "No animals entered in this show." | missing: how to add animals to the show |
+| Shows (no animals entered) | "No animals entered in this show." | missing: how to add animals to the show → FIXED (merge b44f5b71e): "No animals are entered in this show yet. Press Results to add them." |
 | ELegs (empty herd) | "No animals yet for {species}. Add one in the herd first." | good |
 | Reports (no species) | "No species added yet. Add a species in Settings..." | good |
 | Bench (empty) | "No {species} records are ready for Bench yet" + filter hints | good |
-| Cloud sync panel (never synced) | "No cloud sync yet this session." | missing: how to start a sync |
-| Tidy panel (nothing to remove) | "Nothing to remove." | missing: why and what to do next |
-| Founder panel (top bottleneck) | "No active contributions" | missing: why and how to add founders |
-| Animal profile genotype (no loci) | "No loci entered yet" | missing: how to enter loci |
+| Cloud sync panel (never synced) | "No cloud sync yet this session." | missing: how to start a sync → FIXED (merge b44f5b71e): "No cloud sync has run yet this session. Press Sync Cloud App-Folder Now to start one." |
+| Tidy panel (nothing to remove) | "Nothing to remove." | missing: why and what to do next → FIXED (merge 1d4d2c0eb): "Cleanup ran and found nothing to remove." |
+| Founder panel (top bottleneck) | "No active contributions" | missing: why and how to add founders → FIXED (merge 2a3fd98cd): "No active founder lines yet. Add an animal in Herd to add a founder." |
+| Animal profile genotype (no loci) | "No loci entered yet" | missing: how to enter loci → FIXED (merge 2a3fd98cd): "No loci entered yet. Open Edit Details to add them." |
 
 Checked 32 screens and panels with a real empty state. 5 fail the test (say nothing useful, or a lone phrase with no why and no next step): the Shows "No animals entered in this show.", the cloud sync panel "No cloud sync yet this session.", the Tidy panel "Nothing to remove.", the Founder panel "No active contributions", and the Animal profile genotype "No loci entered yet". The rest pass.
 
