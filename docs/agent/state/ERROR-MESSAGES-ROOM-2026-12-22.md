@@ -42,3 +42,27 @@ All rows still there say "no draft": the drafts page holds no unlanded sentence 
 5. **Row 8** (`src/storage/webImageOptimizer.ts:320`, lazy chunk `webImageOptimizer`). Today: `Image "photo" (1200x900 px) exceeds the safe pixel resolution limit (…px / 100 MP).` After: "This photo is too large to add. Choose a smaller photo, or resize it and try again." 17 words, 83 B against 88 B, **0 B** keeper boot (lazy chunk only).
 
 Total boot change for these five: about **-62 B**. They fit inside the 25,147 B room with room to spare (about 25,209 B left), and no chunk move is needed.
+
+## Settled by Dana, 2026-12-22
+
+Dana picked five rows in this order: 21, 14, 3, 10, 8. They landed on `AskKim/A3-5` `main` in commit `0bdcc81fea9b2429c87b8f254246e0f53a280213` (merge `14df4ea40c7f866934f7079b41bbebed16ffcc24`) as ERROR-MESSAGES-FIX-3.
+
+Landed rows:
+- **Row 21** (`src/domain/cloudAppFolderSync.ts:433`): now "Cloud storage is full, so automatic sync is paused. Free up space, then sync again."
+- **Row 14, Safe-Harbor headline** (`src/domain/upgradeGate.ts:207`): now "This update needs a fresh start. Make a backup, then update the app." The technical detail line was **cut** because it named internal state (the database schema version and the minimum direct upgrade floor), so the banner now shows the headline only. The siblings at :151, :172 and :221 are unchanged.
+- **Row 3** (`src/domain/cloudAppFolderSync.ts:475`): now "Cloud storage is full, so automatic sync is paused. Free up space, then try again."
+- **Row 10** (`src/components/hub/HubImportsPanel.tsx:361-365`): now `"<file>" is large for this device. Close other browser tabs first, or continue anyway.`
+- **Row 8** (`src/storage/webImageOptimizer.ts:320`): now "This photo is too large to add. Choose a smaller photo, or resize it and try again." The photo gallery's pixel-limit check now matches the new words.
+
+Test assertions for each changed string were updated in the existing test files. No gate, test path, control or screen changed.
+
+Left open:
+- **Row 9** waits: it needs an engine submodule change in `packages/engine` (`deviceCapabilityTiers.ts:577`), and the engine repo is Kim's call.
+- Rows 6, 11, 12, 15, 16, 17, 18 and 22 were not picked and still hold their old words.
+
+Byte result (keeper build, measured before and after on fresh main `2e1f2ed56`):
+- Before: 21 boot chunks / 1,216,984 B.
+- After: 21 boot chunks / 1,216,735 B.
+- Change: **-249 B** keeper boot, no chunk move, under the 1,218 KiB boot ceiling. Keeper precache 126 entries / 4,633 KiB. Dev preview boot 21 chunks / 1,192 KiB.
+- Checks: `tsc --noEmit` PASS, `verify:chunks` PASS, `verify:bundle-budget` PASS both directions, `verify:gates -- --skip-build` PASS, 5 focused test files / 95 tests PASS.
+- 390 px: every changed string is shorter than the old one except the row 14 headline; that headline sits in the update-gate banner text block, which wraps text (no nowrap or truncate class). The screens were not viewed in a browser.
