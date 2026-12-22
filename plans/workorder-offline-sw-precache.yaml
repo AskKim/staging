@@ -5,11 +5,15 @@ repo: AskKim/A3-5
 plans_repo: AskKim/staging
 goal: with Manual Offline Mode on, a waiting offline helper does not download the next build's files.
 source: AskKim/A3-5 docs/agent/state/SHAPE-45-OFFLINE-SILENCE-2026-12-22.md (defect OFFLINE-SW-PRECACHE-1). Ungated call src/sw.ts:188 precacheAndRoute(self.__WB_MANIFEST); the switch itself is read by isManualOffline() at src/sw.ts:263, which reads the cache entry pedigree-manual-offline / __manual-offline.
+count_amended_2026_12_22_1710: |
+  Step 1 was run on the tree at 2026-12-22 and the count drifted by one file from the shape 45 page, so the
+  shape 45 numbers are replaced by the measured ones. Measured: build A precache 125 entries, build B precache 125
+  entries, one reload after publishing build B fetched 82 new-build files (1 GET /index.html plus 81 GET
+  /assets/*.js), precache went 125 to 207, 83 requests including GET /sw.js, same at 390 and 1280, page stayed on
+  build A and showed a waiting worker. The shape 45 page said 81 files (1 plus 80) and 125 to 206; the current
+  tree carries 81 changed /assets/*.js names. Treat 82 as the number to beat, not 81.
 steps:
-  1_repeat: |
-    Build a keeper copy, serve it, turn Manual Offline Mode on, then publish a second build and reload once.
-    Count the requests for the newer build's files and confirm the shape 45 number: 1 index.html plus 80
-    /assets/*.js, 81 files, precache 125 to 206 entries. If the number differs, report it instead of fixing.
+  1_repeat: done 2026-12-22, numbers above.
   2_gate: |
     Stop that download while the switch is on. The install moment is the only place it can be stopped, and the
     switch can only be read asynchronously (src/sw.ts:263), so pick the smallest honest way: read the flag
@@ -17,10 +21,11 @@ steps:
     goes off, then take the update on the next check. Write down which way you took and why. Change no
     sentence, no screen, no gate, cap or ceiling, and keep the offline open of every screen working.
   3_proof: |
-    Repeat step 1 on the fixed build: the 81 files do not download with the switch on, and after the switch
-    goes off the app does pick up the newer build. Write the dated state page with both counts, walk one
-    screen offline at 390 and 1280, run `npm run verify:gates`, `npm run build`,
-    `npm run verify:landing-tree`, land through the Merge Train and close this file into `plans/completed/`.
+    Repeat step 1 on the fixed build: the 82 files do not download with the switch on, and after the switch
+    goes off the app does pick up the newer build. Write the dated state page with both counts (the shape 45
+    page's numbers and today's), walk one screen offline at 390 and 1280, run `npm run verify:gates`,
+    `npm run build`, `npm run verify:landing-tree`, land through the Merge Train and close this file into
+    `plans/completed/`.
 done_when:
   - With the switch on, no file of the newer build is fetched, and that count is on the page.
   - With the switch off the update still arrives; screens still open offline at both widths.
