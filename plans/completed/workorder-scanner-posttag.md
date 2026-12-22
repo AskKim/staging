@@ -23,9 +23,9 @@ Fix both: close a late database connection, and make the counter allocation hold
 
 File: `src/engine/storage/lanWebRtcTransport.ts:158-188`.
 
-Check `Number.isInteger` on `index` and total`, reject out-of-range values, and cap or evict incomplete transfers so memory cannot grow without bound. Red-first tests for fractional, negative and huge values and for stale incomplete transfers.
+Check `Number.isInteger` on `index` and `total`, reject out-of-range values, and cap or evict incomplete transfers so memory cannot grow without bound. Red-first tests for fractional, negative and huge values and for stale incomplete transfers.
 
-### 3. DEAD,ELECTRON-BRIDGE-1
+### 3. DEAD-ELECTRON-BRIDGE-1
 
 File: `src/engine/bridge/desktopBridgeAdapter.ts:25-232`.
 
@@ -39,11 +39,11 @@ Remove or park Electron bridge handlers (`electronAPI`, `desktop-electron`) sinc
 
 Files: `src/utils/webFileActions.ts:91,695-711`, `src/storage/storageProtection.ts:883`, `index.html:187`.
 
-Replace deprecated `navigator.platform`, `document.execCommand('copy') fallback and `<link rel="shortcut icon">` with current equivalents, with fallbacks kept for old browsers where needed. Red-first or behavior checks for copy and file actions.
+Replace deprecated `navigator.platform`, `document.execCommand('copy')` fallback and `<link rel="shortcut icon">` with current equivalents, with fallbacks kept for old browsers where needed. Red-first or behavior checks for copy and file actions.
 
 ### 6. TSCONFIG-STRICT-1
 
-`tsconfig.json:48-54` lacks `strict` and strictNullChecks`. Turn on what is feasible without breaking shipped builds; report the count of errors fixed and keep any remaining flags off with a written reason. Do not mass-edit blindly; land in pieces if large.
+`tsconfig.json:48-54` lacks `strict` and `strictNullChecks`. Turn on what is feasible without breaking shipped builds; report the count of errors fixed and keep any remaining flags off with a written reason. Do not mass-edit blindly; land in pieces if large.
 
 ### 7. WORKFLOW-AND-LOCKFILE-1
 
