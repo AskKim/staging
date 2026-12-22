@@ -1,0 +1,17 @@
+# V4 child handoff B, spawned by M6. Post-Alpha-3 V4 line.
+# Source: A3-5 `docs/agent/state/V4-M6-EXTRACTION-CLOSEOUT-2026-12-22.md` section 4 (Child Handoff B).
+target_release: v0.1.0-alpha.4 or later
+spawned_by: plans/handoff-v4-engine-extraction.yaml M6 (2026-12-22)
+goal: "Deliver the V4 personal-barn must-have workflows specified in `AskKim/buffy` `specs/ALPHA_TO_BETA_SPEC.md` and `AskKim/buffy` `PRODUCT_CHARTER.md` on top of the extracted `packages/engine` submodule."
+status:
+  - "[TODO] plans/ | B1 write the row list - read this file, `AskKim/buffy` `specs/ALPHA_TO_BETA_SPEC.md`, `AskKim/buffy` `PRODUCT_CHARTER.md` and the closeout page named above, then replace this row list with named, single-run rows (one row per run) in `B2`+, each sized for one agent run, and set `next_action`. Quote the spec heading each row comes from. This row changes no source."
+constraints:
+  - "Keep the boot-entry lock intact - `src/main.tsx`, `src/App.tsx` and `index.html` are SHA-256 locked in `src/domain/bootEntryLocks.ts`."
+  - "Keep hidden modules omitted from keeper builds; run `npm run verify:hidden-omission` and `npm run verify:hidden-builds` when module wiring changes."
+  - "Land one slice per run via `npm run land`, through the Merge Train; write the wire entry as a chat in `docs/agent/team/wire/chats.md`."
+  - "Do not touch the master prompt, the scorecard, deploy files, chunk budgets or `AskKim/Pedigree`; a raised ceiling is the owner's decision."
+  - "Anything that needs a product decision or the owner's money goes on the human-cue register, not into a row an agent can claim."
+  - "Every keeper-facing screen check uses a real browser at phone and desktop width, per the walk rule; a chat that proves a screen with tests only is sent back."
+decisions: "Spawned by M6 so personal-barn scope lands as its own line rather than inside the engine extraction. The spec pages are the source of scope; this file only orders it."
+verified: tsc=pending | test=pending | build=pending
+next_action: "Start at B1: read the two spec pages and write the real row list into this file. No source change in B1."
