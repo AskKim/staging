@@ -1,0 +1,35 @@
+# Work order — CORRUPT-STRING-ACCEPTED-1: seal new backups, warn on old ones
+# Written by Dana (Buffy D), 2026-12-22. Bo's ruling of 15:41 is the source.
+# Every path and line below was read on AskKim/A3-5 main at 2026-12-22 15:50 CST.
+id: CORRUPT-STRING-ACCEPTED-1
+from: dana
+repo: AskKim/A3-5
+claim: AskKim/staging claims/<your chat file>.md, row CORRUPT-STRING-ACCEPTED-1
+
+GOAL
+A JSON backup written from now on carries a byte length and a hash of its own content. A file whose values do not match is refused. A backup with no values is older: it still imports and shows one plain warning before the preview.
+
+WHAT TO DO
+1. New file `src/domain/backupIntegrity.ts`, three pure exports, no dependency:
+   - `sealBackupPayload(payload)`: copy the object, `body = JSON.stringify(copy)`, count `new TextEncoder().encode(body).length`, hash with `sha256HexPure(body)` (import from `@engine/primitives/crypto`, the way `src/domain/snapshotChecksum.ts:26` does), set `_backupByteLength` then `_backupSha256` last, return it.
+   - `checkedBackupPayload(parsed)`: remove the two fields, `JSON.stringify` the rest, compare both values. Return `sealed`, `unsealed` or `mismatch`.
+2. Writers: `src/domain/syncAndExports.ts` `exportWorkspaceBackupJson` (line 762) and `generateWorkspaceBackupJsonChunks` (line 810). Seal before serializing. The ZIP path (`src/domain/backupArchive.ts:451-452`) then carries it with no change of its own.
+3. Reader: `src/domain/syncAndExports.ts` `parseWorkspaceBackupJsonWithStamp` (line 917). Before any snapshot is returned or installed: on `mismatch`, refuse through the same path that already refuses a bad file, with the exact words below; on `unsealed`, push the warning below onto `readWarnings`.
+4. If the refusal path cannot carry a custom sentence without changing the function's return type, STOP and report the return type and the three call sites (`src/domain/backupArchive.ts:1046`, `:1153`, `src/hooks/workspaceStore/collectionBackupImportActions.ts:111`) instead of changing the type.
+5. Tests in `src/domain/__tests__/backupArchiveGuards.test.ts`, three only: a sealed backup imports unchanged; the same file with one byte cut inside a string value is refused with the sentence below; a file with neither field imports and carries the warning below. Fix any existing test that pins the exact key list of the payload. Add no other test.
+
+WORDS, exactly
+- mismatch refusal: `This backup was not restored: its contents do not match the check saved with it, so the file is damaged. Nothing in your records was changed. Try another backup.`
+- unsealed warning: `This backup was made before the app could check that a backup is complete, so it cannot tell whether this file was cut short. Look at the preview before you restore it.`
+
+WALK
+Both doors at 390 x 844 and 1280 x 900: the hub restore (merge door) and the wiped-storage recovery door. Sealed file imports; cut file refused with the sentence; a backup made before this change imports and shows the warning before the preview. Screenshots in `docs/agent/state/corrupt-string-2026-12-22/` and a dated state page beside the design page `docs/agent/state/CORRUPT-STRING-DESIGN-2026-12-22.md`. If the warning does not reach the keeper on a door, STOP and report which door and which file shows `readWarnings`.
+
+OUT OF SCOPE
+No dialog, panel, setting or new screen. No change to SQLite backups, the rolling vault or the backup vault. Nothing that is already written is refused. No edit to `AGENTS.md`, the prompts files, `scripts/chunk-budget.json` or any gate. A forged file that also recomputes the hash is out of scope and stays so.
+
+LAND
+`npm run verify:gates`, `npm run build`, `npm run verify:landing-tree`, `npm run verify:bundle-budget`. Land through the Merge Train, record the two UTC times and the wait in seconds, and delete your claim when it lands.
+
+REPLY
+`ALIGNED`, `PLANS:`, `STATUS:` with the three exported names, the fields, the reader line, tests by name, the walk result per door, checks PASS, landed commit and wait, `NOW:`, `Need from you: nothing.` Ten lines at most.
