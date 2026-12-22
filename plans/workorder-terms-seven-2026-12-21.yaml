@@ -1,0 +1,32 @@
+# WO: TERMS-SEVEN-1, a work order from Nora at 2026-12-21 after Kim's wording calls.
+# Source: docs/agent/state/TWO-NAMES-2026-12-21.md pairs 5, 6, 9, 15, 18, 19, 25, trimmed
+# against docs/agent/findings/TERMS-TWO-NAMES-2026-12-21.md (the other 24 pairs are already
+# fixed or decided there). Kim's calls in chat, 2026-12-21 18:15-18:18 Central.
+target_release: v0.1.0-alpha.3 pre-tag wording fix
+goal: "TERMS-SEVEN-1: land Kim's seven wording calls so each of the seven pairs uses one keeper word: Backup Copy, Download Database, animal, Restore to Active, Archived (storage box for records), and Breeding Certificate."
+status:
+  - [TODO] src/components/UnifiedBackupVaultPanel.tsx, src/components/HelpDocumentationModal.tsx | W1 — Backup Copy (pairs 5 and 6).
+    Kim's call: "Backup Copy". The automatic copies the app makes for the keeper are called "snapshots" in the Local Backups panel row text and Help, and "safety copy" / "safety backup" in the restore sentence and help. Use `Backup Copy` for those automatic copies wherever the keeper reads it (for example the restore sentence "A safety copy of your current workspace is saved first in Local Backups." and the panel line about automatic rolling and monthly snapshots, and Help's snapshot sentence). Keep the rule that a keeper must not rely on them alone: say plainly that a Backup Copy is a real backup file, and that a full backup export is still the one to keep. Do not rename the downloaded backup files, code names, storage keys or file paths.
+  - [TODO] src/components/hub/HubBackupPanel.tsx | W2 — Download Database (pair 9).
+    Today the raw SQLite button reads `Download Raw .SQLITE DB` when idle and `Exporting .SQLITE...` when busy. Kim's call: `Download Database`. Make the idle button `Download Database` and the busy label `Preparing Database...`. Keep the surrounding sentence that says where the file goes and that it is the raw database file.
+  - [TODO] src/components/HerdScreen.tsx, src/components/herd/HerdListCard.tsx (other Herd list strings with the same word) | W3 — animal (pair 15).
+    Kim's call: `Animal`. On the Herd list, one animal row is called a "record" in places (`Sort Herd Records`, the count `N records`, `No rabbit records match this filter`) and an "animal" in others (`Tap any animal row`). Use animal for animal rows on the Herd list only, for example `Sort Herd Animals`, `N animals`, and a no-match line that uses the species name or "animals". Do not touch records that mean breeding, care, task, show or log records, and do not change counts that really count other records. The agent picks the plainest short wording that fits the space and lists every changed sentence for Bea's read.
+  - [TODO] src/components/AnimalEditorModal.tsx, src/components/ColdStoreModal.tsx, src/components/animalEditor/AnimalEditorOffloadPrompt.tsx | W4 — Restore to Active (pair 18).
+    Today the Herd bulk bar says `Restore to Active` and the animal profile, Cold Store and offload prompt say `Restore to Active Herd`. Kim's call: `Restore to Active`. Replace `Restore to Active Herd` everywhere the keeper reads it.
+  - [TODO] src/components/herd/AnimalProfileView.tsx | W5 — Archived (storage box for records) (pair 19).
+    Today the animal editor tick says `Archived (storage box for records)` and the animal profile header says `Archived (records box)`. Kim's call: `storage box for records`. Make the profile header use the same words. Check the header still wraps cleanly at 390 px with no sideways scroll.
+  - [TODO] src/domain/pdf/breedingCertificatePdf.ts (and any on-screen heading with the same word) | W6 — Breeding Certificate (pair 25).
+    Today the screen and ledger say `Breeding Certificate` and the printed sheet heading says `Official Breeding Certificate`. Kim's call: `Breeding Certificate`. Use the same name on screen, in the preview and on the printed sheet.
+  - [TODO] docs/agent/state/TERMS-SEVEN-2026-12-21.md, docs/README.md, docs/agent/README.md, docs/agent/LIVE_DOCS.txt | W7 — Record the landing.
+    Write the state page (what changed, every changed sentence, the 390 px check for the profile header, checks run), add its index rows, and add a wire entry with the changed keeper sentences for Bea's read. Mark W1 to W7 rows `[DONE]` in this plan with the landing commits.
+constraints:
+  - "Work only in AskKim/A3-5 on fresh origin/main; never touch the live repo AskKim/Pedigree."
+  - "Claim first: write `claims/freebuff-<chatid>.md` in AskKim/staging holding plan workorder-terms-seven-2026-12-21.yaml, rows W1 to W7, heartbeat it hourly, and delete it when the plan is done and moved to `plans/completed/`."
+  - "DO NOT TOUCH: `src/main.tsx`, `src/App.tsx`, `index.html`, `prompts/master_system_prompt.md`, `release`, `.github/workflows/deploy-pages.yml`, `.github/workflows/release.yml`."
+  - "No new dependency, no budget raise and no gate change. Adding words grows strings: run `npm run verify:bundle-budget`; if a ceiling would be crossed, reuse the shortest plain wording and report the numbers instead of raising a limit."
+  - "Keeper-visible words get Bea's read: list every new or changed sentence in the wire entry and the state page; do not wait on the read before landing."
+  - "Manual checks stay the rule: update the existing tests that assert the old strings, add no new automated test."
+  - "Change only the keeper-facing wording named here; leave code names, storage keys, file names, backup file formats and behavior alone."
+decisions: "Seven of the 31 pairs in TWO-NAMES-2026-12-21.md were still open on main; the other 24 are already fixed or decided. Kim picked one word per pair on 2026-12-21: Backup Copy, Download Database, Animal, Restore to Active, Archived (storage box for records), Breeding Certificate. Backup Copy covers both the snapshots word and the safety copy / safety backup words because Kim said those automatic copies are real backups we still do not want keepers relying on alone."
+verified: "n/a yet. Land only after the existing focused tests pass on the new strings, plus `npm run verify:gates`, `npm run lint` and `npm run verify:bundle-budget`, and after a 390 px look at the animal profile header."
+next_action: "Start at W1. The stale strings and their files were confirmed on main 2026-12-21. Do W1 to W6, then W7. Report what landed, the changed sentences, the 390 px result and the bundle numbers."
