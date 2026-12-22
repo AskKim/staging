@@ -55,3 +55,14 @@ Controls that announce correctly and are not findings: the sex buttons "Buck/Doe
 **No source files were changed for this job.** No A3-5 commit or branch was made. The only write is this state page on `AskKim/staging`.
 
 **What is needed from Dana:** confirmation that the list above closes SCREEN-READER-1, or a call on which of the renamed controls should be fixed first. No code change was made here; this page is measurement only.
+
+## Dana's call, 2026-12-22 12:29 Central
+
+SCREEN-READER-1 closes as a list. Read it with one rule in front: only a control whose **announced name** is the junk counts, not a control whose visible word is short beside a good name. On that rule these are the real ones, and they are few:
+
+- **Pedigree and print preview zoom buttons announce only `96%` and `100%`.** A screen reader says a number with no meaning. They need `Zoom 96 percent` and `Reset zoom to 100 percent`.
+- **`Dismiss` appears three times with the same one-word name** on the install prompt, the backup reminder and the save notice. Each needs its own name: `Dismiss install prompt`, `Dismiss backup reminder`, `Dismiss save notice`.
+- **`Details` on the device capability row and `Fit` on the pedigree toolbar** say nothing about what they do. They need `Show device capability details` and `Fit chart to screen`.
+- **Not findings:** `Expand generation 4 plus ancestors for Greatsire (Sire Line)`, `Link missing Buck for slot 1-1`, `Zoom out pedigree`, `Close modal`, `Close preview` and `Move Rabbit up/down`. Their names are already good and only their visible words are short. Leave them.
+
+A named row, `A11Y-NAMES-1`: the four groups above, name changes only, no layout and no new control. It waits behind Bea's P2 a11y order and the byte freeze, because these are copy changes in the same files. Nothing here goes into the alpha.4 run-up.
