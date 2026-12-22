@@ -2,6 +2,8 @@
 
 Rows named in today's state pages that are real but must not go into the alpha.4 run-up. Each waits for a reason, and the reason is here so nobody has to re-argue it.
 
+**Wait words (Kim, 2026-12-22 17:54):** "the byte freeze" and "after the V4 tag" both mean now, while the V4 work is going on. Very little comes after the V4 tag; a row that says it waits for the byte freeze or the V4 tag is ready for a free slot now. Rows that wait for a ruling, a budget word or Bea's order still wait for that.
+
 ## A11Y-NAMES-1
 
 - **What:** screen-reader names only, no layout and no new control. The pedigree and print preview zoom buttons announce `96%` and `100%`; the three `Dismiss` buttons share one name; the device capability `Details` button and the pedigree `Fit` button say nothing about what they do.
@@ -84,3 +86,67 @@ DOUBLE-SAVE-1 and OFFLINE-BOOT-1 found nothing to fix and are closed. TAB-ORDER-
 - **What:** a JSON backup with one byte cut inside a string value is accepted with no message on both the Merge door and the recovery door, and it writes the altered name. The backup format has no checksum, so a cut is read as an edit. Merge path `src/components/hub/useHubBackupActions.ts:533` to `:706` to `src/hooks/workspaceStore/collectionBackupImportActions.ts:76`; recovery path `src/components/WipedStorageRecoveryModal.tsx:194` to `:211`.
 - **Page:** `docs/agent/state/CORRUPT-BACKUP-OTHER-DOORS-2026-12-22.md`.
 - **Waits for:** Bo's budget word, because a checksum or a size check is a new app behaviour. Medium-high: it can change a keeper's record words without a message. ZIP-INTEGRITY-1 does not reproduce on either door, so that row shrinks to the one-byte .ZIP case Beam saw at the restore door only.
+
+## Robustness rows from Dana's brainstorm, 2026-12-22 17:54 (no home yet)
+
+None of these changes a keeper word or adds a screen. Each waits for a free slot in the V4 build, or for the order named in its slot line.
+
+### STORED-JSON-GUARD-1
+
+- **What:** 55 plain `JSON.parse` reads of stored data in `src/`. One corrupt value can crash a screen on open. One small helper reads stored JSON and returns a default when the text is bad, and says so once in the console or crash log. Start with the reads in `src/storage/` and `src/hooks/workspaceStore/`.
+- **Waits for:** a free slot, or a child row of a storage order.
+
+### DATE-DST-TESTS-1
+
+- **What:** over 100 date constructions in `src/`. Add tests only (no app change) for date-only fields and breeding due dates across a daylight saving change, which is the classic off-by-one-day bug. If a test finds a real bug, stop and report it with the record.
+- **Waits for:** a free slot.
+
+### ORPHAN-PHOTO-CLEANUP-1
+
+- **What:** the pruner that finds photos no animal uses exists today only on the Diagnostics screen (`src/domain/photoMaintenance.ts`, `src/components/diagnostics/DiagnosticsPhotoPrunerCard.tsx`). Run a safe pass after an animal delete and show the bytes freed in plain words. Slot: the photo and storage work of `workorder-mvp-transfer-importers-and-photos.yaml`.
+- **Waits for:** a free slot beside the photo work.
+
+### EXPORT-MEMORY-GUARD-1
+
+- **What:** the backup ZIP is built in memory. Measure one big photo herd, then stream the ZIP or warn before memory spikes. Slot: the round trip row of `workorder-mvp-transfer-importers-and-photos.yaml`.
+- **Waits for:** that order.
+
+### SYNC-RETRY-1
+
+- **What:** a failed device sync sits in the outbox with no retry backoff (`src/domain/syncOutbox/`). Add a retry with a plain `saved here, not sent yet` state.
+- **Waits for:** a free slot.
+
+### LIST-SPEED-5000-1
+
+- **What:** no virtual or chunked list was found in the source. Measure the herd list at 5,000 animals first; chunk it only if the measurement is slow. Measure-first row.
+- **Waits for:** a free slot.
+
+### ERROR-TOAST-NEXT-STEP-1
+
+- **What:** 14 places in `src/` log to the console only. One review so every failure toast names the next step in plain words. Copy, so it needs Bea's read.
+- **Waits for:** Bea's read and a free slot.
+
+### TWO-TAB-GAP-AUDIT-1
+
+- **What:** a list of two-tab cases not yet walked, then fix only real gaps. Slot: beside `TWO-TABS-LAG-1` above.
+- **Waits for:** a free slot.
+
+### PERSIST-AT-FIRST-SAVE-1
+
+- **What:** ask the browser to keep storage (`navigator.storage.persist()`) after the keeper's first real save, not at first run. Chrome grants it silently, Firefox asks in a small bar. Show the answer on the storage card, which already reads it.
+- **Waits for:** a free slot.
+
+### NETWORK-TIMEOUT-1
+
+- **What:** only 9 timeouts exist in all of `src/`. Put a short timeout on every network call (weather, update checks) so a slow or dead connection cannot hang a screen.
+- **Waits for:** a free slot.
+
+### CRASH-LINE-ON-OPEN-1
+
+- **What:** show one line from the crash log on the next open when the last session ended badly.
+- **Waits for:** a free slot.
+
+### DOC-SIZE-CEILINGS-1
+
+- **What:** size ceilings, like the bundle budgets, on the agent-facing files read every poll (jogger, start-here, state of play), with a prune pass when one grows. Token weight is the costliest budget.
+- **Waits for:** a free slot.
