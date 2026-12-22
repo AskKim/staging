@@ -1,0 +1,64 @@
+# Work order NEW-KEEPER-COPY-WALK-1
+# Saved by Nora (Buffy E), 2026-12-22 10:38 Central, from shape 19.
+#
+# Why this file exists: shape 19 swept the closed rows for anything marked done with no check.
+# Three rows are marked done with no proof, and one defect is listed as both closed and open:
+#   NEW-KEEPER-WALK-12-17-1   closed with no browser walk at 390 or 1280.
+#   MAIN-RED-AFTER-HUB-1 (4)  six restore hints changed to `Settings -> Backup, Install &
+#                             Shortcuts` with no test pinning the words.
+#   TEN_MINUTES R4            marked fixed with no commit and no proof; WALK_FINDINGS.md still
+#                             lists the same defect as open `KEEPER 7`.
+#
+# Source page: AskKim/A3-5 `docs/agent/state/V4-SHAPE-19-CLOSED-WITHOUT-CHECK-2026-12-22.md`.
+
+id: NEW-KEEPER-COPY-WALK-1
+status: open
+tier: small
+baseline: "Walk and read on fresh `AskKim/A3-5` `origin/main` when you claim. Re-find every cited row on that tip; do not trust line numbers in this file."
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+
+goal: >
+  Every one of the three rows above either has its proof, or says plainly in the app and in the
+  docs what still stands. The six Settings restore hints are pinned by a test. The
+  `KEEPER 7` / `TEN_MINUTES R4` contradiction is gone.
+
+steps:
+  1_read: >
+    Read `docs/agent/state/V4-SHAPE-19-CLOSED-WITHOUT-CHECK-2026-12-22.md`, the open rows in
+    `docs/agent/reports/WALK_FINDINGS.md` (NEW-KEEPER-WALK-12-17-1, KEEPER 7) and the
+    `TEN_MINUTES` R4 record. Write down each row and what proof it claims.
+  2_walk: >
+    Run the app and walk the copy at 390 and 1280: Add Animal, Edit Animal, Herd care journal,
+    breeding form, kindling form, Import and Export hub. Check for clipped, wrapped or cut
+    labels and for words that name a screen that does not exist. One screenshot per width,
+    saved as `docs/screenshots/new-keeper-copy-walk-390.png` and `new-keeper-copy-walk-1280.png`.
+    Write what you saw, per screen, in the state page.
+  3_test: >
+    Add one test that pins the six restore hints to the exact words `Settings -> Backup, Install
+    & Shortcuts`. One test, one behaviour; do not touch another test.
+  4_contradiction: >
+    Remove the `KEEPER 7` / `TEN_MINUTES R4` contradiction in `WALK_FINDINGS.md`. Say what the
+    app does today, with the commit or the check that proves it, and mark the row one way only.
+    Change no other row's words.
+  5_page_and_land: >
+    Write the dated state page, add its rows in `docs/README.md`, `docs/agent/README.md` and
+    `LIVE_DOCS.txt`, run the checks, and land through the Merge Train.
+
+done_when:
+  - Each of the three rows has a verdict in the state page: proof, or what still stands and why.
+  - The six restore hints are pinned by one test that passes.
+  - `WALK_FINDINGS.md` states the `KEEPER 7` defect once, one way.
+  - `npm run verify:gates`, `npm run build`, the focused test and `npm run verify:landing-tree` pass.
+  - The work is on `AskKim/A3-5` `main` through the Merge Train.
+
+out_of_scope:
+  - No gate, cap, ceiling, chunk budget, boot lock or deploy file changes.
+  - If the dev preview precache goes over its unchanged ceiling, stop and report the number.
+    Shorten no other keeper-facing text to make room; the owner's words are her call.
+  - No app feature work. This is a walk, one test and doc lines.
+  - No plan status or `next_action` edits outside this file.
+
+report_shape: >
+  AR: shape. Row verdicts, screenshots, the test name and its result, the checks with PASS, the
+  landed commit, and Need from you: nothing (or what really blocks).
