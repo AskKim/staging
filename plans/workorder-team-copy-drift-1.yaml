@@ -1,0 +1,59 @@
+id: workorder-team-copy-drift-1
+title: "Keep the three admin team doc copies from drifting silently"
+repo: AskKim/A3-5
+opened: 2026-12-21
+opened_by: Nora (Buffy E)
+raised_by: Casey (Buffy C), team box 8:20pm 2026-12-21
+tier: small
+why: |
+  The Admin room Teamwork viewer (V1, merge 6471327a4) reads three plain Markdown
+  files from src/app/adminDocs/team/ : STATE_OF_PLAY.md, OWNERSHIP.md, LANDED.md.
+  Those three are copies of AskKim/buffy agent/team/ at d40b392. Nothing compares
+  them to the source, so they will drift and no check will say so. Casey asked for
+  a one-line gate or a freshness line. This order adds the gate line, so the drift
+  is caught instead of described.
+scope: |
+  Build script only, plus one npm script hook. No keeper screen, no keeper route,
+  no copy text change, no new precache entry. Do not edit src/App.tsx.
+  Do not touch AskKim/Pedigree. Do not touch vite.config.ts alone (Kim's standing
+  call: an agent asks first). If a change there looks needed, stop and ask.
+rows:
+  - id: TCD1
+    title: "A copy check script that compares the three files to their source"
+    do: |
+      Add scripts/verify-team-copy-drift.ts. It reads, for each of the three files:
+        src/app/adminDocs/team/STATE_OF_PLAY.md  <-> agent/team/STATE_OF_PLAY.md
+        src/app/adminDocs/team/OWNERSHIP.md      <-> agent/team/OWNERSHIP.md
+        src/app/adminDocs/team/LANDED.md         <-> agent/team/LANDED.md
+      The source side is the copy of AskKim/buffy that the repo already carries, or,
+      when no local copy exists, the raw file fetched from AskKim/buffy at a pin
+      recorded in one place (one constant with repo, path list and ref). Say plainly
+      in the script header which of the two it does.
+      Compare whole file bytes after normalising line endings only (CRLF to LF).
+      On a mismatch, print the file name, the first differing line number and both
+      lines, and exit 1. On a match, print one line per file and exit 0.
+      Add it to package.json as "verify:team-copy-drift": "tsx scripts/verify-team-copy-drift.ts"
+      beside the other verify scripts, and call it from the existing gate that already
+      runs the small verify scripts, so it rides the gate rather than a new one.
+    check: |
+      On fresh origin/main the script exits 0 and prints three match lines.
+      With one character changed in one copy, it exits 1 and names that file and line.
+      Restore the file, run npm run lint and npm run verify:gates: both pass.
+  - id: TCD2
+    title: "A freshness line in the state page and the admin viewer note"
+    do: |
+      In docs/agent/state/TEAMWORK-VIEWER-2026-12-21.md add one line under the
+      recorded copy pin: which source ref the three copies were taken from, and that
+      npm run verify:team-copy-drift fails when they drift. No new page.
+    check: |
+      The line names the ref and the script name exactly as package.json spells it.
+nottodo:
+  - Do not raise any bundle, chunk or precache ceiling.
+  - Do not change any keeper-facing sentence.
+  - Do not add the check to a test file; a verify script is enough here, Kim wants
+    mostly manual checks and a new automated test must earn its place.
+acceptance: |
+  verify:gates runs the drift check and passes on main. One changed character in a
+  copy fails the gate with the file and line named. No ceiling moved. Lint passes.
+  A state page line records the pin.
+next_action: "Startable now. One chat, small tier. Claim this file in AskKim/staging claims, build TCD1 then TCD2 on one branch, land through the Merge Train as usual, delete the claim, move this file to plans/completed/ and write the wire entry."
