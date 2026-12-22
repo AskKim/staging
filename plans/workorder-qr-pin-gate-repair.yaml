@@ -1,0 +1,21 @@
+# Repair job for the QR scanner pin. Spawned 2026-12-22 when HANDOFF-A-Q6 stopped before landing.
+# Source evidence: chat `freebuff/8ffb67e69a63cf4e6a3c0fc3`, turn 4e32963c-1a91-4866-9127-58ef6d48c734, and the Q6 row of `handoff-v4-qr-scanner-and-payload-budgeting.yaml`.
+target_release: v0.1.0-alpha.4 or later
+spawned_by: plans/handoff-v4-qr-scanner-and-payload-budgeting.yaml Q6 (2026-12-22)
+goal: "Make the QR scanner pin land on A3-5 clean: repair the engine and A3-5 files that engine `ba16ce67` breaks, regenerate the two generated doc pages, then run and land Q6."
+background: "Engine `origin/main` `ba16ce67343c55b42b272d80ae7b7d8aa0f027ef` holds Q2 to Q5 of the QR line. Q6 pinned it locally and ran the checks: `verify:engine`, `verify:layers`, `verify:extraction`, `build`, `verify:chunks`, `verify:hidden-omission` and `verify:browser-floor` all PASS. `verify:gates` FAILED on 3 of 54 gates: `lint`, `verify:modules` and `verify:inventory`. On the old pointer `84b4146bc0b38aa7d915c8cf0c8243e51c1bf3b8` the gates pass. Nothing was landed; the pointer was restored."
+status:
+  - "[TODO] AskKim/offline-pwa-engine `src/features/qr-scanner/__tests__/qrScannerBrowser.test.ts` | R1 — clear the implicit-`any` errors in the browser adapter test's `tracks` declarations, with no test weakened and no `any` added. Cause: the pinned engine test is typechecked by A3-5 `tsc --noEmit` and fails `lint`."
+  - "[TODO] AskKim/offline-pwa-engine `examples/ocr-pass.ts`, `examples/offline-sqlite.ts`, `examples/qr-scan.ts` | R2 — fix the type or missing-alias errors in these three examples. CHECK FIRST whether each error already exists on engine `main` before `ba16ce67`: if an example error is older than the QR work, say so in the row report and fix it only if the fix is small and touches no product code; if it is large, report it and leave it. Cause: the pinned engine examples are typechecked by A3-5 `tsc --noEmit` and fail `lint`."
+  - "[TODO] AskKim/A3-5 `src/domain/__tests__/modularLayerArchitecture.test.ts` | R3 — change its QR codec imports from the `@engine/primitives` barrel to the documented optional subpaths (`@engine/primitives/qrDecoder` and the payload-budget subpath as needed). Cause: engine commit `24438f5` removed `export * from './qrCodec'` from that barrel, so the test breaks on the pin. Keep every assertion the same."
+  - "[TODO] AskKim/A3-5 `MODULES.md`, `EXTRACTION_INVENTORY.md` | R4 — on the Q6 pin, regenerate both pages with the repo's own generator scripts (find the npm script the gates name; do not hand-edit counts) and say which commands produced them. Cause: `verify:modules` and `verify:inventory` are red because both pages describe the old pinned engine file set."
+  - "[TODO] AskKim/A3-5 `packages/engine` pointer, `docs/agent/team/wire/chats.md`; AskKim/staging `plans/` | R5 — re-run Q6 of the QR plan: pin `packages/engine` to the engine commit that carries R1 and R2 (name it), run the full Q6 check list plus `npm run verify:gates`, and land the pin through the Merge Train with its wire entry. Then mark Q5 and Q6 in `handoff-v4-qr-scanner-and-payload-budgeting.yaml` and move it to `plans/completed/` if every check is green."
+constraints:
+  - "Do not weaken a test, a type or a gate to make this pass. Fix the file, not the check."
+  - "Do not raise a chunk budget, edit a boot-entry file or change a keeper-facing string in this repair."
+  - "Do not touch `AskKim/Pedigree`, `AskKim/A3-6`, the master prompt, the scorecard, deploy files or Pages settings."
+  - "Engine and A3-5 changes land in their own repos through each repo's normal route; A3-5 pins land through the Merge Train."
+  - "`verify:coverage` stays CI-owned; if it is skipped, say so plainly."
+decisions: "The pin is the point of Q6, so the files it breaks are repaired here rather than inside Q6's narrow file list. Engine examples are checked by name before any edit because they may predate the QR work."
+verified: tsc=pending | test=pending | build=pending
+next_action: "R1: fix the implicit-`any` `tracks` declarations in the engine `qrScannerBrowser.test.ts`, then run the engine checks before moving to R2."
