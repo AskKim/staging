@@ -30,3 +30,57 @@ Rows named in today's state pages that are real but must not go into the alpha.4
 ## What is not parked
 
 DOUBLE-SAVE-1 and OFFLINE-BOOT-1 found nothing to fix and are closed. TAB-ORDER-1 found one clipped focus ring at 390, which belongs to Bea's P2 order and is already in her wake file. RESTORE-ONTO-WORKSPACE-1 found no door that writes before it warns, and it is closed; its one gap is RESTORE-NAME-EAR-DIFF-1 above.
+
+## WEIGHT-ENTRY-SHOW-1
+
+- **What:** the Edit form shows `6.08` where every other screen shows `6 lb 8 oz`, so a keeper who edits a memo and saves can read the weight as 6.08 lb. The form should show `6 lb 8 oz` and the field keeps taking `10.5` and `10#5` as input.
+- **Page:** `docs/agent/state/ONE-RECORD-2026-12-22.md`, Dana's call.
+- **Waits for:** the byte freeze.
+
+## PEDIGREE-GEN-COUNT-1
+
+- **What:** two buttons on one rabbit print different certificates: one says it holds 4 generations and the other says it holds 5, so a keeper can print the wrong one for a registry. One subject should give one generation count, or each button should say its own depth.
+- **Page:** `docs/agent/state/ONE-RECORD-2026-12-22.md`, Dana's call.
+- **Waits for:** the byte freeze.
+
+## CERT-OWNER-1
+
+- **What:** the Breeding Certificate names the parents' owner `The Free Pedigree Project` while the profile and the CSV say `My Workspace`. The certificate should take the owner from the same place the profile does.
+- **Page:** `docs/agent/state/ONE-RECORD-2026-12-22.md`, Dana's call.
+- **Waits for:** the byte freeze.
+
+## PRINT-FIELDS-1
+
+- **What:** herd status and registration are dropped on both pedigree print previews and the Birth Certificate, while the screen and the CSV carry them.
+- **Page:** `docs/agent/state/ONE-RECORD-2026-12-22.md`, Dana's call.
+- **Waits for:** the byte freeze, after the three defects above.
+
+## LITTER-LINK-1
+
+- **What:** a rabbit's own page says `No breeding recorded` while the completed litter names her, and no screen of hers links to that litter.
+- **Page:** `docs/agent/state/ONE-RECORD-2026-12-22.md`, Dana's call.
+- **Waits for:** the byte freeze, after the three defects above.
+
+## SEX-ORDER-1
+
+- **What:** sire and dam swap order between screens and inside one breeding card; the card title puts the dam first while its own note puts the sire first.
+- **Page:** `docs/agent/state/ONE-RECORD-2026-12-22.md`, Dana's call.
+- **Waits for:** the byte freeze, after the three defects above.
+
+## LABEL-UNITY-1
+
+- **What:** one field carries several labels: ear number appears as `Ear Number`, `ID`, `EAR ID` and `Tattoo_ID`; birth date as `Birth Date`, `DOB` and `Birth_Date`; breed and colour are joined, split and reordered.
+- **Page:** `docs/agent/state/ONE-RECORD-2026-12-22.md`, Dana's call.
+- **Waits for:** the byte freeze, after the three defects above.
+
+## CHART-FIELDS-1
+
+- **What:** the pedigree chart card drops the breed and prints no registration for the subject, while the dam's card on the same chart prints one.
+- **Page:** `docs/agent/state/ONE-RECORD-2026-12-22.md`, Dana's call.
+- **Waits for:** the byte freeze, after the three defects above.
+
+## CORRUPT-STRING-ACCEPTED-1
+
+- **What:** a JSON backup with one byte cut inside a string value is accepted with no message on both the Merge door and the recovery door, and it writes the altered name. The backup format has no checksum, so a cut is read as an edit. Merge path `src/components/hub/useHubBackupActions.ts:533` to `:706` to `src/hooks/workspaceStore/collectionBackupImportActions.ts:76`; recovery path `src/components/WipedStorageRecoveryModal.tsx:194` to `:211`.
+- **Page:** `docs/agent/state/CORRUPT-BACKUP-OTHER-DOORS-2026-12-22.md`.
+- **Waits for:** Bo's budget word, because a checksum or a size check is a new app behaviour. Medium-high: it can change a keeper's record words without a message. ZIP-INTEGRITY-1 does not reproduce on either door, so that row shrinks to the one-byte .ZIP case Beam saw at the restore door only.
