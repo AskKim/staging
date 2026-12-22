@@ -1,0 +1,13 @@
+# WO: WALK-WORDS-1, three findings from the V3 gate rehearsal walk (chat 3a2afb67, turn ebad5445 section 2).
+goal: "WALK-WORDS-1: let each Local Backups metadata line wrap at 390 px so photo count, size and line end are readable; name the app's own CSV as Herd (.CSV) in the import toast and receipt while leaving other importers unchanged; use 'No ID' on the animal record line instead of 'UNMARKED'; one landing and one state page."
+status:
+  - [TODO] src/components/UnifiedBackupVaultPanel.tsx, src/components/__tests__/componentsModalBacklogResiduals.test.tsx | W1 — remove ellipsis on Backup Copy metadata line; prove at 390 x 844 no ellipsis, full line readable, no sideways scroll; measure row height before and after.
+  - [TODO] src/components/external-importer/useExternalImporterBindings.tsx, src/components/__tests__/externalImporterPanel.render.test.tsx | W2 — own-roster CSV import toast and receipt say Herd (.CSV); other importers unchanged; Bea read of any changed keeper sentence open if unavailable.
+  - [TODO] src/components/herd/AnimalProfileView.tsx | W3 — record line says No ID instead of UNMARKED; save toast keeps (No ID); no other copy change.
+  - [TODO] docs/agent/state/WALK-WORDS-2026-12-22.md | State page written before code: walk words, before and after numbers, new sentences, commit.
+constraints:
+  - "Fresh origin/main; work only on WALK-WORDS-1; leave other open rows alone."
+  - "Do not touch the Tag/Tattoo merge, the 'tattoo agrees' line, the likely-match block or the choice labels."
+  - "No ceiling raises. The keeper precache sits 2 KiB under its ceiling; find the bytes back in this landing or report the number and stop."
+verified: pending
+next_action: "Write state page with before measurements, then apply W1/W2/W3 and verify in browser and checks."
