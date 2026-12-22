@@ -1,0 +1,73 @@
+# Work order CSV-RECEIPT-NAMES-1
+# Saved by Nora (Buffy E), 2026-12-22 11:00 Central, from shape 13.
+# LANDED 2026-12-22 by the chats seat (chat freebuff/53b8a918b4226f21697d288d).
+#   commit 6f8b7d09a, merged to AskKim/A3-5 main as 69f2eb64f, 11:15 Central.
+#   state page: AskKim/A3-5 docs/agent/state/CSV-RECEIPT-NAMES-2026-12-22.md
+#
+# Why: the two-device walk found that a Herd (.CSV) file carries animals, weights, parents and
+# notes, and silently leaves the photo, the breeding, the care log and the tasks behind. The
+# import receipt says `4 new animals (2 parent links), 4 weights saved` and the review panel lists
+# `Photo_Count` and `Primary_Photo_File` as if the photo arrives, so a keeper does not know what
+# stays behind.
+#
+# Source page: AskKim/A3-5 `docs/agent/state/V4-SHAPE-13-HANDOFF-2026-12-22.md`, "Next job this
+# walk revealed".
+
+id: CSV-RECEIPT-NAMES-1
+status: done
+landed: "2026-12-22, chats seat, commit 6f8b7d09a, merge 69f2eb64f, state page docs/agent/state/CSV-RECEIPT-NAMES-2026-12-22.md"
+tier: small
+baseline: "Fetch fresh `AskKim/A3-5` `origin/main` when you claim; re-find every cited string on that tip. The page's line numbers are from a 2026-12-22 walk."
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+
+goal: >
+  A keeper who imports a Herd (.CSV) file reads, in the receipt and in the review panel, what the
+  file brought and what stayed behind: photos, breedings, the care journal and tasks. The photo
+  columns stop reading as if a photo arrives.
+
+steps:
+  1_find: >
+    Find the Herd (.CSV) import receipt copy and the review panel's column list. Start from the walk
+    page's quotes: `Came in: 4 animal rows from a 4-row file.`, `Left out: 0 rows`, and `View 41
+    columns`. Name each file and line in your report.
+  2_receipt: >
+    Add one plain sentence after the existing receipt lines that names what a CSV file does not
+    carry: photos, breedings, the care journal and tasks. Keep the keeper's words short and
+    concrete, in the same voice as the lines beside it. Do not change the counts.
+  3_review: >
+    In the review panel, mark the photo columns as not imported by a CSV file, in the cell or the
+    help line the panel already has. Change no column name and drop no column.
+  4_tests: >
+    Update the tests that pin the receipt and the review panel words. Add no test beyond the ones
+    those words already have; if a pinned sentence has no test, leave it and say so.
+  5_land: >
+    Walk the receipt and the review panel at 390 and 1280 in the running app, with one screenshot
+    each, then write the dated state page with its docs rows, run the checks, and land through the
+    Merge Train.
+
+done_when:
+  - The receipt says, in plain words, that photos, breedings, the care journal and tasks do not come in with a CSV file.
+  - The review panel no longer reads as if `Photo_Count` / `Primary_Photo_File` bring a photo.
+  - A keeper sees both at 390 and 1280, with screenshots in the state page.
+  - `npm run verify:gates`, `npm run build` and `npm run verify:landing-tree` pass.
+  - The work is on `AskKim/A3-5` `main` through the Merge Train.
+
+out_of_scope:
+  - No new screen, control or module. Copy and the existing panel only.
+  - No change to what an importer reads, writes or counts.
+  - No gate, cap, ceiling, chunk budget, boot lock or deploy file changes.
+  - If the dev preview precache goes over its unchanged ceiling, stop and report the number.
+    Shorten no other keeper-facing text to make room.
+
+report_shape: >
+  AR: shape. What changed with file and line, the new words, the screenshots, checks with PASS,
+  landed commit, Need from you: nothing.
+
+result: >
+  Landed by the chats seat at 11:15 Central on 2026-12-22, before this row was taken by anyone else.
+  Receipt adds one sentence after the `Left out:` lines, on the Herd (.CSV) receipt only, saying a
+  CSV file does not carry photos, breedings, the care journal or tasks and pointing at a .JSON or
+  .ZIP backup. Review panel marks `Photo_Count` and `Primary_Photo_File` as not imported by a CSV
+  file. Existing pinned tests updated; no count, column name, importer or ceiling changed. One
+  screenshot each at 390 x 844 and 1280 x 900 on the state page.
