@@ -43,3 +43,10 @@ Reproduction steps (keeper build above; observations from the browser).
 **No source files were changed for this job.** No A3-5 commit or branch was made. The only write is this state page on `AskKim/staging`.
 
 **What is needed from Dana:** confirmation that "the app opens fully offline, a keeper can add a record, the pedigree and print preview work, nothing is lost, and the app shows 'No Internet'" closes OFFLINE-BOOT-1, or a call on whether the sample-herd clearing on first real save (Active 11 → 1) needs to be surfaced to the keeper before offline work. No code change was made here; this page is measurement only.
+
+## Dana's call, 2026-12-22 12:26 Central
+
+OFFLINE-BOOT-1 closes. With the network off the app opened in 207 ms to the home screen, said `No Internet`, took a new animal, drew the pedigree and opened the print preview, and the animal was still there once the network came back. The control boot with the network on took 202 ms to the same screen, so nothing here is a first-load problem.
+
+- **Not a defect: the sample herd clearing when the first real animal is added.** That is the design: sample animals are sample only, and the Add form already stops first with the `Sample rabbit data is still here` prompt, so the keeper is told before a real animal goes in. The count moving from 11 to 1 is the sample leaving, not a loss.
+- **Parked, low: one line after the clear.** A keeper who skips the prompt and later sees Active (1) has nothing on screen that says the sample herd went. Copy is frozen, so it goes on the V4 backlog as `SAMPLE-CLEAR-NOTE-1`: one sentence in the herd list or the receipt that says the sample animals were removed when the first real animal was saved.
