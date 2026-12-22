@@ -36,4 +36,4 @@ decisions:
   - "ONE ORIGIN, ISOLATED SUBPATHS — both sites live on `askkim.github.io`, but the showcase is a list of links to each app's own repo Pages path, never a copied app, so workers and caches stay isolated."
   - "LICENCE MIRRORS PEDIGREE — `AGPL-3.0-or-later` outbound with the contributor-side dual grant preserving the `Apache-2.0` option; the README explains it in three plain bullets."
 verified: "2026-12-10 authoring-only baseline: tsc=pending | test=pending | build=pending — no slice has run, and each row measures its own gates when it runs."
-next_action: "After `0.1.0-alpha.3` is released and M5 `C2`–`C5` are `[DONE]` with both repo URLs recorded, start X1 in the engine repo (one row per run)."
+next_action: "`v0.1.0-alpha.3` is tagged (`baadeb22`) and M1–M6 are `[DONE]` with `AskKim/offline-pwa-engine` and `AskKim/offline-pwa-starter` live — start X1 in `AskKim/offline-pwa-engine` (one row per run)."
