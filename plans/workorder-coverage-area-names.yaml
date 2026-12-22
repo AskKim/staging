@@ -1,0 +1,24 @@
+id: COVERAGE-AREA-NAMES-1
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+goal: `npm run coverage:area -- app` and `-- utils` run and pass, so every area the parent order named works.
+source: COVERAGE-PER-AREA-1 landed at `f2ccc830a`. `scripts/coverage-area.mjs:12` lists `domain, components, storage, hooks, engine, native, scripts`; the parent goal also names `app` and `utils`. `src/app` holds 53 test files, `src/utils` 8, both with real tests on main.
+steps:
+  1_names: |
+    Add `app` and `utils` to the area list in `scripts/coverage-area.mjs` and change nothing else in it: the same
+    one-clear-line failure for an unknown name, the same `coverage/shards/<area>/` output, the same report-not-enforce
+    message shape. If an area needs its own message, copy the existing `native` and `scripts` pattern; otherwise the
+    default line is right.
+  2_land: |
+    Run `npm run coverage:area -- app`, `-- utils`, `-- components` and `-- nosucharea`, and paste the pass lines and
+    the one failure line. Update the `scripts/README.md:38` paragraph only if it names the area list. Then
+    `npm run verify:gates`, `npm run verify:landing-tree`, land through the Merge Train and close this file into
+    `plans/completed/`.
+done_when:
+  - `app` and `utils` both run and pass; an unknown name still fails with one line.
+  - No threshold, gate, CI file or test changed; checks pass and the work is on main.
+out_of_scope:
+  - No threshold, gate or CI change, no new test, no cap, ceiling or deploy file change, no other area added or renamed.
+report_shape: AR: shape. The four command results, what changed, checks PASS, landed commit, Need from you: nothing.

@@ -1,5 +1,5 @@
 id: COVERAGE-PER-AREA-1
-status: open
+status: done
 tier: small
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
@@ -19,3 +19,4 @@ done_when:
 out_of_scope:
   - No threshold, gate or CI change, no new test, no cap, ceiling or deploy file change.
 report_shape: AR: shape. The command, two pass lines, the one-sentence docs note, checks PASS, landed commit, Need from you: nothing.
+landed: "2026-12-22 `f2ccc830a` feat(coverage): add coverage:area for one named coverage shard. Closed 17:59 by Nora after checking main: `package.json:116` carries `\"coverage:area\": \"node scripts/coverage-area.mjs\"`, `scripts/coverage-area.mjs` runs an area's tests with coverage into `coverage/shards/<area>/` and fails one clear line on an unknown name, `scripts/README.md:38` carries the paragraph, `verify:coverage` and every threshold untouched. Not re-run: the two pass lines are the builder's. Gap left open: the goal names `app` and `utils`, and the script's area list holds `domain, components, storage, hooks, engine, native, scripts`, so `app` and `utils` fail. `src/app` holds 53 test files and `src/utils` 8. Follow-up order: `plans/workorder-coverage-area-names.yaml`."
