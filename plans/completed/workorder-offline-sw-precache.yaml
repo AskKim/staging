@@ -1,10 +1,11 @@
 id: OFFLINE-SW-PRECACHE-1
-status: open
+status: done
 tier: small
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
 goal: with Manual Offline Mode on, a waiting offline helper does not download the next build's files.
 source: AskKim/A3-5 docs/agent/state/SHAPE-45-OFFLINE-SILENCE-2026-12-22.md (defect OFFLINE-SW-PRECACHE-1). Ungated call src/sw.ts:188 precacheAndRoute(self.__WB_MANIFEST); the switch itself is read by isManualOffline() at src/sw.ts:263, which reads the cache entry pedigree-manual-offline / __manual-offline.
+completed: 2026-12-22 — code commit a10c3c0c6 merged on main 95c6f2435; state page docs/agent/state/OFFLINE-SW-PRECACHE-2026-12-22.md.
 count_amended_2026_12_22_1710: |
   Step 1 was run on the tree at 2026-12-22 and the count drifted by one file from the shape 45 page, so the
   shape 45 numbers are replaced by the measured ones. Measured: build A precache 125 entries, build B precache 125
