@@ -1,5 +1,6 @@
 id: CORRUPT-BACKUP-OTHER-DOORS-1
-status: open
+status: done
+landed: "2026-12-22, Buffy, commit fdb4711af, merge f781753c5, state page docs/agent/state/CORRUPT-BACKUP-OTHER-DOORS-2026-12-22.md"
 tier: small
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
