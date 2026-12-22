@@ -1,0 +1,47 @@
+SPDX-FileCopyrightText: 2024-2026 AskKim
+SPDX-License-Identifier: AGPL-3.0-or-later
+
+id: OWNER-CALLS-ANSWERED-1
+title: "The three decided owner calls: CSV conflict start, Pedigree card wrap at 390, repeat-import keeper choice"
+repo: "AskKim/A3-5"
+base: "fresh origin/main after the 0.1.0-alpha.3 tag"
+owner_decisions: "AskKim/staging plans/decisions-owner-calls-2026-12-21.md (commit 86ed52d), Kim's words in chat 2026-12-21 19:16 Central"
+staged_by: Buffy (Nora)
+staged: "2026-12-21 19:40 Central"
+completed: "2026-12-21 20:42 Central. K1 landed 3454f19bf, K2 landed 16ee7c416, K3 landed 2c3f4e746 (all on AskKim/A3-5 main)."
+status: complete. All three rows landed on main, each with its own state page. Bea's read of the new keeper words (K3 review lines, CRASH-REPORT-1 words) is still open.
+
+results:
+  K1: "docs/agent/state/CSV-CONFLICT-DEFAULT-2026-12-21.md. Weight conflict and the missing-choice fallback now start on the current herd value. owner register row decision-csv-conflict-default removed."
+  K2: "docs/agent/state/PEDIGREE-WRAP-390-2026-12-21.md. truncate only when !stacked. At 390 px: 0 cut lines, scrollWidth 380 = clientWidth 380, cards 1565.5 px against 1230 px. 1280 unchanged."
+  K3: "docs/agent/state/REPEAT-IMPORT-CHOICE-2026-12-21.md. Repeat name and spreadsheet matches no longer merge. The review shows each likely match with its reason line and a per-row Skip (default) or Import as a new animal. Calendar rows that match a saved breeding start on Skip. owner queue row decision-repeat-import-duplicate-skip removed. Budget: keeper 4641 KiB of 4643 KiB, landing delta -66 B, no ceiling raised."
+
+decisions: |
+  Kim answered the three owner calls on 2026-12-21 at 19:16. These are her rule, not a suggestion:
+  (1) Repeat imports keep the keeper in the decision, the way the other importers already do. No silent skip on a repeat name.
+  (2) The current herd value is the start of every conflicting CSV field, before the keeper changes any choice. This now includes weight.
+  (3) The Pedigree card text is the Pedigree page itself. The page must not scroll sideways, so long names and detail lines wrap inside the current two-column phone cards.
+
+constraints:
+  - "The keeper precache ceiling is nearly full: main sat 9 B under 4639 KiB after TERMS-SEVEN-1. No row raises a ceiling. If a row adds bytes, find the same bytes back in its own landing, or stop and report the number."
+  - "Pedigree wrap is vertical only. No horizontal scroll at 390 px, measured, not assumed. The 1280 px canvas box is not part of this order."
+  - "Do not touch live deploy, release.yml or deploy-pages.yml."
+  - "Each row is its own landing with its own state page under docs/agent/state/, written first per docs/agent/STATE_PAGES.md."
+  - "Keeper-visible words in a row get Bea's read before landing when she is available; if she is not, the state page says the read is open."
+  - "Leave the archived-animal default in conflictResolver.ts as it is. It carries the row's intent to file the animal away, and Kim's call was about conflicting field values."
+
+rows:
+  - id: K1
+    title: "CSV conflict default starts on the current herd value, weight included"
+    row_id: CSV-IMPORT-CLICKS-1
+    state: landed 3454f19bf
+  - id: K2
+    title: "Pedigree card names and detail lines wrap at 390 px, no horizontal scroll"
+    row_id: PEDIGREE-CARD-TEXT-1
+    state: landed 16ee7c416
+  - id: K3
+    title: "A repeat import shows the likely match and the keeper chooses keep or skip"
+    row_id: "ICS-RT-11, ICS-RT-12"
+    state: landed 2c3f4e746
+
+next_action: "None. Closed. The open follows are Bea's read of the K3 keeper words and of the CRASH-REPORT-1 words, and a browser visual walk of the K3 review block and the calendar saved-breeding line."
