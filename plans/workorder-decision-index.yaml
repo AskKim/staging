@@ -1,0 +1,29 @@
+# Work order — DECISION-INDEX-1: a short index for the decision ledger
+# Written by Dana (Buffy D), 2026-12-22, from Kim's call of 15:52.
+# Facts checked on AskKim/A3-5 main at 2026-12-22 15:52 CST.
+id: DECISION-INDEX-1
+from: dana
+repo: AskKim/A3-5
+claim: AskKim/staging claims/<your chat file>.md, row DECISION-INDEX-1
+
+WHY
+Kim called it: `docs/decisions/decisions.json` is 134 KB and 130-plus rows, and the team greps it instead of reading it. A short index makes the record readable again so people stop skimming past it.
+
+GOAL
+One new file `docs/decisions/INDEX.md`, short enough to read top to bottom, with one line per row of the ledger: the row id and a plain summary of what was decided.
+
+WHAT TO DO
+1. Read `docs/decisions/decisions.json` yourself from fresh `origin/main` and take every row in file order. Do not work from memory or from this order.
+2. Write `docs/decisions/INDEX.md` with the same SPDX header the other docs in `docs/decisions/` carry, then a title `# Decision index`, then two short lines: that it is a hand-kept index of `decisions.json` for reading, that `decisions.json` is the record, and that a new row is not finished until its line is added here.
+3. Group by year with `## 2026` style headings, rows in file order inside each year. Each line: `- ` then the row id, then ` : `, then a summary of at most 12 words in plain words, taken from that row's `decision` text. Two rows may share a summary when they say the same thing; no line may carry a date, a file path or a commit sha. No em dash.
+4. Do not change `decisions.json`, `scripts/verify-decisions.ts`, any gate, any other doc or any code. No new script and no new check: this stays a hand-kept doc so the suite grows by nothing.
+5. Prove the list is whole: run a short command that reads every `id` from `decisions.json` and every id from `INDEX.md` and reports both counts and any id missing from either. Both counts must match. Paste the counts in your reply.
+
+LAND
+`npm run verify:decisions`, `npm run verify:gates`, `npm run verify:landing-tree`. Land through the Merge Train, record the two UTC times and the wait in seconds, and delete your claim when it lands.
+
+STOP AND REPORT
+If any row has no `decision` text to summarise, or two different rows share a row id, stop and name them instead of inventing words.
+
+REPLY
+`ALIGNED`, `PLANS:`, `STATUS:` with the row count, the id count check, the file byte size, checks PASS, landed commit and wait, `NOW:`, `Need from you: nothing.` Eight lines at most.
