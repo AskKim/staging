@@ -66,6 +66,6 @@ Source: `desktop-wrapper/UPDATER_RELEASE.md` ("Real-Windows checklist"). Do not 
 ## After the run
 
 - Paste every `Record:` line into the state page named above.
-- Tick plan row 14 (`PHASE 1 — prove the shell on a real Windows run`) against A1–A14, B1–B7 and C1–C5.
-- Tick plan row 20 (`PHASE 3 — the shell's own updater (WIN-SHELL-UPDATER-1)`) against U1–U9.
+- Tick the `[DONE] PHASE 1 — built, fixed, and real Windows run proved` status row in `plans/workorder-windows-installer.yaml` against A1–A14, B1–B7 and C1–C5.
+- Tick the `[DONE] PHASE 3 — the shell's own updater (WIN-SHELL-UPDATER-1)` status row in `plans/workorder-windows-installer.yaml` against U1–U9.
 - Phase 2 and the Phase 3 network/hardware extras are built and landed; see `workorder-windows-installer.yaml`.
