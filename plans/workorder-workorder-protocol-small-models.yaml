@@ -1,0 +1,31 @@
+id: WORKORDER-PROTOCOL-SMALL-MODELS-1
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+goal: docs/user-terms/WORK_ORDER_PROTOCOL.md carries the very-small-model rule so every chat reads it.
+decision: AskKim/staging plans/decisions-work-order-definition-2026-12-22.md
+steps:
+  1_edit: |
+    In `docs/user-terms/WORK_ORDER_PROTOCOL.md`, in the Auto Work Order section, right after the trigger line, add
+    a short block under the heading `Very small models (Kim, 2026-12-22)` that says, in about 8 lines:
+    - Three steps is the line; the old five-step line is retired.
+    - A part of an order over three steps is a child order: the chat puts
+      `AskKim/staging` `plans/workorder-<parent>-<letter>.yaml` on the wire, claims it beside the parent
+      claim, finishes it, then returns to the parent.
+    - The writer does the pre-thinking: exact file and symbol, exact words when wording is ours, exact
+      command and its pass line.
+    - Token lean: point at rules, repeat no fact, quote no text the chat sees itself, one-line report
+      shape, 60 lines or fewer per order.
+    - Guardrails: out of scope, no gate/cap/ceiling/boot-lock/deploy change, stop and report the number,
+      claim and release on the wire, land through the Merge Train.
+    Keep the existing schema below it unchanged.
+  2_land: |
+    Run `npm run verify:gates`, `npm run verify:live-docs` and `npm run verify:landing-tree`; land through
+    the Merge Train.
+done_when:
+  - The block is in the protocol page and no other sentence changed.
+  - The three checks pass and the work is on main through the Merge Train.
+out_of_scope:
+  - No other rule page, prompt, AGENTS.md or app file changed.
+report_shape: AR: shape. The new block as landed, checks PASS, landed commit, Need from you: nothing.

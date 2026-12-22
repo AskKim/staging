@@ -1,42 +1,22 @@
-# Work order KNOWLEDGE-SUMMARY-1
-# Saved by Nora (Buffy E), 2026-12-22 13:22 Central, from Kim's go-ahead on the health list.
-#
-# Why: `KNOWLEDGE_BASE.md` is 150 KB and `MODULES.md` is 93 KB and a chat reads them whole to find one
-# fact. A short plain summary at the top lets a chat decide whether to read on.
-
 id: KNOWLEDGE-SUMMARY-1
 status: open
 tier: small
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
-
-goal: >
-  Both ledgers open with a short plain summary that survives regeneration, so a chat reads two
-  screens before it commits to the file.
-
+goal: KNOWLEDGE_BASE.md (150 KB) and MODULES.md (93 KB) open with a short summary that survives regen.
+source: AskKim/buffy agent/work-chat-guidance.md, health list 2026-12-22.
 steps:
-  1_find: >
-    Find what writes `KNOWLEDGE_BASE.md` and `MODULES.md` and the gates that check them
-    (`verify:knowledge-base`, `verify:modules`, `verify:readmes` or their kin). Say which generator
-    or source file a summary must live in so a regen keeps it.
-  2_write: >
-    Put at the top of each a summary of 150 words or fewer, in plain words: what the file holds, how
-    it is organised, and what a reader should open first. Put the text in the generator or its
-    source, never only in the generated file.
-  3_land: >
-    Regenerate through the project's own write command, confirm the summary survives a second
-    regen, run the gates, land through the Merge Train.
-
+  1_edit: |
+    Find the generator or source that writes both files and the gates that check them. Put at the top of
+    each a summary of 160 words or fewer in plain words: what the file holds, how it is organised, what
+    to open first. The text goes in the source, never only in the generated file.
+  2_land: |
+    Regenerate with the project write command; confirm a second regen keeps the summary. Run
+    `npm run verify:knowledge-base`, `npm run verify:modules`, `npm run verify:gates`,
+    `npm run verify:landing-tree`; land through the Merge Train.
 done_when:
-  - Both files open with a plain summary under 160 words.
-  - A fresh regeneration keeps the summary.
-  - `npm run verify:gates`, `npm run build` and `npm run verify:landing-tree` pass.
-  - The work is on `AskKim/A3-5` `main` through the Merge Train.
-
+  - Both files open with the plain summary and a regen keeps it.
+  - The four checks pass and the work is on main.
 out_of_scope:
-  - Do not restructure either ledger or move any section.
-  - No app code, no test, no gate, cap, ceiling, chunk budget, boot lock or deploy file change.
-
-report_shape: >
-  AR: shape. Where the summary lives in the generator, the two first lines, checks with PASS, landed
-  commit, Need from you: nothing.
+  - No restructure, no section moved. No app code, test, gate, cap, ceiling or deploy file change.
+report_shape: AR: shape. Where the text lives, the two opening lines, checks PASS, landed commit, Need from you: nothing.
