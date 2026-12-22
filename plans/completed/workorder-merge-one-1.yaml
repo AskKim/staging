@@ -1,0 +1,13 @@
+# WO: MERGE-ONE-1, one small copy fix from the K3 proof walk.
+goal: "MERGE-ONE-1: make the import review merge button say 'Merge 1 Animal Into This App' for one animal and keep today's wording for any other count; check every place the button is built, prove both counts at 390 x 844, write the state page, and land through the Merge Train."
+status:
+  - [DONE] src/components/external-importer/ImportCommitSection.tsx, src/components/external-importer/ImportMappingSection.tsx, related tests | singular/plural count word in the merge button and the own-roster sentence that names it; zero and two or more keep Animals; only the counted word changed.
+  - [DONE] docs/agent/state/MERGE-ONE-1-2026-12-22.md | state page with wrong sentence as seen, both corrected sentences, before/after 390 x 844 button sizes, builders checked, checks and Bea read open; index rows and wire entry added.
+  - [DONE] AskKim/staging claims and plans | chat claim deleted and this plan moved to plans/completed/ after landing.
+constraints:
+  - "Fresh origin/main 44b967569 (merged forward to current origin/main e9e355683 before landing); worked only on MERGE-ONE-1."
+  - "Changed only the counted word. No other copy change and no layout change."
+  - "Keeper precache was 4642 KiB of 4643 KiB on base before merging KEEPER-PRECACHE-TRIM-1; no ceiling raised."
+  - "Asked Bea on the wire for a read of 'Merge 1 Animal Into This App'; she was not available, so the state page records the read open."
+verified: "2026-12-22 on fresh origin/main 44b967569 merged forward to e9e355683 before landing: focused 4 files / 56 tests pass; npm run lint, npm run verify:gates and npm run verify:bundle-budget pass both directions with no ceiling raised (keeper build, base `/`, 107 chunks / 627 edges / 126 entries / 4624 KiB of 4643 KiB precache, boot 23 chunks / 1200 KiB; dev preview build, base `/A3-5/`, 115 chunks / 673 edges / 133 entries / 4938 KiB, boot 23 chunks / 1203 KiB); browser checks at 390 x 844 with touch for one animal (316 x 44 px, text 159 px one line, page 390/390) and two animals (316 x 44 px, text 167 px one line, page 390/390); state page docs/agent/state/MERGE-ONE-1-2026-12-22.md; code commit 52f3957f0 plus docs and merge commit 057872f78; landed on main as 935aee86b; Bea read open."
+next_action: "Landed through the Merge Train as 935aee86b; claim deleted and plan moved to plans/completed/."
