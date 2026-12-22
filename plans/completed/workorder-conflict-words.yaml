@@ -10,7 +10,7 @@
 # Source page: AskKim/A3-5 `docs/agent/state/SHAPE-32-TWO-TABS-2026-12-22.md`, "Silent win and loss".
 
 id: CONFLICT-WORDS-1
-status: open
+status: done
 tier: small
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
@@ -49,3 +49,11 @@ out_of_scope:
 report_shape: >
   AR: shape. Old and new lines with file and line, what each button does, screenshots, checks with
   PASS, landed commit, Need from you: nothing.
+
+result: >
+  Landed by chat e6818801 on 2026-12-22 12:41 Central as merge 57e2c0194 (change cec43dff4).
+  `src/components/AnimalEditorModal.tsx:1909` now says `Reload This Animal throws away what you typed
+  and loads the saved copy.` The kept-words line at `:1912` sits under `Overwrite With My Edits`:
+  `Overwrite With My Edits saves what you typed. Your typed entries are kept.` Buttons and order
+  unchanged; one pinned test updated, none added. State page
+  `docs/agent/state/CONFLICT-WORDS-2026-12-22.md` with six screenshots. Claim deleted.

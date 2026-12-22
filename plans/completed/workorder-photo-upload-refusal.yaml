@@ -10,7 +10,7 @@
 # Source page: AskKim/A3-5 `docs/agent/state/V4-SHAPE-40-BAD-PHOTO-2026-12-22.md`, "Next job".
 
 id: PHOTO-UPLOAD-REFUSAL-1
-status: open
+status: done
 tier: small
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
@@ -51,3 +51,12 @@ out_of_scope:
 report_shape: >
   AR: shape. The old and new sentences with file and line, screenshots, checks with PASS, landed
   commit, Need from you: nothing.
+
+result: >
+  Landed by chat 4e6a81d0 on 2026-12-22 12:10 Central as merge 940aa3875 (change 5d4372f73).
+  `src/components/AnimalPhotoGallery.tsx:415` now says `Could not decode 1 file(s): notes.jpg. This
+  file is not an image the app can read.` and the many-files line `These files are not images the
+  app can read.` The type sentence at `:353` now lists `JPG, PNG, WebP, AVIF, GIF, BMP, HEIC, HEIF`.
+  The 50 MB size refusal at `:364-370` is unchanged. Two pinned gallery tests updated, none added.
+  State page `docs/agent/state/PHOTO-UPLOAD-REFUSAL-2026-12-22.md` with four screenshots. Claim
+  deleted.
