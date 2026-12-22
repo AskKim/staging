@@ -1,5 +1,7 @@
 # ERROR-MESSAGES-DRAFTS-2026-12-22
 
+**Landed 2026-12-22:** ERROR-MESSAGES-FIX-1 landed rows 2, 4, 5, 6, 7, 8 and 10 in A3-5 commit `4241b74fcb12378c582eb3f318c68264966a35e6` (merge `413e930bc`, wait 38 s). Rows 1, 3 and 9 wait: the 200-byte boot limit is spent (192 B used).
+
 Rule: on every row the technical detail stays off the main line but must still be reachable, as a "Details" line the keeper can copy or in the support log.
 
 Source: `docs/agent/state/ERROR-MESSAGES-2026-12-21.md` (22 rows). 8 picked: the ones where a keeper has the least idea what happened or what to do next (raw provider strings, bare HTTP codes, machine phrases on crash and on boot). Proposed words follow Bea's plain-language rules: short sentences, common words, active voice, one idea per sentence, what happened then what to do, no codes, no HTTP numbers, no file words, no "error occurred", about 20 words or fewer. Drafts only; no code changed.
