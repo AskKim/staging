@@ -1,0 +1,19 @@
+# V4 child handoff A, spawned by M6. Post-Alpha-3 V4 line.
+# Source: A3-5 `docs/agent/state/V4-M6-EXTRACTION-CLOSEOUT-2026-12-22.md` section 4 (Child Handoff A).
+target_release: v0.1.0-alpha.4 or later
+spawned_by: plans/handoff-v4-engine-extraction.yaml M6 (2026-12-22)
+goal: "Add QR scanner camera/image decoding and payload-budgeting helpers beside `packages/engine/src/engine/primitives/qrCodec.ts`, keeping `packages/engine/src/features/ocr-parser/ocrTextPipeline.ts` intact and uncoupled."
+status:
+  - "[TODO] plans/ | Q1 write the row list - read this file, `AskKim/buffy` `CONTRIBUTING_VISION.md`, `packages/engine/src/engine/primitives/qrCodec.ts` and `packages/engine/src/features/ocr-parser/ocrTextPipeline.ts`, then replace this row list with named, single-run rows (one row per run) in `Q2`+ and set `next_action`. Do not change product scope in this row; it is a read-and-write-the-plan row only. Quote the `file:line` you read so the row list is checkable."
+constraints:
+  - "ES2018 target - the engine keeps the older-device floor (`verify:browser-floor`); gate any modern API behind a probe."
+  - "Zero CDN - every asset is self-hosted under `public/` and named in `DEPENDENCY_PURPOSE` + `THIRD_PARTY_NOTICES.md` in the same commit as the package."
+  - "The scanner chunk is lazy-loaded and stays outside the boot closure; run `npm run verify:chunks` and `npm run verify:hidden-omission` when imports change."
+  - "Zero upward imports from `packages/engine` into Pedigree - no `@domain`, `@app`, `src/storage`, `src/hooks` or `src/components` reach into the engine."
+  - "Keep `ocrTextPipeline.ts` intact and uncoupled from the scanner; do not merge the two pipelines."
+  - "Boot-entry lock - never edit `src/main.tsx`, `src/App.tsx`, `index.html` or `src/domain/bootEntryLocks.ts`."
+  - "Land one row per run through the Merge Train; write the wire entry as a chat (`docs/agent/team/wire/chats.md`), never into `bo.md`."
+  - "Do not touch the master prompt, the scorecard, deploy files, chunk budgets or `AskKim/Pedigree`."
+decisions: "Spawned by M6 so the QR work does not grow inside the extraction closeout. It is a post-extraction engine feature, not a Pedigree screen change."
+verified: tsc=pending | test=pending | build=pending
+next_action: "Start at Q1: read the files it names and write the real row list into this file. No source change in Q1."
