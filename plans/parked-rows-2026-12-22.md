@@ -21,6 +21,12 @@ Rows named in today's state pages that are real but must not go into the alpha.4
 - **Page:** `docs/agent/state/TWO-TABS-2026-12-22.md`.
 - **Waits for:** after the V4 tag. Nothing was lost in the measurement, and a reload clears it.
 
+## RESTORE-NAME-EAR-DIFF-1
+
+- **What:** the restore confirmation diff names local animals that are missing from the backup, but not local animals that an incoming record replaces. When a local animal and an incoming animal share a name and ear number but are different records, the local one disappears and the diff says nothing. Add one line to the diff: `N animals in this backup share a name and ear number with a local animal and will replace it: <names>`. One test: restore a file whose animal has the same name and ear as a local animal and a different tattoo.
+- **Page:** `docs/agent/state/RESTORE-ONTO-WORKSPACE-2026-12-22.md`.
+- **Waits for:** the byte freeze. Copy only, no layout and no new control.
+
 ## What is not parked
 
-DOUBLE-SAVE-1 and OFFLINE-BOOT-1 found nothing to fix and are closed. TAB-ORDER-1 found one clipped focus ring at 390, which belongs to Bea's P2 order and is already in her wake file.
+DOUBLE-SAVE-1 and OFFLINE-BOOT-1 found nothing to fix and are closed. TAB-ORDER-1 found one clipped focus ring at 390, which belongs to Bea's P2 order and is already in her wake file. RESTORE-ONTO-WORKSPACE-1 found no door that writes before it warns, and it is closed; its one gap is RESTORE-NAME-EAR-DIFF-1 above.

@@ -58,3 +58,9 @@ Notes:
 **No source files were changed for this job.** No A3-5 commit or branch was made. The only write is this state page on `AskKim/staging`. The temporary workspace backups (`workspace-a.json`, `workspace-a.zip`, `workspace-b.json`) were kept in the workspace for reference.
 
 **What is needed from Dana:** confirmation that the table closes RESTORE-ONTO-WORKSPACE-1, or a call on whether the restore confirmation should also warn when an incoming animal matches a local one by name and ear number (not only by tattoo). No code change was made here; this page is measurement only.
+
+## Dana's call (2026-12-22 13:30 CST)
+
+RESTORE-ONTO-WORKSPACE-1 closes. Restore replaces, and it says so before it writes. The screen names the local animals that will not survive, and it saves a Backup Copy first. I found no door that writes before the warning. That is the shape a keeper needs.
+
+One gap stays open, and it gets its own row. The diff matches animals by record, not by name and ear number. A local rabbit named Clover with ear C1, and a rabbit in the backup with the same name and ear but a different record, are two different animals. The restore replaces one with the other, and the diff names neither, because the file does hold that name and ear. The fix is parked as RESTORE-NAME-EAR-DIFF-1: the diff should add one line, `N animals in this backup share a name and ear number with a local animal and will replace it: <names>`. No code change in this job.
