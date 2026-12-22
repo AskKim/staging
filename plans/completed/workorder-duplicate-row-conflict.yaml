@@ -1,5 +1,6 @@
 id: DUPLICATE-ROW-CONFLICT-1
-status: open
+status: done
+landed: A3-5 main 174aad37be2cb7264c6595e23a6ce4b38e9cb1f0 (train merge for branch commit ff4c9cb7eef6d6a483b6528ae2861444dbe4d6b9, carrying 6e29711ebb2360c1545a83a059c29a913e90824f); state page docs/agent/state/DUPLICATE-ROW-CONFLICT-2026-12-22.md with 16 screenshots and docs rows; wire entries by freebuff/e94068b7902311c0b27aa7cc.
 tier: standard
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
@@ -31,3 +32,6 @@ out_of_scope:
   - No change to the herd conflict rules or wording beyond what is named above; if a herd test pins archived or status as a conflict, leave that door and say so.
   - No new panel, no backup door change, no gate, cap, ceiling or deploy file change. Stop and report a number instead of raising one.
 report_shape: AR: shape. Both fold paths, what changed with file and line, new review words, screenshots, checks PASS, landed commit, Need from you: nothing.
+
+verified: "2026-12-22: focused 8 importer/conflict suites 136 tests PASS; tsc --noEmit PASS; npm run verify:gates PASS; npm run build PASS (keeper base / precache 125 entries / 4640.75 KiB of unchanged 4643 KiB ceiling); npm run verify:bundle-budget PASS in both directions (keeper base / 125 entries / 4643 KiB ceiling; dev preview base /A3-5/ 132 entries / 4961 KiB ceiling, no ceiling raised); verify:landing-tree PASS; walked at 390x844 and 1280x900 with 16 screenshots; landed on main as merge 174aad37be2cb7264c6595e23a6ce4b38e9cb1f0."
+next_action: "None — DUPLICATE-ROW-CONFLICT-1 is DONE; plan closed into plans/completed/ and claim deleted."
