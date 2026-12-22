@@ -21,7 +21,20 @@ Look: error messages a keeper can reach in the running app — validation and sa
 | `result.skipReason || result.error` (raw, e.g. `Cloud sync paused.`) | Cloud sync | src/hooks/workspaceStore/useSyncActions.ts:328 | Raw provider reason shown; no plain sentence. Now also gives a next step: falls back to "Cloud sync paused." |
 | `res.skipReason || res.error` (raw) | Cloud sync panel | src/components/CloudAppFolderSyncPanel.tsx:143 | Raw provider reason shown; no plain sentence. Now also gives a next step: falls back to "Cloud sync could not run." |
 
-12 messages listed. About 10 more of the same kind were found in this pass (raw provider strings, HTTP codes, jargon limits, "not supported in this browser" with no next step).
+12 messages listed above. 10 more of the same kind, found in this pass (raw provider strings, HTTP codes, jargon limits, "not supported in this browser" with no next step):
+
+| Keeper's words (exact) | Screen | File and line | What is wrong |
+|---|---|---|---|
+| `${error.name}: ${error.message}` (machine error shown above the plain words) | Any screen that crashes | src/components/CrashErrorBoundary.tsx:335 | Machine phrase shown to the keeper before "Show technical details"; no plain way out. |
+| `Safe-Harbor Archive & Re-Import Required` (family: `Blocked Revoked Release`, `Verified Pre-Upgrade Backup Required`, `App Updates Temporarily Paused`) | Update gate on boot | src/domain/upgradeGate.ts:207 | Build words (safe-harbor, SHA-256, schema floor) a keeper cannot act on. (siblings at :151, :172, :221) |
+| `Persistent folder pointers (showDirectoryPicker) are not supported in this browser.` | Health Reference | src/storage/vetDocsFolder.ts:609 | Machine phrase; no next step. |
+| `SQLite inspection is unavailable in this browser.` / `SQLite import is unavailable in this browser.` | Import & Settings → Imports | src/hooks/workspaceStore/useBackupFileTransfers.ts:137, 167 | Machine phrase; no next step. |
+| `Sync IndexedDB is unavailable in this browser context.` | Backup Sync | src/storage/localSyncFolderHandles.ts:166 | Machine phrase; no next step. |
+| `Blob binary reader is unavailable in this browser.` | File / photo import | src/utils/es2018Shims.ts:82 | Machine phrase; no next step. (also src/engine/storage/opfsStream.ts:153) |
+| `res.error || Native export failed for "${filename}".` (thrown) | Export / share | src/utils/webFileActions.ts:315 | Raw provider error reaches the keeper as an exception string. |
+| `sanitized.error` (raw) | Captured ideas | src/storage/capturedIdeasStore.ts:353 | Raw validation error shown as-is. |
+| `Cloud provider returned HTTP 403 Quota / Rate Limit Exceeded. Automated cloud sync paused immediately to protect local edits and prune old cloud backups.` | Cloud sync | src/domain/cloudAppFolderSync.ts:433 | HTTP code plus jargon; dead end. (siblings at :391, :402, :444) |
+| `res.error || res.skipReason || 'Retry halted.'` (raw) | Cloud sync panel | src/components/CloudAppFolderSyncPanel.tsx:156 | Raw provider reason shown; no plain sentence. |
 
 Pattern seen most: a raw error from a provider or an HTTP code is shown to the keeper as-is, with no translation into plain words and no next step. The single message I would fix first: `Cloud Sync Paused (HTTP 403 Quota Exceeded)` (src/storage/cloudAppFolderSync.ts:1318) — it is the one a keeper meets on the main screen when storage is full, and it names a code, not the problem or the way out.
 
