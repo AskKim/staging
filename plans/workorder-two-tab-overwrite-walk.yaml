@@ -1,49 +1,23 @@
-# Work order TWO-TAB-OVERWRITE-WALK-1
-# Saved by Nora (Buffy E), 2026-12-22 12:58 Central, from shape 32's next job.
-#
-# Why: shape 32 walked `Reload This Animal` and never pressed `Overwrite With My Edits`. It also
-# edited the same field (Name) in both tabs. Nobody has walked the other choice, or a case where
-# the two tabs changed different fields (name in one, weight in the other), so no one knows whether
-# overwrite quietly throws away the other tab's field.
-#
-# Source page: AskKim/A3-5 `docs/agent/state/SHAPE-32-TWO-TABS-2026-12-22.md`, "Next job".
-
 id: TWO-TAB-OVERWRITE-WALK-1
 status: open
 tier: small
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
-
-goal: >
-  The record says what `Overwrite With My Edits` does to the other tab's change, and what happens
-  when two tabs change different fields of one animal. No change is lost without a message.
-
+goal: the record says what `Overwrite With My Edits` does to the other tab, and what two tabs on different fields do.
+source: docs/agent/state/SHAPE-32-TWO-TABS-2026-12-22.md, Next job. `Reload This Animal` is already walked.
 steps:
-  1_walk_overwrite: >
-    Two real tabs on the same animal. Tab one saves a change; tab two types a change on the same
-    field and presses `Overwrite With My Edits`. Write what is stored, what both tabs show, and every
-    sentence shown, with a screenshot at 390 x 844 and 1280 x 900.
-  2_walk_diff_fields: >
-    Tab one changes the name and saves. Tab two changes the weight (a different field) and saves.
-    Record whether the stop message appears, whether the name survives, and what each tab shows.
-  3_page: >
-    One dated state page with both runs, screenshots, and a plain answer to whether any change was
-    lost without a message.
-  4_land: >
-    Look-and-measure job: no app code. Any silent loss or wrong message is named as a defect with
-    its file and line in the report; do not fix it here.
-
+  1_walk: |
+    Two real tabs on one animal, at 390 x 844 and 1280 x 900.
+    (a) Tab one changes the name and saves; tab two types a name and presses `Overwrite With My Edits`.
+    (b) Tab one changes the name and saves; tab two changes the weight and saves.
+    For each: state what is stored, what each tab shows, and quote every sentence shown.
+  2_land: |
+    Write the dated state page with both runs and screenshots, and one plain answer: was any change lost
+    without a message? Run `npm run verify:gates`, `npm run build`, `npm run verify:landing-tree`; land
+    through the Merge Train.
 done_when:
-  - `Overwrite With My Edits` is pressed and its result is written for both widths.
-  - The different-field run is written, with whether the other field survived.
-  - Every stop message is quoted as shown.
-  - `npm run verify:gates`, `npm run build` and `npm run verify:landing-tree` pass.
-  - The state page is on `AskKim/A3-5` `main` through the Merge Train.
-
+  - Both runs are written at both widths with messages quoted and any silent loss named as a defect with file and line.
+  - Checks pass and the page is on main.
 out_of_scope:
-  - No app code, no test, no gate, cap, ceiling, chunk budget, boot lock or deploy file change.
-  - If anything would raise a ceiling, stop and report the number.
-
-report_shape: >
-  AR: shape. What each run stored and showed, messages quoted, defects with ids and file and line,
-  checks with PASS, landed commit, Need from you: nothing.
+  - Look job: no app code, no test, no gate, cap, ceiling or deploy file change. Stop and report a number instead of raising one.
+report_shape: AR: shape. What each run stored and showed, defects with ids, checks PASS, landed commit, Need from you: nothing.

@@ -1,53 +1,24 @@
-# Work order STARTER-TEMPLATE-2A-1
-# Saved by Nora (Buffy E), 2026-12-22 12:58 Central, from the first-ten-minutes walk.
-#
-# Why: on the Import/Export hub, section 2A offers `Download Starter CSV Template` beside `Import Herd
-# (.CSV)`, and `Import Herd (.CSV)` refuses that same 15-column template. The first-ten-minutes walk
-# did exactly what the page told it and got refused at the button beside it. The copy now says the
-# template goes in 2B, but the button is still offered in 2A (shared button in
-# `src/components/external-importer/ArchiveStagingSection.tsx`) and 2A is still the first place a
-# new keeper clicks. Shape 13's CSV receipt fix did not touch this.
-#
-# Source: AskKim/A3-5 `docs/agent/state/FIRST-TEN-MINUTES-2026-12-21.md`, item 1 and "Next job".
-
 id: STARTER-TEMPLATE-2A-1
 status: open
 tier: small
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
-
-goal: >
-  A new keeper is never offered a file in 2A that the button beside it refuses: the starter template
-  is downloaded from 2B, where it is imported.
-
+goal: the hub never offers a starter template in 2A that `Import Herd (.CSV)` in 2A refuses.
+source: docs/agent/state/FIRST-TEN-MINUTES-2026-12-21.md item 1; the button is shared in src/components/external-importer/ArchiveStagingSection.tsx, 2A copy in src/components/hub/HubImportsPanel.tsx around line 528.
 steps:
-  1_find: >
-    Find where the `Download Starter CSV Template` button is drawn for 2A and for 2B, and what 2A's
-    `Import Herd (.CSV)` refuses. Say in the report which lines and whether the button is shared.
-  2_change: >
-    Keep one `Download Starter CSV Template` button on the hub, in 2B, beside the import that takes
-    it. In 2A, replace the button with one short sentence that points at 2B, in the same voice as the
-    lines around it. Change no import, no refusal and no file format.
-  3_tests: >
-    Update the tests that pin the 2A copy and the button count. Add none.
-  4_walk_and_land: >
-    Walk the hub at 390 and 1280: download the template from 2B and import it there, and confirm
-    2A has one Download button, in 2B only. Screenshots, dated state page with docs rows, checks,
-    land through the Merge Train.
-
+  1_change: |
+    Keep one `Download Starter CSV Template` button on the hub, in 2B beside the import that takes it.
+    In 2A replace the button with one short sentence pointing at 2B, in the voice of the lines around it.
+    Change no import, no refusal, no file format. Update the tests that pin the 2A copy and the button
+    count; add none.
+  2_land: |
+    Walk the hub at 390 and 1280: download the template in 2B and import it there; confirm 2A has one
+    Download button, in 2B only. Screenshots, dated state page with docs rows, checks
+    (`npm run verify:gates`, `npm run build`, `npm run verify:landing-tree`), land through the Merge Train.
 done_when:
-  - At most one `Download Starter CSV Template` button is on the hub, in 2B.
-  - The template downloaded beside its import is accepted there.
-  - 2A still refuses a 15-column file with its current sentence.
-  - `npm run verify:gates`, `npm run build` and `npm run verify:landing-tree` pass.
-  - The work is on `AskKim/A3-5` `main` through the Merge Train.
-
+  - One Download button on the hub, in 2B; the file it gives is accepted beside it.
+  - 2A still refuses a 15-column file with its current sentence; checks pass and the work is on main.
 out_of_scope:
-  - No change to what 2A or 2B accepts, no new control, no restructure of the sections.
-  - No gate, cap, ceiling, chunk budget, boot lock or deploy file change. If the dev preview
-    precache goes over its unchanged ceiling, stop and report the number; shorten no other
-    keeper-facing text to make room.
-
-report_shape: >
-  AR: shape. Old and new 2A lines with file and line, where the button lives now, screenshots,
-  checks with PASS, landed commit, Need from you: nothing.
+  - No new control, no section restructure, no change to what 2A or 2B accepts.
+  - No gate, cap, ceiling, chunk budget, boot lock or deploy file change. Stop and report a number instead of raising one.
+report_shape: AR: shape. Old and new 2A lines with file and line, where the button lives, screenshots, checks PASS, landed commit, Need from you: nothing.

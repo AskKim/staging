@@ -1,80 +1,33 @@
-# Work order DUPLICATE-ROW-CONFLICT-1
-# Saved by Nora (Buffy E), 2026-12-22 13:02 Central, from Kim's owner call; narrowed at 13:03.
-#
-# Why: Kim's rule, 2026-12-22: "silent merge only if no conflicting info. So same name, same tattoo,
-# but different breed fails, etc". Narrowed the same minute: "flags aren't as important,
-# active/archive isn't as important, etc". Real facts of the animal block a silent fold; flags and
-# state do not.
-#
-# A row against the herd already stops on real facts: contradictions in conflictResolver.ts show up
-# as conflicts with keeper choices. Two rows inside one file, or two files of one drop, do not: in
-# pedigreeImportEngine.ts around line 600 a duplicate row is folded into the earlier row (blanks
-# filled, differing values dropped) with only `1 duplicate row was dropped for ear tag X`, and
-# mergeSameAnimal around line 1073 keeps the first value when both records set one.
-#
-# Decisions: AskKim/staging `plans/decisions-silent-merge-2026-12-22.md`.
-
 id: DUPLICATE-ROW-CONFLICT-1
 status: open
 tier: standard
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
-
-goal: >
-  Two rows that describe one animal fold without asking only when the animal's real facts agree.
-  A different real fact is shown to the keeper and the keeper chooses; flags and state never block.
-
-blocking_facts:
-  - breed
-  - variety or colour
-  - sex (when both are known)
-  - birth date (when both are known)
-  - weight (when both are set and differ by more than 5 g)
-  - registration number
-  - name and tattoo (when both are set and differ, the rows are not one animal)
-
-not_blocking:
-  - archived vs active
-  - herd status (active, archived, retired, sold and the like)
-  - needsAttention, culled, flags and markers of any kind
-
+goal: two rows for one animal fold without asking only when its real facts agree; any different fact goes to the keeper.
+decision: plans/decisions-silent-merge-2026-12-22.md (Kim, 2026-12-22: silent merge only if no conflicting info; flags and archived state never block).
+source: the duplicate-row fold in src/domain/importers/pedigreeImportEngine.ts around line 600 and `mergeSameAnimal` around line 1073.
+blocking_facts: breed, variety or colour, sex (both known), birth date (both known), weight (both set, more than 5 g apart), registration number, name or tattoo when both set and different.
+not_blocking: archived, herd status, needsAttention, culled, any flag.
 steps:
-  1_find: >
-    Find both fold paths: the duplicate-row fold in `src/domain/importers/pedigreeImportEngine.ts`
-    near line 600 and `mergeSameAnimal` near line 1073. Name every field each one fills or keeps, and
-    say which differing real facts are dropped without a word today.
-  2_fix: >
-    When any blocking fact differs between two rows for one animal, stop folding silently. Show it
-    in the review with the two values and let the keeper choose, in the same pattern the herd
-    conflicts already use. Rows whose blocking facts all agree fold with today's warning. Flags and
-    archived state keep their current behaviour on the fold: they never raise a conflict for this.
-  3_tests: >
-    Update the tests that pin the duplicate-row warning and the fold. Add one only for the conflicting
-    case if none covers it.
-  4_walk_and_land: >
-    Walk at 390 x 844 and 1280 x 900: a one-file CSV with two rows, same name and tattoo, different
-    breed; then the same rows in two files dropped together; then two identical rows; then two rows
-    that differ only in archived or a flag and confirm they still fold quietly. Screenshots, dated
-    state page with docs rows, checks, land through the Merge Train.
-
+  1_fix: |
+    Name every field both fold paths fill or keep today and which differing real facts they drop silently.
+    Then stop a silent fold when any blocking fact differs: show both values in the review and let the keeper
+    choose, using the pattern the herd conflicts already use. Flags and archived state keep folding quietly.
+    Update the tests that pin the duplicate-row warning and the fold; add one only if the conflicting case
+    has none.
+  2_walk: |
+    At 390 and 1280: a one-file CSV with two rows, same name and tattoo, different breed; the same rows in
+    two files of one drop; two identical rows; two rows differing only in a flag. Screenshots.
+  3_land: |
+    Write the dated state page with docs rows. Run `npm run verify:gates`, `npm run build`,
+    `npm run verify:landing-tree`; land through the Merge Train.
+child: if step 1 needs more than three edits across files, send plans/workorder-duplicate-row-conflict-a.yaml on the wire first and work it to done.
 done_when:
-  - A file with two rows, same name and tattoo and a different breed, shows the difference and the keeper chooses.
-  - The same two rows in two files of one drop do the same.
-  - Two rows that differ only in a flag or archived state still fold quietly with today's warning.
-  - Two rows that agree on every blocking fact still fold with today's warning and counts.
-  - A new row against the herd with no real-fact contradiction still merges silently as today.
-  - `npm run verify:gates`, `npm run build` and `npm run verify:landing-tree` pass.
-  - The work is on `AskKim/A3-5` `main` through the Merge Train.
-
+  - A different real fact shows both values and the keeper chooses, in one file and across two files.
+  - A flag or archived difference folds quietly with today's warning; identical rows fold as today.
+  - A new row against the herd with no real-fact contradiction still merges silently.
+  - Checks pass and the work is on main.
 out_of_scope:
-  - No change to the herd conflict rules or wording for a row against the herd beyond what this
-    work order names; if an existing herd test pins archived/status as a conflict, leave that door
-    alone and say so in the report.
-  - No new review panel, no change to the backup doors.
-  - No gate, cap, ceiling, chunk budget, boot lock or deploy file change. If the dev preview
-    precache goes over its unchanged ceiling, stop and report the number; shorten no other
-    keeper-facing text to make room.
-
-report_shape: >
-  AR: shape. The two fold paths, what changed with file and line, the new review words, screenshots,
-  checks with PASS, landed commit, Need from you: nothing.
+  - No change to the herd conflict rules or wording beyond what is named above; if a herd test pins archived or status as a conflict, leave that door and say so.
+  - No new panel, no backup door change, no gate, cap, ceiling or deploy file change. Stop and report a number instead of raising one.
+report_shape: AR: shape. Both fold paths, what changed with file and line, new review words, screenshots, checks PASS, landed commit, Need from you: nothing.

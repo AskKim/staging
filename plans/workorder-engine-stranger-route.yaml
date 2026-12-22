@@ -1,51 +1,23 @@
-# Work order ENGINE-STRANGER-ROUTE-1
-# Saved by Nora (Buffy E), 2026-12-22 12:58 Central, post-extraction loose edge.
-#
-# Why: the offline engine now comes into AskKim/A3-5 as the npm package
-# `@askkim/offline-pwa-engine` at `0.1.0-alpha.3`. Idle shapes 50, 51, 60 and 63 ask how a stranger
-# gets the engine, whether the engine docs can be followed word for word, and whether its tests run
-# outside this repo's harness. None of that is written down since the move. A second app, the starter,
-# or a fresh checkout would have to guess.
-#
-# Sources: AskKim/buffy `agent/IDLE_WORK_SHAPES.md` shapes 50, 51, 60, 63; AskKim/A3-5
-# `docs/agent/rules/ENGINE_REPO_SETUP.md`; package.json `@askkim/offline-pwa-engine`.
-
 id: ENGINE-STRANGER-ROUTE-1
 status: open
 tier: small
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
-
-goal: >
-  One page tells a stranger how to get the engine, pin it and run it in a fresh checkout, and names
-  every place the written route breaks.
-
+goal: one page tells a stranger how to get, pin and run the engine from npm, and names every doc break.
+source: AskKim/buffy agent/IDLE_WORK_SHAPES.md shapes 50, 51, 60, 63; docs/agent/rules/ENGINE_REPO_SETUP.md; package.json pin `@askkim/offline-pwa-engine` 0.1.0-alpha.3.
 steps:
-  1_route: >
-    Write down the route as it is today: the package name, the version pin in A3-5, where the
-    engine source lives, how a fresh checkout installs it, and what the version-sync gate checks.
-    Name what happens when the engine changes under a pinned app.
-  2_stranger: >
-    Follow the engine's own docs word for word in a fresh checkout outside the app: install, build
-    or type-check, and run the engine's tests with its own config. Do not change A3-5 to make it pass.
-    Name each break with the line that broke.
-  3_page: >
-    One dated state page with the route, exactly what you ran and what it printed, and the list of
-    breaks. Screenshots only where the doc is a screen.
-  4_land: >
-    Look-and-measure job: no app code and no engine code. Do not edit the engine repo here.
-
+  1_route: |
+    Write the route as it is: package name, the pin A3-5 uses, where the engine source lives, how a fresh
+    checkout installs it, what the version-sync gate checks, and what happens to a pinned app when the
+    engine changes.
+  2_fresh: |
+    In a fresh checkout outside A3-5, follow the engine's own docs word for word: install, type-check,
+    run its tests with its own config. Change neither repo to make it pass. Name each break with the file
+    and line. Then write the dated state page and land it (`npm run verify:gates`, `npm run build`,
+    `npm run verify:landing-tree`, Merge Train).
 done_when:
-  - The route is written: package, pin, install, gate and what a version change does to the app.
-  - A fresh checkout outside A3-5 was tried and its result is written.
-  - Every break in the engine docs has a line and a file.
-  - `npm run verify:gates`, `npm run build` and `npm run verify:landing-tree` pass.
-  - The state page is on `AskKim/A3-5` `main` through the Merge Train.
-
+  - Route written; the fresh checkout result written; each doc break has a file and a line.
+  - Checks pass and the page is on main.
 out_of_scope:
-  - No app code, no engine repo edit, no test, no gate, cap, ceiling, chunk budget, boot lock or
-    deploy file change. If anything would raise a ceiling, stop and report the number.
-
-report_shape: >
-  AR: shape. The route in short, what the fresh checkout did, each break with its file and line,
-  checks with PASS, landed commit, Need from you: nothing.
+  - Look job: no app code, no engine code, no test, no gate, cap, ceiling or deploy file change. Stop and report a number instead of raising one.
+report_shape: AR: shape. Route in three lines, what the fresh checkout did, breaks with file and line, checks PASS, landed commit, Need from you: nothing.
