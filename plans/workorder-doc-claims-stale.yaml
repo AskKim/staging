@@ -1,0 +1,43 @@
+# Work order DOC-CLAIMS-STALE-1
+# Saved by Nora (Buffy E), 2026-12-22 13:22 Central, from Kim's go-ahead on the health list.
+#
+# Why: `npm run check:doc-claims` fails on 11 stale claims in older pages (seen on shape 32, 2026-12-22)
+# and is not part of `verify:gates`, so it fails quietly and nobody clears it.
+
+id: DOC-CLAIMS-STALE-1
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+
+goal: >
+  `check:doc-claims` passes on fresh main, and rides `verify:gates` if it is cheap and clean, or the
+  script is retired with a reason recorded.
+
+steps:
+  1_run: >
+    Run `npm run check:doc-claims` on fresh `origin/main` and list all 11 failing claims with their
+    page and line, and what the code now says instead.
+  2_fix: >
+    Update each stale claim so it matches today's code. Touch only the stale sentence.
+  3_gate: >
+    Run it again. If it passes and takes about 2 seconds or less, add `check:doc-claims` to
+    `scripts/gates.json` beside the docs checks. If it is slower or cannot be made clean without a
+    rewrite, leave it out and say so with the number.
+  4_land: >
+    Run the checks and land through the Merge Train.
+
+done_when:
+  - `npm run check:doc-claims` passes on fresh main.
+  - Its run time is reported, and it is in `verify:gates` if it is 2 seconds or less.
+  - No keeper-facing text is changed.
+  - `npm run verify:gates`, `npm run build` and `npm run verify:landing-tree` pass.
+  - The work is on `AskKim/A3-5` `main` through the Merge Train.
+
+out_of_scope:
+  - No change to what the script checks.
+  - No app code, no test, no cap, ceiling, chunk budget, boot lock or deploy file change.
+
+report_shape: >
+  AR: shape. The 11 claims and their new lines, pass or fail, run time, gate decision, checks with
+  PASS, landed commit, Need from you: nothing.

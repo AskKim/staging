@@ -1,0 +1,45 @@
+# Work order DOC-VERDICT-INDEX-1
+# Saved by Nora (Buffy E), 2026-12-22 13:22 Central, from Kim's go-ahead on the health list.
+#
+# Why: 138 state pages (8.3 MB) and 87 findings pages (9.8 MB) exist and a chat has to open a long
+# page to learn its outcome. One line per page lets a chat read the index, then open one page.
+#
+# Scope kept small on purpose: start with the 2026-12-22 state pages, then grow one line per new page.
+
+id: DOC-VERDICT-INDEX-1
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+
+goal: >
+  A chat can learn the outcome of a state page in one line and open only the page it needs.
+
+steps:
+  1_shape: >
+    Read how docs `LIVE_DOCS.txt`, the docs index and `verify:agent-index` / `verify:live-docs` work,
+    so a new index page sits inside those checks and is not a floating file.
+  2_write: >
+    Create `docs/agent/state/INDEX-2026-12-22.md`: one line per state page dated 2026-12-22, with its
+    name, its link and a verdict of 12 words or fewer taken from the page's own Outcome, Result or
+    verdict line (met, defect raised, fixed, landed with commit, and so on). Add the same one-line
+    shape to the rule page that new state pages follow, so every new page adds its line.
+  3_walk_and_land: >
+    Check every link and every verdict against its page. Add the docs rows the docs checks ask for,
+    run `npm run verify:gates`, `npm run verify:live-docs`, `npm run verify:live-docs` siblings named
+    in the brief's checks and `npm run verify:landing-tree`, land through the Merge Train.
+
+done_when:
+  - Every state page dated 2026-12-22 has one line with a correct verdict and a working link.
+  - No verdict contradicts the page it summarises.
+  - New state pages are told to add their line.
+  - `npm run verify:gates`, `npm run build` and `npm run verify:landing-tree` pass.
+  - The work is on `AskKim/A3-5` `main` through the Merge Train.
+
+out_of_scope:
+  - Do not rewrite, shorten or move any existing state page.
+  - No app code, no test, no gate, cap, ceiling, chunk budget, boot lock or deploy file change.
+
+report_shape: >
+  AR: shape. The index with its row count, where the rule line went, checks with PASS, landed commit,
+  Need from you: nothing.

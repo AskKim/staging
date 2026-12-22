@@ -1,0 +1,44 @@
+# Work order DOCS-IMAGE-WEIGHT-1
+# Saved by Nora (Buffy E), 2026-12-22 13:22 Central, from Kim's go-ahead on the health list.
+#
+# Why: `docs` is 20 MB. Walk screenshots are PNG, 300 to 730 KB per folder, and every clone and every
+# chat pays for them.
+
+id: DOCS-IMAGE-WEIGHT-1
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+
+goal: >
+  Walk screenshots under `docs/agent/state/` and `docs/agent/findings/` are at least half their
+  current bytes with every word still readable and every link working.
+
+steps:
+  1_measure: >
+    Measure the bytes of image files under both folders and name the ten heaviest files.
+  2_convert: >
+    Convert the walk screenshots to WebP at a quality that keeps small UI text readable at the size
+    the page shows it (check one at 390 wide by eye before converting the rest). Replace each PNG
+    with its WebP, update the links in the page that shows it, and keep the same file name stem.
+    Remove the old PNG in the same commit only when no page or script names it.
+  3_check: >
+    Run the docs and link gates. Name the new total bytes and the percentage saved.
+  4_land: >
+    Land through the Merge Train with a dated state page for the job.
+
+done_when:
+  - Total image bytes under both folders are at least 50 percent lower.
+  - Every screenshot link in a page still opens the image and the text in it is readable.
+  - No gate or doc check fails.
+  - `npm run verify:gates`, `npm run build` and `npm run verify:landing-tree` pass.
+  - The work is on `AskKim/A3-5` `main` through the Merge Train.
+
+out_of_scope:
+  - No change to any sentence on any page; links and file names only.
+  - No image outside those two folders, and no file under `docs/screenshots/`.
+  - No app code, no test, no gate, cap, ceiling, chunk budget, boot lock or deploy file change.
+
+report_shape: >
+  AR: shape. Before and after bytes, files converted, one readability note, checks with PASS, landed
+  commit, Need from you: nothing.

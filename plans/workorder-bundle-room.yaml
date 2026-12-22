@@ -1,0 +1,47 @@
+# Work order BUNDLE-ROOM-1
+# Saved by Nora (Buffy E), 2026-12-22 13:22 Central, from Kim's go-ahead on the health list.
+#
+# Why: the keeper precache has 4 KiB of room (4,638.79 of 4,643 KiB) and the dev preview has 1 KiB
+# (4,960 of 4,961). One more keeper sentence can fail the build, and sessions keep spending time
+# trimming words to fit.
+
+id: BUNDLE-ROOM-1
+status: open
+tier: standard
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+
+goal: >
+  Free real room in both precache budgets without changing a keeper word, a screen or a behaviour,
+  and name what was freed.
+
+steps:
+  1_measure: >
+    Run the build and the bundle budget check on fresh main. List the heaviest precache entries and
+    the largest chunks, and name any entry that is unused, duplicated, or shipped in a form bigger
+    than it needs (source maps, duplicate assets, a font or icon set bigger than used, a chunk split
+    that would shrink the keeper boot).
+  2_free: >
+    Take the safe wins only: remove an unused or duplicated asset, or make a split the build already
+    supports. Do not minify away, delete or reword keeper-facing text. Do not raise any ceiling.
+  3_measure_again: >
+    Report before and after for keeper precache and dev preview, in KiB, with the entry list.
+  4_land: >
+    Walk one main screen at 390 and 1280 plus an offline reload to confirm nothing broke, write a
+    dated state page, run the checks and land through the Merge Train.
+
+done_when:
+  - Keeper precache gains at least 8 KiB of room and dev preview at least 4 KiB, or the report names
+    why no safe win exists and stops.
+  - No keeper-facing sentence changed and no ceiling raised.
+  - `npm run verify:gates`, `npm run build`, `npm run verify:bundle-budget` and
+    `npm run verify:landing-tree` pass.
+  - The work is on `AskKim/A3-5` `main` through the Merge Train.
+
+out_of_scope:
+  - No new dependency, no dependency upgrade, no engine version change.
+  - No chunk grouping change to storage-sync, no boot lock or deploy file change.
+
+report_shape: >
+  AR: shape. What was freed and why it was safe, before and after KiB both directions, screenshots,
+  checks with PASS, landed commit, Need from you: nothing.

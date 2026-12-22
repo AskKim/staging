@@ -1,0 +1,41 @@
+# Work order SCRIPT-GATE-MAP-1
+# Saved by Nora (Buffy E), 2026-12-22 13:22 Central, from Kim's go-ahead on the health list.
+#
+# Why: `scripts/` holds 160 files. Nobody can say which script a gate calls and which scripts nothing
+# calls, so overlaps hide.
+
+id: SCRIPT-GATE-MAP-1
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+
+goal: >
+  One table names every script under `scripts/`, the gate or npm script that calls it, and the ones
+  no gate or package script calls.
+
+steps:
+  1_look: >
+    Read `scripts/README.md` and `scripts/gates.json`. Say what the README already maps.
+  2_map: >
+    Build the map from `package.json`, `scripts/gates.json` and imports; put it in `scripts/README.md`
+    or a linked page in one table: script, called by, one-line purpose. List scripts nothing calls in
+    their own short list. Do not delete any script.
+  3_land: >
+    Check the table against the files (count line included), run the gates, land through the Merge
+    Train.
+
+done_when:
+  - Every file under `scripts/` appears in the table or the uncalled list.
+  - The counts in the page match the files on main.
+  - No script is deleted or changed.
+  - `npm run verify:gates`, `npm run build` and `npm run verify:landing-tree` pass.
+  - The work is on `AskKim/A3-5` `main` through the Merge Train.
+
+out_of_scope:
+  - No script deletion, no rename, no gate change.
+  - No app code, no test, no cap, ceiling, chunk budget, boot lock or deploy file change.
+
+report_shape: >
+  AR: shape. The table's home, counts, uncalled list, checks with PASS, landed commit, Need from you:
+  nothing.

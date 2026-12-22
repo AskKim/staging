@@ -1,0 +1,42 @@
+# Work order COVERAGE-PER-AREA-1
+# Saved by Nora (Buffy E), 2026-12-22 13:22 Central, from Kim's go-ahead on the health list.
+#
+# Why: 833 test files make full coverage slow, and a chat that wants one area's coverage has only the
+# engine shard to copy. A per-area command lets a focused check run in seconds.
+
+id: COVERAGE-PER-AREA-1
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+
+goal: >
+  One command runs coverage for one area (components, domain, hooks, storage, app, native, utils) and
+  reports it without changing any floor.
+
+steps:
+  1_look: >
+    Read `package.json` `coverage:engine`, `vitest.config.ts` per-layer thresholds and the existing
+    coverage scripts. Say which areas already have a floor and what the engine script does.
+  2_add: >
+    Add `coverage:area` (a script taking one area name, e.g. `npm run coverage:area -- components`)
+    that runs that area's tests with coverage into `coverage/shards/<area>/`, reported and not
+    enforced, the same way the engine shard is. Keep `verify:coverage` untouched as the gate.
+  3_docs_and_land: >
+    One short paragraph in `scripts/README.md`. Run it for two areas and paste their pass lines.
+    Checks, land through the Merge Train.
+
+done_when:
+  - `npm run coverage:area -- components` and `npm run coverage:area -- domain` both run and pass.
+  - An unknown area name fails with one clear line.
+  - `verify:coverage` and every threshold are unchanged.
+  - `npm run verify:gates`, `npm run build` and `npm run verify:landing-tree` pass.
+  - The work is on `AskKim/A3-5` `main` through the Merge Train.
+
+out_of_scope:
+  - No threshold, gate or CI change, no new test.
+  - No gate, cap, ceiling, chunk budget, boot lock or deploy file change.
+
+report_shape: >
+  AR: shape. The command, the two pass lines, the one-sentence docs note, checks with PASS, landed
+  commit, Need from you: nothing.
