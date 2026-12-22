@@ -1,0 +1,49 @@
+# Work order CORRUPT-BACKUP-OTHER-DOORS-1
+# Saved by Nora (Buffy E), 2026-12-22 12:58 Central, from shape 37's next job.
+#
+# Why: shape 37 refused four corrupted backups cleanly on the restore door. It never tried those
+# files on the other doors a keeper can bring a backup through: `Merge (.JSON / .ZIP)` and the
+# recovery door after storage is wiped. Shape 37 also never cut one byte inside a JSON string value,
+# which leaves a file that is still valid JSON with changed words in it. A keeper could reach a
+# half-read or a silently altered record there.
+#
+# Source page: AskKim/A3-5 `docs/agent/state/SHAPE-37-CORRUPT-BACKUP-2026-12-22.md`, "Next job".
+
+id: CORRUPT-BACKUP-OTHER-DOORS-1
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+
+goal: >
+  Every door that takes a backup refuses a broken one in one clear sentence before writing, and a
+  backup with one byte cut inside a JSON string value is either read correctly or named as damaged.
+
+steps:
+  1_take: >
+    Take the four broken files shape 37 used (one byte cut, the tail cut, and the other two) and
+    make one more: a backup with one byte cut inside a JSON string value so the file still parses.
+  2_walk_doors: >
+    Bring each through `Merge (.JSON / .ZIP)` and through the recovery door after storage is wiped,
+    at 390 x 844 and 1280 x 900. Write what the keeper sees, what is in the record before and
+    after, and any console or page error.
+  3_page: >
+    One dated state page with a table per door and file: what was shown, what was written, and
+    whether the counts and hashes stayed the same. Screenshots for each refusal.
+  4_land: >
+    Look-and-measure job: no app code. If a door writes anything before refusing, stop and name it
+    as a defect with its file and line in the report; do not fix it in this job.
+
+done_when:
+  - Each of the five files is tried on the merge door and the wiped-storage recovery door at both widths.
+  - Each refusal sentence is quoted, and any door that accepts a damaged file is named as a defect.
+  - `npm run verify:gates`, `npm run build` and `npm run verify:landing-tree` pass.
+  - The state page is on `AskKim/A3-5` `main` through the Merge Train.
+
+out_of_scope:
+  - No app code, no test, no gate, cap, ceiling, chunk budget, boot lock or deploy file change.
+  - If anything would raise a ceiling, stop and report the number.
+
+report_shape: >
+  AR: shape. What each door did with each file, defects with ids and file and line, checks with PASS,
+  landed commit, Need from you: nothing.
