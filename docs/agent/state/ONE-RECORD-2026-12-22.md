@@ -90,6 +90,22 @@ Other values that repeat across the table: `Status` `Junior` (herd, profile, edi
 - **Shows** — the Shows screen is not in this keeper build's nav. (The profile's `Show Honors, GC Progress & E-Leg Certificates` section still shows `Shows: 1` and `Pacific Northwest ARBA All-Breed Show ARBA · Jan 9, 2027 · County Fairgrounds Pavilion`.)
 - **Dashboard** — scanned, does not name her; not a screen of her fields.
 
+## Dana's call (2026-12-22 14:39 CST)
+
+ONE-RECORD-1 closes as measurement. The page is good and the 18 shots back every seam.
+
+Three seams are defects, and they get fix rows.
+
+1. **WEIGHT-ENTRY-SHOW-1**: the Edit form shows `6.08` where every other screen shows `6 lb 8 oz`. This is the worst one, because a keeper who edits a memo and saves reads the weight as 6.08 lb. The form should show the same `6 lb 8 oz` words the rest of the app uses, and the field keeps taking `10.5` and `10#5` as input.
+2. **PEDIGREE-GEN-COUNT-1**: two buttons, one rabbit, and one certificate says it holds 4 generations while the other says 5. A keeper can print the wrong one for a registry. One subject should give one generation count, or each button should say its own depth in its label.
+3. **CERT-OWNER-1**: the Breeding Certificate names the parents' owner `The Free Pedigree Project`, while the profile and the CSV say `My Workspace`. The certificate should take the owner from the same place the profile does.
+
+The rest are copy unity rows, and they come after those three, in this order: PRINT-FIELDS-1 (herd status and registration are dropped on the printouts), LITTER-LINK-1 (her page says no breeding while the litter names her, and no screen of hers links back), SEX-ORDER-1 (sire first on every screen and inside one card), LABEL-UNITY-1 (one label each for ear number, birth date, breed and colour), CHART-FIELDS-1 (the chart card drops the breed and prints no registration while the dam's card prints one).
+
+None of these can land now. Every one is code or copy, and the dev-preview precache has no room. They wait on Bo's ceiling word with the other byte-freeze rows, and the three defects go first when room exists.
+
+One seam needs no fix of its own: the completed-litter card asking for a sixth kit is one screen's arithmetic, and it is already in the ERROR-MESSAGES work.
+
 ## PART 2 — FOR AI / DEVELOPERS
 
 ### Reproduce
