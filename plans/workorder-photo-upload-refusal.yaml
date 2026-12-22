@@ -1,0 +1,53 @@
+# Work order PHOTO-UPLOAD-REFUSAL-1
+# Saved by Nora (Buffy E), 2026-12-22 11:45 Central, from shape 40.
+#
+# Why: a text file renamed `notes.jpg` or a PDF renamed `report.jpg` is refused with
+# `Could not decode 1 file(s): notes.jpg. Try exporting HEIC/RAW images as JPG or PNG.` The words
+# blame HEIC/RAW, which is not what went wrong: the file is not an image at all. A file with no
+# extension is refused with `Please choose one or more image files (JPG, PNG, WebP, AVIF, GIF).`,
+# which leaves out BMP, HEIC and HEIF that the app does read.
+#
+# Source page: AskKim/A3-5 `docs/agent/state/V4-SHAPE-40-BAD-PHOTO-2026-12-22.md`, "Next job".
+
+id: PHOTO-UPLOAD-REFUSAL-1
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+
+goal: >
+  A keeper who picks a file that is not an image is told that, in plain words, and the file-type
+  sentence names every type the app accepts.
+
+steps:
+  1_find: >
+    Find both sentences: the decode refusal that says `Could not decode 1 file(s)` and the
+    file-type sentence that lists `JPG, PNG, WebP, AVIF, GIF`. Say which files and lines they live on.
+  2_copy: >
+    Change the decode refusal so it says the file is not an image the app can read, and keep the
+    file name. Change the file-type sentence so it names every type the app accepts, BMP, HEIC and
+    HEIF included. Keep both short and plain, in the same voice as the screens around them. Keep
+    the 50 MB size sentence exactly as it is.
+  3_tests: >
+    Update the tests that pin these sentences. Add none.
+  4_walk_and_land: >
+    Walk both refusals at 390 and 1280 with a text file renamed `.jpg` and a file with no
+    extension, one screenshot each, write the dated state page with its docs rows, run the checks,
+    and land through the Merge Train.
+
+done_when:
+  - A text file renamed `.jpg` is refused with words that say it is not an image, not words that blame HEIC or RAW.
+  - The file-type sentence names every type the app accepts.
+  - The 50 MB size refusal is unchanged.
+  - `npm run verify:gates`, `npm run build` and `npm run verify:landing-tree` pass.
+  - The work is on `AskKim/A3-5` `main` through the Merge Train.
+
+out_of_scope:
+  - No change to what the app accepts, decodes or stores. Copy only.
+  - No gate, cap, ceiling, chunk budget, boot lock or deploy file changes.
+  - If the dev preview precache goes over its unchanged ceiling, stop and report the number.
+    Shorten no other keeper-facing text to make room.
+
+report_shape: >
+  AR: shape. The old and new sentences with file and line, screenshots, checks with PASS, landed
+  commit, Need from you: nothing.
