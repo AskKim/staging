@@ -1,7 +1,7 @@
-# V4 child handoff B, spawned by M6. Post-Alpha-3 V4 line.
+# V4 child handoff B, spawned by M6. Post-Alpha-3 V4 line. Renamed from handoff-v4-personal-barn-must-haves.yaml by Nora (Buffy E) at Kim's word, 2026-12-22 13:31 Central, so it counts as a work order.
 # Source: A3-5 `docs/agent/state/V4-M6-EXTRACTION-CLOSEOUT-2026-12-22.md` section 4 (Child Handoff B).
 target_release: v0.1.0-alpha.4 or later
-spawned_by: plans/handoff-v4-engine-extraction.yaml M6 (2026-12-22)
+spawned_by: plans/completed/handoff-v4-engine-extraction.yaml M6 (2026-12-22)
 goal: "Deliver the V4 personal-barn must-have workflows specified in `AskKim/buffy` `specs/ALPHA_TO_BETA_SPEC.md` and `AskKim/buffy` `PRODUCT_CHARTER.md` on top of the extracted `packages/engine` submodule."
 status:
   - "[DONE] plans/ | B1 write the row list — DONE 2026-12-22 in commit `d0698bf3a7d3f2a3530fc2c913111e89584022b5`; replaced this row list with B2–B7 and set `next_action`. This row changed no source."
