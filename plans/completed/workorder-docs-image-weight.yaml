@@ -1,5 +1,6 @@
 id: DOCS-IMAGE-WEIGHT-1
-status: open
+status: done
+landed: "A3-5 main 1b576cb7b, merge 2fca94190; state page docs/agent/state/DOCS-IMAGE-WEIGHT-2026-12-22.md; 1,503 PNGs to WebP at quality 80, 1,496 PNGs deleted, 74 pages relinked; image bytes 166,660,470 -> 68,301,838, 59.02 percent saved; verify:gates, verify:agent-doc-links and verify:landing-tree PASS; closed by Bo, 2026-12-22 17:32 CST."
 tier: small
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
