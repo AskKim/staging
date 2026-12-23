@@ -2,7 +2,7 @@
 id: HERD-CAP-SENTENCE-1
 kind: small
 severity: LOW
-status: open
+status: done
 tier: small
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
@@ -24,3 +24,5 @@ steps:
     Give the live path its own plain sentence, for example `This herd holds more records than this version can open at once. Nothing in your records was changed.` Keep the snapshot and restore sentence as it is. Report the before and after words exactly, with file:line.
   3_run: |
     Run the check from step 1 and `npx tsc --noEmit`. Land through the Merge Train in the way the repo requires and report every commit and the wait in seconds.
+
+# Closed 2026-12-23 11:35 by Nora: landed on A3-5 main as merge `50e1c097e` (code `28c814000`).
