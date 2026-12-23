@@ -1,0 +1,42 @@
+# Written 2026-12-22 by Nora. Main CI is red on `25cdafe42`; this clears the block.
+id: MAIN-RED-STARTUP-PROBE-1
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+owner: Nora (Buffy E)
+goal: the two startup hydration tests stop failing on main, without changing what the app does.
+source: CI run `51246701408` on `25cdafe42`, step "Verify no unit test fails that is not on the known-red list": 2 failing tests are not on `docs/agent/known-red-tests.json`.
+
+prethinking: |
+  Both failures come from commit `729dc05ba` (`PHOTO-PERSIST-HARDENING-1`). That commit changed `src/hooks/workspaceStore/useStartupHydration.ts:349` from `requestPersistentStorage()` to `checkStorageStatus()`, so startup no longer asks the browser for persistent storage; the ask now happens once at the first save (`slicePorts.ts`, `runMutation`). That code change is the wanted product shape.
+
+  The two tests still mock `requestPersistentStorage` and were never updated:
+  - `src/hooks/__tests__/startupHydrationArms.test.ts:578` "does not publish a persistence status after the mount is gone": mocks `mocks.requestPersistentStorage` at `:580` and waits on it at `:585`.
+  - `src/hooks/__tests__/startupHydrationRemainder.test.ts:216` "survives a failed persistence probe without blanking the storage status": mocks `requestPersistentStorage.mockRejectedValue` at `:213` and asserts `setters.setStorageStatus` was not called at `:216`.
+
+  Because the module mock no longer covers the function the code calls, `checkStorageStatus` runs for real and resolves at once with a zeroed status, so `setStorageStatus` fires. I reproduced both failures on a clean checkout of `25cdafe42` with `npx vitest run` on the two files: 2 failed, 29 passed.
+
+  The fix is in the tests only: mock `checkStorageStatus` where the tests now need it, keep each test's own intent (no status after unmount; no blanked status when the probe rejects), and keep the startup expectation that no persistence ask happens at startup. Do not put the code change back and do not add either test to `known-red-tests.json`; that list takes a real reason from the owner.
+
+steps:
+  0_read: |
+    Read `src/hooks/workspaceStore/useStartupHydration.ts` lines 340-370 and the mock block of both test files. Name in your report the function the code calls now and the function each test mocks.
+  1_fix: |
+    In both test files, mock `checkStorageStatus` from `../../storage/storageProtection` with the same shape the code expects, and point the existing assertions at it. Keep every test name and every assertion about `setStorageStatus` and about the mount. Change no other test in either file.
+  2_run: |
+    Run `npx vitest run src/hooks/__tests__/startupHydrationArms.test.ts src/hooks/__tests__/startupHydrationRemainder.test.ts` and report the pass count. Then run `npx tsc --noEmit` and `npm run verify:gates`.
+  3_land: |
+    Land through the Merge Train (`npm run land`) with the preflight it runs. Report the landed merge commit and confirm it is an ancestor of `origin/main`.
+
+end_steps: |
+  When it lands, say so in `agent/team/CHAT.md` (AskKim/buffy) and move this plan to `plans/completed/`. My held docs page lands in a separate step once main is green.
+
+done_when:
+  - The two named tests pass on a clean tree, and no other test in either file changed.
+  - `known-red-tests.json` is untouched.
+  - Main CI on the landing commit is green, so the next Merge Train run is not held.
+
+out_of_scope:
+  - No change to `useStartupHydration.ts`, `slicePorts.ts`, `useAnimalsCrud.ts` or any other code file.
+  - No new test, no gate, cap, ceiling, boot lock or deploy file, no prompt or `AGENTS.md` edit, no `AskKim/Pedigree`.
