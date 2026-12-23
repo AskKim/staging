@@ -1,5 +1,6 @@
 id: OFFLINE-SW-PAGE-TRUTH-1
-status: open
+status: done
+landed: "2026-12-23, Buffy, docs commit 46841e24f, merge e533c9690, state page docs/agent/state/OFFLINE-SW-BROWSER-UPDATE-2026-12-23.md"
 tier: small
 repo: AskKim/A3-5
 goal: correct two wrong or missing statements in `docs/agent/state/OFFLINE-SW-BROWSER-UPDATE-2026-12-23.md`. The code is good; the page misstates it in two places.
