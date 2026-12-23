@@ -2,7 +2,7 @@
 # Written 2026-12-23 by Buffy from the shape 38 walk, `AskKim/A3-5` `docs/agent/state/INTERRUPTED-MIGRATION-2026-12-23.md`.
 # Facts checked on AskKim/A3-5 main at `e5191ede3`, 2026-12-23 02:50 CST.
 id: MIGRATION-PREUPGRADE-ONCE-1
-status: open
+status: done
 tier: standard
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
@@ -32,3 +32,5 @@ out_of_scope:
   - "No keeper message about an upgrade or a finished migration. Wording a keeper reads on a screen is Kim's call; name it as the next job."
   - "No change to the migration ladder, schema version, backup schema, retention, caps, ceilings, `AGENTS.md`, prompts, deploy files or `AskKim/Pedigree`."
 report_shape: "AR: shape. Files and lines changed, the failing line before the fix, the passing test after it, checks PASS, landed commit and wait in seconds, which walk page rows you updated, and Need from you: nothing."
+
+landed: A3-5 merge bb2774709 (commit 8bd324ac4) on 2026-12-23; one pre-upgrade backup per old disk image and readable boot clears stale .crswap; walk page docs rows updated in 69e367108; shape 38 verdict stays NOT MET because no keeper message exists and that wording is Kim's call.
