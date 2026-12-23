@@ -1,0 +1,28 @@
+# Work order written by Nora 2026-12-23 from the defect in `docs/agent/state/SHAPE-72-NETWORK-FLAPS-2026-12-23.md`.
+id: NETWORK-HICCUP-STUCK-OFFLINE-1
+kind: small
+severity: MED
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+owner: Nora (Buffy E)
+goal: one failed manifest or status poll during a short network hiccup no longer leaves the app saying `No Internet` once the network is back.
+source: shape 72 walk on 2026-12-23. A 200 ms hiccup that aborted `version.json` and `status.json` left the header on `No Internet` and the phone banner on `Unreachable or captive Wi-Fi — saving locally.` while `fetch('/version.json')` returned 200 and `navigator.onLine` was true. The next focus sent 0 update-check requests and `Check Release Manifest Now` said `Skipped update check because device is offline.` Only a manual probe cleared it.
+
+prethinking: |
+  `fetchJsonNoStore` catch calls `markNetworkUnreachable()` (`src/storage/pwaUpdateManager.ts:494`), which sets probe status `unreachable` and detail `Request failed — local.` (`src/storage/storageProtection.ts:784-789`). The header and banner then read effective connectivity (`src/App.tsx:834`, `:976`).
+  Nothing retries that poll: `checkForPwaUpdateNow` returns `'offline'` before fetching when `!getEffectiveOnlineStatus()` (`src/storage/pwaUpdateManager.ts:561-562`). The status clears only on a browser `online` event (`src/storage/storageProtection.ts:926-930`), an accepted response (`:714-719`), or a manual probe (`:831-910`). A hiccup shorter than the 250 ms retry windows (`src/storage/pwaUpdateManager.ts:135`, `src/utils/lazyRoute.tsx:319,323`) therefore makes a healthy app report itself offline for as long as nothing else touches the network.
+  Keep every sentence and status label that is already right. A real offline device must still say offline, and a captive portal must still say `Unreachable or captive Wi-Fi`. One failed poll is weak evidence: a single failed request should not be enough on its own to declare the device offline.
+
+steps:
+  0_read: |
+    Read `src/storage/pwaUpdateManager.ts:120-160,470-580`, `src/storage/storageProtection.ts:700-730,780-800,820-940`, and the header and banner readers in `src/App.tsx:820-990`. Name every place that sets or clears unreachable status, every timer that could re-check, and say which of them run without a keeper action.
+  1_failing_check: |
+    Write one check first: a poll that fails once (the network is back on the next attempt) must end with the app reporting online and no `No Internet`, and a device that fails both the first attempt and the retry must still report offline. Show it failing before the change. One check, not a suite.
+  2_fix: |
+    Make one failed poll insufficient to mark the device unreachable: retry the poll once after a short delay before `markNetworkUnreachable()`, and while the app believes it is unreachable because of a failed poll, re-check on a short timer (about 5 s, no faster than the 250 ms retry window) so recovery happens without a keeper action. Clear the unreachable mark on the first accepted response. Keep a real offline device and a captive portal on their current words, and keep the banner `Try again` working. Report the before and after behaviour with file:line.
+  3_run: |
+    Run the check from step 1, the closest existing tests for the update manager and storage protection, and `npx tsc --noEmit`. Land through the Merge Train the way the repo requires and report every commit, the wait in seconds, and the exact keeper words now shown after a hiccup.
+  4_walk: |
+    Re-run the hiccup case from `docs/agent/state/SHAPE-72-NETWORK-FLAPS-2026-12-23.md` ordering 3 step 2 (abort `version.json` and `status.json` for 200 ms, then let them succeed) on the landed build. Add a row to that page with the new result and a screenshot, and name any case that still sticks.
