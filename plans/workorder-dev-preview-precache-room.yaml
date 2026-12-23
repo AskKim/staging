@@ -1,0 +1,34 @@
+# Work order by Nora, 2026-12-23, from the failing dev preview publish on A3-5 main `16e8af50e`.
+id: DEV-PREVIEW-PRECACHE-ROOM-1
+kind: small
+severity: MED
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+owner: Nora (Buffy E)
+goal: the dev preview publish builds and passes its own chunk budget again, with room freed inside the build and no ceiling raised.
+
+source: |
+  Deploy to GitHub Pages run `51421404007` on main `16e8af50e` (2026-12-23 19:40Z). The CI gate passed (CI run `51417368259` is green), the build succeeded, and then `bun run verify:chunks` failed:
+  `precache size: 4986KiB exceeds the 4985KiB budget — biggest file: sql-wasm-Bu87Kycj.wasm (673 KiB)`.
+  The same step passed a moment earlier on the other side: `budget — 115 chunks, 657 static edges, largest code chunk 371 KiB (index-tz_RIqch.js), precache 132 entries / 4986 KiB, data prompts-prose 310 KiB of 354 KiB derived ceiling / 310 KiB precached, boot 21 chunks / 1197 KiB`.
+  So the dev preview direction is 1 KiB over its recorded precache ceiling and every deploy for that direction stops there.
+
+prethinking: |
+  The dev preview block is the one that precaches the Admin and Developer rescue cluster on Kim's 2026-12-17 ruling (ADMIN-DEV-BULLETPROOF-1), and its precache ceiling last moved 4961 to 4973 KiB as Kim's 12 KiB room ruling on 2026-12-22, then was re-recorded to 4985 KiB. The budget text itself says what to do here: "Do not raise the allowance — it is the owner's 4 KiB cap and it is spent to its edge. Free the room inside the Admin cluster (a lazy split, one fewer route entry), then re-record the block alone with `npm run verify:chunks -- --write-dev-preview-budget` on the deploy's own `--base /<repo>/` build."
+  Nothing here is slack: boot is 1197 KiB of the keeper max plus the 4 KiB allowance, and the precache is at its ceiling. The 44 px hit-area change (`4b2afafe8`) and the shape pages that landed today are the recent movers, so name which commit added the last KiB before choosing the cut.
+  A keeper build is not the direction that fails; do not touch the keeper ceilings or the keeper numbers.
+
+steps:
+  0_read: |
+    Read `scripts/lib/chunk-budget-dev-preview.ts`, `scripts/verify-chunk-graph.ts` and the dev preview block in `chunk-budget.json`. Build the dev preview direction exactly as the deploy does: `GITHUB_PAGES=true NODE_ENV=production GITHUB_REPOSITORY=AskKim/A3-5 DEV_PAGES_REPO=AskKim/A3-5 bun run build --base=/A3-5/` then `bun run verify:chunks`. Reproduce the 4986 KiB reading and say which file or files moved since the last passing number.
+  1_cut: |
+    Free at least 2 KiB of dev preview precache, inside the dev-only cluster or through a lazy split or one fewer route entry, so the number lands clearly under the ceiling. Keep every rescue screen reachable offline and after a failed update, keep every keeper sentence, and keep the Admin and Developer cluster behaviour the 2026-12-17 ruling requires. Do not raise any ceiling and do not move cost into the keeper direction.
+  2_record: |
+    Re-record only the dev preview block with `npm run verify:chunks -- --write-dev-preview-budget` on that same `--base /A3-5/` build, so the recorded number is the measured one. Show the before and after KiB.
+  3_land: |
+    Run the rebuild and `bun run verify:chunks` once more, then land through the Merge Train. Report the commits, the queue wait in seconds, the new main commit, and the conclusion of the CI run and of the Deploy to GitHub Pages run on it, with their run ids. The deploy must go all the way through the build step and publish.
+
+done_when: |
+  The Deploy to GitHub Pages run on the new main commit is green, `verify:chunks` passes on the dev preview direction, the recorded dev preview block matches the measured build, and no ceiling was raised.
