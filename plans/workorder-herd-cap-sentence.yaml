@@ -1,0 +1,26 @@
+# Work order written by Nora 2026-12-23 from the edge noted in `docs/agent/state/SHAPE-27-REAL-SIZE-2026-12-23.md`.
+id: HERD-CAP-SENTENCE-1
+kind: small
+severity: LOW
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+owner: Nora (Buffy E)
+goal: a keeper whose herd passes the app's row limit sees a plain sentence about their own records, and never sees a database file name or the words "Check it."
+source: shape 27 walk on 2026-12-23. At 25,001 animals `Add Rabbit` failed with `File "database.sqlite" is too large: over 25,000 rows. Check it.`
+
+prethinking: |
+  `queryObjectsFromDb` (`src/storage/sqliteSnapshotReaders.ts:84-100`) stops a read at 25,000 rows and throws `File "database.sqlite" is too large: over 25,000 rows. Check it.` (lines 92-95). The comment above it says the cap is for a snapshot read of a foreign or corrupt file, and 25,000 is far above a real herd.
+  The same function is also the live read path: `src/storage/webSqliteAdapter.ts:926` and `src/storage/webSqlitePhotoReads.ts:206` call it. So a large but healthy workspace trips a guard written for a bad file, and a keeper adding an animal is told that a file they never opened is too large and to "Check it".
+  No row limit changes in this order. The cap stays at 25,000. Only the words are wrong, and the add path must not claim a file problem.
+
+steps:
+  0_read: |
+    Read `src/storage/sqliteSnapshotReaders.ts:76-100`, both live callers of `queryObjectsFromDb`, and the add-animal path that shows the failure (`src/components/AnimalEditorModal.tsx`, around the save handler, and wherever the message reaches the keeper). Name the exact place the sentence becomes visible, and say whether the snapshot read and the live read can be told apart at that point.
+  1_failing_check: |
+    Write one check first: a live read that passes the cap reports a keeper sentence that names no file and does not say "Check it", and a snapshot or restore read keeps its current words. Show it failing before the change. One check, not a suite.
+  2_fix: |
+    Give the live path its own plain sentence, for example `This herd holds more records than this version can open at once. Nothing in your records was changed.` Keep the snapshot and restore sentence as it is. Report the before and after words exactly, with file:line.
+  3_run: |
+    Run the check from step 1 and `npx tsc --noEmit`. Land through the Merge Train in the way the repo requires and report every commit and the wait in seconds.
