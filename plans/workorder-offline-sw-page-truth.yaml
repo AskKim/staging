@@ -1,0 +1,26 @@
+id: OFFLINE-SW-PAGE-TRUTH-1
+status: open
+tier: small
+repo: AskKim/A3-5
+goal: correct two wrong or missing statements in `docs/agent/state/OFFLINE-SW-BROWSER-UPDATE-2026-12-23.md`. The code is good; the page misstates it in two places.
+source: fresh-eyes read by Nora 2026-12-22 19:05 CT, page on main `420450679`, page landed in `4e8042493`.
+findings:
+  - line_17_word_count: |
+    The page says the sentence is 7 words. `A newer offline helper was downloaded.` is 6 words (`App.tsx:991`).
+    Fix the count, keep the under-15 statement.
+  - missing_limit: |
+    The page never says how long the sentence stays. Nothing clears it while the page lives, and the worker marker is
+    cleared only by a later normal install (`src/sw.ts:324`); the marker read is `src/storage/pwaUpdateManager.ts:702`.
+    So with Manual Offline Mode left on, the banner stays for the session and comes back after a reload. Add one line to
+    `Limits`: it stays until a normal install clears the marker, it has no dismiss and no timer.
+worked_true_do_not_change:
+  - `src/sw.ts:316-331` writes `__offline-helper-downloaded` in `pedigree-manual-offline` before the deferred install throws; a normal install clears it.
+  - `pwaUpdateManager.ts:136-138,693-733` reads the same cache and file name, rechecks after 2 s, and watches the existing registration.
+  - `src/App.tsx:985-994` shows the sentence in a `role="status"` banner; `RuntimeSyncWorkspace.tsx:184` carries the new note line and its pinned test says the same.
+  - Both screenshots exist: `offline-sw-browser-update-2026-12-23/after-390.png` and `after-1280.png`.
+steps:
+  - Edit only the state page: the word count on line 17, and one new line in `Limits` as described. Change no code, no test, no keeper sentence, no other page.
+  - Run `npm run verify:landing-tree` and `git diff --check`; skip `verify:gates` and the build, the tree has no code change.
+  - Land through the Merge Train, append the wire entry as the page's Wire section already describes.
+done_when: the word count reads 6, `Limits` says how long the sentence stays, and nothing else in the page changed.
+report_shape: AR: shape, the two edits by line, checks PASS, landed commit, Need from you: nothing.
