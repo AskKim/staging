@@ -1,0 +1,39 @@
+# Temporary work order, one-off accessibility repair. Fixes the HIGH row of the 2026-12-23 a11y pre-flight.
+id: A11Y-TARGET-FLOOR-1
+kind: temporary
+severity: HIGH
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+owner: Dana (Buffy D)
+goal: no control shrinks below the 24 px target floor at high zoom, because a narrow viewport no longer overrides a control's own minimum size.
+source: `docs/agent/state/A11Y-PREFLIGHT-2026-12-23.md` HIGH row, landed `66a7aa65e`; report `prompts/preflight/uni/reports/a11y-check.md`.
+
+prethinking: |
+  The pre-flight measured 30 rendered controls under 24x24 px at 320x512 and 360x640 on 4 of 11 shipped routes (home 1, dashboard 8, tasks 6, memo 15), and again at 640x512. Cause: the unlayered high-zoom rule at `src/index.css:1007-1021` sets `min-width: 0` on `input`, `select`, `textarea`, `button` and the `.aad-p` fields, and an unlayered rule beats the Tailwind `min-w-[...]` utilities that give icon-only buttons their 24 to 34 px hit area.
+
+  The file already solved this shape once: `src/index.css:657-666` guards a containment rule with `.flex-wrap > *:not([class*=\'min-w-\'])`, and its comment says exactly why: a control that declares its own minimum must keep it or the containment shrinks the target below the WCAG 2.5.8 floor.
+
+  `verify:a11y-targets` passes on source classes only, so it cannot see this. A rendered check at 320 px would catch it; that is a separate job, not this row.
+
+steps:
+  0_read: |
+    Read `src/index.css:1007-1021` and `:657-666`, and `src/components/SpeciesHubBlocks.tsx:555-590`. Report the selectors that carry `min-width: 0`, which controls on the four routes lose their floor, and the exact guard you will add.
+  1_fix: |
+    In the high-zoom block only, keep `min-width: 0` for a control with no minimum of its own and exempt one that declares it, in the same shape as `:657-666`: add `:not([class*=\'min-w-\'])` to the control selectors that need it. Then give the Open and Done tabs their 24 px floor with a class the exemption honours (`min-h-[24px]` or the existing equivalent) at `SpeciesHubBlocks.tsx` around `:570` and `:582`. Do not change the fonts, padding, wrap rules or any other rule in that block.
+  2_test: |
+    One test only if it earns its place, in an existing test file: a source or computed-style check that the high-zoom block still exempts a control carrying `min-w-[...]`. Do not add a browser suite.
+  3_run: |
+    Run `npm run verify:a11y-targets`, `npm run verify:reflow`, `npm run build` and `npm run verify:gates`, then land through the Merge Train and report the wait in seconds. If a budget gate goes red, report the number and stop; do not raise a ceiling.
+  4_page: |
+    Update the HIGH row and its Unresolved entry on `docs/agent/state/A11Y-PREFLIGHT-2026-12-23.md` with the guard, the tab floor and the landed merge.
+
+done_when:
+  - A control that declares its own minimum keeps it at 320 px wide, and the measured under-24 px count on home, dashboard, tasks and memo drops to zero or the remainder is named with its file and line.
+  - The four checks pass and the change is on main.
+
+out_of_scope:
+  - No gate or new browser suite, no ceiling raise, no new keeper words, no MED contentinfo or LOW rows in this order, nothing under `prompts/`, no `AGENTS.md`, no deploy file, never `AskKim/Pedigree`.
+report_shape: |
+  AR: one line per file changed, the four checks with pass or fail, the under-24 px count before and after on the four routes, the landed merge and the wait in seconds, and what still needs the owner.
