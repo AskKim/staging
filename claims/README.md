@@ -1,12 +1,12 @@
 # Claims
 
-A claim shows which plan or row a chat is working on now, so two chats do not do the same job. A claim is not a permission. It lives on `staging` so every platform that reads this pool can see it.
+A claim shows which plan a chat is working on now, so two chats do not do the same job. A claim is not a permission. It lives on `staging` so every platform that reads this pool can see it.
 
 ## One file per chat
 
 - Each chat writes its own claim file in `claims/`. The file name is the chat id with `/` changed to `-` and `.md` added. Example: chat `freebuff/34633767ad918e1ce28feee4` writes `claims/freebuff-34633767ad918e1ce28feee4.md`.
 - A chat never edits or deletes another chat's claim file.
-- Before you write your file, read every claim file in `claims/` and check that no live claim file already holds the plan or row you want.
+- Before you write your file, read every claim file in `claims/` and check that no live claim file already holds the plan you want.
 - Keep the file short and in this shape:
 
 ```
@@ -17,25 +17,25 @@ claimed: <UTC date and time, like 2026-12-21T06:22:54Z>
 heartbeat: <UTC date and time>
 holds:
   - plan: <plan file in plans/, like workorder-after-tag-tidy.yaml>
-    row: <row id, like ZOOM-REFLOW-200-400-1>
+    row: *
 ```
 
-- Put one `- plan:` block for each row the chat holds. Write `row: *` only when the claim covers the whole plan.
+- Put one `- plan:` block for each plan the chat holds, with `row: *`. Rows are never claimed one at a time; if a plan feels too big, write a child order.
 - Update `heartbeat` on each poll, or at least once an hour, while you work.
 - Add one line when you land part of the work, if it helps the next reader.
 
 ## Holds
 
-- A work-chat claim holds for 8 hours after its `heartbeat`. When the heartbeat is more than 8 hours old, the claim is stale and anyone may take that row.
-- A Buffy claim holds for 1 hour after its `heartbeat`. When the heartbeat is more than 1 hour old, the claim is stale and anyone may take that row.
-- Buffy may also force-take a row after checking that nobody is working it and that it needs to be taken. Kim said so on 2026-12-19.
-- Check claims with `npm run verify:claims -- --dir <staging checkout>/claims` in `AskKim/A3-5`, or `npm run verify:claims` when staging is cloned beside A3-5. The check fails when two live files hold the same row and names both files. It lists each claim past its own hold as takeable.
+- A work-chat claim holds for 8 hours after its `heartbeat`. When the heartbeat is more than 8 hours old, the claim is stale and anyone may take that plan.
+- A Buffy claim holds for 1 hour after its `heartbeat`. When the heartbeat is more than 1 hour old, the claim is stale and anyone may take that plan.
+- Buffy may also force-take a plan after checking that nobody is working it and that it needs to be taken. Kim said so on 2026-12-19.
+- Check claims with `npm run verify:claims -- --dir <staging checkout>/claims` in `AskKim/A3-5`, or `npm run verify:claims` when staging is cloned beside A3-5. The check fails when two live files hold the same plan and names both files. It lists each claim past its own hold as takeable.
 
 ## While a claim is open
 
-- Everyone else leaves that plan or row alone.
-- When two live claim files name the same row, both files are named by the check; neither chat starts, and one takes another row.
-- Delete the claim when the plan or row lands. When the whole plan lands, move it to `plans/completed/`.
+- Everyone else leaves that plan alone.
+- When two live claim files name the same plan, both files are named by the check; neither chat starts, and one takes another plan.
+- Delete the claim when the plan lands. When the whole plan lands, move it to `plans/completed/`.
 - If you stop without finishing, delete the claim and say where you stopped in the plan itself.
 
 ## Old plan-named claim files
@@ -52,4 +52,4 @@ holds:
 
 ## Before you pick work
 
-Fetch `staging`, read all files in `claims/`, and look for the plan and row you chose. If no live claim holds it and it is in `plans/`, write your own chat claim file, push it, and start.
+Fetch `staging`, read all files in `claims/`, and look for the plan you chose. If no live claim holds it and it is in `plans/`, write your own chat claim file, push it, and start.
