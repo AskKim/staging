@@ -1,0 +1,31 @@
+# Child of WEIGHT-ENTRY-FACTS-1; the weight edit box shows ARBA dot text where the rest of the app shows words.
+# Written 2026-12-22 by Dana; facts checked on AskKim/A3-5 main at 3b4ebf5e6.
+# Done 2026-12-23: built on branch `dana-weight-entry-show-1`, signed off by Nora, merged to A3-5 main as `7a137d522` (rebased head `8fdb450ac`, 82 s from ready to merged).
+id: WEIGHT-ENTRY-SHOW-1
+status: done
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+goal: the weight edit box shows the same shape the rest of the app shows for pounds and ounces, and a keeper can still type either shape and keep the stored grams.
+source: `docs/agent/state/WEIGHT-ENTRY-FACTS-2026-12-22.md` (in this repo), answer 5 of that page.
+prethinking: |
+  The box text comes from `formatWeightInputValue` at `src/domain/models/weightInput.ts:43`. For pounds and ounces it returns `formatWeightArbaLbsOzDot` (ARBA dot text, so 6 lb 8 oz reads `6.08`), and for `lbs_oz_hash` it swaps the dot for `#`. Every other readout in the app uses `formatWeight` at `src/domain/models/helpers.ts:993`, which gives `6 lb 8 oz` and `6#8`.
+  The parser already accepts both shapes and more: `parseWeightInputToGrams` at `weightInput.ts:97` reads `6 lb 8 oz`, `6.5`, `6#8` and `104 oz`. So the fix is in the display only. Do not touch the parser, the grams stored, or the meta hint lines.
+  Choose words over dot for `lbs_oz` and `#` for `lbs_oz_hash`. Keep grams and kg exactly as they are today. The placeholder hints stay as they are.
+steps:
+  0_read: |
+    Read `src/domain/models/weightInput.ts` lines 30-60 and `src/domain/models/helpers.ts` lines 993-1030. Name in your report the two functions and the line where the box text is built.
+  1_fix: |
+    In `formatWeightInputValue` only, for `lbs_oz` return `formatWeight(weightGrams, 'lbs_oz')` and for `lbs_oz_hash` return `formatWeight(weightGrams, 'lbs_oz_hash')`. Change nothing else in the file. Import `formatWeight` from `./helpers` if it is not imported yet. Keep the existing empty return of `''` in front of it.
+  2_test: |
+    Run the tests that pin weight shapes: `npx vitest run src/domain/__tests__/weightInputUnitConversion.test.ts src/domain/__tests__/modelsHelpers.test.ts src/domain/__tests__/modelsNormalizers.test.ts src/components/__tests__/animalEditorModal.render.test.tsx`. Where a test expects the old dot text in the box, change that expectation to the words the box now shows and say which lines you changed. Do not loosen a match into a loose pattern. Then run `verify:gates` and `verify:landing-tree`.
+end_steps: |
+  When the work lands, delete your claim file in `claims/` and move this plan to `plans/completed/`.
+done_when:
+  - A weight of 6 lb 8 oz in pounds and ounces shows `6 lb 8 oz` in the edit box, and `6#8` in the hash unit.
+  - Typing `6 lb 8 oz`, `6.5`, `6#8` or `104 oz` still stores the same grams.
+  - Grams and kg boxes are unchanged, no new copy, no new control, and the tests above pass.
+out_of_scope:
+  - No change to the parser, to stored grams, to placeholders or hint lines, to `formatWeight`, to CSV export, or to any readout outside the edit box.
+  - No keeper wording change, no new screen or setting, no dependency, no cap, ceiling, gate, boot lock or deploy file change, no prompt or `AGENTS.md` edit, no `AskKim/Pedigree` edit.
+report_shape: AR: shape followed by a PLAN line. Files and lines, the two units as shown before and after, tests PASS, checks PASS, landed commit, wait in seconds, Need from you.
