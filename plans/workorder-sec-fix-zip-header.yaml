@@ -2,11 +2,12 @@
 id: SEC-FIX-ZIP-HEADER-1
 kind: temporary
 severity: LOW
-status: open
+status: blocked
 tier: small
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
 owner: Nora (Buffy E)
+blocked: step 3_run — engine publish: commit and test the parked patch on AskKim/offline-pwa-engine main, bump packages/engine/package.json to 0.1.0-alpha.4, publish via GitHub Release (.github/workflows/npm-publish.yml) or run that workflow by hand with dry_run off. Patch at plans/SEC-FIX-ZIP-HEADER-1.patch.md.
 goal: a forged or corrupt ZIP entry can no longer be accepted with silently clipped data.
 source: `docs/agent/state/SECURITY-AUDIT-2026-12-23.md` finding F7, report merge `889e0150b`.
 
