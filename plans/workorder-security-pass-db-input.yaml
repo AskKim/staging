@@ -1,0 +1,42 @@
+# Temporary work order, one-off security pass asked by Kim 2026-12-22 23:27. Read-only look.
+id: SECURITY-PASS-1
+kind: temporary
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+owner: Nora (Buffy E)
+goal: one dated state page that says how a hostile file, hostile text or a full disk could take the offline PWA down, and what is missing to stop it.
+source: Kim's request at 23:27 on 2026-12-22: "do a security pass. First for database access and input hijacking (generally this won't apply to us with no user data in hand, but the fear is that they could bring down the PWA itself)."
+
+prethinking: |
+  The app has no accounts and no server data to steal, so the asset is the app itself staying usable on a keeper's device. The pass looks for ways an attacker-supplied file or string, arriving through an import, a restore, a URL or a stored value, can:
+  - crash or freeze the app: a hang, an out-of-memory, a huge loop, a zip bomb, deeply nested JSON, a gigantic CSV row or cell, a regex that backtracks;
+  - corrupt or wipe the stored database: a restore path that writes before it validates, a malformed row that breaks hydration on next start, prototype pollution through keys like `__proto__`, `constructor`, `prototype` in JSON or CSV headers;
+  - run script or inject markup: stored text rendered as HTML, a URL or route parameter used in a link or a style, a file name or note shown through `innerHTML`, a message from `postMessage` taken without a source check;
+  - reach outside the workspace: a path or file name in a ZIP that writes to another OPFS path.
+  Read-only. No code change, no fix in this row. The output is one dated state page with a finding per risk, a severity (Critical, High, Medium, Low), the exact file and line, and how you proved it (a tiny test file or a read argument), plus a short list of the fixes that would pay first.
+
+steps:
+  0_map: |
+    On fresh `origin/main`, list the entry points where outside bytes or text come in. At least: CSV/TSV/JSON import (external importer), backup restore (JSON, ZIP, raw SQLITE), backup and handover ZIP import, photo upload, calendar ICS import, URL hash or query route handling, `postMessage` listeners, service worker fetch handlers, and any `dangerouslySetInnerHTML` or `innerHTML` use. Give file and line for each.
+  1_db: |
+    Read the storage adapter and database open path. Look for: writes before validation on restore, table or column names built from input, unparameterized SQL, a restore that deletes current data before it can read the backup, quota or transaction handling on a full disk, and what happens on next start after a malformed row.
+  2_input: |
+    Read the parsers: CSV split (very long line, unmatched quotes, huge cell count), JSON parse and walk (depth, size, key names), ZIP reader (entry count, uncompressed size, path names), ICS date parsing, photo type sniffing. Say for each whether a hostile input can hang, exhaust memory, or pollute prototypes.
+  3_render: |
+    Read the sinks: any HTML injection point, any place a stored field becomes an `href`, `src`, `style` or `data-` value, any `postMessage` without an origin check.
+  4_page: |
+    Write `docs/agent/state/SECURITY-PASS-DB-INPUT-2026-12-23.md` with PART 1 for humans (short answer, risks by severity) and PART 2 for AI (file:line, proof, suggested fix). If you found nothing in a class, say so in one line with what you read.
+
+end_steps: |
+  Say one line in `agent/team/CHAT.md` for Kim that the page landed, with the counts by severity. Move this plan to `plans/completed/`.
+
+done_when:
+  - One dated state page landed, docs only, with every risk at file and line and a severity.
+  - Risks with severity Critical or High each name the smallest fix.
+  - No app code, test, gate, prompt, `AGENTS.md` or `AskKim/Pedigree` touched.
+
+out_of_scope:
+  - No fix in this row; fixes become their own temporary work orders grouped by risk.
+  - No automatic test added, no gate, cap, ceiling or deploy file, no `AskKim/Pedigree`.
