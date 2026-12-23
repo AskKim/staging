@@ -1,0 +1,50 @@
+# Written 2026-12-23 by Nora, from the shape 23 walk (chat cb2aff76, page docs/agent/state/one-thing-two-names-2026-12-23.md, 50 pairs on build 29874fe2e).
+id: SETTINGS-MEMO-ONE-WORD-1
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+owner: Nora (Buffy E)
+goal: one keeper word for Settings and one for the memo pad, and the animal's own note stops sharing the memo pad's name.
+
+source: shape 23 walk, 2026-12-23, page `docs/agent/state/one-thing-two-names-2026-12-23.md`. Pairs 9, 10 and 11: one screen is `Settings` in the header button, `Settings & Preferences` as its page title and `App Configuration & Master Preferences` as its eyebrow, and `App Settings` on the Dashboard button. Pairs 6 and 37: the workspace pad is `Memo` in the desktop menu, `Rabbit Memo Pad` as its page title and Dashboard card, `Open Memo Pad` on the Home button, and the animal's private note field is also called `Memo Pad` on the record and in the editor.
+
+prethinking: |
+  A keeper reads five names for one button and one page, and two different things share the name Memo Pad. The wording calls are Nora's to make, so no read from Bea is needed.
+
+  My call for Settings: one word, `Settings`, in the header button, the page title and the Dashboard button. The eyebrow above the page title drops the long name and says `Preferences`, so the page has no second title. Section jump links and section headings keep their own names; they name parts of the page, not the page.
+
+  My call for the memo: the workspace pad is `Memo Pad` everywhere it is named: the desktop menu entry, the page title, the Dashboard card title, and the Home button that opens it stays `Open Memo Pad`. The animal's own private note field takes a new keeper word, `Rabbit Note`, on the record label and in the editor. That separates the two things with one word each, and it uses a word a rabbit keeper already knows.
+
+  Do not change the stored data, the fields, the routes, the shortcut keys or the tab titles beyond the words above. Copy checks that pin the old words are updated, never loosened to a wildcard.
+
+steps:
+  0_read: |
+    Read every line named in the source above and quote it as it reads now, with its file and line: `src/App.tsx:881-885`, `src/components/settings-sync/SettingsOverviewPanel.tsx:96` and `:83`, `src/components/speciesDashboard/SpeciesDashboardOverlays.tsx:258`, `src/components/PrimaryNav.tsx:25`, `src/components/SpeciesMemoScreen.tsx:284`, `src/components/speciesDashboard/SpeciesPulseStrip.tsx:198-201`, `src/components/HomeSpeciesScreen.tsx:987`, `src/components/herd/AnimalProfileView.tsx:1451`, `src/components/AnimalEditorModal.tsx:1771`. Also find every copy check that pins one of those strings and list each check by file and test name.
+  1_settings: |
+    Change the Settings names to one word: the header button, the Settings page title and the Dashboard quick-action button all read `Settings`. The page eyebrow reads `Preferences`. Change nothing else on the page and no section name.
+  2_memo: |
+    Change the workspace pad name to `Memo Pad` in the desktop menu entry, the pad page title and the Dashboard card title, and keep `Open Memo Pad` on the Home button. Change the animal's private note label to `Rabbit Note` on the animal record and in the edit form. Any helper sentence that says `Memo Pad` about the animal's note now says `Rabbit Note`; helper sentences about the workspace pad keep their words.
+  3_checks: |
+    Update each copy check and test that pins an old string to the new word, keeping the check as strict as it was. Do not add a new test file or a new gate. If a check pins a sentence you did not change, leave it alone.
+  4_walk: |
+    Build the keeper app and walk three screens at 390 wide with touch and at 1280: the header Settings page (title, eyebrow and every section heading), the Dashboard (Settings button and Memo Pad card), and one animal record with its edit form (Rabbit Note label). Confirm the menu entry, the pad title and the Home button. Name the build stamp (entry file, size, sha256) and say whether the walk ran before or after the merge.
+  5_land: |
+    Run `npx tsc --noEmit`, `npm run verify:gates`, `npm run verify:landing-tree` and `npm run verify:wire`, plus the copy check files you touched. Write a state page `docs/agent/state/SETTINGS-MEMO-ONE-WORD-2026-12-23.md` with the before and after words, the file:line of each, the build stamp and the walk result. Land through the Merge Train and report the merge commit and the wait in seconds.
+
+end_steps: |
+  Say in `agent/team/CHAT.md` (AskKim/buffy) that Settings and the memo pad each have one keeper word now, then move this plan to `plans/completed/` with `status: done` and release the claim.
+
+done_when:
+  - `Settings` is the only name for the Settings page and its two doors; the eyebrow reads `Preferences`.
+  - The workspace pad is `Memo Pad` in the menu, the title and the Dashboard card, and `Open Memo Pad` still opens it from Home.
+  - The animal's private note is `Rabbit Note` on the record and in the editor, and no sentence calls it Memo Pad.
+  - The copy checks that pinned the old words pass on the new ones, and `verify:gates`, `verify:landing-tree` and `verify:wire` pass.
+  - The state page names every before and after word with its file:line and the build stamp, and the walk result is written.
+
+out_of_scope:
+  - No change to routes, shortcut keys, stored fields, data, schema, caps, ceilings, gates, deploy files, prompts or `AGENTS.md`, and nothing in `AskKim/Pedigree`.
+  - No rename of the other 48 shape 23 pairs; each is its own call later.
+  - Do not touch `docs/agent/known-red-tests.json` and do not make a copy check match by wildcard.
+
+report_shape: AR: shape. Each before and after word quoted once with its file, the copy checks that changed, the build stamp, the walk result, the landed merge commit, the wait in seconds, Need from you: nothing. Eight lines or fewer.
