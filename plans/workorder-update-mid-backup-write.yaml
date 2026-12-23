@@ -1,0 +1,38 @@
+# Work order — UPDATE-MID-BACKUP-WRITE-1: an app update must not land while a backup write is running.
+# Written 2026-12-23 by Buffy from the shape 39 walk, `AskKim/A3-5` `docs/agent/state/UPDATE-DURING-SAVE-2026-12-23.md`.
+# Facts checked on AskKim/A3-5 main at `1b8ccb565`, 2026-12-23 01:45 CST.
+id: UPDATE-MID-BACKUP-WRITE-1
+status: open
+tier: standard
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+goal: "An app update never lands while a backup file is being written. The automatic apply waits for the backup write, the manual Apply button is not offered mid-write, and a refusal or a reload never leaves a 0-byte backup behind as if it were a copy."
+source: "Idle shape 39 walk page `UPDATE-DURING-SAVE-2026-12-23.md`: the update landed +1,717 ms into a `Save a backup` write, reloaded the page to build B, and left `manual-vault-202612230735049-357310.vault.zip` at 0 bytes with `vault-index.json` unchanged. The keeper saw the banner `No copy saved off this device yet` and had no backup. No animal or photo was lost."
+prethinking: |
+  Where it breaks (recheck line numbers on fresh origin/main before editing):
+  - `Save a backup` runs `saveManualOpfsVaultBackupAction` at `src/hooks/workspaceStore/useOpfsVaultActions.ts:109-125`. It writes `manual-vault-<stamp>.vault.zip` into OPFS `/backups`, rewrites `vault-index.json`, then records `lastBackupMeta` in the database. It never calls `beginDatabaseWrite()`.
+  - The safety backup before a reset runs `saveSafetyRollingBackupAction` at `src/hooks/workspaceStore/useBackupExports.ts:167-180`. Same gap.
+  - The update gate is `isAutoUpdateIdle()` at `src/storage/pwaUpdateManager.ts:266-267`: `!isDatabaseWritePending() && !hasBlockingModalOpen() && !hasActiveFormEditor()`. `isDatabaseWritePending()` reads `pendingWrites` in `src/storage/databaseChange.ts:80-84`; only `beginDatabaseWrite()` at `:112` raises it, and today only migration, `writeDatabaseBytes` and clear call it.
+  So the update path sees an idle app while a backup file is being written, posts `SKIP_WAITING`, and `attachControllerChangeReloadGuard()` reloads on `controllerchange`.
+  Second gap from the same walk: the manual `Apply Update & Reload` button at `src/App.tsx:1124` stays enabled while a database write is pending.
+  Fix shape: take the write guard around every backup write, from before the first OPFS byte to after `vault-index.json` is written and `lastBackupMeta` is recorded. Use the existing counter functions, and release in `finally` so a thrown backup never wedges the app. Do not add a new storage lane, a new field, a new screen or a new public term.
+  Test that earns its place: one focused deferred-write test, failing before the fix, proving the auto apply waits while a backup write is in flight and applies after it finishes. Put it beside `src/storage/__tests__/pwaUpdateAutoApply.test.ts` and follow its harness.
+steps:
+  0_repro: |
+    Write the focused test first and run it against current main: hold a backup write through the test hook used by the walk page, publish a waiting worker, and assert no `SKIP_WAITING`, no `controllerchange` reload and no apply while the write is pending, then assert the apply happens after the write releases. It must fail before step 1. Report the failure line.
+  1_guard: |
+    Call `beginDatabaseWrite()` before the first backup byte and its finish function in `finally` in `saveManualOpfsVaultBackupAction` (`useOpfsVaultActions.ts:109-125`) and `saveSafetyRollingBackupAction` (`useBackupExports.ts:167-180`). Keep the guard scope to the file write plus the index and metadata write, so the update waits for the whole backup and no longer. Change no message text a keeper reads.
+  2_apply_button: |
+    Disable `Apply Update & Reload` (`src/App.tsx:1124`) while a database write is pending, using the same `isDatabaseWritePending()` the gate uses, and leave `Later` working. Keep the existing card sentence. No new wording beyond the disabled state.
+  3_land: |
+    Run the focused test file, `npx tsc --noEmit`, `npm run verify:gates` and `npm run verify:landing-tree`; land through the Merge Train. Update the audit-style row in `docs/agent/state/UPDATE-DURING-SAVE-2026-12-23.md`: the defect row names the landed merge and says the guard now covers backup writes, and the shape 39 verdict says MET only if the same walk in the chat now waits for the backup. If you cannot repeat the walk, leave the verdict as it is and say so.
+done_when:
+  - "A backup write in flight blocks the automatic update apply; the focused test fails before the fix and passes after."
+  - "`Apply Update & Reload` is disabled while a database write is pending and `Later` still works."
+  - "A finished backup still appears in the backup list with its full size, `vault-index.json` and `lastBackupMeta` still update, and a thrown backup write does not leave the write counter stuck."
+  - "The focused test, `tsc`, `verify:gates` and `verify:landing-tree` pass; the work is on main with its docs row updated."
+out_of_scope:
+  - "No cleanup pass for 0-byte leftovers already on devices; name that as the next job instead."
+  - "No change to backup schema, retention, caps, ceilings, the update card wording, `AGENTS.md`, prompts, deploy files or `AskKim/Pedigree`."
+  - "No new field, screen, storage lane or public term."
+report_shape: "AR: shape. Files and lines changed, the failing line before the fix, the passing test after it, checks PASS, landed commit and wait in seconds, the docs row you updated, and Need from you: nothing."
