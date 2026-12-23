@@ -1,0 +1,33 @@
+# Child of the Tasks walk page; at phone width the task-saved banner lands above the scrolled viewport.
+# Written 2026-12-22 20:05 by Nora; facts checked on AskKim/A3-5 main at 58dc51172.
+id: TASKS-SAVED-BANNER-IN-VIEW-1
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+goal: after a keeper saves a task on a phone, the whole saved banner and the new task row are both readable without scrolling, and the words do not change.
+source: `docs/agent/state/TASKS-WALK-1-2026-12-23.md`, finding 1 of 1 chat-fixable. Walked build `assets/index-CY0Ot2HM.js`, base `159e45738`.
+prethinking: |
+  The banner is a top-of-page `role="status"` block at `src/App.tsx:1445-1461`, 366 x 66 px at 390 wide. The save notice sentence comes from `src/hooks/workspaceStore/useBreedingAndTasks.ts:96-99` and must not change. When the keeper presses `Save Task` at the bottom of the open form, the page sits at scrollY about 289, so only the last line of the banner peeks under the sticky header (`390-15-save-toast.webp`). The new row is already visible below, so the save is not hidden; the confirmation is. Two small shapes fit: scroll the page after save so the banner is in view, or place the same banner inside the list area where the phone viewport already sits. Pick the smaller one that keeps the banner and the new row both readable and leaves desktop alone. Keep one notice at a time; do not stack banners. Do not touch the held-done notice, the delete or clear notices, or the backup reminder banner.
+steps:
+  0_read: |
+    Read finding 1 and the save flow in `docs/agent/state/TASKS-WALK-1-2026-12-23.md` (screenshots `390-15-save-toast.webp`, `390-04-add-saved.webp`). Name in your report the banner element, its container in `src/App.tsx`, and the scroll position you measured before and after pressing `Save Task` at 390.
+  1_fix: |
+    Make the saved banner readable at 390 after `Save Task` from the bottom of the form, with the new row still visible. Keep the sentence exactly as it is today. Prefer the smallest change: page scroll after save, or moving the same status block into the phone viewport. No new wording, no new control, no second banner.
+  2_guard: |
+    Desktop 1280 stays as it is today. The held-done notice, delete and clear notices and the backup reminder banner keep their current placement and words. The My Tasks list and add form keep working with no sideways scroll.
+  3_walk: |
+    Build the keeper app and walk the add flow at 390 x 844 and 1280 x 900 on the Rabbit sample workspace: press `Add Task`, fill `Walk test task`, press `Save Task` with the page scrolled to the form bottom. Capture one screenshot per width with the banner and new row in the same screen, plus one screenshot of the same flow with an empty workspace if the banner behaves differently. 0 console errors.
+  4_land: |
+    Write a dated state page under `docs/agent/state/` with the phrases `Start of the fix`, `Review of the fix` and `End of the fix`, the build you walked (entry name, `builtAt`, commit from `dist/build.json`), the screenshots, the before and after scroll positions, and say plainly if the walk used the pre-merge build. Land through the Merge Train and give the wait in seconds.
+end_steps: |
+  When the work lands, delete your claim file in `claims/` and move this plan to `plans/completed/`.
+done_when:
+  - At 390 after `Save Task`, the whole saved banner and the new task row are readable in one screen without another scroll.
+  - The saved sentence is unchanged, and no other notice moved.
+  - 1280 is unchanged, the walk has 0 console errors, and the work is on main.
+out_of_scope:
+  - No keeper wording change, no new screen or setting, no dependency, no cap, ceiling, gate, boot lock or deploy file change, no prompt or `AGENTS.md` edit, no `AskKim/Pedigree` edit.
+  - No work on the two owner decisions on that page (desktop sub-44 px controls, decorative border contrast).
+  - No new automated test unless the banner placement cannot be held without one.
+report_shape: AR: shape followed by a PLAN line. Files and lines, before and after scroll positions, screenshots, checks PASS, landed commit, wait in seconds, Need from you.
