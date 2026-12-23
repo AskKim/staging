@@ -1,0 +1,31 @@
+id: TWO-TAB-OVERWRITE-FIELDS-2
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+goal: the two-tab alert names exactly the fields `Overwrite With My Edits` will change, no more and no fewer.
+source: fresh-eyes read by Nora 2026-12-22 18:37 of the gap fix `94422da08` (merge `786690827`). The fix lists `[...conflictingFields, ...mergedRemoteFields]` at `src/components/AnimalEditorModal.tsx:1919-1921`, which is the merge model, not the write. Two wrong results from the code: `cullKind` and `needsFixLater` enter the save draft (`AnimalEditorModal.tsx:1011-1015,1032`) and are saved by overwrite (`src/hooks/workspaceStore/useAnimalsCrud.ts:174-195,222,224,252`) but are not in `MERGEABLE_ANIMAL_FIELDS` (`src/domain/animalConflicts.ts:880-920`), so the alert misses them; `ignoredConflicts` is in that list (`animalConflicts.ts:889`) but the editor draft does not pass it (`AnimalEditorModal.tsx:996-1055`), so overwrite keeps the other tab's value while the alert can name it.
+steps:
+  1_derive: |
+    Build the list from the write itself: for every field the overwrite will save, name it when the value being saved
+    differs from the value the other tab stored. Use the two objects the save path already has (the stored copy the
+    conflict came from and the local `candidateAnimal`) and compare the same field names the save writes; do not
+    reuse `MERGEABLE_ANIMAL_FIELDS`. Keep one sentence shape and the existing words `Changed here too: <fields>`, with
+    the same label lines the page already reads (for example `Ignored Conflicts`). Paste the field-to-label table in
+    your report so a reader can check each name.
+  2_walk: |
+    Prove it at 390 x 844 and 1280 x 900, two runs. Run one: tab one changes `cullKind` (real field name in your report)
+    and Weight and saves; tab two types a name and presses Save, then reads the alert, then presses overwrite, and the
+    alert must name the cull-kind field and Weight. Run two: tab one changes Name only; tab two types a name and presses
+    overwrite, and the alert must not name `Ignored Conflicts` unless the overwrite really changes it, which the code
+    read says it does not. Quote the alert in full in both runs.
+  3_land: |
+    Dated state page with both runs and screenshots, the field-to-label table, `npm run verify:gates`, `npm run build`,
+    `npm run verify:landing-tree`, land through the Merge Train, close this file into `plans/completed/`. No keeper
+    sentence may be reworded; if one must, put the words in your report and get Bea's read first.
+done_when:
+  - The alert names exactly the fields the overwrite changes in both runs, proven by the walk at both widths.
+  - No keeper sentence reworded, no new screen or setting; checks pass and the work is on main.
+out_of_scope:
+  - Do not change what overwrite writes, do not touch the normal merge path, no new screen, dependency, gate, cap, ceiling or deploy file.
+report_shape: AR: shape. The derivation in one line, the field-to-label table, both alerts quoted, checks PASS, landed commit, Need from you: nothing.
