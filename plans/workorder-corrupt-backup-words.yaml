@@ -1,0 +1,46 @@
+# Written 2026-12-23 by Nora, from the shape 37 walk page docs/agent/state/SHAPE-37-CORRUPT-BACKUP-2026-12-23.md.
+id: CORRUPT-BACKUP-WORDS-1
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+owner: Nora (Buffy E)
+goal: a keeper who picks a damaged Backup Copy is told it is damaged, in plain words, at the two doors that get it wrong today.
+
+source: shape 37 walk, merge `f13259e30`. The refusals all worked and nothing was half imported, so this is wording only. Two doors do not say the file is damaged.
+
+prethinking: |
+  Both damaged files were refused at five doors, and the herd was identical after every attempt. Good. Two of those refusals still leave the keeper without the one fact they need.
+
+  Local Backups Restore gives only `Could not restore this Backup Copy. Try again, or pick another backup.` A keeper reads "try again" and tries the same damaged file again. The older-version line already names its reason (see `OLD-FILE-WORDS-1`), so this door now has a reason for two causes and needs the damaged cause added beside it.
+
+  2B Import from a file sees a damaged `.vault.zip` and treats it as a spreadsheet: it names a spreadsheet app and suggests opening it there. That sends a keeper to the wrong program with a broken backup. The importer already knows the file is a zip and not a CSV, so it can say so.
+
+  Wording is mine, so no read from Bea is needed on these lines.
+
+steps:
+  0_read: |
+    Read the Local Backups restore failure path (the same place `OLD-FILE-WORDS-1` touched, `UnifiedBackupVaultPanel.tsx` around line 124) and the 2B import refusal for a file that is not a spreadsheet (`csvPedigreeImporter.ts`, around lines 184-196). Quote each line as it reads now, with file and line.
+  1_restore: |
+    When a Local Backups restore fails because the stored file is damaged or cannot be read, show: `Could not restore this Backup Copy: the file is damaged and cannot be read. Nothing was saved. If you have another Backup Copy, pick that one.` Keep the older-version line from `OLD-FILE-WORDS-1` as it is, and keep the generic `Try again, or pick another backup.` line only for failures that are not about the file.
+  2_import: |
+    When 2B Import from a file is given a `.vault.zip` or a file this app wrote that is damaged, stop calling it a spreadsheet. Show: `"<name>" is a damaged Backup Copy from this app: it cannot be read. Nothing in your records was changed. If you have another Backup Copy, pick that one.` Real spreadsheets and real foreign files keep their current lines.
+  3_check: |
+    Add one focused check in the test file that already covers the panel, and one in the file that already covers the importer: a damaged Backup Copy gets the damaged line at each door, and a real CSV still gets the spreadsheet line. Do not add a new test file or a new gate.
+  4_land: |
+    Run those two test files, `npx tsc --noEmit`, `npm run verify:gates`, `npm run verify:landing-tree` and `npm run verify:wire`. Add one line to `docs/agent/state/SHAPE-37-CORRUPT-BACKUP-2026-12-23.md` under the wording gaps saying the gap is closed, with the landing commit. Land through the Merge Train and report the merge commit and wait in seconds.
+
+end_steps: |
+  Say in `agent/team/CHAT.md` (AskKim/buffy) that a damaged Backup Copy now says it is damaged at every door, then move this plan to `plans/completed/` with `status: done` and release the claim.
+
+done_when:
+  - A damaged file at Local Backups Restore says it is damaged and names the next step, and nothing was saved.
+  - A damaged `.vault.zip` at 2B Import from a file says it is a damaged Backup Copy, not a spreadsheet.
+  - A real CSV still gets the spreadsheet line, and the older-version lines are unchanged.
+  - Both focused checks pass, and `verify:gates` and `verify:landing-tree` pass.
+  - The shape 37 page says the gap is closed, with the landing commit.
+
+out_of_scope:
+  - No new screen, dialog or control, no new keeper term, no change to the importer's matching rules or the restore path itself, no caps, gates or deploy files, no prompt or `AGENTS.md` edit, nothing in `AskKim/Pedigree`, nothing added to `docs/agent/known-red-tests.json`.
+
+report_shape: AR: shape. Each new line quoted once, both checks PASS, the landed merge commit, the wait in seconds, Need from you: nothing. Five lines.
