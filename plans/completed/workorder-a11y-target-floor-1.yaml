@@ -1,3 +1,4 @@
+# Landed 2026-12-23: fix landed as `ad5241fd8` plus CI fix `f7ef0c5fc`.
 # Temporary work order, one-off accessibility repair. Fixes the HIGH row of the 2026-12-23 a11y pre-flight.
 id: A11Y-TARGET-FLOOR-1
 kind: temporary
