@@ -2,7 +2,7 @@
 # Written 2026-12-23 by Buffy from the shape 39 walk, `AskKim/A3-5` `docs/agent/state/UPDATE-DURING-SAVE-2026-12-23.md`.
 # Facts checked on AskKim/A3-5 main at `1b8ccb565`, 2026-12-23 01:45 CST.
 id: UPDATE-MID-BACKUP-WRITE-1
-status: open
+status: done
 tier: standard
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
@@ -36,3 +36,5 @@ out_of_scope:
   - "No change to backup schema, retention, caps, ceilings, the update card wording, `AGENTS.md`, prompts, deploy files or `AskKim/Pedigree`."
   - "No new field, screen, storage lane or public term."
 report_shape: "AR: shape. Files and lines changed, the failing line before the fix, the passing test after it, checks PASS, landed commit and wait in seconds, the docs row you updated, and Need from you: nothing."
+
+landed: A3-5 merge 6322e483c (commit 705b3d570) on 2026-12-23; guard covers manual and safety backup writes; Apply Update & Reload disabled while a database write is pending; docs page row updated; shape 39 verdict left NOT MET because the walk was not repeated.
