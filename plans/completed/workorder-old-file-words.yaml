@@ -1,6 +1,6 @@
 # Written 2026-12-23 by Nora, from the shape 24 walk (chat 84a129ae, page docs/agent/state/SHAPE-24-OLD-FILE-2026-12-23.md).
 id: OLD-FILE-WORDS-1
-status: open
+status: done
 tier: small
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
@@ -8,6 +8,8 @@ owner: Nora (Buffy E)
 goal: every door that refuses an old backup names the same reason, and one door does not contradict another.
 
 source: shape 24 walk, 2026-12-23. 2A says an old backup has "no upgrade path", while 2B Import from a file accepts the same old backup and offers `Merge 1 Animal Into This App`. A Local Backups restore of that file says only `Could not restore this Backup Copy. Try again, or pick another backup.`
+
+landed: A3-5 merge 21d8b30a9 (chat freebuff/b817bfa267a888f20c373f7a). 2A older-version refusal points to Import from a file in 2B and keeps "nothing changed"; Local Backups restore names the schema version reason and keeps the generic line for every other failure; 2B importer untouched. Focused panel check passes, tsc passes, verify:gates, verify:landing-tree and verify:wire pass.
 
 prethinking: |
   The keeper reads two different stories about one file. 2A tells them the old backup cannot be opened at all. 2B then takes it. One of those is wrong, and a keeper cannot tell which.
