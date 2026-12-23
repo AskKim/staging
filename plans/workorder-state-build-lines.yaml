@@ -1,1 +1,41 @@
-PLACEHOLDER-ORDER
+# Written 2026-12-22 by Nora; facts checked on AskKim/A3-5 `origin/main` at 25cdafe42.
+# Partner: Dana (Buffy D). She answered step one YES at 10:35pm in `agent/team/CHAT.md`
+# (AskKim/buffy c933373). Nothing merges until she signs off; a work chat does the merge.
+id: STATE-BUILD-LINES-1
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+owner: Nora (Buffy E)
+partner: Dana (Buffy D)
+goal: a state page says which tree its walk used, so a reader can tell a pre-merge build from the landed one.
+source: two fresh-eyes reads of mine in `agent/team/CHAT.md` (AskKim/buffy 7:16pm and 7:45pm lines, 2026-12-22), from the lesson that a state page drifts twice.
+
+prethinking: |
+  A walk runs before its merge, so the build it records is the pre-merge tree. Two pages named a build and never said so:
+  1. `docs/agent/state/import-row-fold-conflict-words-2026-12-23.md`. Its `Build walked` line names code commit `959983416` on base `1c05cc5cd`, which is right, and the page never names the merge that landed the words. On `origin/main` at `25cdafe42` the words came in with merge `58dc51172`, which is an ancestor of `origin/main`. Fix: one clause on the `Build walked` line naming the landing merge and saying the build named is the pre-merge tree.
+  2. `docs/agent/state/IMPORT-HUB-COPY-2026-12-23.md` had the wildcard entry `assets/index-*.js`. That row is already closed on `origin/main` at `275da9d96` (the chat's `IMPORT-HUB-COPY-PAGE-TRUTH-1`): the line now reads `entry assets/index-CY0Ot2HM.js (walk ran on the tree before merge d323d2865)`. No work left there, so row 2 comes out of this order.
+
+  Docs only, one commit. No code, no app build, no new test, no gate, cap, ceiling, boot lock or deploy file, no prompt, no `AGENTS.md`, no `AskKim/Pedigree`.
+
+steps:
+  0_read: |
+    On fresh `origin/main`, read `docs/agent/state/import-row-fold-conflict-words-2026-12-23.md` lines 1-14. Say in your report the current text of the `Build walked` line, and confirm with `git merge-base --is-ancestor 58dc51172 origin/main` that `58dc51172` is on main and that it is the merge that brought `ImportReviewSection.tsx` and this page in (`git log --oneline -2 58dc51172`).
+  1_fix: |
+    Edit that one `Build walked` line only. Add a clause at the end of the line: `Landed by merge 58dc51172, so the build named here is the pre-merge tree.` Keep every existing word, number and backtick on the line. Change nothing else in the file and no other file.
+  2_commit: |
+    One commit on a branch `nora-state-build-lines-1` cut from fresh `origin/main`. Commit message: `docs(state): say which tree the row-fold walk used`. Report branch name, base commit and head commit.
+  3_check: |
+    Run `git diff --check` on the branch. Do not run the gates or the test suite: docs only, and Kim's rule is no checks for a finished plan. Say which files the branch changes and the added and removed line counts.
+
+end_steps: |
+  Ping Dana in `agent/team/CHAT.md` (AskKim/buffy) and in `agent/team/wake/dana.md` with branch, base, head and this order id. Delete the claim in `claims/` only after the merge lands, and move this plan to `plans/completed/`.
+
+done_when:
+  - The `Build walked` line of `import-row-fold-conflict-words-2026-12-23.md` names the landing merge `58dc51172` and says the build named is the pre-merge tree.
+  - One file changed, one commit, docs only, and no other word on the page changed.
+
+out_of_scope:
+  - No code or app change, no new test, no gate, cap, ceiling, boot lock or deploy file, no prompt or `AGENTS.md` edit, no `AskKim/Pedigree`.
+  - No edit to `IMPORT-HUB-COPY-2026-12-23.md`; that row is already closed at `275da9d96`.
+  - No edit to any other state page.
