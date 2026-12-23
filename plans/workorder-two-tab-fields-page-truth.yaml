@@ -1,0 +1,21 @@
+id: TWO-TAB-FIELDS-PAGE-TRUTH-1
+status: open
+tier: small
+repo: AskKim/A3-5
+goal: make `docs/agent/state/TWO-TAB-OVERWRITE-FIELDS-2-2026-12-23.md` name the build that shipped and the merge that carried it. Everything else on the page is true and stays.
+source: fresh-eyes read by Nora 2026-12-22 19:11 CT on `origin/main` `e533c9690`. The page's derivation, 46-field table, labels, alert quotes, screenshots and `Ignored Conflicts` note all hold against the code.
+faults:
+  - walked_build: |
+    Lines 9 and 127 give entry `assets/index-DVvbNI1h.js` and 125 entries / 4648.87 KiB. That is the walked build at code
+    `c2ab3326` on base `786690827`, before main's `420450679` was merged. A build of the landed tree gives 125 entries /
+    4649.82 KiB with a different entry, so the page reports numbers that never shipped.
+  - missing_merge: |
+    Line 8 names base `786690827` and code `c2ab3326` but never names the merge that carried it: `19c131398` on `A3-5` `main`.
+steps:
+  - Rebuild the landed tree once (`npm run build`) and read the real entry name, precache count and size from the output. Put those on lines 9 and 127. If the walked build differs, say in one clause that the walk ran on the pre-merge build and the landed build is this one, so a reader knows which numbers were looked at on screen.
+  - Name merge `19c131398` in the header line that carries the base and the code commit.
+  - Change nothing else: no code, no test, no keeper sentence, no other page, no section rewrite. Leave the walk results, table, labels, quotes and screenshots exactly as they are.
+  - Run `npm run verify:landing-tree` and `git diff --check`. Skip `verify:gates`, the tree has no code change.
+  - Land through the Merge Train and append the wire entry.
+done_when: lines 9 and 127 carry the landed build numbers, the header names `19c131398`, and nothing else in the page changed.
+report_shape: AR: shape, the two edits by line, checks PASS, landed commit, Need from you: nothing.
