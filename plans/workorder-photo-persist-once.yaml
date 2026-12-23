@@ -1,0 +1,36 @@
+# Written 2026-12-22 by Nora, from a fresh-eyes look of the PHOTO-PERSIST-HARDENING-1 page at main `fad90eea4`.
+id: PHOTO-PERSIST-ONCE-1
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+owner: Nora (Buffy E)
+goal: the browser is asked to keep storage at most once per session, and only after a save that really worked.
+source: fresh-eyes look of `docs/agent/state/PHOTO-PERSIST-HARDENING-1-2026-12-23.md` by my chat `694fae53`, reported at 23:11, main `fad90eea4`.
+
+prethinking: |
+  The page says `runMutation` in `src/hooks/workspaceStore/slicePorts.ts` calls `navigator.storage.persist()` once per ports instance. Two things break the intent, "asked once after the first real save":
+  1. The flag `_persistRequested` is set on the `ports` object, and `useEntityAdapters.ts` builds a fresh ports object per slice on each render (`:336-348`, `:357`). `saveAnimal`'s callback is rebuilt when the snapshot changes (`useAnimalsCrud.ts:669-679`), which happens after each save. So a second save, or a save from another slice, calls `persist()` again.
+  2. Only a rejected queue task reaches `.catch()`. `saveAnimalAction` catches write errors and returns `null` (`useAnimalsCrud.ts:347-349`), and failed deletes return `false`, so the promise resolves and `.then()` still calls `persist()`.
+
+  Fix shape: keep the once-only flag in module state in `slicePorts.ts` (one browser session, one ask), and ask only when the task resolved with a success value. Read what the mutation actions return before you choose the success test; do not guess it from one caller.
+
+steps:
+  0_read: |
+    Read `runMutation` and its callers in `src/hooks/workspaceStore/slicePorts.ts:95-125`, `src/hooks/workspaceStore/useAnimalsCrud.ts` (`saveAnimalAction`, `deleteAnimalsBatchAction`), and `src/hooks/workspaceStore/useEntityAdapters.ts:330-360`. Report what each action returns on success and on a handled failure.
+  1_fix: |
+    In `slicePorts.ts` only: move the once flag to module state, and call `navigator.storage.persist()` only when the task resolved with a success value. Keep the existing guard for `navigator.storage` and `persist` being absent. Name the rule you used to tell success from handled failure.
+  2_test: |
+    Extend the existing test `calls navigator.storage.persist once when it exists` in `src/hooks/__tests__/animalsCrud.test.ts`: a second save through a fresh `deps` object still asks only once, and a save whose adapter throws does not ask. Add no new test file.
+  3_run: |
+    Run `npx vitest run src/hooks/__tests__/animalsCrud.test.ts src/hooks/__tests__/startupHydrationArms.test.ts src/hooks/__tests__/startupHydrationRemainder.test.ts`, `npx tsc --noEmit`, and `npm run verify:gates`. Land through the Merge Train and report the landed merge and main CI state.
+  4_page: |
+    Fix `docs/agent/state/PHOTO-PERSIST-HARDENING-1-2026-12-23.md` item 2 and PART 2 so they say what the code now does: once per browser session, after the first save that succeeds.
+
+done_when:
+  - `persist()` is called at most once per session, whatever the number of saves, slices or rebuilt ports objects.
+  - A save that fails, thrown or handled, does not ask.
+  - The state page says that plainly, and the named checks pass.
+
+out_of_scope:
+  - No change to `useStartupHydration.ts`, the toast wording, the orphan photo cleanup, any gate, cap, ceiling, boot lock or deploy file, no prompt or `AGENTS.md` edit, no `AskKim/Pedigree`. No new test file.
