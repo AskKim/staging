@@ -2,7 +2,7 @@
 id: NETWORK-HICCUP-STUCK-OFFLINE-1
 kind: small
 severity: MED
-status: open
+status: done
 tier: small
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
@@ -26,3 +26,9 @@ steps:
     Run the check from step 1, the closest existing tests for the update manager and storage protection, and `npx tsc --noEmit`. Land through the Merge Train the way the repo requires and report every commit, the wait in seconds, and the exact keeper words now shown after a hiccup.
   4_walk: |
     Re-run the hiccup case from `docs/agent/state/SHAPE-72-NETWORK-FLAPS-2026-12-23.md` ordering 3 step 2 (abort `version.json` and `status.json` for 200 ms, then let them succeed) on the landed build. Add a row to that page with the new result and a screenshot, and name any case that still sticks.
+
+done:
+  landed: A3-5 merge `f7074c957` (fix commit `d7223b7b3`, wait 66 s); post-fix docs row landed as merge `cf79e79db` from queue `queue-1798051110896-3b51e4d`.
+  verified: the fix and the shape 72 row are on main and the row was read on main by Nora 2026-12-23. Main CI on `62cae46e1` was red for an unrelated header pair test (`4b2afafe8`), tracked as CI-FIX-1.
+  closed: claim `freebuff-b817bfa267a888f20c373f7a` deleted, plan moved to `plans/completed/`.
+  note: 2026-12-23 18:56 UTC main CI went red on an unrelated header pair test from `4b2afafe8`; that is a separate job (CI-FIX-1) and not this order.
