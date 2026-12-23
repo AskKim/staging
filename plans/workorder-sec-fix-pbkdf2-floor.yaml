@@ -1,0 +1,37 @@
+# Temporary work order, one-off security repair. Fixes F6 of the audit page.
+id: SEC-FIX-PBKDF2-FLOOR-1
+kind: temporary
+severity: MED
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+owner: Nora (Buffy E)
+goal: a new passphrase export is protected at the strength the project asks for, and every older export still opens.
+source: `docs/agent/state/SECURITY-AUDIT-2026-12-23.md` finding F6, report merge `889e0150b`.
+
+prethinking: |
+  `src/domain/encryptedExport.ts:25` sets `DEFAULT_PBKDF2_ITERATIONS = 210_000` for new exports. The audit names a 310,000 floor at SHA-256. Decryption already accepts an iteration count from the file header and clamps it between 10,000 and 2,000,000 (`packages/engine/src/engine/primitives/crypto.ts:445-465`), so raising the write default does not lock out old files. AES-256-GCM with a fresh random IV per encryption is already in place.
+
+  The engine also carries a generic default, `DEFAULT_GENERIC_PBKDF2_ITERATIONS = 100_000` (`packages/engine/src/engine/primitives/crypto.ts:328`), which the app does not use for passphrase exports. That one lives behind an npm publish, so it is out of this row; note it and leave it.
+
+  Pick the count: 600,000 follows current OWASP guidance and is the audit's suggestion. Measure what it costs on a phone before you fix it: time to open an export must stay a short wait, not a stall. If 600,000 is too slow on the slowest device you can emulate, use 310,000 and say why.
+
+steps:
+  0_read: |
+    Read `src/domain/encryptedExport.ts:1-80`, the encrypt path around `:200-280` if it exists, and `crypto.ts:320-470`. Report the count you will use, where the default is read, and the decrypt path that keeps old files working.
+  1_fix: |
+    Raise the new-encryption default in `encryptedExport.ts` only. Keep the count written into each new file's header, and keep every read path reading the count from the file. Do not touch the decrypt clamp.
+  2_test: |
+    One test that earns its place: a new export records the raised count in its header, and a file written at the old 210,000 count still opens. Use the existing encrypted export test file.
+  3_run: |
+    Run the focused test file, `npx tsc --noEmit`, `npm run verify:gates`. Land through the Merge Train.
+  5_page: |
+    Update F6 and its Unresolved row on `docs/agent/state/SECURITY-AUDIT-2026-12-23.md`: the new count, why, and one line saying the engine's generic 100,000 default waits on an engine publish and is unused by passphrase exports.
+
+done_when:
+  - A new passphrase export uses at least the chosen count, and old exports still open.
+  - The audit page states the count, the reason, and the engine follow-up.
+
+out_of_scope:
+  - No engine edit, no publish, no format change, no re-encryption of existing files, no gate, cap, ceiling, deploy file, prompt, `AGENTS.md` or `AskKim/Pedigree`.
