@@ -1,0 +1,21 @@
+# Temporary work order, one-off security repair. Fixes F2 and F3 of the audit page. STATUS: DONE.
+id: SEC-FIX-PHOTO-ICS-1
+kind: temporary
+severity: MED
+status: done
+landed: code merge `d35f060b2` (commit `c1337ac26`); audit page merge `6a8e7ec78` (commit `7ff41ffab`), A3-5 main tip `6a8e7ec78`.
+result: photo now checks PNG/JPEG/WebP/GIF header dimensions from the first 64 KiB before decode, against the existing 16,384 px side and 100,000,000 pixel limits, with the post-decode guard kept; calendar refuses files over 2 MB before `file.text()` and caps at 10,000 lines / 1,000 events before parse and render. Tests: `webImageOptimizer.test.ts` "rejects a tiny image whose header declares oversized dimensions before decoding"; `calendarImportModalArms.render.test.tsx` "refuses an oversized calendar file before reading and a calendar with too many events". 61 tests passed across 3 focused files; `tsc --noEmit`, `verify:gates`, `verify:wire`, `verify:landing-tree` passed.
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+owner: Nora (Buffy E)
+goal: a hostile photo or calendar file is refused before the app spends memory decoding or parsing it.
+source: `docs/agent/state/SECURITY-AUDIT-2026-12-23.md` findings F2 and F3.
+
+steps:
+  0_read: done.
+  1_photo: done, `src/storage/webImageOptimizer.ts`.
+  2_ics: done, `src/components/CalendarImportModal.tsx`.
+  3_test: done, two focused cases in existing files.
+  4_run: done, checks listed above.
+  5_page: done, F2, F3 and their Unresolved rows updated.
