@@ -1,0 +1,18 @@
+# Work order — OFFLINE-BUILD-COVERAGE-1: what the keeper build keeps out of the offline copy, and what a hidden module leaves behind.
+
+status: done
+closed: 2026-12-23 01:46 CST by Dana
+landed: AskKim/A3-5 main `6328c9abfd0bb3053b7c7448211251b38f5ef97e`, Merge Train wait 51 s
+chat: 95d1706f-7c20-400b-8e39-ccaa5d2df704
+
+Result:
+
+- State page `docs/agent/state/OFFLINE-BUILD-COVERAGE-2026-12-23.md`, with index rows in `docs/README.md`, `docs/agent/README.md` and `docs/agent/LIVE_DOCS.txt`, and 14 screenshots (7 per width) in `docs/agent/state/offline-build-coverage-2026-12-23`.
+- Hidden `ocr-parser`: no payload and no code ships in the keeper build. Only the `/ocr/*` worker route and its refusal string stay, and the page says why. `npm run verify:hidden-omission` PASS.
+- Chunk table: every lazy chunk kept out of the precache is listed with its cold-offline result at 390 x 844 and 1280 x 900. Keeper walk: all listed screens and tabs opened, 0 failed requests, 0 page errors, 0 console errors. Dev-preview Admin walk: 10 of 12 screens opened.
+- Gap fixed: Developer failed cold offline at both widths because its route graph reached `supportBundle` and `backupArchive` (excluded from the precache). Pure text functions and diagnostic types moved to `src/domain/supportBundleText.ts`; `useDiagnosticsBindings.ts` and the crash and development error boundaries now load that file. No ceiling raise, 116 B under the dev ceiling (code precache 5,092,236 B; dev preview 133 entries / 4973 KiB; keeper 126 entries / 4655 KiB).
+- Findings left for the owner, each needing a ceiling raise: Simulate errors chunk 12,010 B, Teamwork viewer Markdown 222,586 B, `backupArchive` 17.69 KiB.
+- `npm run check:offline-deep-links` FAIL: 9 of 9 deep links did not open offline on a fresh profile, which shows the welcome screen instead. The rule page `docs/agent/rules/OFFLINE_DEEP_LINKS.md` says the check covers a warm install only, so it was recorded as a finding and the command was not widened.
+- Checks: `verify:gates`, `build`, `verify:chunks` (107 chunks, 610 static edges), `verify:hidden-omission`, `verify:landing-tree`, `verify:bundle-budget`, `tsc --noEmit` and 7 focused test files (125 tests) all PASS.
+
+Full order text is in the staging history at the commit before this one.
