@@ -1,0 +1,42 @@
+# Work order, one-off. Fixes the two defects the shape 7 first-ten-minutes walk recorded on A3-5.
+id: SHAPE7-FIRST-RUN-DEFECTS-1
+kind: temporary
+severity: MED
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+owner: Nora (Buffy E)
+goal: a keeper who takes the step 3 door `Add your first animal` never has the sample herd loaded on top of their own animal, and a breeding logged with a new sire says that the sire was added to the Herd and needs its details checked.
+source: `docs/agent/state/SHAPE-7-FIRST-TEN-MINUTES-2026-12-23.md`, defects `SHAPE7-ACCEPT-DEFAULT-1` and `SHAPE7-BREED-TOAST-1`, landed `21f5e0d6d`.
+
+prethinking: |
+  Both defects came from a real walk at 390 x 844 and 1280 x 900 on the build served at `https://askkim.github.io/A3-5/` (entry `assets/index-BgjpaAM9.js`, build commit `51c6360d`). Neither is a lost record. Both make a new keeper unsure what the app just did.
+
+  Defect 1. On step 3 of the first-run flow the header keeps a button whose words are `Finish with sample herd` after the keeper picks the door `Add your first animal`. Pressing it loaded the Rabbit sample herd (`Sample data: 327 records across 1 species`) at both widths. The button is a shortcut for the keeper who wants to look around before entering data. Once the keeper has chosen to enter their own animal, the shortcut sends them into data they did not ask for, and the herd they then see is not theirs. Find the step 3 header and the first-run choice state, and keep that shortcut only while the keeper has not taken the add-your-own door.
+
+  Defect 2. `Log Rabbit Breeding` with a typed new sire (`First Ten Buck`) created that animal in the Herd as `Needs Attention`, and the toast said only `Logged First Ten Doe x First Ten Buck and scheduled 6 tasks.` A keeper who typed the name of an animal they do not have yet has just gained a record. The toast does not say so, so the new animal sits in the Herd unseen. Add one short second sentence to that toast, naming the new animal and pointing at its own record. Keep the existing words and the task count.
+
+steps:
+  0_read: |
+    Find the step 3 first-run header and its `Finish with sample herd` control, the state that records which door the keeper took, and the breeding toast builder. Report the files and lines, the state name that says the keeper chose their own animal, and the exact toast string you will change.
+  1_fix_accept: |
+    Hide or disable the sample-herd shortcut once the keeper has taken `Add your first animal`, and make its press a no-op in that state even if it is reached by keyboard. Do not remove the shortcut for a keeper who has not chosen a door, and do not change the sample data, its count or its route.
+  2_fix_toast: |
+    In the breeding toast, add one short sentence that names the new animal and says it was added to the Herd and needs attention: the words `Added <name> to the Herd. Check its details.` Keep `Logged ...` and the scheduled task count exactly as they are.
+  3_test: |
+    One test only if it earns its place, in an existing test file: the step 3 state hides the shortcut after the add-your-own door is chosen. No browser suite.
+  4_run: |
+    Run `npm run verify:gates`, `npm run build` and the existing breeding and first-run test files, then land through the Merge Train and report the wait in seconds. If a budget gate goes red, report the number and stop; do not raise a ceiling.
+  5_page: |
+    Mark both defect rows on `docs/agent/state/SHAPE-7-FIRST-TEN-MINUTES-2026-12-23.md` as fixed, with the landed merge.
+
+done_when:
+  - After the keeper picks `Add your first animal`, the sample-herd shortcut does not load sample data at either width, by pointer or keyboard.
+  - A breeding logged with a new sire says the new animal was added to the Herd and needs attention, and names it.
+  - The checks pass and the change is on main.
+
+out_of_scope:
+  - No sample data change, no new keeper words on any other screen, no gate or new browser suite, no ceiling raise, nothing under `prompts/`, no `AGENTS.md`, no deploy file, never `AskKim/Pedigree`.
+report_shape: |
+  AR: one line per file changed, the two keeper-visible results before and after, the checks with pass or fail, the landed merge and the wait in seconds, and what still needs the owner.
