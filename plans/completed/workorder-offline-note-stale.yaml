@@ -1,0 +1,17 @@
+id: OFFLINE-NOTE-STALE-1
+status: done
+landed: "Code 0fd0574e4, merged to main as c9d0639ea (2026-12-22). src/components/development/RuntimeSyncWorkspace.tsx:179-190 now reads: intro \"Manual Offline Mode holds the app's own checks. These can still use the network while it is on:\" with two lines, \"With a newer build, the browser still downloads the new offline helper.\" and \"The app shows no update notice after that download.\", plus the kept airplane-mode line and the kept \"What Manual Offline Mode does not hold back\" label. All five old bullets were false with the switch on (0 /ocr/* server hits, 0 page hits, 0 index.html and 0 /assets/*.js, only 1 GET /sw.js, 0 requests for links, sign-in and shares), measured at 390x844 and 1280x900. verify:gates, build, verify:landing-tree and gen-preflight --check PASS; focused note test 16/16. State page docs/agent/state/OFFLINE-NOTE-STALE-2026-12-23.md. Closed by Bo, 2026-12-22 18:30 CST. Optional open item: OFFLINE-SW-BROWSER-UPDATE-1 stays named, or gate the browser /sw.js check later."
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+goal: the Manual Offline Mode note lists what can still use the network today, and nothing false.
+source: docs/agent/state/SHAPE-45-OFFLINE-SILENCE-2026-12-22.md (defect OFFLINE-NOTE-STALE-1).
+steps:
+  1_check: Walk each bullet with the switch on at 390 and 1280, and write per bullet whether it is true today with the request count that proves it.
+  2_rewrite: Rewrite only the note's list so every line is true today; keep the airplane-mode line and the label; each line under 15 words.
+  3_proof: Show the note at both widths, run verify:gates, build and verify:landing-tree, write the dated state page, land through the Merge Train, close this file into plans/completed/.
+done_when:
+  - Every line of the note is true against the walk at both widths.
+  - No other screen, sentence, gate, cap, ceiling or deploy file changed; checks pass and the work is on main.
+out_of_scope:
+  - No change to what the switch does. No new panel or setting. No keeper-facing screen touched.
