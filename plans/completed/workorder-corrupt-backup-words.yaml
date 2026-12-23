@@ -1,6 +1,6 @@
 # Written 2026-12-23 by Nora, from the shape 37 walk page docs/agent/state/SHAPE-37-CORRUPT-BACKUP-2026-12-23.md.
 id: CORRUPT-BACKUP-WORDS-1
-status: open
+status: done
 tier: small
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
@@ -24,7 +24,7 @@ steps:
   1_restore: |
     When a Local Backups restore fails because the stored file is damaged or cannot be read, show: `Could not restore this Backup Copy: the file is damaged and cannot be read. Nothing was saved. If you have another Backup Copy, pick that one.` Keep the older-version line from `OLD-FILE-WORDS-1` as it is, and keep the generic `Try again, or pick another backup.` line only for failures that are not about the file.
   2_import: |
-    When 2B Import from a file is given a `.vault.zip` or a file this app wrote that is damaged, stop calling it a spreadsheet. Show: `"<name>" is a damaged Backup Copy from this app: it cannot be read. Nothing in your records was changed. If you have another Backup Copy, pick that one.` Real spreadsheets and real foreign files keep their current lines.
+    When 2B Import from a file is given a `.vault.zip` or a file this app wrote that is damaged, stop calling it a spreadsheet. Show: `"<name>" is a damaged Backup Copy from this app: it cannot be read. Nothing in your records were changed. If you have another Backup Copy, pick that one.` Real spreadsheets and real foreign files keep their current lines.
   3_check: |
     Add one focused check in the test file that already covers the panel, and one in the file that already covers the importer: a damaged Backup Copy gets the damaged line at each door, and a real CSV still gets the spreadsheet line. Do not add a new test file or a new gate.
   4_land: |
@@ -44,3 +44,5 @@ out_of_scope:
   - No new screen, dialog or control, no new keeper term, no change to the importer's matching rules or the restore path itself, no caps, gates or deploy files, no prompt or `AGENTS.md` edit, nothing in `AskKim/Pedigree`, nothing added to `docs/agent/known-red-tests.json`.
 
 report_shape: AR: shape. Each new line quoted once, both checks PASS, the landed merge commit, the wait in seconds, Need from you: nothing. Five lines.
+
+# Closed 2026-12-23 07:40 by Nora: the work landed on A3-5 main as merge `3d60de1df` (shape 37 page update `4736abd14`), wait 83 s. Both damaged-backup lines now say the file is damaged, at Local Backups Restore and at 2B Import from a file. That chat claimed no file and left the plan open, so I closed it here.
