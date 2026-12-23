@@ -1,0 +1,27 @@
+# Child of the ERROR-MESSAGES walk page; row-fold conflict card words tell a keeper to fix values that do not exist.
+# Written 2026-12-22 19:50 by Nora; facts checked on AskKim/A3-5 main at 1c05cc5cd.
+id: IMPORT-ROW-FOLD-CONFLICT-WORDS-1
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+goal: when two rows inside one import file fold into a conflict and no animal in the app has those values, the conflict card says so in plain words instead of calling the app's record the current one.
+source: `docs/agent/state/ERROR-MESSAGES-2026-12-23.md` (landed merge `1c05cc5cd`), worst of 7 error paths. The page names the fix and no app or copy change was made.
+steps:
+  0_read: |
+    Read `docs/agent/state/ERROR-MESSAGES-2026-12-23.md` part 1 and its duplicate-row screenshot, then name in your report the file and line where `preview.conflicts` is built for the importer, and say whether a conflict record can tell a fold (two rows in the file) from a clash with an animal already saved. Start at `src/components/external-importer/ImportReviewSection.tsx` line 400 (card), 411 (title), 416 (helper), 529 (`Current in App`), 533 (`Incoming Import`), and the bulk buttons `Keep All Current` / `Use All Incoming` at line 428.
+  1_words: |
+    Change only the words that are false in the fold case. Keep the app-clash words exactly as they are today. Fold words, to be quoted once in the report and read by Bea before landing: title `Two Rows in This File Disagree ({n} row pair...)`, helper `Two rows in this file hold different values for the same animal. Pick the row you want to keep for each field below.`, and the two side labels `First Row in File` / `Second Row in File`. Keep `Combine Both` where it exists. Bulk buttons become `Keep First Row` / `Use Second Row` in the fold case only.
+  2_guard: |
+    Neither case may show the other's words. A clash with a saved animal still says `Current in App` and `Preexisting Animal Contradictions Detected`. If the conflict record cannot tell the two cases apart, add the smallest field that can (a source flag on the conflict, set where the fold is built), and run `npm run verify:gates` to prove the model change is allowed.
+  3_walk: |
+    Build the keeper app, then walk the fold case at 390 x 844 and 1280 x 900 on an empty workspace with two new rows in one CSV, and once with a real saved animal clash. Take one screenshot per width per case (four files). 0 console errors.
+  4_land: |
+    Write a dated state page under `docs/agent/state/` with the build you walked (entry name, `builtAt`, commit from `dist/build.json`), the four screenshots, the words quoted, and the diff lines. Land through the Merge Train and give the wait in seconds.
+done_when:
+  - The fold case names the two rows in the file and never says the app holds those values.
+  - The saved-animal clash case keeps its current words.
+  - Four screenshots at both widths pass, checks pass, and the work is on main.
+out_of_scope:
+  - No new screen, no new setting, no other keeper wording, no dependency, no cap, ceiling, gate, boot lock or deploy file change, no prompt or `AGENTS.md` edit, no `AskKim/Pedigree` edit. Copy gets Bea's read before landing. No new automated test unless the fold and clash paths cannot be told apart without one.
+report_shape: AR: shape. Files and lines, the fold words quoted once, the clash words unchanged, screenshots, checks PASS, landed commit, wait in seconds, Need from you: nothing. Seven lines at most.
