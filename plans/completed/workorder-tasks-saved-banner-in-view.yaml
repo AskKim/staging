@@ -1,7 +1,7 @@
 # Child of the Tasks walk page; at phone width the task-saved banner lands above the scrolled viewport.
 # Written 2026-12-22 20:05 by Nora; facts checked on AskKim/A3-5 main at 58dc51172.
 id: TASKS-SAVED-BANNER-IN-VIEW-1
-status: open
+status: done
 tier: small
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
@@ -31,3 +31,4 @@ out_of_scope:
   - No work on the two owner decisions on that page (desktop sub-44 px controls, decorative border contrast).
   - No new automated test unless the banner placement cannot be held without one.
 report_shape: AR: shape followed by a PLAN line. Files and lines, before and after scroll positions, screenshots, checks PASS, landed commit, wait in seconds, Need from you.
+landed: AskKim/A3-5 merge `4429af76b` on main (code commit `e2862949f`, docs commit `45ab1f093`); state page `docs/agent/state/tasks-saved-banner-in-view-2026-12-23.md`; Merge Train wait 98s.
