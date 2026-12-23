@@ -1,0 +1,41 @@
+# Temporary work order, one-off security repair. Fixes F4 and F5 of the audit page.
+id: SEC-FIX-RESTORE-CAPS-1
+kind: temporary
+severity: MED
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+owner: Nora (Buffy E)
+goal: a hostile SQLite or JSON backup cannot hold millions of tiny rows that exhaust memory before the keeper confirms anything.
+source: `docs/agent/state/SECURITY-AUDIT-2026-12-23.md` findings F4 and F5, report merge `889e0150b`.
+
+prethinking: |
+  Both restore paths cap bytes, and neither caps row count, so a small-enough file with a huge number of tiny records expands into more memory than a phone has.
+
+  F4 SQLite: `MAX_SQLITE_DB_BYTES` is 250 MB (`sanitization.ts:36`). `inspectRawSqliteBytes` (`src/storage/webSqliteAdapter.ts:1327-1352`) checks header, size and app identity, then calls `readSnapshotFromDatabase`; `queryObjectsFromDb` (`src/storage/sqliteSnapshotReaders.ts:79-89`) loops `while (stmt.step()) rows.push(...)` with no limit, and every table is read with an unbounded `SELECT *` (`:166-308`). The refused import already restores the previous database (`webSqliteAdapter.ts:1371-1416`), so a refusal at the read is safe.
+
+  F5 JSON: `src/domain/workspaceBackupParsing.ts:123-134` checks the 150 MB text cap then `JSON.parse(text)`, and `:497-645` maps every entry with no count check. Prototype keys are already guarded, so the risk is memory only. `backupArchive.ts:1033-1068` accepts the same 150 MB JSON entry.
+
+  Fix shape: a clear refusal when a collection passes its cap, with a keeper sentence that fits the existing backup refusal wording, and the post-decode row check as a second line for SQLite. Choose caps that are far above a real herd and far below a phone-breaking count, and say why you chose each number. Do not lower the byte ceilings in this row.
+
+steps:
+  0_read: |
+    Read `sqliteSnapshotReaders.ts:79-120` and `:160-200`, `webSqliteAdapter.ts:1327-1352`, `workspaceBackupParsing.ts:120-140` and `:490-520`, and the existing refusal copy for a backup that is too large. Report the caps you pick and where each is enforced.
+  1_sqlite: |
+    Add a per-table row cap to the SQLite read path so a table past the cap stops reading and the preview or restore is refused with the existing size refusal. Keep the whole import atomic as it is today (the old database stays on any refusal).
+  2_json: |
+    Add a per-collection entry cap on the parsed JSON arrays before the mapping pass, refusing the whole backup with the same class of message. Name every collection you cap.
+  3_test: |
+    Add one test per path, only where it earns its place: a snapshot with one row over the cap is refused, and a normal snapshot still loads. No new test file if an existing one fits.
+  4_run: |
+    Run the two or three focused test files that cover these paths, `npx tsc --noEmit`, and `npm run verify:gates`. Land through the Merge Train.
+  5_page: |
+    Update F4, F5 and their `Unresolved` rows on `docs/agent/state/SECURITY-AUDIT-2026-12-23.md` with the caps and the landed merge.
+
+done_when:
+  - A SQLite or JSON backup past the chosen cap is refused before millions of rows are materialized, and a normal backup still restores.
+  - Refusal copy reads like the existing backup refusals, and no byte ceiling changed.
+
+out_of_scope:
+  - No byte-ceiling change, no photo, ICS, PDF or crypto change, no gate, cap, ceiling, deploy file, prompt, `AGENTS.md` or `AskKim/Pedigree`. Engine submodule untouched.
