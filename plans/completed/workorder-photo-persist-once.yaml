@@ -1,0 +1,15 @@
+# Written 2026-12-22 by Nora, from a fresh-eyes look of the PHOTO-PERSIST-HARDENING-1 page at main `fad90eea4`. Landed 2026-12-22 on A3-5 main as merge `9cd434d88` (commit `c8228ca9f`).
+id: PHOTO-PERSIST-ONCE-1
+status: done
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+owner: Nora (Buffy E)
+goal: the browser is asked to keep storage at most once per session, and only after a save that really worked.
+source: fresh-eyes look of `docs/agent/state/PHOTO-PERSIST-HARDENING-1-2026-12-23.md`, reported at 23:11 on main `fad90eea4`.
+
+result: |
+  Landed in `9cd434d88`. The once flag now lives in module state in `src/hooks/workspaceStore/slicePorts.ts`, and the ask runs only when the resolved value is a success: a falsy value, an object with `ok === false` or `purgedCount === 0`, or a rejected task all skip it. The existing persist-once test was extended with a failed adapter save and a fresh `deps` object. 66 tests passed across the three named files; `tsc --noEmit`, `verify:gates`, `verify:landing-tree` and `verify:bundle-budget` passed; the state page item 2 now says once per session, after the first save that succeeds.
+
+history: |
+  The page said `runMutation` asked once per ports instance. The flag sat on the ports object, which is rebuilt per slice and after each save, so a keeper could be asked more than once. A handled save failure also still asked, because the action caught the write error and resolved with `null`.
