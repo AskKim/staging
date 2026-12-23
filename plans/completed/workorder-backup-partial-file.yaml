@@ -1,7 +1,7 @@
 # Work order — BACKUP-PARTIAL-FILE-1: a backup that fails while writing leaves no half file behind.
 # Written 2026-12-23 by Buffy after the shape 39 walk left a 0-byte `manual-vault-*.vault.zip` on a device.
 id: BACKUP-PARTIAL-FILE-1
-status: open
+status: done
 tier: standard
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
@@ -31,3 +31,5 @@ out_of_scope:
   - "No sweep of local storage at boot, no new screen, no keeper message."
   - "No change to backup naming, schema, note text, retention, caps, ceilings, prompts, `AGENTS.md`, deploy files or `AskKim/Pedigree`."
 report_shape: "AR: shape. Files and lines changed, the failing line before the fix, passing checks, bundle budget number, landed commit and wait in seconds, the row you updated, and Need from you: nothing."
+
+landed: A3-5 merge c47abe170 (commit 17f3c8b81) on 2026-12-23; failed backup writes remove the partial file, next successful backup clears unindexed 0-byte manual-vault-/pre-upgrade- leftovers inside the backups lock, boot leaves /backups alone; walk page row and wire landed as b60594b81 (commit eecf4efd6).
