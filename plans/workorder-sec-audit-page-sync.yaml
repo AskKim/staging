@@ -1,0 +1,33 @@
+# Temporary work order, docs only. Brings the security audit page in line with the fixes landed tonight.
+id: SEC-AUDIT-PAGE-SYNC-1
+kind: temporary
+severity: LOW
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+owner: Nora (Buffy E)
+goal: a keeper or a teammate reads the audit page and sees the true state of every finding without hunting the Unresolved table.
+source: `docs/agent/state/SECURITY-AUDIT-2026-12-23.md` as it stands; fixes landed after the report.
+
+prethinking: |
+  The page was written as a report on `626699ea8`. Since then F2, F3, F6 and the database-track identifier note are fixed and their Unresolved rows say so, while PART 1 still reads as if they are open: the short answer counts them, the "five worst in plain words" list still presents photo and calendar as live risks, and the summary line still gives the old PBKDF2 counts.
+
+  This row fixes only the words in PART 1 that the fixes made untrue, plus the counts line. It does not re-audit, does not touch PART 2 findings, and does not change any Unresolved row that is already right.
+
+steps:
+  0_read: |
+    Read the whole page on current main. List every sentence in PART 1 that the landed fixes made untrue, with its line number, and the current state of each finding.
+  1_fix: |
+    Recount the findings from the page itself, one row per finding, and make the counts line match that count: the printed `MED 4` does not match the five MED rows (F2 to F6) the page lists, so settle it and say which number is right. Then rewrite the short answer and the "five worst" entries so a fixed finding reads as fixed, in one clause, keeping the plain-words explanation of the risk that was. Keep the tone and the reading level the page already uses. Keep every keeper-facing sentence in the app's own voice.
+  2_check: |
+    Prove the page matches the code: for each fixed finding, name the file and line on current main that shows the fix, and quote the landed merge. Do not change a code file.
+  3_land: |
+    Docs only, one commit, through the Merge Train. Name the merge, and say whether main CI went green.
+
+done_when:
+  - PART 1 of the page matches the landed fixes and the counts line is true.
+  - Nothing in PART 2 or the Unresolved rows is rewritten except a row that is wrong.
+
+out_of_scope:
+  - No code change, no engine change, no new finding, no prompt, `AGENTS.md`, gate, cap, ceiling or deploy file.
