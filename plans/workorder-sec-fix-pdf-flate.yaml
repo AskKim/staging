@@ -1,0 +1,41 @@
+# Temporary work order, one-off security repair asked by Kim 2026-12-22. Fixes F1 of the audit page.
+id: SEC-FIX-PDF-FLATE-1
+kind: temporary
+severity: HIGH
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+owner: Nora (Buffy E)
+goal: a small hostile PDF cannot expand a compressed stream past the 8 MB limit, so the app cannot be frozen or crashed by memory exhaustion on a keeper's device.
+source: `docs/agent/state/SECURITY-AUDIT-2026-12-23.md` finding F1, release-depth full sweep on A3-5 `626699ea8`, landed report merge `889e0150b`.
+
+prethinking: |
+  `packages/engine/src/engine/primitives/pdfDocumentExtractor.ts:76` calls `unzlibSync(rawStream)` and `:81` calls `inflateSync(rawStream)` with no output limit. The guard at `:72` only refuses an input that is already larger than `MAX_PDF_STREAM_UNCOMPRESSED_BYTES` (8 MB), and the expanded `out.byteLength` is compared to 8 MB afterwards, at `:77` and `:82`. fflate's one-shot calls materialize the whole expanded buffer first, so an 8 MB deflate stream of repeated bytes can expand to gigabytes and freeze the tab or the device. The PDF input cap (40 MB / 6 pages, `:17-19`, `:560-566`) bounds the file, not the expansion ratio. The path is reached from `src/domain/importers/pdfScanExtractor.ts:31` and `src/storage/pedigreeOcrScanner.ts:489`.
+
+  Fix shape: use fflate's streaming `Unzlib` and `Inflate` classes, feed the stream in chunks, and stop as soon as cumulative output passes `MAX_PDF_STREAM_UNCOMPRESSED_BYTES`, returning `null` exactly as the current failure path does. Never allocate past the cap. Keep the existing post-check as a second line.
+
+  Engine placement: the engine is the `packages/engine` submodule of A3-5 (repo `AskKim/offline-pwa-engine`) and the app consumes it as the npm package `@askkim/offline-pwa-engine`. Find how the engine's change reaches the app on this tree before you start, and say which route you took. If the route needs a publish or a version bump you cannot do, report `BLOCKED` with the exact step and leave the tree clean; do not fake the dependency.
+
+steps:
+  0_read: |
+    Read `packages/engine/src/engine/primitives/pdfDocumentExtractor.ts:60-95` and the fflate streaming API available in the installed version. Name the exact export (`Unzlib`, `Inflate`) and how it signals the end of a stream. Say how the engine reaches A3-5 (submodule commit, npm version, or both) and what you will change.
+  1_fix: |
+    Replace the two one-shot calls with bounded streaming: stop at `MAX_PDF_STREAM_UNCOMPRESSED_BYTES` and return `null`. Keep the function's current return type and every caller unchanged. No other behaviour change in the file.
+  2_test: |
+    Add one focused test beside the existing engine tests for this extractor: a deflate stream that would expand past 8 MB is refused quickly (returns `null`) and a normal small stream still decompresses. This test earns its place because the bug is invisible without it. Do not add a suite or a gate.
+  3_run: |
+    Run the engine's own test command for the touched area and `npx tsc --noEmit`. Then, if the app consumes the engine through the submodule or the npm package, run the A3-5 checks that cover the import path (`npx vitest run` on the PDF scan tests that exist) and `npm run verify:gates`.
+  4_land: |
+    Land the engine change and the A3-5 side in the way the repo requires. Report every commit: engine repo commit, submodule bump or package version, and the A3-5 merge. If the A3-5 side cannot land until the engine package version is published, say so plainly and stop at the point where the tree is clean.
+  5_page: |
+    Update `docs/agent/state/SECURITY-AUDIT-2026-12-23.md` F1 and its `Unresolved` row: mark F1 fixed with the landed commits and the test that pins it. Do not rewrite other findings.
+
+done_when:
+  - A PDF stream whose expansion passes 8 MB is refused before more than 8 MB is allocated.
+  - A normal small Flate stream still decompresses, and the new test fails on the old code and passes on the new.
+  - The audit page says F1 is fixed, with the commits named.
+
+out_of_scope:
+  - No other finding from the audit, no photo, ICS, SQLite or JSON change, no crypto default, no gate, cap, ceiling, deploy file, prompt, `AGENTS.md` or `AskKim/Pedigree`.
+  - No new dependency: use the fflate already installed.
