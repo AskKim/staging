@@ -1,0 +1,35 @@
+# Temporary work order, one-off security repair. Follow-up named in the audit page's database track.
+id: SEC-FIX-SQLITE-IDENT-1
+kind: temporary
+severity: LOW
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+owner: Nora (Buffy E)
+goal: an imported database can never put a raw name into a SQL statement.
+source: `docs/agent/state/SECURITY-AUDIT-2026-12-23.md`, database track, the `previousKeyColumn` note. Audit page merge `889e0150b`.
+
+prethinking: |
+  The audit found no reachable injection, and named one weak spot to close: `src/storage/webSqliteSchema.ts:196-207` picks a column name out of the imported schema by prefix and suffix, then puts it into a statement unquoted. A crafted name fails the statement before a second statement can run, so nothing was demonstrated, but a name should never reach SQL without quoting. Every other dynamic identifier in the file uses internal constants, and `PRAGMA table_info(...)` does too.
+
+  Fix shape: quote the chosen name as an SQL identifier (`"` wrapped, inner `"` doubled) at the one place it enters the statement, or pass the name through the existing statement binder if that is what the code already does elsewhere. Small and local: no other file.
+
+steps:
+  0_read: |
+    Read `webSqliteSchema.ts:180-220` and the call sites of that statement. Say whether the name is interpolated or bound, and which form you will use.
+  1_fix: |
+    Make the imported name safe for the statement: quote it as an identifier with the inner quotes doubled, or bind it if binding is possible. Change nothing else in the file.
+  2_test: |
+    One test that earns its place, in the existing schema test file: a schema whose chosen column name carries a quote or a semicolon still produces a working statement for the restore, and a normal name still works.
+  3_run: |
+    Run the focused test file, `npx tsc --noEmit`, `npm run verify:gates`. Land through the Merge Train.
+  4_page: |
+    Add one line to the database track of `docs/agent/state/SECURITY-AUDIT-2026-12-23.md` naming the fix and the merge.
+
+done_when:
+  - No imported name reaches SQL without quoting or binding, and a normal restore still works.
+  - The audit page records the fix.
+
+out_of_scope:
+  - No engine change, no publish, no other SQL identifier, no schema migration, no gate, cap, ceiling, deploy file, prompt, `AGENTS.md` or `AskKim/Pedigree`.
