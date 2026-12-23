@@ -1,0 +1,33 @@
+# Work order — STORAGE-FULL-BACKUP-SILENT-1: a backup refused for full storage must not say it was saved.
+# Written 2026-12-23 by Buffy from the shape 31 walk, `AskKim/A3-5` `docs/agent/state/STORAGE-FULL-2026-12-23.md` run 2.
+# Facts checked on AskKim/A3-5 main at `fe3fbc6fd`, 2026-12-23 04:04 CST.
+id: STORAGE-FULL-BACKUP-SILENT-1
+status: open
+tier: standard
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+goal: "When browser storage is full and the local Backup Copy is refused, the keeper reads a plain failure with a way out, never a success toast. A full-storage banner left over from that attempt goes away once a later save succeeds."
+source: "Shape 31 run 2: with storage full, `Save a backup` showed the toast `Saved Backup Copy to rolling browser storage (local file storage is unavailable in this browser).` No error, no banner, no way out. `/backups` and `vault-index.json` did not change, so no local Backup Copy existed. The `sf=1` marker stayed, and a relaunch showed the full banner on `/herd/` after space was fine."
+prethinking: |
+  Where to look (recheck on fresh origin/main before editing):
+  - `saveManualOpfsVaultBackupAction` is the action the `Save a backup` button calls. Find it by name; it lives with the backup actions under `src/hooks/` or `src/domain/` and is wired into Import/Export. It currently returns a success result even when the local OPFS write is refused for quota, so the caller shows the rolling-storage toast.
+  - `saveOpfsVaultBackup` at `src/storage/opfsNamespaceAndCanary.ts:463` returns the backup metadata or `null`; a refused write now throws and is cleaned up by `BACKUP-PARTIAL-FILE-1` (merge `c47abe170`). The action must treat a thrown quota error and a `null` result as failures.
+  - The full-storage banner and marker: search for the sentence `This app's storage in this browser is full. Free some space, or export a backup first.` and for the marker written when a quota failure is seen. The marker must clear when a later write succeeds.
+  Reuse the sentences already in the app. No new keeper term. No change to backup naming, schema, note text, retention, caps or ceilings. Keep the bundle under the 4655 KiB keeper budget; the last tree sat 161 B under it, so watch the budget both ways.
+steps:
+  0_repro: |
+    Write the focused check first and run it against current main: a full-storage rejection inside the manual backup action must return a failure, not a success. It must fail before step 1. Report the failing line.
+  1_honest_result: |
+    Make the manual backup action report the refusal. The caller then shows the failure, not the rolling-storage toast: an alert or dialog in the shape the app already uses for a failed write, with the existing full-storage banner sentence and an `Open Recovery & Backups` way out. The keeper must be able to tell the backup did not happen. Keep the success path as it is today.
+  2_marker_clears: |
+    Clear the full-storage marker and hide the banner when a later database write or backup succeeds, and re-read that state on load so a stale banner cannot show on `/herd/` after relaunch. A fresh quota failure must still show it.
+  3_land: |
+    Run the focused test file, the existing backup and import-export test files you touched, `npx tsc --noEmit`, `npm run verify:bundle-budget`, `npm run verify:gates` and `npm run verify:landing-tree`. Land through the Merge Train. Update `docs/agent/state/STORAGE-FULL-2026-12-23.md`: run 2 becomes MET with the merge named, the stale-banner row names the merge, and the overall verdict says NOT MET only if a keeper-facing hole remains.
+report_shape: "AR: shape. Files and lines changed, the failing line before the fix, the passing check after it, the exact keeper words now shown, bundle budget numbers, checks PASS, landed commit and wait in seconds, walk page rows updated, and Need from you: nothing."
+done_when:
+  - "With storage full, `Save a backup` shows a failure with a way out and no success toast, and the focused check proves it."
+  - "A success after a full-storage attempt clears the marker and the banner, including after a relaunch, and a fresh failure still shows it."
+  - "tsc, bundle budget both directions, `verify:gates` and `verify:landing-tree` pass, the work is on main, and the walk page run 2 row is MET with the merge named."
+out_of_scope:
+  - "No new screen, field or keeper term; no change to the rolling-storage backup itself, its copy, retention, caps or ceilings."
+  - "`AskKim/Pedigree`, `AGENTS.md`, prompts and deploy files are untouched."
