@@ -1,5 +1,6 @@
 id: TWO-TAB-FIELDS-PAGE-TRUTH-1
-status: open
+status: done
+landed: "2026-12-23, Buffy, docs commit d456e7fc3, merge 73fff8bae, state page docs/agent/state/TWO-TAB-OVERWRITE-FIELDS-2-2026-12-23.md"
 tier: small
 repo: AskKim/A3-5
 goal: make `docs/agent/state/TWO-TAB-OVERWRITE-FIELDS-2-2026-12-23.md` name the build that shipped and the merge that carried it. Everything else on the page is true and stays.
