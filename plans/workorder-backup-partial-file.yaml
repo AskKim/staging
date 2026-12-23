@@ -1,0 +1,33 @@
+# Work order — BACKUP-PARTIAL-FILE-1: a backup that fails while writing leaves no half file behind.
+# Written 2026-12-23 by Buffy after the shape 39 walk left a 0-byte `manual-vault-*.vault.zip` on a device.
+id: BACKUP-PARTIAL-FILE-1
+status: open
+tier: standard
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+goal: "A backup write that fails partway leaves no file in `/backups` and no index entry. A half file already on a device is cleared on a later successful backup, and never shows up as a readable backup."
+source: "Shape 39 walk (now fixed by `UPDATE-MID-BACKUP-WRITE-1`): the interrupted backup left a 0-byte `manual-vault-….vault.zip`. The update no longer interrupts a write, but a crash, a full disk or a blocked write can still stop one mid-file."
+prethinking: |
+  Where it happens (recheck on fresh origin/main before editing):
+  - `saveOpfsVaultBackup` at `src/storage/opfsNamespaceAndCanary.ts` (function starts after the prune helpers, near `:465` on main `69e367108`) picks the file name, then writes bytes: `writeFileToOpfsDir(backupsDir, fileName, zipBytes)` for the compressed path, `writeChunksToOpfsDir(backupsDir, fileName, stream.chunks)` for the streamed path. Only after the write does it build `VaultBackupMetadata` and add it to `vault-index.json` with `readVaultIndex`.
+  - Nothing wraps those two writes, so a throw leaves the partial file with no index entry. `removeOpfsEntrySafe` already exists in that file and is the right way to delete.
+  - Build the file name once; do not change the naming scheme, because the keeper sees those names in Local Backups.
+  Constraints: no new screen, field or keeper term. No change to the backup schema, the note text, retention, caps or ceilings. No keeper message. `AskKim/Pedigree` and `AGENTS.md` are untouched. Keep the change inside the existing function so the keeper precache budget does not move more than a few bytes; the budget is 4655 KiB and was 39 bytes under base after the last landing.
+steps:
+  0_repro: |
+    Write the focused test first and run it against current main: make the zip write throw after the file is created, call `saveOpfsVaultBackup`, and assert that `/backups` holds no file with that name and `vault-index.json` has no entry. It must fail before step 1 on the file assertion. Report the failing line.
+  1_cleanup_on_failure: |
+    Wrap the two write calls in one try/catch. On error, call `removeOpfsEntrySafe(backupsDir, fileName)` (best effort, ignore its own error), then rethrow so the caller's existing error path still runs. The successful path is unchanged.
+  2_stale_on_next_backup: |
+    Before a new backup file is written, remove any entry in `/backups` with a `manual-vault-` or `pre-upgrade-` name and a size of 0 that has no row in `vault-index.json`. Do this inside the same `backups` lock, and only there, so a boot never deletes anything. Add a focused check that an existing 0-byte file is gone after the next successful backup and a real backup beside it is untouched.
+  3_land: |
+    Run the focused test file, the existing `opfsStorage` and backup test files you touched, `npx tsc --noEmit`, `npm run verify:bundle-budget`, `npm run verify:gates` and `npm run verify:landing-tree`. Land through the Merge Train, add the wire line, and put one short row in `docs/agent/state/UPDATE-DURING-SAVE-2026-12-23.md` naming this merge as the guard for the leftover 0-byte file.
+done_when:
+  - "A write that throws leaves no file and no index entry; the focused test fails before the fix and passes after."
+  - "A 0-byte backup file already on a device disappears on the next successful backup, and a real backup beside it stays."
+  - "A boot changes nothing in `/backups`."
+  - "tsc, the bundle budget, `verify:gates` and `verify:landing-tree` pass, the work is on main, and the walk page row names the merge."
+out_of_scope:
+  - "No sweep of local storage at boot, no new screen, no keeper message."
+  - "No change to backup naming, schema, note text, retention, caps, ceilings, prompts, `AGENTS.md`, deploy files or `AskKim/Pedigree`."
+report_shape: "AR: shape. Files and lines changed, the failing line before the fix, passing checks, bundle budget number, landed commit and wait in seconds, the row you updated, and Need from you: nothing."
