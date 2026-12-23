@@ -1,5 +1,6 @@
 id: TWO-TAB-OVERWRITE-FIELDS-2
-status: open
+status: done
+landed: "2026-12-23, Buffy, code commit c2ab33261, docs commit c331a2191, merge 19c131398, state page docs/agent/state/TWO-TAB-OVERWRITE-FIELDS-2-2026-12-23.md"
 tier: small
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
