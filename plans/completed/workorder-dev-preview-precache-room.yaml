@@ -2,7 +2,7 @@
 id: DEV-PREVIEW-PRECACHE-ROOM-1
 kind: small
 severity: MED
-status: open
+status: done
 tier: small
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
@@ -32,3 +32,10 @@ steps:
 
 done_when: |
   The Deploy to GitHub Pages run on the new main commit is green, `verify:chunks` passes on the dev preview direction, the recorded dev preview block matches the measured build, and no ceiling was raised.
+
+done:
+  landed: A3-5 merge `b57cf19ac` (fix commit `9e87413d8`, Merge Train wait 101 s); new main commit `92cbf637b`.
+  cut: hoisted repeated Tailwind class strings in `StorageStressPage.tsx`, `development/RuntimeSyncWorkspace.tsx` and `development/StorageWorkspace.tsx` into local constants. DOM, copy and cluster behaviour unchanged; rescue screens stay precached. Last-KiB commit named: `43e92fa3d` (+388 B).
+  recorded: dev preview precache 4985 -> 4976 KiB (measured local 5,094,472 B, deploy 4976 KiB). `devPreview` block: staticEdges 676 -> 657, precacheEntries 134 -> 132, precacheKiB 4985 -> 4976; chunkCount 115 and largestChunkKiB 371 unchanged; keeper block untouched.
+  verified: dev and keeper `verify:chunks` PASS, `npx tsc --noEmit` PASS, 110 focused tests PASS. CI run `51451124510` on `92cbf637b` success; Deploy to GitHub Pages run `51451127209` on `92cbf637b` success and published.
+  closed: claim `freebuff-b817bfa267a888f20c373f7a` deleted, plan moved to `plans/completed/`.
