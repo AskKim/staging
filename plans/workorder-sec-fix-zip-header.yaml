@@ -1,0 +1,35 @@
+# Temporary work order, one-off security repair. Fixes F7 of the audit page.
+id: SEC-FIX-ZIP-HEADER-1
+kind: temporary
+severity: LOW
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+owner: Nora (Buffy E)
+goal: a forged or corrupt ZIP entry can no longer be accepted with silently clipped data.
+source: `docs/agent/state/SECURITY-AUDIT-2026-12-23.md` finding F7, report merge `889e0150b`.
+
+prethinking: |
+  `packages/engine/src/engine/primitives/sanitization.ts:214-233` trusts each entry's declared `originalSize` in the filter, and `:249-264` then checks the returned bytes as if they were the whole entry. The audit's Node experiment with fflate 0.8.4 patched the declared size of a 4 MiB entry to 1,000 bytes; `unzipSync` returned a silently truncated 1,000-byte entry with no error, and `safeUnzipArchive` would accept it because the byte length matched the forged header. Memory stays bounded by the declared size (fflate allocates to the declared size and rejects a declared ratio above 1032x), so this is a durability and validation gap: a keeper can import a backup with clipped data and never be told.
+
+  Fix shape: stream each entry with fflate's streaming unzip, count the actual inflated bytes, and refuse the archive when the actual output passes the declared size or the per-entry cap, or when the stream ends before the declared size. Keep the existing archive, entry, total and entry-count caps, and keep the null-prototype map and dangerous-path skipping.
+
+steps:
+  0_read: |
+    Read `sanitization.ts:180-270` and the existing ZIP tests. Name the streaming fflate export you will use, how you will detect an entry that ends short, and where the refusal returns.
+  1_fix: |
+    Replace the one-shot entry read with a streaming read that tracks real bytes per entry and refuses a mismatch between the header and the actual stream. Keep every current cap and every current refusal message; add one plain keeper sentence for a damaged archive.
+  2_test: |
+    One test that earns its place: an archive whose entry declares a size smaller than its real content is refused, and a normal archive still unpacks. Build the forged header in the test the way the audit did.
+  3_run: |
+    Run the focused sanitization and archive test files, `npx tsc --noEmit`, `npm run verify:gates`. Note: `sanitization.ts` is in the engine package, so if this needs an engine publish, report `BLOCKED` with the exact step and leave the tree clean.
+  4_page: |
+    Update F7 and its Unresolved row on `docs/agent/state/SECURITY-AUDIT-2026-12-23.md`.
+
+done_when:
+  - A forged entry size is refused with a clear message, and a normal archive still unpacks.
+  - No cap is loosened.
+
+out_of_scope:
+  - No PDF, photo, ICS, SQLite, JSON or crypto change, no new dependency, no gate, cap, ceiling, deploy file, prompt, `AGENTS.md` or `AskKim/Pedigree`.
