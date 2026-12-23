@@ -1,0 +1,28 @@
+# Work order — OFFLINE-BUILD-COVERAGE-1: what the keeper build keeps out of the offline copy, and what a hidden module leaves behind.
+# Written 2026-12-22 by Buffy from Kim's words of 2026-12-22 on lazy-loaded sections, Developer and Admin, and hidden modules.
+# Facts checked on AskKim/A3-5 main at f781753c5, 2026-12-22. Recheck lines on fresh origin/main.
+id: OFFLINE-BUILD-COVERAGE-1
+status: open
+tier: standard
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+goal: "A facts page says which lazy chunks stay out of the precache and what a keeper sees when the first open is offline, with small gaps fixed; and it answers with proof whether hidden ocr-parser code or payload still ships in the keeper build."
+source: "Kim, 2026-12-22: look at the lazy-loaded sections and other parts of Developer and Admin; a hidden module must be removed from the build. The 2026-12-22 walk fetched assets/backupArchive-*.js from the network on a Development reload, and the worker answered /ocr/* with 503 while dist/ocr held 0 files."
+prethinking: |
+  Precache exclusions live in `vite.config.ts:750-812` (`globIgnores`): screenshots, icons, privacy and desktop pages, `ocr/**`, `sqlite-wasm/**` and its driver chunks, `assets/backupArchive-*.js` (KEEPER-PRECACHE-TRIM-1, :797), `assets/SimulateErrorsPage-*.js`, and the twelve prerendered pages. Runtime cache-first routes live in `src/sw.ts:388-419`: diagnostics chunks, `DevelopmentRouteView`, `/ocr/*`. `docs/agent/rules/OFFLINE_DEEP_LINKS.md` says `check:offline-deep-links` covers a warm install only, not a cold first visit while offline.
+  Hidden OCR: `ocr-parser` is hidden (`src/app/moduleHiderIds.ts:143`); `public/ocr` is listed in `MODULE_BUILD_PAYLOADS` (:240) and the panel in `MODULE_BUILD_STUBS` (:263-267); `src/storage/feedTagOcr.ts:174` holds the offline refusal string; `src/sw.ts:411-419` always registers the `/ocr/*` route. `ls dist/ocr` on 2026-12-22 gave 0 files. Gates `verify:hidden-omission` and `verify:hidden-builds` guard the omission.
+steps:
+  0_read: |
+    Read `vite.config.ts:750-812`, `src/sw.ts:388-419`, `src/app/moduleHiderIds.ts:225-275`, `src/storage/feedTagOcr.ts:165-180` and `docs/agent/rules/HIDE_MODULE.md`. Name them and the lines in your report.
+  1_ocr: |
+    Run `npm run build`. Prove what hidden `ocr-parser` leaves in the keeper build: `ls dist/ocr`; `npm run verify:hidden-omission`; grep `dist/sw.js` for `/ocr/` and `ocr-engine`; grep `dist/assets` for `PedigreeOcrScannerPanel`, `feedTagOcr`, `tesseract` and `MANUAL_OFFLINE_OCR`. Report each hit with file and line. If a hidden payload or code file ships, remove it under `HIDE_MODULE.md` (never unhide, never edit the keep-off list); if only the worker route and its refusal stay, say so with the proof and leave them.
+  2_offline: |
+    List every lazy chunk kept out of the precache from the list above. On a fresh profile at 390 x 844 and 1280 x 900, load the keeper build online once so the worker installs, then cut the network. Open Settings, Developer and every Developer tab, Backup and export, the Diagnostics ledger, and the Admin screens in a dev-preview build where Admin is reachable (name the build). Record per screen: opens or fails, missing chunk, request log. Run `npm run check:offline-deep-links` and quote its summary. Fix a gap only when it needs no ceiling raise and no new keeper words; else record it as a finding with chunk and cost. Never raise a ceiling.
+  3_land: |
+    Write a dated state page with the OCR proof, the chunk table and both-width results; run `npm run verify:gates`, `npm run build`, `npm run verify:chunks`, `npm run verify:hidden-omission` and `npm run verify:landing-tree`; land through the Merge Train; close this file into `plans/completed/`.
+done_when:
+  - "The state page answers with evidence whether hidden ocr-parser code or payload ships in the keeper build; any that does is removed, or only the worker route and refusal stay and the page says why."
+  - "Every lazy chunk out of the precache is listed with its cold-offline result at both widths; gaps that fit are fixed, the rest are findings with cost; checks pass and the work is on main."
+out_of_scope:
+  - "No ceiling raise, no new dependency, no unhide, no keep-off edit, no new keeper words, no change to the switch or the note, no gate, cap, boot lock, deploy file, prompt or AGENTS.md change."
+report_shape: "AR: shape. OCR proof hits with files and lines, chunk table across both widths, gaps fixed and findings left, checks PASS, landed commit, wait in seconds, Need from you."

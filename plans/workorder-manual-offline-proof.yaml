@@ -1,0 +1,28 @@
+# Work order — MANUAL-OFFLINE-PROOF-1: the way out of the switch, and records that must stay true.
+# Written 2026-12-22 by Buffy from Kim's words of 2026-12-22 on why Manual Offline Mode exists.
+# Facts checked on AskKim/A3-5 main at f781753c5, 2026-12-22. Recheck lines on fresh origin/main.
+id: MANUAL-OFFLINE-PROOF-1
+status: open
+tier: standard
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+goal: "Turning Manual Offline Mode off with a newer build on the server brings the newer build and its update notice; current pages no longer carry the old note bullets or the 82-file claim; one walk rule is written."
+source: "docs/agent/state/OFFLINE-NOTE-STALE-2026-12-23.md shows the switch on defers the new helper (0 new-build files, no update notice). Nobody walked the turn-off step. Kim, 2026-12-22 agreed walks run at 390 x 844 and 1280 x 900 and asked that they use the app's own screens with server hits counted."
+prethinking: |
+  `src/sw.ts` install throws before precache while the switch is on, so the old worker keeps serving build A; the browser retries the same new script on the next update check once the switch is off. Navigation is served from cache while the switch is on. Recheck both blocks before the walk.
+  Old words to sweep from current pages only: `First paper pedigree`, `downloads its own files`, `Offline helper can update itself`, `82` new-build files, `80 /assets`. Leave dated `docs/agent/state/` history pages and `docs/agent/V3_TAG.md` alone.
+  Walk rule to add to `docs/agent/rules/MEASURING.md` at the end of PART 1, just before `## PART 2`, as one bold paragraph:
+  **A walk's requests:** count requests the server received, not browser events. Walk through the keeper's own screens at 390 x 844 and 1280 x 900, never by calling a raw link or fetch from outside the app; name any external page the walk opened.
+steps:
+  0_exit: |
+    Build keeper build A and a marker build B as in the OFFLINE-NOTE-STALE state page Method, with a fresh profile per width (390 x 844, 1280 x 900). Install A, turn the switch on, publish B, reload, confirm the page is still A and 0 new-build files were fetched. Then turn the switch off without reloading and watch for up to 30 s. Record worker state (installing, waiting, active), precache entries, whether `A new version is ready` or `Update ready` shows, and the entry file after one reload. Quote the server request log. If the app stays on A with no update notice and no step a keeper can take, stop and report the finding; do not change app code in this order.
+  1_docs: |
+    Run the grep from prethinking and list every hit with its file. Fix only current pages and tests that still state the old bullets or the 82-file claim; leave dated history. Add the bold walk-rule paragraph to `docs/agent/rules/MEASURING.md`. Do not change any keeper sentence, the note in `src/components/development/RuntimeSyncWorkspace.tsx`, any gate, cap, ceiling or deploy file.
+  2_land: |
+    Write a dated state page with the exit walk table for both widths, the doc hits fixed and left, and the walk rule; run `npm run verify:gates`, `npm run build` and `npm run verify:landing-tree`; land through the Merge Train; close this file into `plans/completed/`.
+done_when:
+  - "The exit walk is recorded at both widths: after the switch is off, the newer build installs, or one named plain step (for example `Apply Update & Reload` or a reload) brings it; there is no stuck state without a way forward."
+  - "Current pages no longer state the old note bullets or the 82-file claim; the walk rule is in MEASURING.md; checks pass and the work is on main."
+out_of_scope:
+  - "No app behaviour change; if the exit walk finds a stuck state, stop and report it first. No change to the switch, the note wording, docs/agent/state history pages, V3_TAG.md, prompts, AGENTS.md, gates, caps, ceilings, boot locks or deploy files."
+report_shape: "AR: shape. Exit walk result and request log lines, the one step a keeper takes to update, doc hits fixed and left, checks PASS, landed commit, wait in seconds, Need from you."

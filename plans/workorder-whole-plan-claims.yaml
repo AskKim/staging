@@ -1,0 +1,39 @@
+# Work order — WHOLE-PLAN-CLAIMS-1: one claim covers one whole plan, never one row.
+# Written 2026-12-22 by Buffy from Kim's words of 2026-12-22 on claims.
+# Facts checked on AskKim/A3-5 main at f781753c5 and staging main at 31fa6af, 2026-12-22.
+id: WHOLE-PLAN-CLAIMS-1
+status: open
+tier: standard
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+goal: "A claim holds one whole plan; rows are never claimed one at a time; the rule, the claims reader, its tests and the staging README all say so."
+source: "Kim, 2026-12-22: claims used to cover plans as a whole; taking a single row came in when plans were scarce. Go back to whole-plan claims and write more plans instead."
+prethinking: |
+  Where the rule lives (recheck on fresh origin/main):
+  - `docs/user-terms/WORK_ORDER_PROTOCOL.md:23` (claim before you start) and `:25` (a split keeps both claims).
+  - `AskKim/staging` `claims/README.md` lines 3, 9, 20, 23, 29-32, 36-38 and 55 name rows.
+  - `scripts/lib/stagingClaims.ts` accepts `row: <id>` (lines 19-30, 180-216) and treats two different rows on one plan as no conflict (lines 258-266). `scripts/verify-claims.ts` and its header name rows.
+  - Tests that use per-row holds: `scripts/lib/__tests__/stagingClaims.test.ts`.
+  New line 23 of WORK_ORDER_PROTOCOL.md, kept to one line so the lines cited in `AGENTS.md` §7 (19-21, 28, 51-54) do not move:
+  - **Claim before you start:** claim a whole open plan before the first edit; rows are never claimed one at a time. Each chat writes its own file in `AskKim/staging` `claims/`, named from its chat id (`freebuff-<chat id>.md`), with `who`, `chat`, `holder` (`work-chat` or `buffy`), `claimed`, `heartbeat`, and `holds` (`plan` and `row: *` for the whole plan). Read every claim file first and never take a live hold: a work-chat hold lasts 8 hours from `heartbeat`, a Buffy hold lasts 1 hour, and a hold past its own time is stale and may be taken over; Buffy may also force-take a plan after checking that nobody is working it. When two live files name the same plan, `npm run verify:claims` fails and names both files; take a different plan and never wait. Kim, 2026-12-22: if short supply is the reason to take one row, write more plans instead.
+  Keep line 25 as it is (a chat may hold a parent plan and its child plan, each a whole plan).
+  Code rule: `parseClaimFile` reports a problem for a non-legacy hold whose `row` is not `*`, with `hold N must use row: * — rows are not claimed one at a time`; two live holds on one plan conflict; the summary ends `no two live files hold the same plan.`; legacy plan-named claim files still read as whole-plan.
+  Staging `claims/README.md` replacements:
+  - line 3 and line 9: drop "or row".
+  - line 20 becomes: `    row: *`.
+  - line 23 becomes: - Put one `- plan:` block for each plan the chat holds, with `row: *`. Rows are never claimed one at a time; if a plan feels too big, write a child order.
+  - lines 29-32, 36-38 and 55 say plan where they say row; line 32 "same row" becomes "same plan".
+  - line 38 becomes: Delete the claim when the plan lands. When the whole plan lands, move it to `plans/completed/`.
+steps:
+  0_edit: |
+    Make the doc and README word changes above. Keep `docs/user-terms/WORK_ORDER_PROTOCOL.md` at the same line count and do not touch `AGENTS.md`.
+  1_code: |
+    Change `scripts/lib/stagingClaims.ts` and `scripts/verify-claims.ts` to the whole-plan rule: reject a hold whose row is not `*`, conflict when two live holds name the same plan, say `plan` in the summary and messages. Update `scripts/lib/__tests__/stagingClaims.test.ts`: whole-plan conflict, same plan with two old row ids rejected, two different plans do not conflict, stale takeable, legacy file still whole-plan. Run that test file, `npm run verify:claims -- --dir <staging clone>/claims` against a fresh staging clone, `npm run verify:gates` and `npm run verify:landing-tree`.
+  2_land: |
+    Write a dated state page naming files and lines changed and quoting the new failure line once; land through the Merge Train. Apply the `claims/README.md` changes in your staging push if your chat can push staging; if it cannot, put the exact replacement lines on the wire for Buffy. Close this file into `plans/completed/`.
+done_when:
+  - "Protocol line 23, the staging claims README and the claims reader say one claim covers one whole plan; a row-only claim fails `verify:claims`; two live files on one plan conflict."
+  - "Cited WORK_ORDER_PROTOCOL line numbers 19-21, 28 and 51-54 are unchanged; tests and checks pass; the work is on main."
+out_of_scope:
+  - "No change to AGENTS.md, prompts, claim hold lengths, the claim file name shape, plan schema, gates, caps, ceilings, boot locks or deploy files. No app code."
+report_shape: "AR: shape. Files and lines changed, new failure line quoted, test result, checks PASS, landed commit, wait in seconds, Need from you: nothing."

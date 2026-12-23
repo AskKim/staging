@@ -1,0 +1,36 @@
+# Work order — MANUAL-OFFLINE-CLICKS-1: stop the app's own calls, let the keeper's clicks through.
+# Written 2026-12-22 by Buffy from Kim's words of 2026-12-22 on why Manual Offline Mode exists.
+# Facts checked on AskKim/A3-5 main at f781753c5, 2026-12-22. Recheck lines on fresh origin/main.
+id: MANUAL-OFFLINE-CLICKS-1
+status: open
+tier: standard
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+goal: "With Manual Offline Mode on, the app's own automatic calls and update fetches stay stopped, and the keeper's own click on an outside link or Google Calendar connect/sync still works."
+source: "Kim, 2026-12-22: the switch has two jobs. It is a test tool for us, and it lets a keeper stop the app calling out and fetching updates on its own, while a click to an outside web page or to connect Google still works. The walk in docs/agent/state/OFFLINE-NOTE-STALE-2026-12-23.md shows outside links and Google connect are blocked today."
+prethinking: |
+  The click guards ask `isEffectivelyOnline`, which is false while the manual switch is on. That is right for automatic traffic and wrong for a keeper's click.
+  Click sites to change:
+  - `src/components/AboutModal.tsx:61` (`handleOpenReleases`).
+  - `src/components/settings-sync/useSettingsSyncBindings.tsx:811` (`openAndroidReleases`).
+  - `src/components/HealthReferencePanel.tsx:266` (`handleOpenWiki`; label at :614).
+  - `src/components/diagnostics/useDiagnosticsBindings.ts:476` (`handleOpenSupportEmail`).
+  - `src/app/pedigreeCalendarClient.ts:73-78` (`assertGoogleCalendarOnline`) with its wire at `src/app/pedigreeAppWiring.ts:212`.
+  - `src/hooks/workspaceStore/useTaskCalendarActions.ts:88-100,198,227-232` (the calendar click falls back to .ics or an error).
+  The connectivity snapshot already has `navigatorOnline` (`src/storage/storageProtection.ts:591`): true while the browser has a connection even when the manual switch is on. It is false for a dead browser and for a simulated offline fault (`storageProtection.ts:719-722`). Add one exported helper for hook callers, for example `getBrowserOnlineStatus()` in `storageProtection.ts`, returning `getConnectivitySnapshot().navigatorOnline`; components use `useConnectivityStatus().navigatorOnline`.
+  Rule: a click-driven outside link or calendar call is held only when `navigatorOnline` is false, never by Manual Offline Mode alone. Do not change `isEffectivelyOnline`, `getEffectiveOnlineStatus`, the switch, the service worker, or any automatic stop (SW install deferral and cache-first navigation in `src/sw.ts`, probe, weather, update checks, installer build check, the `/ocr/*` refusal in `src/sw.ts`). If a calendar path listed above also runs at boot or on a timer with no click, keep it held and name it in your report. Keep every keeper sentence as it is; no new words.
+steps:
+  0_read: |
+    Read the click sites and `src/storage/storageProtection.ts:585-640,716-760`; name each guard and its line in your report.
+  1_fix: |
+    Change only those click guards to the browser-online value per the rule above. Set the label at `HealthReferencePanel.tsx:614` to the same value so it does not say links are not ready while they open. Flip the tests that pinned the old block, without loosening a match: `src/components/__tests__/aboutModal.render.test.tsx:235`, `src/components/__tests__/healthAndSettingsPanels.render.test.tsx:136`, `src/components/__tests__/healthReferencePanel.deep.render.test.tsx:413`, `src/app/__tests__/googleCalendarOffline.test.ts`, `src/hooks/__tests__/taskCalendarActionsResiduals.test.ts:449`. Run those five files and `npm run verify:gates`. Grep current rule and user docs for `Turn off Manual Offline Mode to open links`, `OFFLINE-GCAL` and `NETWORK-GAIN-LOSS-1-T`; fix only current pages, leave dated state pages.
+  2_walk: |
+    Prove it at 390 x 844 and 1280 x 900 with the switch on and a server request log. Press `Project releases and app updates` in About; the releases address opens and no `Turn off Manual Offline Mode` alert appears. Press a health wiki link and `Connect Google Calendar`; no manual-offline alert. Record that background calls stayed at 0 (reload of `/settings/`, no `/build.json`, at most 1 `GET /sw.js`), and that with the browser offline the old refusal sentence still shows. If no build ships a Google client ID, prove the calendar guard by its test and say so plainly; do not claim a walk of it.
+  3_land: |
+    Write a dated state page with both widths and the request log, then run `npm run verify:gates`, `npm run build` and `npm run verify:landing-tree`, land through the Merge Train, and close this file into `plans/completed/`.
+done_when:
+  - "With the switch on and the browser online, outside links and Google Calendar click actions run and show no manual-offline alert; automatic calls and update checks still make 0 requests."
+  - "With the browser offline, the old refusal sentence still shows; tests flip cleanly and checks pass."
+out_of_scope:
+  - "No change to the switch, the service worker, the note in src/components/development/RuntimeSyncWorkspace.tsx, any gate, cap, ceiling, boot lock, deploy file, prompt or AGENTS.md. No new keeper words."
+report_shape: "AR: shape. Guards and lines changed, tests flipped, both-width results and request counts, checks PASS, landed commit, wait in seconds, Need from you."
