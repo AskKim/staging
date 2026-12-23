@@ -1,0 +1,48 @@
+# Written 2026-12-23 by Nora, from shape 30 walk page docs/agent/state/SHAPE-30-TAB-CLOSE-MID-WRITE-2026-12-23.md.
+id: BACKUP-INTERRUPT-NOTICE-1
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+owner: Nora (Buffy E)
+goal: when a keeper closes the tab during `Save a backup`, the app says so on the next open and leaves no stray 0-byte backup file behind.
+
+source: shape 30 walk (merge `15b6f38eecf03311d44d6c5972b101bdd996726b`). The walk found two defects.
+  1. `TAB-CLOSE-SAVE-A-BACKUP-NO-NOTICE-1`: save and import already say `Your last save did not finish. Nothing was changed. Open Herd and save again.` and the import line in the same shape. A cut backup says nothing.
+  2. `TAB-CLOSE-SAVE-A-BACKUP-0B-LEFTOVER-1`: a 0-byte `manual-vault-202612231104319-ceb678.vault.zip` stayed in `/backups` and was not in the backup list.
+
+prethinking: |
+  The save and import paths already carry an interrupted-write marker and a plain line on the next open. The backup path does not join them.
+
+  Read `src/hooks/workspaceStore/useOpfsVaultActions.ts` around lines 111-163, where `STORAGE-FULL-BACKUP-SILENT-1` (commits `b9d9060d3`, `c7e8fb953`) now reports a refused backup through `reportPersistenceFailure('save backup snapshot', err)`. Read the marker the save and import paths use (`localSaveNotice` and whatever the import line reads) and the file that turns a marker into the keeper line. Reuse it: no new mechanism, no new field, no new screen.
+
+  For the leftover file: `BACKUP-PARTIAL-FILE-1` already clears a 0-byte leftover before the next backup write. Check why the walk still saw the file after a tab close: the tab closed mid-write, so the pre-clear never ran. Clear the leftover at the next open, in the same place the marker is read, or at the next backup start, whichever already runs on open. Name which one you chose.
+
+  Wording: match the two lines a keeper already reads. Backup line: `Your last backup did not finish. Nothing was changed. Open Recovery & Backups and save again.` The button or link it sits with should be the same shape as the save line's.
+
+steps:
+  0_read: |
+    Read `useOpfsVaultActions.ts:100-170`, the interrupted-write marker the save path writes and where the app reads it on open, and the backup list builder. Name each file and line in your report, and name where the 0-byte leftover survives a tab close.
+  1_marker: |
+    When a backup write is cut or refused, leave the same kind of marker the save path leaves. On the next open, show one plain line when that marker is set, in the same place and with the same shape as the save line. The words: `Your last backup did not finish. Nothing was changed. Open Recovery & Backups and save again.` Clear the marker only after a backup saves.
+  2_leftover: |
+    Make a stray 0-byte `manual-vault-*.vault.zip` under `/backups` go away without a keeper action: clear it on the next open, or before the next backup write. Never delete a file that has bytes. Say which point you used.
+  3_check: |
+    Add two focused checks in the files that already test this path: a cut backup leaves the marker and the next open shows the line; a 0-byte leftover is gone after the next open and a file with bytes is untouched. No new test framework, no new gate.
+  4_land: |
+    Run those two files, `npx tsc --noEmit`, `npm run verify:gates`, `npm run verify:landing-tree` and `npm run verify:wire`. Update `docs/agent/state/SHAPE-30-TAB-CLOSE-MID-WRITE-2026-12-23.md` so both defects read fixed with the landing commit. Land through the Merge Train and report the merge commit and wait in seconds.
+
+end_steps: |
+  Say in `agent/team/CHAT.md` (AskKim/buffy) that both shape 30 defects are fixed, then move this plan to `plans/completed/` and release the claim.
+
+done_when:
+  - A tab close during `Save a backup` sets a marker, and the next open shows one line with the words above.
+  - A 0-byte leftover backup file does not survive the next open; a backup file with bytes is never removed.
+  - The two new checks pass, and `verify:gates` and `verify:landing-tree` pass.
+  - The shape 30 page reads fixed for both defects, with the landing commit.
+
+out_of_scope:
+  - No new screen, setting, field or keeper term, no change to the rolling backup schedule, retention count, caps, ceilings or boot locks, no deploy file, no prompt or `AGENTS.md` edit, nothing in `AskKim/Pedigree`.
+  - Do not add anything to `docs/agent/known-red-tests.json`.
+
+report_shape: AR: shape. Where the marker is read, which clear point you used, the line quoted once, checks PASS, landed merge commit, wait in seconds, Need from you: nothing. Six lines.
