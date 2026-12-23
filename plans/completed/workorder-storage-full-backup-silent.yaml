@@ -2,7 +2,7 @@
 # Written 2026-12-23 by Buffy from the shape 31 walk, `AskKim/A3-5` `docs/agent/state/STORAGE-FULL-2026-12-23.md` run 2.
 # Facts checked on AskKim/A3-5 main at `fe3fbc6fd`, 2026-12-23 04:04 CST.
 id: STORAGE-FULL-BACKUP-SILENT-1
-status: open
+status: done
 tier: standard
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
@@ -31,3 +31,5 @@ done_when:
 out_of_scope:
   - "No new screen, field or keeper term; no change to the rolling-storage backup itself, its copy, retention, caps or ceilings."
   - "`AskKim/Pedigree`, `AGENTS.md`, prompts and deploy files are untouched."
+
+landed: A3-5 merge d8c8cd3bc (commit b9d9060d3) on 2026-12-23; follow-up merge 2e1d6672b (commits c7e8fb953, d15e4f5de, 21c8d690f) removed the schema-guarded adapter change, re-pinned the boot lock for 705b3d570, and updated the walk page and wire; docs merge b92e3ab14 and page Settled merge f16aa9da8; walk page docs/agent/state/STORAGE-FULL-2026-12-23.md Run 2 MET, overall verdict MET.
