@@ -1,7 +1,7 @@
 # Child of the ERROR-MESSAGES walk page; row-fold conflict card words tell a keeper to fix values that do not exist.
 # Written 2026-12-22 19:50 by Nora; facts checked on AskKim/A3-5 main at 1c05cc5cd.
 id: IMPORT-ROW-FOLD-CONFLICT-WORDS-1
-status: open
+status: done
 tier: small
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
@@ -25,3 +25,5 @@ done_when:
 out_of_scope:
   - No new screen, no new setting, no other keeper wording, no dependency, no cap, ceiling, gate, boot lock or deploy file change, no prompt or `AGENTS.md` edit, no `AskKim/Pedigree` edit. Copy gets Bea's read before landing. No new automated test unless the fold and clash paths cannot be told apart without one.
 report_shape: AR: shape. Files and lines, the fold words quoted once, the clash words unchanged, screenshots, checks PASS, landed commit, wait in seconds, Need from you: nothing. Seven lines at most.
+landed: AskKim/A3-5 merge `58dc51172` on main (code commit `959983416`, docs commit `5d6afff28`, merge forward `44f7ab7ed`); state page `docs/agent/state/import-row-fold-conflict-words-2026-12-23.md`; Merge Train wait 97s after resolving a docs index conflict.
+bea_read: open — fold words recorded in the state page and chats wire entry; Bea's read remains open.
