@@ -1,0 +1,20 @@
+id: TWO-TAB-OVERWRITE-GAP-1
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+goal: the two-tab overwrite cannot revert a field the other tab saved without naming that field first.
+source: fresh-eyes read by Nora 2026-12-22 18:10 of `docs/agent/state/TWO-TAB-OVERWRITE-2026-12-22.md` (landed `12531bcd6`, code `a9988bb90`). Two facts in the code and one gap: `executeSave(true)` at `src/components/AnimalEditorModal.tsx:1935` sets `_forceConcurrentOverwrite` at `:999`, which skips the merge at `src/hooks/workspaceStore/useAnimalsCrud.ts:224` and saves the whole local `candidateAnimal` built from the full draft (`:174-195`, saved `:250`); `conflictingFields` names only same-field collisions (`src/domain/animalConflicts.ts:978-980`) and the thrown error carries only those (`useAnimalsCrud.ts:239`), so a different field the other tab saved is reverted and never named in the alert.
+steps:
+  1_prove: |
+    Walk it before touching code, at 390 x 844 and 1280 x 900, on one animal. Tab one changes the weight and saves. Tab two types a new name, presses Save, sees the conflict alert, presses `Overwrite With My Edits`. Then read what is stored and quote every sentence each tab showed. Expected defect: the weight tab one saved is back to its old value and the alert never named Weight. If no loss happens, stop and report the run with counts; change no code.
+  2_name: |
+    If step 1 proves it, make the alert name every field the overwrite will replace, not only the same-field collisions. Use the fields the code already computes for the merge path (`mergedRemoteFields`, `src/domain/animalConflicts.ts:983-985`) rather than inventing a second list, and keep one sentence shape. Any new or changed keeper sentence is copy and gets Bea's read before landing: put the exact words in your report and wait for that read if the words are new.
+  3_land: |
+    Prove the fix with the same walk at both widths, then a run where tab two only types a field tab one did not touch, which must not warn. Write the dated state page with both runs and their screenshots, run `npm run verify:gates`, `npm run build`, `npm run verify:landing-tree`, land through the Merge Train and close this file into `plans/completed/`.
+done_when:
+  - Either the walk shows no loss and the report says so with counts, or the alert names every field the overwrite replaces and the second walk shows it.
+  - No new screen, no new setting, no other keeper wording; checks pass and the work is on main.
+out_of_scope:
+  - Do not change what Overwrite With My Edits writes, do not remove the button, do not touch the merge path for a normal save, no new screen, dependency, gate, cap, ceiling or deploy file.
+report_shape: AR: shape. The two runs quoted, the new sentence if any with Bea's read, checks PASS, landed commit, Need from you: nothing.
