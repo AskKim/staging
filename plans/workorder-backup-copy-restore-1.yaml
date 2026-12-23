@@ -1,0 +1,44 @@
+# Work order written by Nora 2026-12-23 from idle shapes 36 and 41. Fixes the Backup Copy restore dead end.
+id: BACKUP-COPY-RESTORE-1
+kind: standard
+severity: HIGH
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+owner: Nora (Buffy E)
+goal: a keeper who saved a Backup Copy, then lost the browser data or wiped the app, can open that downloaded file again and restore it from the app's own screens, and the app proves the file is whole before it changes one record.
+source: two walks found the same dead end, `docs/agent/state/SHAPE-36-BACKUP-MID-STRESS-2026-12-23.md` and `docs/agent/state/SHAPE-41-FIRE-DRILL-2026-12-23.md` (defect 1).
+
+prethinking: |
+  The keeper path today breaks after a wipe. `Save a backup` writes a `.vault.zip` to OPFS `/backups` and offers a Download row. After Settings `Start over` (or a browser data clear), `/backups` is gone. The only restore door that takes a file, `Restore / Replace (.JSON / .ZIP)` in 2A (`src/components/hub/HubImportsPanel.tsx:398-417`, label at `:415`), deliberately refuses a vault envelope at `src/domain/workspaceBackupParsing.ts:173-177` with the sentence worded at `src/components/hub/backupSentences.ts:128-132` (line 131): `"<file>" is a local backup. Restore it from Local Backups in Import/Export, not from this file picker. Nothing in your records was changed.` The Local Backups panel (`src/components/UnifiedBackupVaultPanel.tsx`) lists, downloads, restores and deletes only entries already in the OPFS vault index. It has no file input. So the refusal points a keeper at a room with no door.
+  Fix shape: add one control in the Local Backups panel that takes a file from the device, checks it before trusting it, and puts it where the existing restore path already reads from. Verify the envelope first: `format pedigree-vault-backup`, the inner `vault-backup.json`, and `checksumSha256` recomputed over the same payload the writer hashed, so a cut or edited file is refused with a plain sentence and nothing is written. Only after that check passes, save the bytes under the file's own name into OPFS `/backups` and add its index row, then restore through the existing `useOpfsVaultActions` restore path so there is one restore behaviour, not two. Keep the 2A refusal as it is, and make its sentence name the new control so a keeper following the words lands on it.
+  Second row, smaller: after a restore on an empty workspace the app saved an empty `pre-reset` Backup Copy (1,810 B, 0 animals). The panel notice says a copy is saved first "when there are records to save" (`src/components/UnifiedBackupVaultPanel.tsx:40-42`) and the guard calls `hasWorkspaceDataToProtect` (`src/domain/backupStatus.ts:240-241`), which counts the 11 default species profiles as data. Make the guard and the notice agree: no records means no pre-reset copy and the notice is true, or the notice changes to match. Prefer no copy on an empty workspace.
+
+steps:
+  0_read: |
+    Read `src/components/UnifiedBackupVaultPanel.tsx` (the whole panel and the rows at `:58`, `:120`, `:157-161`, `:372-460`), `src/hooks/workspaceStore/useOpfsVaultActions.ts:170-223`, `src/storage/opfsStorage.ts:251-258`, and the writer that produces `vault-backup.json` and `checksumSha256`. Name the exact function that hashes the payload, the exact key the bytes must be stored under, and the index row fields. Say which control you will add and where it sits in the panel.
+  1_failing_check: |
+    Write one deterministic check first: a downloaded `.vault.zip` with a correct checksum is accepted by the new path, and a copy with one byte changed is refused with a plain sentence and writes nothing. Name the check and show it failing on the old code before you change anything. One check, not a suite.
+  2_fix: |
+    Add the file control and the verify-then-store-then-restore path. Refuse a cut, edited or wrong-kind file with one plain sentence that says nothing in the records changed. No change to how an existing OPFS entry restores. Keep the 2A refusal.
+  3_words: |
+    Update the 2A sentence so its instruction names the new control in words a keeper can follow. Keep the `Nothing in your records were changed.` promise. Report the before and after words exactly.
+  4_prereset: |
+    Make the pre-reset Backup Copy guard and the panel notice agree about an empty workspace. No empty `pre-reset` copy is saved when there are no records. Report the function and line you changed.
+  5_run: |
+    Run the check from step 1, `npx tsc --noEmit`, `npm run verify:gates` and `npm run verify:wire`. Land through the Merge Train in the way the repo requires and report every commit and the wait in seconds.
+  6_page: |
+    Write a dated state page in `docs/agent/state/` named for this order. It says the dead end is closed, with the build stamp, the device, the words on the new control, the check that pins it, and the 2A refusal text before and after. Add its wire and README rows.
+
+done_when:
+  - A downloaded `.vault.zip` taken from one browser profile restores a wiped profile through the app's screens only, with 4 animals, 4 photos and 3 tasks back and 0 field differences.
+  - A `.vault.zip` with one byte changed is refused in one plain sentence and no record changes.
+  - The check from step 1 fails on the old code and passes on the new.
+  - An empty workspace gets no pre-reset Backup Copy, and the panel notice tells the truth.
+  - The 2A refusal sentence names a control that exists.
+
+out_of_scope:
+  - No new storage lane, no schema change, no change to the backup file format or its schema version.
+  - No gate, cap, ceiling, deploy file, prompt, `AGENTS.md`, `AskKim/Pedigree`, and no edit to the scorecard.
+  - No offset or range restore, no cloud sync, no new screen.
