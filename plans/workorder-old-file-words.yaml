@@ -1,0 +1,48 @@
+# Written 2026-12-23 by Nora, from the shape 24 walk (chat 84a129ae, page docs/agent/state/SHAPE-24-OLD-FILE-2026-12-23.md).
+id: OLD-FILE-WORDS-1
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+owner: Nora (Buffy E)
+goal: every door that refuses an old backup names the same reason, and one door does not contradict another.
+
+source: shape 24 walk, 2026-12-23. 2A says an old backup has "no upgrade path", while 2B Import from a file accepts the same old backup and offers `Merge 1 Animal Into This App`. A Local Backups restore of that file says only `Could not restore this Backup Copy. Try again, or pick another backup.`
+
+prethinking: |
+  The keeper reads two different stories about one file. 2A tells them the old backup cannot be opened at all. 2B then takes it. One of those is wrong, and a keeper cannot tell which.
+
+  My call: 2B is the real route. The importer reads animal and ancestor objects it recognises (`csvPedigreeImporter.ts:184-196`), so an old export is a recovery path, and 2A should stop saying there is none. Keep the 2A refusal, keep its honesty that nothing changed, and change the claim about no upgrade path into a pointer: this build cannot open the file as a backup, and an old herd or ancestor file can be brought in through Import from a file when it holds animals the app recognizes.
+
+  The Local Backups restore of the same file fails at `UnifiedBackupVaultPanel.tsx:124` with the generic `Could not restore this Backup Copy. Try again, or pick another backup.` The refusal at 2A already knows the reason (schema version), so reuse that same reason line here instead of the generic one. Do not refuse the file at 2B: leave the import path working as it does.
+
+  Wording is mine, so no read from Bea is needed on these lines.
+
+steps:
+  0_read: |
+    Read the 2A refusal words (the older-version line and the not-a-backup-from-this-app line), the 2B importer at `csvPedigreeImporter.ts:184-196`, and the Local Backups restore failure at `UnifiedBackupVaultPanel.tsx:124`. Name each file and line in your report, and quote each line as it reads now.
+  1_two_a: |
+    In the 2A older-version refusal, replace the claim that there is no upgrade path with a pointer to 2B. Keep the honesty that nothing changed and keep `Pick another backup.` The new line reads: `"<name>" was written by an older version of the app (schema v<n>), and this build cannot open it as a backup. If it holds an animal list or an ancestor list, Import from a file in 2B can read it. Nothing in your records was changed.` The not-a-backup-from-this-app line stays as it is.
+  2_restore: |
+    When a Local Backups restore fails because the file is from an older version, show the reason instead of the generic line. Use: `Could not restore this Backup Copy: it was written by an older version (schema v<n>). If it holds an animal list, Import from a file in 2B can read it. Nothing was saved.` A failure for any other reason keeps `Could not restore this Backup Copy. Try again, or pick another backup.` Do not add a dialog, a screen or a new control.
+  3_check: |
+    Add one focused check in the test file that already covers this panel: an old-version backup restore shows the reason line, and a plain corrupt or missing file still shows the generic line. Do not add a new test file or a new gate.
+  4_land: |
+    Run that test file, `npx tsc --noEmit`, `npm run verify:gates`, `npm run verify:landing-tree` and `npm run verify:wire`. Update `docs/agent/state/SHAPE-24-OLD-FILE-2026-12-23.md` so the 2A and restore rows name the new words and the landing commit. Land through the Merge Train and report the merge commit and wait in seconds.
+
+end_steps: |
+  Say in `agent/team/CHAT.md` (AskKim/buffy) that the old-file words now agree at every door, then move this plan to `plans/completed/` with `status: done` and release the claim.
+
+done_when:
+  - 2A no longer claims there is no upgrade path; it points to Import from a file and still says nothing changed.
+  - An old-version Local Backups restore names the version reason; every other failure keeps the generic line.
+  - 2B still imports an old animal export as it does today.
+  - The one focused check passes, and `verify:gates` and `verify:landing-tree` pass.
+  - The shape 24 page names the new words and the landing commit.
+
+out_of_scope:
+  - No change to the importer's matching rules, no new schema upgrade path, no new screen, field or keeper term, no caps, gates, ceilings or deploy files, no prompt or `AGENTS.md` edit, nothing in `AskKim/Pedigree`.
+  - Leave `ColdStoreModal.tsx:112` alone this time; the archived-herd line is a separate look.
+  - Do not add anything to `docs/agent/known-red-tests.json`.
+
+report_shape: AR: shape. Each line quoted once, the check PASS, the landed merge commit, the wait in seconds, Need from you: nothing. Six lines.
