@@ -1,5 +1,6 @@
 id: TWO-TAB-OVERWRITE-GAP-1
-status: open
+status: done
+landed: "2026-12-22, Buffy, code commit 94422da08, docs commit e153ce52f, merge 786690827, state page docs/agent/state/TWO-TAB-OVERWRITE-GAP-2026-12-22.md"
 tier: small
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
@@ -17,4 +18,6 @@ done_when:
   - No new screen, no new setting, no other keeper wording; checks pass and the work is on main.
 out_of_scope:
   - Do not change what Overwrite With My Edits writes, do not remove the button, do not touch the merge path for a normal save, no new screen, dependency, gate, cap, ceiling or deploy file.
+verified: "2026-12-22 on fresh origin/main a117584e4: focused 2 files / 34 tests PASS; npm run verify:gates PASS; npm run build PASS (keeper base /, entry assets/index-CmZFoC-k.js, 125 precache entries / 4647.21 KiB); npm run verify:landing-tree PASS; git diff --check PASS."
+next_action: "Landed through the Merge Train as 786690827; claim deleted and plan moved to plans/completed/."
 report_shape: AR: shape. The two runs quoted, the new sentence if any with Bea's read, checks PASS, landed commit, Need from you: nothing.
