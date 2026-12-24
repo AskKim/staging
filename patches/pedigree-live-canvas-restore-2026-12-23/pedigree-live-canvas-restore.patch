@@ -1,1 +1,523 @@
-PUT_PATCH_HERE
+diff --git a/src/components/__tests__/pedigreeExplorer.render.test.tsx b/src/components/__tests__/pedigreeExplorer.render.test.tsx
+index 27f48a0..f3fa28f 100644
+--- a/src/components/__tests__/pedigreeExplorer.render.test.tsx
++++ b/src/components/__tests__/pedigreeExplorer.render.test.tsx
+@@ -406,8 +406,26 @@ describe('PedigreeScreen lazy Gen 4+ branches', () => {
+ });
+ 
+ describe('PedigreeScreen high-zoom ancestor cards', () => {
+-  it.each([195, 98])(
+-    'keeps every ancestor card readable with a 44 px target in a %i px container',
++  it('keeps the canvas generation headings at level 2 under the page h1', () => {
++    const originalInnerWidth = window.innerWidth;
++    Object.defineProperty(window, 'innerWidth', { configurable: true, value: 390 });
++    stubViewportWidth(390);
++    try {
++      renderPedigree({ generations: 4 });
++
++      const headings = screen.getAllByRole('heading', { level: 2 });
++      expect(headings.map((heading) => heading.textContent?.trim())).toEqual(
++        expect.arrayContaining(['Subject (Gen 0)', 'Parents (Gen 1)'])
++      );
++      expect(document.querySelectorAll('h3')).toHaveLength(0);
++    } finally {
++      Object.defineProperty(window, 'innerWidth', { configurable: true, value: originalInnerWidth });
++      window.matchMedia = originalMatchMedia;
++    }
++  });
++
++  it.each([390, 195, 98])(
++    'keeps the connected canvas chart with pan and zoom controls in a %i px container',
+     (width) => {
+       const originalInnerWidth = window.innerWidth;
+       Object.defineProperty(window, 'innerWidth', { configurable: true, value: width });
+@@ -415,16 +433,17 @@ describe('PedigreeScreen high-zoom ancestor cards', () => {
+       try {
+         renderPedigree({ generations: 4 });
+ 
+-        const viewport = document.querySelector('.pedigree-stacked-viewport');
++        const viewport = document.querySelector('.pedigree-pinch-viewport');
+         expect(viewport).not.toBeNull();
++        expect(document.querySelector('.pedigree-stacked-viewport')).toBeNull();
++        expect(document.querySelector('.ped-t')).toBeNull();
++        expect(viewport!.getAttribute('aria-label')).toContain('use arrow keys to pan');
++        expect(viewport!.querySelectorAll('svg path').length).toBeGreaterThan(0);
+ 
+-        const ancestorSections = Array.from(viewport!.querySelectorAll('section')).filter(
+-          (section) => section.getAttribute('aria-label') !== 'Subject (Gen 0)'
+-        );
+-        expect(ancestorSections.length).toBe(3);
+-        for (const section of ancestorSections) {
+-          expect(section.querySelector('.ped-grid.ped-anc')).not.toBeNull();
+-        }
++        expect(screen.getByRole('button', { name: 'Fit' })).toBeTruthy();
++        expect(screen.getByRole('button', { name: 'Zoom out pedigree' })).toBeTruthy();
++        expect(screen.getByRole('button', { name: 'Zoom in pedigree' })).toBeTruthy();
++        expect(screen.getByText(/Pinch to zoom or use \+\/- buttons/)).toBeTruthy();
+ 
+         const ancestorCards = Array.from(
+           viewport!.querySelectorAll<HTMLElement>(
+@@ -434,6 +453,7 @@ describe('PedigreeScreen high-zoom ancestor cards', () => {
+         expect(ancestorCards.length).toBe(14);
+         for (const card of ancestorCards) {
+           expect(card.className).toContain('ped-card');
++          expect(card.className).toContain('absolute');
+         }
+         const knownAncestorCards = ancestorCards.filter((card) => card.querySelector('button.ped-name'));
+         expect(knownAncestorCards.length).toBeGreaterThan(0);
+@@ -445,21 +465,12 @@ describe('PedigreeScreen high-zoom ancestor cards', () => {
+           expect(card.querySelector('.ped-id')).not.toBeNull();
+         }
+ 
+-        // The stylesheet turns the side-by-side grid into one readable column and lets the
+-        // ancestor name and ID wrap instead of being clipped at 195 px and 98 px.
++        // The stacked phone grid and its wrapping rules are gone; the pinch viewport keeps
++        // touch-action: none and the canvas cards stay absolutely positioned on the stage.
+         const css = fs.readFileSync('src/index.css', 'utf8');
+-        const start = css.indexOf('Pedigree stacked tree at high zoom');
+-        expect(start).toBeGreaterThan(-1);
+-        const zoomCss = css.slice(start);
+-        expect(zoomCss).toContain('.ped-t .ped-anc');
+-        expect(zoomCss).toContain('grid-template-columns: minmax(0, 1fr)');
+-        expect(zoomCss).toContain('.ped-t .ped-name');
+-        expect(zoomCss).toContain('min-width: 44px');
+-        expect(zoomCss).toContain('white-space: normal');
+-        expect(zoomCss).toContain('overflow-wrap: anywhere');
+-        expect(zoomCss).toContain('.ped-t .ped-id');
+-        expect(zoomCss).toContain('.ped-t .ped-rel');
+-        expect(zoomCss).toContain('flex: 0 0 100%');
++        expect(css).not.toContain('.ped-t ');
++        expect(css).toContain('.pedigree-pinch-viewport');
++        expect(css).toContain('touch-action: none');
+       } finally {
+         Object.defineProperty(window, 'innerWidth', { configurable: true, value: originalInnerWidth });
+         window.matchMedia = originalMatchMedia;
+diff --git a/src/components/pedigree/PedigreeCanvas.tsx b/src/components/pedigree/PedigreeCanvas.tsx
+index f377305..4f4f4fd 100644
+--- a/src/components/pedigree/PedigreeCanvas.tsx
++++ b/src/components/pedigree/PedigreeCanvas.tsx
+@@ -10,8 +10,6 @@
+  * Strictly scoped to `activeData.speciesProfile.name`. Features:
+  * - 3/4/5/6/7/8-gen depth selector (three is the floor for every device; a QR code also stops at three)
+  * - Native two-finger pinch-to-zoom (`touch-action: none`) + pan & +/- zoom controls (25%–200%)
+- * - On a phone width the same cards stack one labelled generation per row, with a Sire or Dam mark
+- *   on each ancestor card, instead of the 1074 px sideways canvas
+  * - Active-first parent linking with optional "Include Archived" toggle
+  * - Optional primary animal photo embedding in exported formal `.HTM` / PDF pedigrees
+  */
+@@ -83,7 +81,6 @@ export type PedigreeCanvasProps = Pick<
+   | 'sizerRef'
+   | 'slots'
+   | 'speciesProfile'
+-  | 'stackedTree'
+   | 'stageRef'
+   | 'subject'
+   | 'toggleGen3Branch'
+@@ -95,7 +92,7 @@ export type PedigreeCanvasProps = Pick<
+ >;
+ 
+ export function PedigreeCanvas(props: PedigreeCanvasProps) {
+-  const { applyZoomCentered, branchViewport, branchesWithKnownGen4, canvasHeight, canvasWidth, cardHeight, cardWidth, compact, conflictsByAnimalId, connectorPaths, dimUniqueAncestors, expandedGen3Branches, drawnGenerations, handleDrillToAnimal, handleExpandBranchesBatch, handleFitTreeWidth, handleViewportKeyDown, herdById, isArbaFlagOverlayActive, isConvergenceDimmingActive, loadingGen3Branches, nodeCoords, onOpenAnimalInHerd, provenanceByAnimalId, setDimUniqueAncestors, setExpandedGen3Branches, setIncludeArchivedInLink, setLinkSearchQuery, setLinkingSlot, setShowRegistrationFlags, settings, showRegistrationFlags, sizerRef, slots, speciesProfile, stackedTree, stageRef, subject, toggleGen3Branch, treeAnalysis, viewportRef, zoom, zoomLabelRef, zoomRef } = props;
++  const { applyZoomCentered, branchViewport, branchesWithKnownGen4, canvasHeight, canvasWidth, cardHeight, cardWidth, compact, conflictsByAnimalId, connectorPaths, dimUniqueAncestors, expandedGen3Branches, drawnGenerations, handleDrillToAnimal, handleExpandBranchesBatch, handleFitTreeWidth, handleViewportKeyDown, herdById, isArbaFlagOverlayActive, isConvergenceDimmingActive, loadingGen3Branches, nodeCoords, onOpenAnimalInHerd, provenanceByAnimalId, setDimUniqueAncestors, setExpandedGen3Branches, setIncludeArchivedInLink, setLinkSearchQuery, setLinkingSlot, setShowRegistrationFlags, settings, showRegistrationFlags, sizerRef, slots, speciesProfile, stageRef, subject, toggleGen3Branch, treeAnalysis, viewportRef, zoom, zoomLabelRef, zoomRef } = props;
+   // The printed pedigree's own helper, so the subject line and the paper agree on the wording.
+   const subjectGcEntry = buildShowHonorParts({
+     grandChampionNumber: subject.grandChampionNumber,
+@@ -107,26 +104,9 @@ export function PedigreeCanvas(props: PedigreeCanvasProps) {
+   type VisibleSlot = (typeof branchViewport.visibleSlots)[number];
+   type BranchSummary = typeof branchViewport.branchSummaries extends Map<string, infer V> ? V : never;
+ 
+-  // The phone layout groups the very same visible slots by generation, one row per generation.
+-  const stackedGenerationGroups = (() => {
+-    const byGeneration = new Map<number, VisibleSlot[]>();
+-    for (const sl of branchViewport.visibleSlots) {
+-      const list = byGeneration.get(sl.generation);
+-      if (list) list.push(sl);
+-      else byGeneration.set(sl.generation, [sl]);
+-    }
+-    return Array.from(byGeneration.entries())
+-      .sort((a, b) => a[0] - b[0])
+-      .map(([generation, generationSlots]) => ({
+-        generation,
+-        slots: generationSlots.slice().sort((a, b) => a.slotIndex - b.slotIndex),
+-      }));
+-  })();
+-
+   const renderCard = (
+     slot: VisibleSlot,
+-    stacked: boolean,
+-    style?: { left: string; top: string; width: string; height: string }
++    style: { left: string; top: string; width: string; height: string }
+   ) => {
+     const slotKey = `${slot.generation}:${slot.slotIndex}`;
+     const a = slot.animal;
+@@ -157,9 +137,7 @@ export function PedigreeCanvas(props: PedigreeCanvasProps) {
+         data-arba-blocked={hasRegBlocker ? 'true' : undefined}
+         data-pedigree-generation={slot.generation}
+         style={style}
+-        className={`ped-card ${
+-          stacked ? 'relative flex flex-col gap-1' : 'absolute flex flex-col justify-between'
+-        } rounded-xl border ${
++        className={`ped-card absolute flex flex-col justify-between rounded-xl border ${
+           compact ? 'px-2 py-1' : 'px-3 py-2'
+         } transition-all ${
+           a
+@@ -207,7 +185,7 @@ export function PedigreeCanvas(props: PedigreeCanvasProps) {
+           return (
+             <>
+               <div className="ped-top flex items-center justify-between gap-1 min-w-0">
+-                {(stacked || !compact) && relationLabel && (
++                {!compact && relationLabel && (
+                   <span className={`ped-rel shrink-0 text-[9.5px] font-semibold ${relationClass}`}>
+                     {relationLabel}
+                   </span>
+@@ -364,7 +342,7 @@ export function PedigreeCanvas(props: PedigreeCanvasProps) {
+             } ${compact ? 'text-[10px]' : 'text-xs'}`}
+           >
+             <div className="min-w-0">
+-              {(stacked || !compact) && relationLabel && (
++              {!compact && relationLabel && (
+                 <div className={`text-[9.5px] font-semibold ${relationClass}`}>
+                   {relationLabel}
+                 </div>
+@@ -561,42 +539,38 @@ export function PedigreeCanvas(props: PedigreeCanvasProps) {
+               </button>
+             )}
+ 
+-            {!stackedTree && (
+-              <>
+-                <button
+-                  type="button"
+-                  onClick={handleFitTreeWidth}
+-                  className="min-h-[34px] px-2.5 rounded-lg border border-[var(--workspace-border)] bg-[var(--workspace-surface)] hover:bg-[var(--workspace-subtle)] text-xs font-medium"
+-                >
+-                  Fit
+-                </button>
+-                <button
+-                  type="button"
+-                  onClick={() => applyZoomCentered(zoomRef.current - 0.15)}
+-                  aria-label="Zoom out pedigree"
+-                  className="min-h-[34px] min-w-[34px] rounded-lg border border-[var(--workspace-border)] bg-[var(--workspace-surface)] hover:bg-[var(--workspace-subtle)] flex items-center justify-center"
+-                >
+-                  <ZoomOut className="w-4 h-4" />
+-                </button>
+-                <button
+-                  type="button"
+-                  ref={zoomLabelRef}
+-                  onClick={() => applyZoomCentered(1)}
+-                  title="Reset zoom to 100%"
+-                  className="min-h-[34px] px-2 rounded-lg border border-[var(--workspace-border)] bg-[var(--workspace-surface)] text-xs font-mono tabular-nums hover:bg-[var(--workspace-subtle)]"
+-                >
+-                  {Math.round(zoom * 100)}%
+-                </button>
+-                <button
+-                  type="button"
+-                  onClick={() => applyZoomCentered(zoomRef.current + 0.15)}
+-                  aria-label="Zoom in pedigree"
+-                  className="min-h-[34px] min-w-[34px] rounded-lg border border-[var(--workspace-border)] bg-[var(--workspace-surface)] hover:bg-[var(--workspace-subtle)] flex items-center justify-center"
+-                >
+-                  <ZoomIn className="w-4 h-4" />
+-                </button>
+-              </>
+-            )}
++            <button
++              type="button"
++              onClick={handleFitTreeWidth}
++              className="min-h-[34px] px-2.5 rounded-lg border border-[var(--workspace-border)] bg-[var(--workspace-surface)] hover:bg-[var(--workspace-subtle)] text-xs font-medium"
++            >
++              Fit
++            </button>
++            <button
++              type="button"
++              onClick={() => applyZoomCentered(zoomRef.current - 0.15)}
++              aria-label="Zoom out pedigree"
++              className="min-h-[34px] min-w-[34px] rounded-lg border border-[var(--workspace-border)] bg-[var(--workspace-surface)] hover:bg-[var(--workspace-subtle)] flex items-center justify-center"
++            >
++              <ZoomOut className="w-4 h-4" />
++            </button>
++            <button
++              type="button"
++              ref={zoomLabelRef}
++              onClick={() => applyZoomCentered(1)}
++              title="Reset zoom to 100%"
++              className="min-h-[34px] px-2 rounded-lg border border-[var(--workspace-border)] bg-[var(--workspace-surface)] text-xs font-mono tabular-nums hover:bg-[var(--workspace-subtle)]"
++            >
++              {Math.round(zoom * 100)}%
++            </button>
++            <button
++              type="button"
++              onClick={() => applyZoomCentered(zoomRef.current + 0.15)}
++              aria-label="Zoom in pedigree"
++              className="min-h-[34px] min-w-[34px] rounded-lg border border-[var(--workspace-border)] bg-[var(--workspace-surface)] hover:bg-[var(--workspace-subtle)] flex items-center justify-center"
++            >
++              <ZoomIn className="w-4 h-4" />
++            </button>
+           </div>
+         </div>
+ 
+@@ -614,9 +588,7 @@ export function PedigreeCanvas(props: PedigreeCanvasProps) {
+         )}
+ 
+         <div className="px-3 sm:px-4 py-1.5 border-b border-[var(--workspace-border)] bg-[var(--workspace-canvas)]/35 text-[11px] text-[var(--workspace-muted)]">
+-          {stackedTree
+-            ? 'One generation per row, top to bottom. Each ancestor card is marked Sire or Dam. Tap a + button to load more generations.'
+-            : `Pinch to zoom or use +/- buttons (${Math.round(MIN_TREE_ZOOM * 100)}%–${Math.round(MAX_TREE_ZOOM * 100)}%) · Pan: drag with one finger on a touch screen, scroll with a mouse wheel or scroll bar, or use the arrow keys`}
++          {`Pinch to zoom or use +/- buttons (${Math.round(MIN_TREE_ZOOM * 100)}%–${Math.round(MAX_TREE_ZOOM * 100)}%) · Pan: drag with one finger on a touch screen, scroll with a mouse wheel or scroll bar, or use the arrow keys`}
+         </div>
+ 
+         <div
+@@ -645,66 +617,17 @@ export function PedigreeCanvas(props: PedigreeCanvasProps) {
+           ref={viewportRef}
+           tabIndex={0}
+           role="region"
+-          aria-label={
+-            stackedTree
+-              ? `${subject.name} ${drawnGenerations}-generation pedigree chart, one generation per row`
+-              : `${subject.name} ${drawnGenerations}-generation pedigree chart (use arrow keys to pan, +/- to zoom, 0 to reset)`
+-          }
++          aria-label={`${subject.name} ${drawnGenerations}-generation pedigree chart (use arrow keys to pan, +/- to zoom, 0 to reset)`}
+           onKeyDown={handleViewportKeyDown}
+-          style={
+-            stackedTree
+-              ? undefined
+-              : {
+-                  touchAction: 'none',
+-                  overscrollBehavior: 'auto',
+-                  overflowAnchor: 'none',
+-                }
+-          }
+-          className={
+-            stackedTree
+-              ? 'ped-t pedigree-stacked-viewport p-3'
+-              : 'pedigree-pinch-viewport h-[56dvh] min-h-[300px] sm:h-[66vh] sm:min-h-[420px] overflow-auto p-3 sm:p-4'
+-          }
++          style={{
++            touchAction: 'none',
++            overscrollBehavior: 'auto',
++            overflowAnchor: 'none',
++          }}
++          className="pedigree-pinch-viewport h-[56dvh] min-h-[300px] sm:h-[66vh] sm:min-h-[420px] overflow-auto p-3 sm:p-4"
+         >
+-          {stackedTree ? (
+-            <div className="space-y-4">
+-              {stackedGenerationGroups.map(({ generation, slots: generationSlots }) => (
+-                <section
+-                  key={generation}
+-                  aria-label={pedigreeGenerationLabel(generation)}
+-                  className="space-y-1.5"
+-                >
+-                  <div className="flex items-center gap-2">
+-                    <h3 className="text-xs font-semibold text-[var(--workspace-ink)]">
+-                      {pedigreeGenerationLabel(generation)}
+-                    </h3>
+-                    <span className="font-mono text-[10px] tabular-nums text-[var(--workspace-muted)]">
+-                      {generationSlots.length} {generationSlots.length === 1 ? 'card' : 'cards'}
+-                    </span>
+-                  </div>
+-                  <div className={`ped-grid grid gap-2 ${generation === 0 ? 'grid-cols-1' : 'ped-anc grid-cols-2'}`}>
+-                    {generationSlots.map((slot) => {
+-                      const summary =
+-                        drawnGenerations >= 4
+-                          ? branchViewport.branchSummaries.get(`${slot.generation}:${slot.slotIndex}`)
+-                          : undefined;
+-                      return (
+-                        <div
+-                          key={`${slot.generation}:${slot.slotIndex}`}
+-                          className="flex min-w-0 flex-col gap-1"
+-                        >
+-                          {renderCard(slot, true)}
+-                          {summary && renderBranchToggle(summary)}
+-                        </div>
+-                      );
+-                    })}
+-                  </div>
+-                </section>
+-              ))}
+-            </div>
+-          ) : (
+-            <div
+-              ref={sizerRef}
++          <div
++            ref={sizerRef}
+               style={{
+                 width: `${canvasWidth * zoom}px`,
+                 height: `${canvasHeight * zoom}px`,
+@@ -756,17 +679,17 @@ export function PedigreeCanvas(props: PedigreeCanvasProps) {
+               {Array.from(new Map(Array.from(nodeCoords.values()).map(({ x, slot }) => [slot.generation, x])))
+                 .sort((a, b) => a[0] - b[0])
+                 .map(([gen, x]) => (
+-                  <div
++                  <h2
+                     key={gen}
+                     style={{ left: x, top: 2, width: cardWidth }}
+                     className="absolute text-[10px] font-semibold uppercase text-[var(--workspace-muted)] truncate pointer-events-none"
+                   >
+                     {pedigreeGenerationLabel(gen)}
+-                  </div>
++                  </h2>
+                 ))}
+ 
+               {Array.from(nodeCoords.values()).map(({ x, y, slot }) =>
+-                renderCard(slot, false, {
++                renderCard(slot, {
+                   left: `${x}px`,
+                   top: `${y}px`,
+                   width: `${cardWidth}px`,
+@@ -787,7 +710,6 @@ export function PedigreeCanvas(props: PedigreeCanvasProps) {
+                 })}
+             </div>
+           </div>
+-          )}
+         </div>
+       </div>
+ 
+diff --git a/src/components/pedigree/pedigreeTypes.ts b/src/components/pedigree/pedigreeTypes.ts
+index 264340e..e91a358 100644
+--- a/src/components/pedigree/pedigreeTypes.ts
++++ b/src/components/pedigree/pedigreeTypes.ts
+@@ -80,20 +80,8 @@ export function clampTreeZoom(value: number): number {
+ }
+ 
+ /**
+- * Viewport width (px) below which the chart stacks one generation per row instead of drawing the
+- * sideways-positioned canvas. The sideways 1074 px canvas does not fit a phone window, and a fit
+- * there draws card text at about 4 px, so a phone reads the same cards in a single top-to-bottom
+- * column: one labelled generation per row, cards in two columns, Sire and Dam marked on each card.
+- */
+-const STACKED_TREE_VIEWPORT_MAX_WIDTH = 640;
+-
+-export function resolveStackedTreeLayout(viewportWidth: number): boolean {
+-  return viewportWidth < STACKED_TREE_VIEWPORT_MAX_WIDTH;
+-}
+-
+-/**
+- * The plain heading over a generation in the stacked phone tree. Gen 0 is the subject; the words for
+- * the rest follow the printed certificate's own columns.
++ * The plain heading over a generation in the tree. Gen 0 is the subject; the words for the rest
++ * follow the printed certificate's own columns.
+  */
+ export function pedigreeGenerationLabel(generation: number): string {
+   if (generation <= 0) return 'Subject (Gen 0)';
+diff --git a/src/components/pedigree/usePedigreeScreenBindings.tsx b/src/components/pedigree/usePedigreeScreenBindings.tsx
+index 630d80b..04c158a 100644
+--- a/src/components/pedigree/usePedigreeScreenBindings.tsx
++++ b/src/components/pedigree/usePedigreeScreenBindings.tsx
+@@ -52,12 +52,7 @@ import { useAccessibleDialog } from '../../utils/useAccessibleDialog';
+ 
+ import { computeZoomAnchor, computeZoomScrollTargets } from '@features/viewport/zoomFocalPoint';
+ 
+-import {
+-  clampTreeZoom,
+-  resolveOpeningTreeScroll,
+-  resolveOpeningTreeZoom,
+-  resolveStackedTreeLayout,
+-} from './pedigreeTypes';
++import { clampTreeZoom, resolveOpeningTreeScroll, resolveOpeningTreeZoom } from './pedigreeTypes';
+ import type { PedigreeScreenProps } from './pedigreeTypes';
+ 
+ /**
+@@ -125,16 +120,6 @@ export function usePedigreeScreenBindings({
+   } = activeData;
+ 
+   const [zoom, setZoom] = useState<number>(1);
+-  // Phone widths read the chart as one generation per row; wider screens keep the sideways canvas.
+-  const [stackedTree, setStackedTree] = useState<boolean>(() =>
+-    typeof window !== 'undefined' && resolveStackedTreeLayout(window.innerWidth)
+-  );
+-  useEffect(() => {
+-    const syncStackedTree = () => setStackedTree(resolveStackedTreeLayout(window.innerWidth));
+-    syncStackedTree();
+-    window.addEventListener('resize', syncStackedTree);
+-    return () => window.removeEventListener('resize', syncStackedTree);
+-  }, []);
+   const [dimUniqueAncestors, setDimUniqueAncestors] = useState<boolean>(true);
+   const [showRegistrationFlags, setShowRegistrationFlags] = useState<boolean>(true);
+   const [expandedGen3Branches, setExpandedGen3Branches] = useState<Set<number>>(() => new Set());
+@@ -774,7 +759,7 @@ export function usePedigreeScreenBindings({
+   const hasSubject = Boolean(subject);
+   useEffect(() => {
+     const viewport = viewportRef.current;
+-    if (!viewport || !hasSubject || stackedTree) return;
++    if (!viewport || !hasSubject) return;
+ 
+     let pinchStartDist = 0;
+     let pinchStartZoom = 1;
+@@ -944,7 +929,7 @@ export function usePedigreeScreenBindings({
+       viewport.removeEventListener('click', onClickCapture, true);
+       viewport.removeEventListener('wheel', onWheel);
+     };
+-  }, [hasSubject, stackedTree, applyVisualZoomFrame, applyZoomCentered, commitZoomToReact]);
++  }, [hasSubject, applyVisualZoomFrame, applyZoomCentered, commitZoomToReact]);
+ 
+   const prevSubjectIdRef = useRef<string | null>(subject?.id ?? null);
+   const hasAutoFittedRef = useRef(false);
+@@ -1264,7 +1249,6 @@ export function usePedigreeScreenBindings({
+     woolHarvests,
+     zoom,
+     setZoom,
+-    stackedTree,
+     dimUniqueAncestors,
+     setDimUniqueAncestors,
+     showRegistrationFlags,
+diff --git a/src/index.css b/src/index.css
+index ff68e8e..87aaacb 100644
+--- a/src/index.css
++++ b/src/index.css
+@@ -706,9 +706,7 @@ body:has([data-g]) [aria-label='Settings'] {
+   overflow-wrap: anywhere;
+ }
+ 
+-/* Pedigree stacked tree at high zoom (browser zoom shrinks a 390 px phone to 195 px and 98 px).
+-   One readable column per generation; ancestor names and IDs wrap instead of being clipped, and
+-   every card button keeps a 44 x 44 px target. The 390 px 100% tree keeps its two-column grid. */
++/* Small-width dialogs and shows at high zoom (browser zoom shrinks a 390 px phone to 195 px and 98 px). */
+ @media (max-width: 24rem) {
+   .aad-p .aad-h,
+   .aad-p .aad-b,
+@@ -743,22 +741,6 @@ @media (max-width: 24rem) {
+     width: 100%;
+   }
+ 
+-  .ped-t .ped-anc {
+-    grid-template-columns: minmax(0, 1fr);
+-  }
+-
+-  .ped-t .ped-name,
+-  .ped-t .ped-id {
+-    white-space: normal;
+-    overflow: visible;
+-    overflow-wrap: anywhere;
+-  }
+-
+-  .ped-t .ped-name {
+-    min-width: 44px;
+-    min-height: 44px;
+-  }
+-
+   .safe-area-header {
+     flex-wrap: wrap;
+   }
+@@ -903,24 +885,6 @@ @media (max-width: 24rem) {
+     flex: 1 1 100%;
+   }
+ 
+-  .ped-t,
+-  .ped-t .ped-card {
+-    padding: 0.25rem;
+-  }
+-
+-  .ped-t .ped-top {
+-    flex-wrap: wrap;
+-    gap: 0.15rem;
+-  }
+-
+-  .ped-t .ped-rel {
+-    flex: 0 0 100%;
+-  }
+-
+-  .ped-t .ped-name {
+-    flex: 1 1 100%;
+-  }
+-
+   .safe-area-header {
+     padding-inline: 0;
+   }
