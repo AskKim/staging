@@ -1,0 +1,75 @@
+id: ZOOM-98PX-FIT-1
+title: At 400% text zoom a phone screen (98 px wide) pushes controls off the page and squeezes buttons to 4 px
+repo: AskKim/A3-5
+tier: medium
+status: open 2026-12-24
+source: >
+  `docs/agent/state/SHAPE-2-ZOOM-CHANGED-SCREENS-2026-12-24.md` (landed, verdict NOT MET), 40 findings
+  across 20 screens. Geometry: device 390 x 844 at DPR 2, mobile and touch, dark sample workspace;
+  CSS viewport 195 x 422 at 200% and 98 x 211 at 400%. 0 console or page errors.
+
+finding: >
+  At 400% (98 px CSS viewport) two causes do most of the damage, and both are global.
+  One: the page shell keeps its horizontal padding and multi-column grids, so controls are squeezed
+  into 24 to 40 px columns. Buttons come out 4 px wide (Bench BCS scores `1`-`9`, row 15), 8 px wide
+  (Breeding `Or type a new name`, row 18), 16 px (`Reset Default`, row 35), 28 px (`Dismiss install
+  offer`, row 1), 30 to 40 px on Home, Species Hub, Animal record, Memo Pad, Import/Export, Settings
+  and Development (rows 4, 6, 10, 24, 28, 31, 35, 39).
+  Two: text does not wrap to the 98 px column, so 222 lines run past the right edge on Settings open
+  (worst 101.3 px, the `#0F1611` hex value), 196 on Herd, 85 on Import/Export, 27 in Getting Started
+  step 3, and 13 on Home. The page clips instead of scrolling (`overflow-x-clip`), so what passes the
+  edge cannot be reached.
+  The shared install-offer banner is the worst single control: `Dismiss install offer` sits at
+  x 99..127 against 98 px, off screen on 14 screens.
+  Wave already in `src/index.css`: `@media (max-width: 24rem)` at :1076, `12rem` at :1148 (44 px tall
+  controls), `15rem` at :1230, `8rem` at :1246, `:1292`, `:1306`, `:1359`, `:1369`, `:1407`, `:1506`;
+  the one-column catch-all `[class*='col']` at :1063-1066 only reaches elements with `col` in the
+  class name. Row and grid containers without that word keep their columns.
+
+rows:
+  - id: R1
+    state: ready
+    build: >
+      Global narrow-width fallback. Inside the existing `@media` blocks, add a rule for the very
+      narrow case (98 px is under the `8rem` block already at :1246) that: sets the app shell's
+      horizontal padding to 0.25rem or less; makes every grid and flex row container stack to one
+      column with `minmax(0, 1fr)`; gives every `button`, `a` used as a button and form control
+      `max-width: 100%` and `min-width: 0`; and lets text wrap anywhere (`overflow-wrap: anywhere`)
+      so a value like `#0F1611` or `src/domain/exporters/registry.ts` breaks inside the column instead
+      of passing the edge. Reach containers by element and role, not by class-name guesswork, so a
+      screen with no `col` in its markup is covered too. Keep every keeper word unchanged.
+    proof: >
+      Rerun the same 22 walk states at 200% and 400% on the same geometry and report, per state, the
+      same measurements the shape 2 page used: controls past the right edge, controls under 44 px on
+      their narrow side, text lines past the right edge, text clipped by an ancestor. Target for
+      R1+R2 together: 0 controls past the right edge in every state, and no control under 44 px wide
+      except where the state has no room at all (name any that remain, with its width). Text lines past
+      the right edge: 0 on the states in rows 1, 5, 7, 11, 19, 25, 27, 30, 33, 34, 37 and 40. The
+      Pedigree pan canvas (row 22) is expected to stay as measured; it is not this order's job.
+      The 100% look must not change: compare screenshots of the same 22 states at 390 x 844 at 100%
+      before and after. The CI gate "Verify every screen reflows at 400% and 200% zoom" must pass, and
+      the 200% measurements must not get worse.
+  - id: R2
+    state: ready
+    build: >
+      The shared install-offer banner: at 98 px the label row and `Dismiss install offer` must stack
+      inside the viewport, with the button at least 44 px tall and fully on screen. The banner shows on
+      14 screens, so one change covers them all.
+    proof: >
+      At 200% and 400% the button measures at least 44 x 44 and sits fully inside the viewport on
+      Home, Herd, Settings and Import/Export; the label row does not pass the right edge.
+
+land: >
+  Branch, then the Merge Train. Land a short state page under `docs/agent/state/` that repeats the
+  shape 2 table columns for the 22 states with before and after numbers, names any finding that
+  remains, and lists the screenshots. No new test and no new gate; the reflow gate already exists.
+
+notes: >
+  Two other orders are running now and edit `src/index.css`: NARROW-DENSE-FIX-1 around lines 1063-1066
+  (Breeding Calendar grid) and PEDIGREE-CARD-FIT-1 in the pedigree card rules. Keep your new rules in
+  their own media block, add nothing inside their blocks or regions, and rebase if the Merge Train
+  reports a conflict. Read the shape 2 page in full before you start.
+
+report: >
+  End with the per-state before and after counts, the files changed, the merge commit, the landing
+  tip, the CI run id and its conclusion, and any finding you chose to leave, with the reason.
