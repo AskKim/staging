@@ -2,11 +2,12 @@
 id: SHAPE7-FIRST-RUN-DEFECTS-1
 kind: temporary
 severity: MED
-status: open
+status: completed
 tier: small
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
 owner: Nora (Buffy E)
+landed: A3-5 main merge `744b6ee4b`, fix commit `196c84ca2`; state page update `6ff837e2b`. Verified on main 2026-12-24 by Nora.
 goal: a keeper who takes the step 3 door `Add your first animal` never has the sample herd loaded on top of their own animal, and a breeding logged with a new sire says that the sire was added to the Herd and needs its details checked.
 source: `docs/agent/state/SHAPE-7-FIRST-TEN-MINUTES-2026-12-23.md`, defects `SHAPE7-ACCEPT-DEFAULT-1` and `SHAPE7-BREED-TOAST-1`, landed `21f5e0d6d`.
 
@@ -39,4 +40,4 @@ done_when:
 out_of_scope:
   - No sample data change, no new keeper words on any other screen, no gate or new browser suite, no ceiling raise, nothing under `prompts/`, no `AGENTS.md`, no deploy file, never `AskKim/Pedigree`.
 report_shape: |
-  AR: one line per file changed, the two keeper-visible results before and after, the checks with pass or fail, the landed merge and the wait in seconds, and what still needs the owner.
+  AR: one line per file changed, the two keeper-visible results before and after, the checks with pass or fail, the merged merge and the wait in seconds, and what still needs the owner.
