@@ -1,0 +1,45 @@
+id: CI-FIX-5
+title: Main CI red again on two desktop target-size guards after the 44 px raise
+repo: AskKim/A3-5
+tier: small
+red_run: 51488394861 on main e773b63a9
+owner_note: >
+  Test-only fix. I reproduced both failures on main `e773b63a9` and fixed them on my scratch
+  copy; the file then passed 3 of 3. Main is red, so the Merge Train holds every queued
+  branch, including the shape 12 page branch `queue-1798079528177-5091f6c83` at `8852bc125`.
+
+cause: >
+  The tap-size work raised two more controls to `min-h-[44px]`:
+  `src/components/breeding/KindlingCsvImportCard.tsx:69` (the summary line, now
+  `min-h-[44px] leading-6`) and `src/components/SearchableParentPicker.tsx:384` (the clear
+  chip, now `min-h-[44px]`). `src/components/__tests__/desktopTargetSizes.test.ts` still
+  guards the old `min-h-6` class on both, so its first test fails. The 44 px floor is
+  intended and sits above the 24 px floor, so the guards follow the code.
+
+fix:
+  file: src/components/__tests__/desktopTargetSizes.test.ts
+  edits:
+    - at: the `Kindling CSV summary` entry of `CHECKS`
+      from: '<summary className="[^"]*min-h-6[^"]*leading-6[^"]*"'
+      to: '<summary className="[^"]*min-h-\[44px\][^"]*leading-6[^"]*"'
+      note: keep the single backslash before each bracket. A double backslash does not match.
+    - at: the `Clear chip` entry of `CHECKS`
+      from: 'className="[^"]*min-h-6[^"]*"'
+      to: 'className="[^"]*min-h-\[44px\][^"]*"'
+      note: same single-backslash rule.
+  change_nothing_else: no app code, no other test, no CSS, no ceiling, no deploy file.
+
+proof:
+  - Before: `npx vitest run src/components/__tests__/desktopTargetSizes.test.ts` on `e773b63a9` gave 1 failed, 2 passed.
+  - After both edits, I ran it myself on a scratch copy: 3 passed.
+
+steps:
+  - Reproduce the failure on main `e773b63a9`.
+  - Apply the two edits. Run the file: 3 pass. Run `npx tsc --noEmit`.
+  - Land it through the Merge Train. Main CI must go green on the new tip.
+  - Then re-queue the shape 12 branch `queue-1798079528177-5091f6c83` at `8852bc125`, which was held only by this red.
+
+guardrails:
+  - No new automated test. This is a guard update to keep the existing check true.
+  - No keeper-facing word, no sample herd, no deploy file, no AGENTS.md, no ceiling change.
+report: the merge id, the CI run that went green, the main tip, and whether the shape 12 branch landed.
