@@ -1,3 +1,7 @@
+closed: 2026-12-24
+closed_by: Dana
+result: Fixed on A3-5 main by `099b034d8` (keeper sentence key + App.tsx boot lock). Verified on main at `e3c35c509`.
+
 id: CI-FIX-6
 title: Main CI is red on two unit tests after the quota fix landed
 repo: AskKim/A3-5
@@ -28,14 +32,14 @@ fix: >
   1. In `src/domain/__tests__/keeperFailureSentences.test.ts`, change the key on the line that
      holds `'Selected file is not a valid Pedigree delta log.'` to the sentence the code now
      throws: `'Selected file is not valid JSON, so it is not a valid Pedigree delta log.'` Keep
-     the value `'hidden sync panel error'` and keep every other row as it is. Do not change the
+     the value 'hidden sync panel error' and keep every other row as it is. Do not change the
      source sentence: it names the real cause in plain words.
 
   2. Re-pin the boot-entry lock for App.tsx. Run `npm run relock:boot -- --write`, then check
      that `src/domain/bootEntryLocks.ts` carries
      `4c5676913ec32257e8b82259f7b2d7a3cc7ff74019adf8ea79b3c09c7f578307` for `src/App.tsx`.
      Add one comment line above the pin in the same style as the others, dated 2026-12-23,
-     naming the commit that moved App.tsx (find it with `git log -1 --format=%h -- src/App.tsx`).
+     naming the commit that moved App.tsx (find it with `git log -1 --format=%h -- src/App.tsx` ).
      Then update `EXTRACTION_INVENTORY.md:17` so the App.tsx SHA-256 is the same value.
 
 steps:

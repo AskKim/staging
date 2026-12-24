@@ -1,3 +1,7 @@
+closed: 2026-12-24
+closed_by: Dana
+result: Fixed on A3-5 main by `16b804a3c`. Note: the shared modal footer it added as `ModalFooterActions.tsx` was later replaced by `src/components/DialogFooter.tsx` (`4cc7aaa4d`), so that is the file on main now. Verified at `e3c35c509`.
+
 id: SPAGHETTI-DUPS-1
 title: Two duplicated markup groups from the spaghetti report, extracted once
 repo: AskKim/A3-5

@@ -1,3 +1,7 @@
+closed: 2026-12-24
+closed_by: Dana
+result: Fixed on A3-5 main: R1 by `aca7105cd`, R2 by `048218f6d`. Verified on main at `e3c35c509`.
+
 id: SHAPE43-OFFLINE-FIXES-1
 title: Two wrong offline messages from the shape 43 day walk
 written_by: Nora, 2026-12-23 18:32 Central
@@ -26,14 +30,14 @@ rows:
     spec: >
       In `localSaveNotice`, keep the current inline form (`... saved on this device only.
       Not sent.`) when the notice holds one sentence only. When the notice already holds
-      more than one sentence, append ` Saved on this device only. Not sent.` as a new
+     more than one sentence, append ` Saved on this device only. Not sent.` as a new
       sentence after the closed notice. Do not change any other keeper-facing word, and
       do not add a new sentence anywhere else.
     done_when:
       - Breeding toast reads `Saved Day Doe Edited x Day Buck and scheduled 6 tasks. Added Day Buck to the Herd. Check its details. Saved on this device only. Not sent.`
       - Task toast reads `Task Offline grain run saved. Next due 2026-12-24. Saved on this device only. Not sent.`
       - A plain animal save still reads `... saved on this device only. Not sent.` with no doubled word.
-      - Screenshots at 390 x 844 and 1280 x 900 of the breeding toast and the task toast.
+      - Screenshots at 390x 844 and 1280x 900 of the breeding toast and the task toast.
 
   - id: R2
     defect: SHAPE43-BACKUP-OFFDEVICE-CLAIM-1
@@ -55,7 +59,7 @@ rows:
       - After `Save a backup` in Manual Offline Mode, the banner and the hub read the same as before the press.
       - The `Local Backups` count rises by one and the hub still shows the copy.
       - No `.JSON` label appears until a real `.JSON` export is made; after a real export the hub may say `Protected & Current`.
-      - Screenshots at 390 x 844 and 1280 x 900 of the banner and the hub, before the press and after it.
+      - Screenshots at 390x 844 and 1280x900 of the banner and the hub, before the press and after it.
 
 guardrails:
   - Do not raise any size ceiling, precache ceiling or bundle budget. Keeper precache sits about 5 KiB under its ceiling. If a row cannot fit, name the exact overage in the reply; do not trim another sentence to pay for it.
