@@ -1,0 +1,68 @@
+id: NARROW-DENSE-FIX-1
+title: At 320 px the Breeding Calendar loses its 7-column grid and the herd row loses its weight
+repo: AskKim/A3-5
+tier: small
+status: open 2026-12-24
+source: >
+  `docs/agent/state/SHAPE-3-NARROW-DENSE-2026-12-24.md` (landed in `403c5a66a`), rows 1 and 3 of its
+  table. Walk width 320 x 568, keeper build, 1,500 animals seeded from
+  `docs/fixtures/mock-herds/stonebridge-rabbitry-large.json`.
+
+finding: >
+  R1. Breeding Calendar grid. `src/index.css:1063-1066` inside the media query at
+  `src/index.css:830` (`@media (max-width: 40rem) and (max-height: 33rem), (max-width: 24rem)`) sets
+  `grid-template-columns: 1fr; grid-column: 1;` on every element whose class contains `col`. That
+  matches `grid grid-cols-7` at `src/components/calendar/MonthGrid.tsx:136` (weekday header) and
+  `:146` (each week row). Result at 320 px: one 758 px track, seven weekday labels stacked and
+  centred offscreen, 35 day buttons stacked in one column, month 4,385 px tall inside a 568 px
+  screen, two scroll directions, nothing on screen says the calendar is sideways. Measured wrapper
+  client/scroll 288 / 760 px, header computed `grid-template-columns: 758px`.
+  The rule exists on purpose: it is the 200%/400% zoom one-column form rule. Do not delete it. Scope
+  it so it stops matching multi-column grid utilities (for example `:not([class*='grid-cols-'])`, or
+  name the form-grid classes it was written for), and prove the form screens it was made for still
+  collapse at 400%.
+
+  R2. Herd row weight. At 320 px the weight text `4 lb 5 oz` is in the DOM but its element measures
+  0 px high, `innerText` is empty and the text range has 0 rects; at 1280 x 900 the same node is
+  21.33 px high and renders. Anchors: weight block `src/components/herd/HerdListCard.tsx:398-405`
+  (`text-xs font-medium` at `:399-401`, inside `text-right shrink-0 font-mono tabular-nums`), row
+  wrap `:235-243` (the comment at `:239-241` says the weight drops to its own line at 320), readable
+  text floor `src/index.css:429-445`, narrow wrap rule `src/index.css:1047-1052`. Find the real cause
+  before changing anything: the walk did not name it.
+
+rows:
+  - id: R1
+    state: ready
+    build: >
+      Scope the catch-all `[class*='col']` rule at `src/index.css:1063-1066` so the Breeding Calendar
+      keeps its 7 columns at 320 px, and keep the month cells inside the panel with one scroll
+      direction. Change no keeper word. Do not touch `MonthGrid`'s `min-w-[760px]` unless the shorter
+      rule still leaves the grid unreadable, and say why in the state page if you do.
+    proof: >
+      At 320 x 568, on a keeper build, the month shows a 7-column grid: header computed
+      `grid-template-columns` has 7 tracks, the seven weekday labels sit in one row, and the month
+      height is under about 1,200 px. Screenshots beside the shape 3 ones. The CI gate
+      "Verify every screen reflows at 400% and 200% zoom" must pass, and the shape 2 changed screens
+      must not gain a new finding.
+  - id: R2
+    state: ready
+    build: >
+      Make the herd row weight render at 320 px at the readable size floor. Keep the row's 44 px tap
+      target, the name, tag, subtitle, COI line and checkboxes as they are.
+    proof: >
+      At 320 x 568 the weight element measures more than 0 px high, `innerText` carries the weight
+      and its text range has a rect; the row still measures at least 44 px and the page body stays
+      320 / 320 with no horizontal scroll. Also re-check the row at 1280 x 900.
+
+land: >
+  Branch, then the Merge Train. Land a short state page under `docs/agent/state/` naming each row,
+  the before and after measurement and the screenshots, plus its row in the ledger.
+
+notes: >
+  The shape 3 page has the exact method to reuse: Playwright, headless Chromium, 320 x 568, DPR 2,
+  Android UA, touch on, keeper build served on loopback. Keep the evidence folder named after the
+  new page.
+
+report: >
+  End with each row's before and after number, the files changed, the merge commit, the landing tip,
+  the CI run id and its conclusion, and anything you need from Kim or me.
