@@ -1,0 +1,50 @@
+id: PRINT-DATE-LOCAL-DAY-1
+title: Printed certificate and pedigree dates use the UTC day, one day ahead after local midnight
+repo: AskKim/A3-5
+tier: small
+status: landed 2026-12-24, merge `b0318586d` on A3-5 main
+source: >
+  `docs/agent/state/SHAPE-34-DATE-TIME-ZONE-2026-12-24.md` (landed as merge `29271c1ee`), rows 5 and 6
+  and the verdict line. Walked at `Pacific/Honolulu` local Dec 31, 2026 10:00 PM, when UTC is already
+  Jan 1, 2027 (`Asia/Dubai` forward state too).
+
+finding: >
+  Two keeper-visible print dates were built from the UTC calendar day: the breeding certificate
+  footer `Issued Dec 31, 2026` and the pedigree header `Generated Dec 31, 2026`. Both read
+  `Jan 1, 2027` in the behind state while the device's local day is Dec 31, so the printed sheet was
+  one day ahead of the keeper's calendar.
+  The project already ruled on this class: `src/domain/exporters/registry.ts:82-87` names the reason
+  and uses `todayDateIso()` (local day) for exported file names. The same local-day rule had not
+  reached the printed documents.
+
+rows:
+  - id: R1
+    state: done
+    build: >
+      Replace those printed-date uses with `todayDateIso()` so a printed sheet carries the keeper's own
+      calendar day. Keep the existing readable format (`formatReadableDate`). Do not touch stored
+      ISO stamps, receipt rows, calendar cells or task dates.
+    proof: >
+      Re-walk the two rows at `Pacific/Honolulu` after local midnight: certificate `Issued Dec 31,
+      2026` and pedigree `Generated Dec 31, 2026`, matching the device's local day. Check the same two
+      previews and their PDF and HTML outputs at `America/Chicago` and `Asia/Dubai` too.
+    landed: >
+      Work commit `ea777c62a`, branch merge `24062647d`, landing tip `b0318586d`. Honolulu now reads
+      `Issued Dec 31, 2026` and `Generated Dec 31, 2026 · Wright COI: 0.00% (Outcross)` in preview,
+      HTML and PDF; Chicago the same, Dubai `Jan 1, 2027`. State page
+      `docs/agent/state/PRINT-DATE-LOCAL-DAY-1-2026-12-24.md` with 6 screenshots. Queue preflight CI
+      run `51571731939` success, post-merge preflight `51572842966` success.
+  - id: R2
+    state: no change, decided
+    build: >
+      The local vault file name keeps its UTC stamp: `buildVaultFileName`
+      (`src/storage/opfsNamespaceAndCanary.ts:214-235`) is a store name, the backup row beside it
+      already shows the correct local time, and renaming would break the link to backups already on
+      keepers' devices. Left as it was and said so on the state page.
+
+result: >
+  Landed 2026-12-24. Printed dates now use `formatReadableDate(todayDateIso())` in
+  `alternativeCertificates.ts`, `breedingCertificatePdf.ts`, `pedigreePdf.ts`,
+  `petBirthCertificatePdf.ts`, `syncExportBuilders.ts`, `shareablePedigreeCard.ts` and `batchPrint.ts`.
+  No new test: no printed-date expectation existed, so the re-walk with screenshots and downloaded
+  HTML/PDF output is the proof.
