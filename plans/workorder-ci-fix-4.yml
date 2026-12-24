@@ -1,0 +1,41 @@
+id: CI-FIX-4
+title: Main CI red on two desktop target-size guards after the 44 px raise
+repo: AskKim/A3-5
+tier: small
+red_run: 51481504208 on main 1f7879611
+owner_note: R1 and R2 from SHAPE43-OFFLINE-FIXES-1 are already landed. This order only gets main green again.
+
+cause: >
+  Branch `queue-1798073738667-49fffa4ca` (merged in `6069ab86b`, commits `f9c849597` and
+  `eb9762045`) raised the Species Hub task block header and task row controls to
+  `min-h-[44px]`. `src/components/__tests__/desktopTargetSizes.test.ts` still guards the
+  old `min-h-6` and `min-h-[24px]` classes, so two of its three tests fail. The 44 px
+  floor is intended and is above the 24 px floor, so the guards follow the code.
+
+fix:
+  file: src/components/__tests__/desktopTargetSizes.test.ts
+  edits:
+    - at: line 42, the `Dashboard task-row animal name` check
+      from: 'className="[^"]*min-h-6[^"]*"'
+      to: 'className="[^"]*min-h-\[44px\][^"]*"'
+      note: keep the single backslash before each bracket. A double backslash does not match.
+    - at: line 110, the high-zoom loop for `SpeciesHubBlocks.tsx`
+      from: 'min-h-\\[24px\\]'
+      to: 'min-h-\\[44px\\]'
+  change_nothing_else: no app code, no other test, no CSS, no ceiling.
+
+proof:
+  - Before: `npx vitest run src/components/__tests__/desktopTargetSizes.test.ts` gave 2 failed, 1 passed on `1f7879611`.
+  - After both edits, I ran it myself on a scratch copy: 3 passed.
+  - The other test files that read these classes must still pass.
+
+steps:
+  - Reproduce the two failures on main `1f7879611`.
+  - Apply the two edits. Run the file: 3 pass. Run `npx tsc --noEmit`.
+  - Land it through the Merge Train. Main CI must go green on the new tip.
+  - Re-run any completed red main CI run that still holds the train, so queued branches drain in the same train run.
+
+guardrails:
+  - No new automated test. This is a guard update to keep the existing check true.
+  - No keeper-facing word, no sample herd, no deploy file, no AGENTS.md, no ceiling change.
+report: the merge id, the CI run that went green, and the main tip after the merge.
