@@ -1,0 +1,38 @@
+id: CI-FIX-3
+title: Main CI red on the certificate lightbox title class after Bo's 16 px raise
+repo: AskKim/A3-5
+tier: small
+red_run: 51474013897 on main bb2fecf154
+
+cause: >
+  Bo's b2603e415 ("fix(shows): raise Shows screen text to 16 px") changed
+  src/components/speciesDashboard/CertificateLightbox.tsx line 42 from
+  `text-sm font-semibold` to `text-base font-semibold`. The E-Legs screen test
+  still looks for `div.text-sm.font-semibold`, so the title is undefined and the
+  assertion throws.
+
+fix:
+  file: src/components/__tests__/eLegsScreen.render.test.tsx
+  line: 326
+  from: "const title = dialog.querySelector('div.text-sm.font-semibold');"
+  to: "const title = dialog.querySelector('div.text-base.font-semibold');"
+  why: >
+    The 16 px floor is intended. The test only checks that the title wraps with
+    break-words and has no truncate, so the selector follows the new class.
+  leave_alone: >
+    src/components/__tests__/herdScreenResiduals.render.test.tsx:443 uses the same
+    selector for HerdLegLightbox, which still uses text-sm. Do not change it.
+
+steps:
+  - Reproduce: `npx vitest run src/components/__tests__/eLegsScreen.render.test.tsx` on main bb2fecf154 fails on "opens a stored certificate in the viewer" at line 327.
+  - Apply the one-line test change above. Change no app code and no other test.
+  - Show the same file passes after the change, and `npx tsc --noEmit` is clean.
+  - Land it through the Merge Train. Main CI must go green on the new tip.
+  - Then re-queue the two branches the earlier order left held: R1 `queue-1798073755102-c5dec27ec` (SHAPE43-OFFLINE-SUFFIX-1, fix aca7105cd, docs c5dec27ec) and R2 `queue-1798074501066-94da4111e` (SHAPE43-BACKUP-OFFDEVICE-CLAIM-1, fix 048218f6d, docs 94da4111e). Merge main into them if the train asks. Land both, one after the other.
+
+guardrails:
+  - No new automated test, no ceiling or budget change, no sample herd change, no deploy file and no AGENTS.md.
+  - Change no keeper-facing word.
+  - If another branch holds the train, say which and stop.
+
+report: merge id for the test fix, then the merge id for each of R1 and R2, and the CI run that went green.
