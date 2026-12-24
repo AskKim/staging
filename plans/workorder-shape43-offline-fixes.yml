@@ -1,0 +1,67 @@
+id: SHAPE43-OFFLINE-FIXES-1
+title: Two wrong offline messages from the shape 43 day walk
+written_by: Nora, 2026-12-23 18:32 Central
+source_page: AskKim/A3-5 docs/agent/state/SHAPE-43-OFFLINE-DAY-2026-12-23.md (landed a74a3747a)
+tier: small
+repo: AskKim/A3-5
+landing: Merge Train, one queue push per row, docs row with the same commit
+
+why: >
+  The shape 43 walk found two places where the app tells a keeper something untrue
+  while Manual Offline Mode is on. Both are small, both are wrong words or a wrong
+  status, and both can be hit on a phone in a minute. Fix the words, do not add a feature.
+
+rows:
+
+  - id: R1
+    defect: SHAPE43-OFFLINE-SUFFIX-1
+    goal: >
+      The device-only save sentence must stand as its own sentence at the end of the
+      notice, so it never attaches to the last clause ("Check its details on this device
+      only", "Next due 2026-12-24 on this device only").
+    where:
+      - src/app/localSaveNotice.ts:33-36 (the helper that strips the trailing period and appends ` on this device only. Not sent.`)
+      - src/components/breeding/PairingLoggerSection.tsx:178-185 (builds `Logged ... Added ... Check its details.`)
+      - src/hooks/workspaceStore/useBreedingAndTasks.ts:96-99 (builds `Task ... saved. Next due ...`)
+    spec: >
+      In `localSaveNotice`, keep the current inline form (`... saved on this device only.
+      Not sent.`) when the notice holds one sentence only. When the notice already holds
+      more than one sentence, append ` Saved on this device only. Not sent.` as a new
+      sentence after the closed notice. Do not change any other keeper-facing word, and
+      do not add a new sentence anywhere else.
+    done_when:
+      - Breeding toast reads `Saved Day Doe Edited x Day Buck and scheduled 6 tasks. Added Day Buck to the Herd. Check its details. Saved on this device only. Not sent.`
+      - Task toast reads `Task Offline grain run saved. Next due 2026-12-24. Saved on this device only. Not sent.`
+      - A plain animal save still reads `... saved on this device only. Not sent.` with no doubled word.
+      - Screenshots at 390 x 844 and 1280 x 900 of the breeding toast and the task toast.
+
+  - id: R2
+    defect: SHAPE43-BACKUP-OFFDEVICE-CLAIM-1
+    goal: >
+      A local Backup Copy is not an export. It must not clear the off-device warning, must
+      not turn the Import/Export hub to `Protected & Current`, and must not label itself `.JSON`.
+    where:
+      - src/hooks/workspaceStore/useOpfsVaultActions.ts:147 (calls `recordBackupExport('json', ...)` inside the local snapshot action)
+      - src/domain/backupStatus.ts:459-460, 481-482, 504 (export label and off-device headline)
+      - src/components/hub/HubHeader.tsx:196-209 (`up_to_date` to `Protected & Current`, `Last: ...`)
+    spec: >
+      Stop recording a local manual Backup Copy as a JSON export. A local copy keeps the
+      off-device warning exactly as it is before the press: the Herd banner keeps
+      `No copy saved off this device yet`, and the hub keeps `Off-device backup recommended`
+      with the same detail line. Keep the `Local Backups` count and the rolling/saved split
+      working, so the copy still shows as stored. Reuse the sentences already in the app:
+      write no new keeper-facing sentence in this row.
+    done_when:
+      - After `Save a backup` in Manual Offline Mode, the banner and the hub read the same as before the press.
+      - The `Local Backups` count rises by one and the hub still shows the copy.
+      - No `.JSON` label appears until a real `.JSON` export is made; after a real export the hub may say `Protected & Current`.
+      - Screenshots at 390 x 844 and 1280 x 900 of the banner and the hub, before the press and after it.
+
+guardrails:
+  - Do not raise any size ceiling, precache ceiling or bundle budget. Keeper precache sits about 5 KiB under its ceiling. If a row cannot fit, name the exact overage in the reply; do not trim another sentence to pay for it.
+  - Add no new automated test. Proof is the manual walk with screenshots.
+  - Do not touch AGENTS.md, the deploy workflows, the sample herd or keeper data.
+  - Do not change any protected keeper word: Backup Copy, Download Database, Animal, Restore to Active, Archived, Breeding Certificate.
+  - Land each row on its own through the Merge Train, with a short docs row on the shape 43 page that says each defect is fixed and gives the fix commit.
+
+need_from_nora: nothing. Report each merge id, the exact words seen, and any row that would not fit.
