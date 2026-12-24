@@ -1,0 +1,60 @@
+id: EMPTY-STATES-WORDS-1
+title: Eight empty states say what is missing but not what to do next; give each one plain words
+repo: AskKim/A3-5
+tier: small
+source: >
+  docs/agent/state/SHAPE-4-EMPTY-STATES-2026-12-24.md (shape 4 walk, landed on main as merge
+  7f4057b48). The page names 8 of 34 keeper empty states as weak: they do not say both why the
+  screen is empty and what to do next.
+
+finding: >
+  Measured on the keeper build at main 7f4057b48. Weak states and their renderers, from the page:
+  1. Memo Pad, Write view, empty pad: a blank textarea and a bare `0 / 50,000 chars` count.
+     SpeciesMemoScreen.tsx:565, with the good sentence only on the Formatted View at :573.
+  2. Herd search finds nothing: `No rabbit animals match this filter.` HerdListCard.tsx:110, :119.
+  3. Breeding Record sire search finds nothing. SearchableParentPicker.tsx:513.
+  4. Breeding Record dam search finds nothing. Same line.
+  5. Pedigree choose-a-rabbit search finds nothing. SearchableParentPicker.tsx:513.
+  6. Breeding ledger filter finds nothing. BreedingLedgerSection.tsx:138, :148.
+  7. Animal Photos on a new animal: heading `Animal Photos (0)` only. AnimalPhotoGallery.tsx:530, :596.
+  8. Animal Breeding on a new animal: `No breeding recorded for <name> yet.` AnimalProfileView.tsx:1016.
+
+change: >
+  Copy only, on those eight surfaces. Add or change one plain sentence on each so it says why the
+  screen is empty and what to do next. Keep every existing keeper word, every button, every count
+  and every layout where it is. Use these sentences, and adjust only the animal name and the typed
+  search text to match what is on screen:
+
+  1. Memo Pad, Write view, only while the pad is empty, one line above the count:
+     `Nothing written in Rabbit Memo Pad yet. Start typing to add an entry.`
+  2. Herd search: `No rabbit animals match this filter. Change the search, or clear it to see all
+     your rabbits.`
+  3. Sire picker: `No matching sire (buck) found for “<text>”. Check the spelling or clear the
+     search, or type a new name.`
+  4. Dam picker: `No matching dam (doe) found for “<text>”. Check the spelling or clear the
+     search, or type a new name.`
+  5. Pedigree picker: `No matching rabbit found for “<text>”. Check the spelling or clear the
+     search to see your chart again.`
+  6. Ledger: `No rabbit breeding records matched your filter. Reset the filter or change the
+     search to see your records.`
+  7. Animal Photos, only while the count is 0: `No photos yet. Use the button below to add photos
+     of this rabbit.`
+  8. Animal Breeding: `No breeding recorded for <name> yet. Use Start a breeding to log a pairing.`
+
+  Keeper words stay exactly as they are: `Rabbit`, `Herd`, `Breeding`, `Animal Photos`, `Memo Pad`,
+  `sire (buck)`, `dam (doe)`, `Start a breeding`, `Reset Ledger Filter`, `Clear Search`. Write no
+  internal word: no bundle, stub, vault, OPFS, cold store, cache or engine.
+
+done_when: >
+  On main, each of the eight screens shows one plain sentence that names why it is empty and what
+  to do next, in the words above. The existing keeper-word gate and the doc gates stay green.
+  Nothing else on any of those screens moved: same buttons, same counts, same order.
+
+out_of_scope: >
+  No behaviour change, no new control, no layout or spacing change, no new test and no new check.
+  Do not touch AGENTS.md, the deploy workflows, docs/decisions/decisions.json, or the 26 empty
+  states the page already passed.
+
+landing: >
+  Merge Train, one branch. When the merge is green, move this file to plans/completed/ and release
+  your claim.
