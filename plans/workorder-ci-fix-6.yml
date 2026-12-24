@@ -1,0 +1,60 @@
+id: CI-FIX-6
+title: Main CI is red on two unit tests after the quota fix landed
+repo: AskKim/A3-5
+tier: small
+source: CI run 51516034782 on main 41376e52f (2026-12-24 05:15 UTC), step `Verify no unit test fails that is not on the known-red list`
+
+finding: >
+  Two unit tests fail on main and neither is touched by the quota fix that landed as
+  `2473393a8`. The failures reproduce from a clean export of `origin/main`.
+
+  1. `src/domain/__tests__/keeperFailureSentences.test.ts` fails because the keeper sentence
+     table still holds the old wording of a sync-file sentence. Main's source at
+     `src/storage/localSyncFolderHandles.ts:566` now throws `Selected file is not valid JSON, so
+     it is not a valid Pedigree delta log.` The table at `keeperFailureSentences.test.ts:57`
+     still keys the old sentence `Selected file is not a valid Pedigree delta log.` with the
+     value `hidden sync panel error`.
+
+  2. `src/domain/__tests__/modularLayerArchitecture.test.ts` fails the boot-entry lock check.
+     `src/domain/bootEntryLocks.ts:42` pins `src/App.tsx` at
+     `98e52ce5a2445139bc055cb9181ee7f0fbb5a7d01d7cd17a01df39ad71abfb72`, and the App.tsx on
+     main now hashes `4c5676913ec32257e8b82259f7b2d7a3cc7ff74019adf8ea79b3c09c7f578307`
+     (69,064 bytes). `EXTRACTION_INVENTORY.md:17` still carries the old App.tsx hash too,
+     and the same test compares that hash against the lock.
+
+fix: >
+  Two small edits, no behaviour change.
+
+  1. In `src/domain/__tests__/keeperFailureSentences.test.ts`, change the key on the line that
+     holds `'Selected file is not a valid Pedigree delta log.'` to the sentence the code now
+     throws: `'Selected file is not valid JSON, so it is not a valid Pedigree delta log.'` Keep
+     the value `'hidden sync panel error'` and keep every other row as it is. Do not change the
+     source sentence: it names the real cause in plain words.
+
+  2. Re-pin the boot-entry lock for App.tsx. Run `npm run relock:boot -- --write`, then check
+     that `src/domain/bootEntryLocks.ts` carries
+     `4c5676913ec32257e8b82259f7b2d7a3cc7ff74019adf8ea79b3c09c7f578307` for `src/App.tsx`.
+     Add one comment line above the pin in the same style as the others, dated 2026-12-23,
+     naming the commit that moved App.tsx (find it with `git log -1 --format=%h -- src/App.tsx`).
+     Then update `EXTRACTION_INVENTORY.md:17` so the App.tsx SHA-256 is the same value.
+
+steps:
+  1. Read both test files and `src/domain/bootEntryLocks.ts` whole before editing.
+  2. Make the two edits above.
+  3. Run `npx vitest run src/domain/__tests__/keeperFailureSentences.test.ts
+     src/domain/__tests__/modularLayerArchitecture.test.ts` and confirm both pass.
+  4. Run `verify:gates` and `verify:landing-tree` before the merge, and land through the Merge Train.
+  5. Confirm main CI is green on the new tip.
+
+guardrails:
+  - Only these three files may change: `src/domain/__tests__/keeperFailureSentences.test.ts`,
+    `src/domain/bootEntryLocks.ts`, `EXTRACTION_INVENTORY.md`. Name any fourth file and why.
+  - No new test. No change to `src/storage/localSyncFolderHandles.ts`, `src/App.tsx`, the quota
+    fix, any keeper-facing word, any protected word (Backup Copy, Download Database, Animal,
+    Restore to Active, Archived, Breeding Certificate), any gate, cap, ceiling or deploy file,
+    or `AGENTS.md`.
+  - Do not loosen a test to make it pass. If a check fails for a reason other than the two above,
+    stop and say what it is.
+
+report: the merge id, the green CI run id, the new main tip, the three files changed, and the
+  hash you re-pinned.
