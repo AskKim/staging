@@ -1,0 +1,54 @@
+id: SHAPE22-SIRE-SEARCH-1
+title: Breeding Record sire and dam pickers open as a 793-option native list with no search
+repo: AskKim/A3-5
+tier: small
+source: docs/agent/state/SHAPE-22-ONE-RECORD-AMONG-THOUSANDS-2026-12-23.md
+finding: >
+  From the shape 22 walk at a 3,000-animal herd (2,070 active, 930 archived), the default
+  `Sire (Buck)` control on the breeding record is a native select with 793 options and no
+  search box. The target, `Stonebridge Rabbitry Rusty Breezy (SB-0225)`, is option 340, so a
+  phone keeper scrolls past about 339 options and a desktop keyboard needs the full
+  `Stonebridge Rabbitry…` prefix. The Dam control behaves the same until the keeper ticks
+  `Include Archived (930)`.
+
+cause: >
+  `src/components/SearchableParentPicker.tsx:90` branches on `includeArchivedParents`: with the
+  box unticked it renders the native `<select>` at `:110`. Only the archived branch gets the
+  search box. The search picker itself already exists and already works (the walk typed
+  `SB-0225` and got the target in 3 taps + 7 keys, and a no-result search says
+  `No matching sire (buck) found for "…".`). The breeding record calls it at
+  `src/components/breeding/PairingLoggerSection.tsx:313` (Sire) and `:367` (Dam); the
+  `Include Archived ({archivedCount})` checkbox is at `:228`.
+
+fix: >
+  Give the active list the same search: in `src/components/SearchableParentPicker.tsx`, drop the
+  native `<select>` branch so both the active and the archived lists render the searchable
+  picker. Keep every existing label and sentence word for word, including `Sire (Buck)`,
+  `Dam (Doe)`, `Select a Buck…` / `Select a Doe…`, `Include Archived ({archivedCount})`, the
+  no-result sentences and the `None selected (…)` line. Keep the archived toggle's current
+  behaviour and its counts. Keep the picker's keyboard behaviour and its 44 px tap targets.
+  The Pedigree top picker and the link-parent dialog already use this picker; leave both alone.
+
+steps:
+  1. Read `SearchableParentPicker.tsx` whole and name the one branch that changes.
+  2. Make the change. Keep the native `<select>` code only if another caller needs it; if
+     nothing else calls it, delete the branch and the unused markup, and say which callers you
+     checked.
+  3. Manual check on a served build at 390 x 844 with a herd of at least 1,000 active animals:
+     open the breeding record, tap `Sire (Buck)` and confirm a search box appears, type a short
+     part of one animal's name, and pick it. Repeat for `Dam (Doe)`, and once with
+     `Include Archived` ticked. Confirm an impossible query still shows the plain no-result
+     sentence.
+  4. Land it through the Merge Train and confirm main CI is green on the new tip.
+
+guardrails:
+  - One file if the branch is only `SearchableParentPicker.tsx`; a second file only if the dead
+    native-select markup forces it, and name it.
+  - No new automated test. Manual check only, per Kim's rule on the large suite.
+  - No keeper-facing word changed, no protected word (Backup Copy, Download Database, Animal,
+    Restore to Active, Archived, Breeding Certificate), no sample herd file, no gate, cap,
+    ceiling or deploy file, no `AGENTS.md`.
+  - Do not change any other picker, sort order or default list order.
+
+report: the merge id, the green CI run id, the new main tip, the one file changed, and the tap
+  and key counts for the sire search at 390 x 844 before and after.
