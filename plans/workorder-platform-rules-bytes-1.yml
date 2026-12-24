@@ -1,0 +1,33 @@
+id: PLATFORM-RULES-BYTES-1
+title: The platform rules survey says a character count understates the byte count by 120; the real gap is 83
+repo: AskKim/A3-5
+tier: small
+source: >
+  prompts/preflight/uni/reports/agent-optimization.md, one of the two WARNs still live on
+  main at 2026-12-24 02:20 Central.
+
+finding: >
+  docs/agent/rules/PLATFORM_RULES_FINDINGS.md lines 198-199 say: "`AGENTS.md` is 20,724
+  bytes but 20,641 characters, so a character count understates the platform's number by
+  120." The two counts are right. The difference is not: 20,724 - 20,641 = 83. Measured
+  on main 91f3a6dde, AGENTS.md is 20,724 bytes and 20,641 characters.
+
+change: >
+  In that one sentence only, change `by 120` to `by 83`. Change no other word in the file.
+  Do not open or edit AGENTS.md: it is owner-only, and the sizes in the sentence are already
+  right.
+
+done_when: >
+  The sentence reads "so a character count understates the platform's number by 83" on main.
+  The branch diff is one file, +1/-1, and it is that sentence. No other line of the page
+  changes.
+
+out_of_scope: >
+  Every other size on the page is right and stays (lines 33, 69, 155, 244, 257, 278 all say
+  20,724 B). Do not touch AGENTS.md. Do not open docs/decisions/decisions.json or its size
+  gate: that is a gate change and the owner decides it.
+
+landing: >
+  Merge Train, docs only. No new tests and no extra checks: the train runs verify:gates and
+  verify:landing-tree. When the merge is green, move this file to plans/completed/ and
+  release your claim.
