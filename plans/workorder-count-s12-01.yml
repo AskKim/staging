@@ -1,0 +1,38 @@
+id: COUNT-S12-01
+title: Home species card says 3 does due soon but names only two, with no more hint
+repo: AskKim/A3-5
+tier: small
+status: open 2026-12-24
+source: >
+  `docs/agent/state/COUNTS-STRESS-2026-12-24.md` (landed as merge `aa847ccf0`), finding `COUNT-S12-01`.
+  Walked on a keeper build at 1280 x 900 and 390 x 844, before and after Clear.
+
+finding: >
+  The Home species card reads `3 Does Due Soon` and names only two does: `Stress Kit 04 (5 days past
+  due date) · Stress Dam (3 days past due date)`. There is no `+1 more` and no third name. The third
+  is `Stress GDam`, due Dec 26, 2026. True count 3, names shown 2. It reads the same at both widths,
+  before and after Clear, so it is not a redraw problem. This is the only reader that disagrees with
+  the true numbers in the whole shape 12 walk; every other reader agreed.
+  Anchor: `src/components/HomeSpeciesScreen.tsx:814-820`.
+
+rows:
+  - id: R1
+    state: ready
+    build: >
+      Make the card's count and its names agree for a keeper. Two ways are acceptable: name every due
+      animal the card counts, or keep the short list and add a hint for the rest (`+1 more`). Pick the
+      one that keeps the card from growing tall when many does are due. Change no other word on the
+      card and no other count.
+    proof: >
+      On a keeper build with the same stress data: the card reads `3 Does Due Soon`, and what it shows
+      accounts for all 3 (3 names, or 2 names plus `+1 more`). Then a herd with 8 due does: the card
+      still accounts for all 8 and stays inside its own card at 390 px and at 1280 px. Screenshots
+      beside the shape 12 ones. Manual check only, no new test.
+
+land: >
+  Branch, then the Merge Train. Add one line to a state page under `docs/agent/state/` (the shape 12
+  page is landed and should not be rewritten), with the before and after card text and the screenshots.
+
+report: >
+  End with the before and after card text, the files changed, the merge commit, the landing tip, the
+  CI run id and its conclusion.
