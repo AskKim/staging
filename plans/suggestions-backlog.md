@@ -15,11 +15,10 @@
 
 ---
 
-## Current App Suggestions & Remediation List (8 Remaining)
+## Current App Suggestions & Remediation List (7 Remaining)
 
 Round-2 report orphan sweep (2026-12-24) — work order: `plans/reports/workorder-round2-orphans-2026-12-24.md`. Each row names its report file.
 
-- **CLICK-THROUGH-ROUND2** — `prompts/preflight/uni/reports/click-through.md` — 1 HIGH open finding (first-run landing vs gate expectation).
 - **ENGINE-HYGIENE-ROUND2** — `prompts/preflight/uni/reports/engine-hygiene.md` — 3 LOW PII findings.
 - **AGENT-OPT-ROUND2** — `prompts/preflight/uni/reports/agent-optimization-audit.md` — 4 WARN findings.
 - **A11Y-ROUND2** — `prompts/preflight/uni/reports/a11y-check.md` — known-open `aria-sort` gap and unverified hidden-module routes.
@@ -29,4 +28,3 @@ Round-2 report orphan sweep (2026-12-24) — work order: `plans/reports/workorde
 - **SPAGHETTI-ROUND2** — `prompts/preflight/uni/reports/spaghetti-audit.md` — 3 HIGH, 2 MED and 1 LOW open rows, plus 3 engine-only helper pairs.
 
 All older tracked suggestions on this backlog have been implemented and verified. Use the **Add New Idea** capture tool in the Suggestions Backlog screen to log future ideas locally.
-
