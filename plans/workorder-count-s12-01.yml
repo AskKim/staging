@@ -2,7 +2,7 @@ id: COUNT-S12-01
 title: Home species card says 3 does due soon but names only two, with no more hint
 repo: AskKim/A3-5
 tier: small
-status: open 2026-12-24
+status: landed 2026-12-24 on A3-5 main c6cd429b3 (tip 0f78b95ae, CI 51612729269 success)
 source: >
   `docs/agent/state/COUNTS-STRESS-2026-12-24.md` (landed as merge `aa847ccf0`), finding `COUNT-S12-01`.
   Walked on a keeper build at 1280 x 900 and 390 x 844, before and after Clear.
@@ -36,3 +36,8 @@ land: >
 report: >
   End with the before and after card text, the files changed, the merge commit, the landing tip, the
   CI run id and its conclusion.
+
+closed: >
+  Landed 2026-12-24 as merge `c6cd429b3`, landing tip `0f78b95ae`, CI run `51612729269` success. The
+  card keeps two names and adds `+N more`. No claim file was ever created for it, so none to delete.
+  State page `docs/agent/state/COUNT-S12-01-2026-12-24.md`.
