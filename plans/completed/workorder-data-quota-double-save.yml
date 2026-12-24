@@ -1,3 +1,7 @@
+closed: 2026-12-24
+closed_by: Dana
+result: Closed on main by `7cdacee07` (hardened `0cd43f1b8`), both ancestors of `origin/main` (`dd4216542`). Root cause was the in-memory SQLite row surviving a refused persist; it is now rolled back in `withLockedWriteAndRollback`. Manual browser repro not re-run. The data-lifecycle report still lists this HIGH as unresolved and needs a report edit.
+
 id: DATA-LIFECYCLE-QUOTA-DOUBLE-SAVE-1
 title: One Save press after freeing space writes the animal twice
 repo: AskKim/A3-5
