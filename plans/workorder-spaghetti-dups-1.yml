@@ -1,0 +1,58 @@
+id: SPAGHETTI-DUPS-1
+title: Two duplicated markup groups from the spaghetti report, extracted once
+repo: AskKim/A3-5
+tier: small
+source: `prompts/preflight/uni/reports/spaghetti-audit.md` HIGH 3 (duplicate 8-line windows), 2026-12-24
+
+finding: >
+  The spaghetti report's third HIGH lists duplicated 8-line windows. Two of the named groups are
+  plain markup and can be extracted with no behaviour change. The report says each needs its own
+  order and gate run, so this order takes only these two groups and leaves every other group alone.
+
+  Group A, modal footers, 8 sites in 8 files, all under `src/components/client-crm/`:
+  `ClientFormDialog.tsx:217-224`, `CompleteSaleDialog.tsx:138`, `PaymentDialog.tsx:120`,
+  `ReservationFormDialog.tsx:367`, `WaitlistFormDialog.tsx:311`,
+  `judge/JudgeAssignmentModal.tsx:576`, `JudgeExpenseModal.tsx:275`, `JudgeClubModal.tsx:205`.
+
+  Group B, hub card header, 5 sites in 5 files: `SpeciesHubBlocks.tsx:483-490`,
+  `speciesDashboard/SpeciesBreedingsBlock.tsx:60`, `SpeciesCagesHeader.tsx:54`,
+  `SpeciesFeedBlock.tsx:37`, `SpeciesShowsHeader.tsx:32`.
+
+  Line numbers come from the report and may have moved. Find each site by its code shape, not by
+  the number.
+
+fix: >
+  Extract each group into one shared piece and call it from every site.
+
+  - Group A: one small footer component next to its callers (a new file under
+    `src/components/client-crm/` is fine), taking the label, the disabled state and the handlers
+    the eight sites already pass. Every site keeps its exact button order, class names, `type`,
+    `disabled` logic, `aria-*` attributes and visible words.
+  - Group B: the same, for the hub card header markup in the species hub area.
+  - If a site is not byte-for-byte the same shape, leave that site alone and say which ones you
+    left and why. Extract only what is truly identical.
+
+steps:
+  1. Read all thirteen files whole before editing, and read the report's HIGH 3 line for the
+     intended shape.
+  2. Confirm the eight footer sites and the five header sites are identical in markup, class list
+     and wording. List any that are not.
+  3. Do the two extractions.
+  4. Run `npm run lint`, `npm run verify:gates` and `npm run verify:landing-tree`. Run the render
+     tests for the touched dialogs and hub blocks, because they pin the rendered markup.
+  5. Land through the Merge Train and confirm CI on the new main tip is green.
+
+guardrails:
+  - No behaviour change, no new feature, no wording change of any keeper-facing text. The rendered
+    DOM and class list at every site must stay the same.
+  - No new test. If a pinned render test fails because the markup moved, fix the test to expect the
+    same output, never weaker output.
+  - Do not touch `src/components/SuggestionsBacklogScreen.tsx`, any protected word (Backup Copy,
+    Download Database, Animal, Restore to Active, Archived, Breeding Certificate), any gate, cap,
+    ceiling, budget, deploy file, `AGENTS.md`, `scripts/gates.json` or `packages/engine`.
+  - Do not take any other group from that report: not the empty-record fields logic, not the
+    >1,000-line file splits, not the hook bloat.
+  - If `verify:gates` fails in a way that is not about these files, stop and say what it is.
+
+report: the two shared pieces you made, the files changed, the sites left alone with why, the gate
+  results, the merge id, the green CI run id and anything you need from Kim.
