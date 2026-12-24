@@ -1,0 +1,27 @@
+id: CI-FIX-7
+title: Main CI is red on two unit tests after the Clear All confirm landed
+repo: AskKim/A3-5
+tier: small
+status: completed 2026-12-24
+source: CI run 51530115276 on main dbbf42859 (2026-12-24 06:49 UTC), step `Verify no unit test fails that is not on the known-red list`. Main had been red since 87ad5d907 (06:14 UTC).
+
+result: >
+  Landed. Merge `71f99ea07`, landing tip `3604b410a`, CI run `51536021579` success with
+  `Test, Typecheck & Build` passed (verified against the GitHub API 2026-12-24 01:45 CST).
+  Files: `src/components/__tests__/suggestionsIdeasPort.render.test.tsx`,
+  `src/components/__tests__/componentsScreenResiduals.test.tsx`, plus generated
+  `KNOWLEDGE_BASE.md` because the added test lines changed the generated count.
+  Both tests now click `Confirm Clear All` before their existing assertions. The error came from
+  landing `1e21c0f3c` (audit 83 + 88), which is correct behaviour and was left alone.
+
+finding: >
+  Two unit tests failed on main and both were left behind by landing `1e21c0f3c` (audit 83 + 88).
+  That landing changed `Clear All` on captured ideas to open an inline confirm group first, so the
+  clear runs from a second button named `Confirm Clear All`. Two older tests clicked only
+  `Clear All`, so they waited on a port call that no longer happened:
+  `src/components/__tests__/suggestionsIdeasPort.render.test.tsx:112` and
+  `src/components/__tests__/componentsScreenResiduals.test.tsx:886`. Reproduced on a clean checkout
+  of `dbbf42859` with the `packages/engine` submodule present: 9,284 tests ran, exactly those two
+  failed.
+
+report: merge `71f99ea07`, green CI run `51536021579`, landing tip `3604b410a`.
