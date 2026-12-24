@@ -2,7 +2,7 @@ id: ZOOM-98PX-FIT-1
 title: At 400% text zoom a phone screen (98 px wide) pushes controls off the page and squeezes buttons to 4 px
 repo: AskKim/A3-5
 tier: medium
-status: open 2026-12-24
+status: landed 2026-12-24 on A3-5 main 82e1c3cdf (landing tip b9b5ceda1)
 source: >
   `docs/agent/state/SHAPE-2-ZOOM-CHANGED-SCREENS-2026-12-24.md` (landed, verdict NOT MET), 40 findings
   across 20 screens. Geometry: device 390 x 844 at DPR 2, mobile and touch, dark sample workspace;
