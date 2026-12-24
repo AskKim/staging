@@ -1,0 +1,54 @@
+id: PEDIGREE-CARD-FIT-1
+title: At 320 px every pedigree card spills its bottom row below the card border
+repo: AskKim/A3-5
+tier: small
+status: landed 2026-12-24 on A3-5 main e02436fb0 (merge 67ea4cd53)
+source: >
+  `docs/agent/state/SHAPE-3-NARROW-DENSE-2026-12-24.md` (landed in `403c5a66a`), row 2. Walk width
+  320 x 568, keeper build, 1,500 animals seeded, subject `Stonebridge Rabbitry Alder Briar` `SB-1140`,
+  4 Gen.
+
+finding: >
+  At 320 px, on all 15 rendered cards of the 4-generation tree, the card's bottom row spills 13 px
+  below the green card border: the subject card shows `Buck` and `SB-REG-1140` outside its box, and
+  the name wraps (`Stonebridge Rabbitry Alder` / `Briar`) while the ID and weight wrap too
+  (`SB-1140 · Chocolate · 6` / `lb 12 oz`). The tree is a 1,074 x 912 px canvas inside a 294 x 318 px
+  viewport, so the keeper must pan in two directions and at right scroll cards are cut mid-word
+  (`onebridge Rabbitry`).
+  Root cause to confirm: the 4-generation constants keep `cardWidth: 198, cardHeight: 88` and
+  `compact: false` at every width (`src/components/pedigree/usePedigreeScreenBindings.tsx:1058-1065`),
+  while the narrow-width rule `src/index.css:1047-1052` lets the card's text wrap
+  (`button, a, .truncate { white-space: normal; overflow: visible; }`). Wrapped lines no longer fit
+  88 px.
+  Card box `src/components/pedigree/PedigreeCanvas.tsx:140-142` (`flex flex-col justify-between`),
+  name `:206-208`, ID and weight `:256-260`, bottom row `:281-304`, viewport `:627`.
+
+rows:
+  - id: R1
+    state: ready
+    build: >
+      Make every card's content fit inside its own border at 320 px, and stop the mid-word cut at the
+      canvas edge. Choose the smaller change: clamp the wrapped text to the box (line clamp, smaller
+      compact metrics at this width, or a card height that grows for the wrapped lines), whichever
+      keeps the name readable and the bottom row inside the border. Change no keeper word. Keep the
+      existing 390 px and desktop tree looking as it does now; the 390 px 100% tree keeps its
+      two-column grid.
+    proof: >
+      At 320 x 568 on a keeper build: 0 of 15 rendered cards overflow their border (measure each
+      card's leaf descendants against its rect, as the shape 3 walk did), the name reads in full, and
+      no card is cut mid-word at either scroll edge. Screenshots beside the shape 3 ones. The CI gate
+      "Verify every screen reflows at 400% and 200% zoom" must pass, and the shape 2 changed screens
+      must not gain a new finding. The 390 px tree and the print preview still look right.
+
+land: >
+  Branch, then the Merge Train. Land a short state page under `docs/agent/state/` with the before and
+  after overflow numbers and the screenshots, plus its row in the ledger.
+
+notes: >
+  Another order, NARROW-DENSE-FIX-1, is running at the same time and edits `src/index.css` around
+  lines 1063-1066 (the Breeding Calendar grid). Keep your own edit away from that block; if the Merge
+  Train reports a conflict there, rebase and keep both changes.
+
+report: >
+  End with the before and after overflow count, the files changed, the merge commit, the landing tip,
+  the CI run id and its conclusion, and anything you need from Kim or me.
