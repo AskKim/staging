@@ -1,0 +1,56 @@
+id: DATA-LIFECYCLE-QUOTA-DOUBLE-SAVE-1
+title: One Save press after freeing space writes the animal twice
+repo: AskKim/A3-5
+tier: small
+source: prompts/preflight/uni/reports/data-lifecycle.md (2026-12-24, SCORE 84, HIGH 1)
+finding: >
+  After a save is refused because browser storage is full, one `Save Rabbit` press once space is
+  freed writes two animal rows for the same animal. The walk saw `Quota Dune`, ear `QD-1`, two ids,
+  created 3.6 to 3.8 s apart. Herd then showed `Active (4)`, `Conflicts (2)` and two
+  `Quota Dune QD-1 Conflict Alert` cards. Nothing on screen said it saved twice. Reproduced in
+  three fresh profiles, and with one DOM click, so it is not a double tap.
+
+repro:
+  1. Scratch Chromium profile, keeper build served on loopback, fresh workspace with 2 animals.
+  2. CDP `Storage.overrideQuotaForOrigin` set to usage + 1,000 B (the walk used 8,144,667 B).
+  3. Add Rabbit: name `Quota Dune`, ear `QD-1`, press Save. Expect the refusal the walk saw:
+     `Could not save record to browser storage — your typed entries have been kept intact.` and the
+     full-storage banner. SQLite stays at 2 animals.
+  4. Lift the quota override. Press Save once.
+  5. Query the animals table: two `QD-1` rows appear. Herd shows `Active (4)` and `Conflicts (2)`.
+
+where-to-look:
+  - `src/components/AnimalEditorModal.tsx:973` `executeSave` runs the save inside
+    `submitLock.runLocked`, and the null path at `:1080` sets the `kept intact` message. So two
+    writes got through one press: find what writes the second row. Check the save port the modal
+    calls (`onSave`), the animal store write, and any queued, deferred or auto-retry write that was
+    left behind by the refused attempt, including the sync outbox and any storage-stress or
+    simulated-fault path.
+  - The 3.6 s gap points at an async retry, not a second click.
+  - `quotaRecoveryAndIdbAdapters.test.ts` covers the machine half; read it first, it may show what
+    the retry does.
+
+fix:
+  Make one press after a freed quota save exactly one animal. A refused save must leave no queued
+  write that can land later. Keep the refusal sentence, the kept-typed-entries behaviour, the
+  full-storage banner and the real saved-once path exactly as they are. No keeper word changes.
+  If the cause is a duplicate write in two places, fix the cause and say which one it was.
+
+check (manual, then the new repro):
+  - Re-run the five steps above in a fresh profile. Expect one `QD-1` row, `Active (3)`, no conflict
+    card.
+  - Repeat once with a full disk but a successful save after freeing space, and once with the
+    quota never hit, to show the normal save is unchanged.
+  - Run `npx vitest run src/components/__tests__/quotaRecoveryAndIdbAdapters.test.ts` if your change
+    touches that adapter.
+  - No new automated test. Manual check only, per Kim's rule.
+
+guardrails:
+  - App source only. No scorecard prompt, no report edit, no gate, cap or ceiling change, no sample
+    herd file, no deploy file, no `AGENTS.md`.
+  - Keep the protected words (Backup Copy, Download Database, Animal, Restore to Active, Archived,
+    Breeding Certificate) untouched.
+  - Land through the Merge Train and confirm main CI is green on the new tip.
+
+report: the cause in one sentence with file and line, the fix, the merge id, the green CI run id, the
+  new main tip, the files changed, and the three manual checks with what each showed.
