@@ -1,1 +1,65 @@
-@@WORKORDER@@
+id: CI-FIX-7
+title: Main CI is red on two unit tests after the Clear All confirm landed
+repo: AskKim/A3-5
+tier: small
+source: CI run 51530115276 on main dbbf42859 (2026-12-24 06:49 UTC), step `Verify no unit test fails that is not on the known-red list`. Main has been red since 87ad5d907 (06:14 UTC). The Pages deploy refuses to run behind it.
+
+finding: >
+  Two unit tests fail on main and both are left behind by landing `1e21c0f3c` ("audit 83 + 88:
+  confirm Clear All and show the plain storage-full sentence in the ideas composer"). That landing
+  changed `Clear All` on captured ideas to open an inline confirm group first: the `Clear All`
+  button now only calls `setConfirmClear(true)`, and the clear runs from a second button named
+  `Confirm Clear All`. The landing updated `suggestionsBacklogWorkflows.render.test.tsx` but not
+  the two older tests that click clear, so they wait on a port call that no longer happens.
+
+  Reproduced on a clean checkout of `dbbf42859` with the `packages/engine` submodule present:
+  the whole suite runs 9,284 tests and exactly these two fail.
+
+  1. `src/components/__tests__/suggestionsIdeasPort.render.test.tsx` at line 112: the test
+     `clears the list through the injected port` clicks `Clear All` and then waits for the clear
+     port call. It now has to click `Confirm Clear All` too.
+
+  2. `src/components/__tests__/componentsScreenResiduals.test.tsx` at line 886: the test
+     `SuggestionsBacklogScreen residuals > reports a refused delete and a refused clear` clicks
+     `Clear All` and expects `clear` to be called at once. Same missing second click.
+
+fix: >
+  Test-only edits. Do not change `src/components/SuggestionsBacklogScreen.tsx`: the confirm is the
+  right behaviour and it is what audit 83 and 88 asked for.
+
+  1. `src/components/__tests__/suggestionsIdeasPort.render.test.tsx`: after the click on the
+     `Clear All` button (line 112), click the button whose accessible name is exactly
+     `Confirm Clear All`, then keep the existing `waitForPortSettled` and message assertions.
+     Prefer `await screen.findByRole('button', { name: 'Confirm Clear All' })` so the confirm
+     group has rendered first. Keep the existing `/clear all|captured ideas/i` query for the first
+     click; it runs before the confirm exists.
+
+  2. `src/components/__tests__/componentsScreenResiduals.test.tsx` at line 886: after
+     `fireEvent.click(screen.getByRole('button', { name: /Clear All/i }))`, wait for
+     `Confirm Clear All` to appear and click it, then keep the deferred `clear` promise checks
+     (`clear.mock.results[0]`, `clearAnswer.promise`, the refusal text) as they are. Note that
+     `/Clear All/i` also matches `Confirm Clear All`, so query the first button before the confirm
+     group renders and use the exact name `Confirm Clear All` for the second.
+
+steps:
+  1. Read both test files and `src/components/SuggestionsBacklogScreen.tsx` around the confirm
+     group (lines 740 to 800) before editing.
+  2. Make the two edits above.
+  3. Run `npx vitest run src/components/__tests__/suggestionsIdeasPort.render.test.tsx
+     src/components/__tests__/componentsScreenResiduals.test.tsx
+     src/components/__tests__/suggestionsBacklogWorkflows.render.test.tsx` and confirm all pass.
+  4. Run `verify:gates` and `verify:landing-tree` before the merge, then land through the Merge
+     Train.
+  5. Confirm the CI run on the new main tip is green, and that `Test, Typecheck & Build` passes.
+
+guardrails:
+  - Only these two files may change: `src/components/__tests__/suggestionsIdeasPort.render.test.tsx`
+    and `src/components/__tests__/componentsScreenResiduals.test.tsx`. Name any third file and why.
+  - No new test. No change to `SuggestionsBacklogScreen.tsx`, any keeper-facing word, any protected
+    word (Backup Copy, Download Database, Animal, Restore to Active, Archived, Breeding
+    Certificate), any gate, cap, ceiling or deploy file, or `AGENTS.md`.
+  - Do not remove the confirm from the screen and do not loosen an assertion to make a test pass.
+  - Do not add either test to `docs/agent/known-red-tests.json`. That list may only shrink.
+  - If a check fails for a reason other than the two above, stop and say what it is.
+
+report: the merge id, the green CI run id, the new main tip, and the two files changed.
