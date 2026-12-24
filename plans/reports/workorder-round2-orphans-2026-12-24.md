@@ -15,7 +15,7 @@
 ## Rows
 
 ### click-through — report `prompts/preflight/uni/reports/click-through.md`
-- [ ] `CLICK-THROUGH-ROUND2-1` **[HIGH]** `first-run` journey fails: after setup the app stays on Home (`All Species`) while `scripts/click-through-browser.ts:142-144` requires `Species Hub`. `completeGettingStartedAction` (`src/hooks/workspaceStore/useSpeciesDataActions.ts:666`) sets route `home` when no pending route exists (commit `38eace21d`). Fix: choose one onboarding landing or one gate expectation and update the other side plus its test. Done when `npm run verify:click-through` passes 3/3 and this row is removed from the report.
+- [x] `CLICK-THROUGH-ROUND2-1` **[HIGH]** `first-run` journey fails: after setup the app stays on Home (`All Species`) while `scripts/click-through-browser.ts:142-144` requires `Species Hub`. `completeGettingStartedAction` (`src/hooks/workspaceStore/useSpeciesDataActions.ts:666`) sets route `home` when no pending route exists (commit `38eace21d`). Fix: choose one onboarding landing or one gate expectation and update the other side plus its test. Done when `npm run verify:click-through` passes 3/3 and this row is removed from the report.
 
 ### reusability-audit — report `prompts/preflight/uni/reports/reusability-audit.md`
 - [ ] `REUSABILITY-ROUND2-1` **[LOW]** `formatUtcStamp` copy at `src/domain/calendarExport.ts:45` duplicates exported `packages/engine/src/engine/codecs/icsStamp.ts:11`. Fix: import `formatUtcStamp` from `@engine/codecs/icsStamp`.
@@ -23,7 +23,7 @@
 
 ### engine-hygiene — report `prompts/preflight/uni/reports/engine-hygiene.md`
 - [ ] `ENGINE-HYGIENE-ROUND2-1` **[LOW]** real vendor mailbox `support@everbreed.com` at `src/app/adminDocs/team/STATE_OF_PLAY.md:55`. Fix: replace with `support@vendor.example`; keep the Everbreed record and contact date.
-- [ ] `ENGINE-HYGIENE-ROUND2-2` **[LOW]** local-path fixture with an account name: `desktop-wrapper/src-tauri/src/shell_naming.rs:118` (`C:\Users\kim\exports\pedigree.htm`). Fix: use a neutral fixture account such as `C:\Users\tester\exports\pedigree.htm`.
+- [ ] `ENGINE-HYGIENE-ROUND2-2` **[LOW]** local-path fixture with an account name: `desktop-wrapper/src-tauri/src/shell_naming.rs:118` (`C:\\Users\\kim\\exports\\pedigree.htm`). Fix: use a neutral fixture account such as `C:\\Users\\tester\\exports\\pedigree.htm`.
 - [ ] `ENGINE-HYGIENE-ROUND2-3` **[LOW]** real city names in test fixtures: `src/domain/__tests__/backupFieldRoundTrip.test.ts:508,661,822` (`Springfield, IL`) and `src/components/__tests__/componentsRoutesAndPanelsTailResiduals.test.tsx:46,173` (`location: 'Bangor'`). Fix: use synthetic placeholders such as `Springfield, ST` / `Sample City, ST` while keeping assertions valid.
 
 ### agent-optimization-audit — report `prompts/preflight/uni/reports/agent-optimization-audit.md`
