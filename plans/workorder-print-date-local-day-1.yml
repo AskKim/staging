@@ -1,0 +1,64 @@
+id: PRINT-DATE-LOCAL-DAY-1
+title: Printed certificate and pedigree dates use the UTC day, one day ahead after local midnight
+repo: AskKim/A3-5
+tier: small
+status: landed 2026-12-24 on A3-5 main b0318586d
+source: >
+  `docs/agent/state/SHAPE-34-DATE-TIME-ZONE-2026-12-24.md` (landed as merge `29271c1ee`), rows 5 and 6
+  and the verdict line. Walked at `Pacific/Honolulu` local Dec 31, 2026 10:00 PM, when UTC is already
+  Jan 1, 2027 (`Asia/Dubai` forward state too).
+
+finding: >
+  Two keeper-visible print dates are built from the UTC calendar day: the breeding certificate
+  footer `Issued Dec 31, 2026` and the pedigree header `Generated Dec 31, 2026`. Both read
+  `Jan 1, 2027` in the behind state while the device's local day is Dec 31, so the printed sheet is
+  one day ahead of the keeper's calendar.
+  The project already ruled on this class: `src/domain/exporters/registry.ts:82-87` names the reason
+  and uses `todayDateIso()` (local day) for exported file names, replacing
+  `nowIsoUtc().slice(0, 10)`. The same local-day rule has not reached the printed documents.
+  Label in the walk: `PRINT-DATE-UTC-DAY-1`. Not fixed by the walk.
+
+  Every `nowIsoUtc().slice(0, 10)` that becomes a printed date:
+  - `src/domain/alternativeCertificates.ts:241` (Companion Birth Record `Issued`) and `:511`
+    (certificate `Issued`)
+  - `src/domain/pdf/breedingCertificatePdf.ts:316` (PDF `Issued`)
+  - `src/domain/pdf/pedigreePdf.ts:493` (PDF `Generated`)
+  - `src/domain/pdf/petBirthCertificatePdf.ts:229` (`Issued`)
+  - `src/domain/syncExportBuilders.ts:440` (pedigree `Generated`)
+  - `src/domain/shareablePedigreeCard.ts:323` (`Generated`)
+  - `src/domain/batchPrint.ts:603`, `:855`, `:1032` (generated label and card subtitles)
+  `todayDateIso()` lives at `src/domain/models/helpers.ts:228`.
+
+rows:
+  - id: R1
+    state: ready
+    build: >
+      Replace those printed-date uses with `todayDateIso()` so a printed sheet carries the keeper's own
+      calendar day. Keep the existing readable format (`formatReadableDate`). Do not touch stored
+      ISO stamps (`createdAtIso`, `exportedAtIsoUtc`), receipt rows, calendar cells or task dates:
+      the walk found them correct.
+    proof: >
+      Re-walk the two rows at `Pacific/Honolulu` after local midnight (local Dec 31, 2026 10:00 PM,
+      UTC Jan 1, 2027): certificate `Issued Dec 31, 2026` and pedigree `Generated Dec 31, 2026 ·
+      Wright COI: ...`, matching the device's local day. Check the same two previews and their PDF and
+      HTML outputs at `America/Chicago` and `Asia/Dubai` too. Screenshots in a new evidence folder.
+  - id: R2
+    state: no change, decided
+    build: >
+      The local vault file name keeps its UTC stamp. `buildVaultFileName`
+      (`src/storage/opfsNamespaceAndCanary.ts:214-235`) is a store name, the backup row beside it
+      already shows the correct local time, and renaming would break the link to backups already on
+      keepers' devices. Leave it and say so in the state page.
+
+land: >
+  Branch, then the Merge Train. Land a short state page under `docs/agent/state/` with the before and
+  after date line, the screenshots, and its row in the ledger.
+
+notes: >
+  A test already pins the export-name rule (`src/domain/__tests__/exporterFilenameLocalDate.test.ts`).
+  If a printed-date expectation exists, tighten it rather than adding a new suite; if none exists, the
+  screenshots are the proof, as Kim prefers manual checks.
+
+report: >
+  End with each changed file, the before and after date line, the merge commit, the landing tip, the
+  CI run id and its conclusion, and anything you need from Kim or me.
