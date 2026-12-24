@@ -1,66 +1,43 @@
 id: CI-FIX-8
-title: Main CI is red on the boot-entry lock, and the schema guard is red on a hardening change
+title: Main CI red at 10:01 UTC on the boot-entry lock and the schema guard (closed, went green another way)
 repo: AskKim/A3-5
 tier: small
-status: open 2026-12-24
+status: closed 2026-12-24 04:40 CST, no work left for R1; R2 is still a question for Kim
 source: >
   CI run 51561134755 on main tip `73503df06` (2026-12-24 10:01 UTC). Two required jobs failed:
-  `schema-guard / check-migration` on step `Require Schema Version Bump When Storage Files Change`,
-  and `Test, Typecheck & Build` on step `Verify no unit test fails that is not on the known-red list`.
-  Deploy to GitHub Pages also failed (it has failed on every main tip since long before this).
+  `schema-guard / check-migration` and `Test, Typecheck & Build` on step
+  `Verify no unit test fails that is not on the known-red list`.
+
+result: >
+  Closed by other seats before a work chat reached this order. `401392e6f` "fix(bundle): restore
+  boot-locked App.tsx after the class hoist" put `src/App.tsx` back to its locked bytes, so the pin
+  `38d8e7277fd1be7bc7387731285b9c870634cd064bf7e856fd710c7deda02cd0` in
+  `src/domain/bootEntryLocks.ts` and `EXTRACTION_INVENTORY.md` section 0.2 is correct again.
+  CI run `51565869552` on `aa0d16ba1` is green. **Do not re-pin to
+  `2eeb3e4a7280c526d6c1cf0ac57e6be9fa283ebf6d7c8302dd5f585872b37e64`:** those bytes were the hoist,
+  and they are gone from main.
 
 finding: >
-  R1 is mechanical. Landing `c0ccd9da6` ("chore(bundle): hoist repeated class strings") changed
-  `src/App.tsx` without re-pinning the boot-entry lock, so
-  `src/domain/__tests__/modularLayerArchitecture.test.ts` fails on
-  "enforces immutable boot-entry SHA-256 lock checksums".
-  The bytes now in `src/App.tsx` hash to
-  `2eeb3e4a7280c526d6c1cf0ac57e6be9fa283ebf6d7c8302dd5f585872b37e64`.
-  The old pin `38d8e7277fd1be7bc7387731285b9c870634cd064bf7e856fd710c7deda02cd0` sits in two places and
-  the test requires both to match the boot lock:
-  `src/domain/bootEntryLocks.ts:44` and `EXTRACTION_INVENTORY.md` section 0.2.
-  Same pattern as `d15e4f5de` ("chore(boot-lock): re-pin App.tsx for 705b3d570").
-
-  R2 is a decision for Kim, not a build step yet. Landing `5af7fed4e`
-  ("fix(hardening): roll back in-memory snapshot when replace persist fails") changed
-  `src/storage/webSqliteAdapter.ts`, which `.github/workflows/ci.yml` lists in `schema-globs`, so
-  `schema-guard` demands a bump of `SQLITE_SCHEMA_VERSION` in `src/storage/webSqliteSchema.ts`.
-  That change is in-memory rollback logic only; it adds no table, column or index, so a version bump
-  would be untrue and would make a version-20 database refuse to open in an older build.
-  The honest fix is to take the adapter file out of `schema-globs` (keep `sqliteSchema.ts` and
-  `webSqliteSchema.ts`, which are the shape files), and that is a gate change, so it needs Kim's yes
-  in writing. DO NOT build R2 without that yes.
+  The schema-guard red went away only because the guard compares each push range on its own. The
+  adapter change from `5af7fed4e` is still on main, so the next push that touches
+  `src/storage/webSqliteAdapter.ts` will redden main the same way.
+  That change is in-memory rollback logic only; it adds no table, column or index, so a bump of
+  `SQLITE_SCHEMA_VERSION` would be untrue and would make a version-20 database refuse to open in an
+  older build. The honest fix is to take the adapter file out of `schema-globs` in
+  `.github/workflows/ci.yml` (job `schema-guard`, line 420) and keep `sqliteSchema.ts` and
+  `webSqliteSchema.ts`, which are the shape files.
+  That is a gate change, so it needs Kim's yes in writing. Asked 2026-12-24 04:31 CST.
 
 rows:
   - id: R1
-    state: ready
-    build: >
-      Change exactly two lines, both to the new hash
-      `2eeb3e4a7280c526d6c1cf0ac57e6be9fa283ebf6d7c8302dd5f585872b37e64`:
-      `src/domain/bootEntryLocks.ts` line 44, and the `src/App.tsx` row in `EXTRACTION_INVENTORY.md`
-      section 0.2. Nothing else. Never edit `src/App.tsx` itself.
-    proof: >
-      `npx vitest run src/domain/__tests__/modularLayerArchitecture.test.ts` gives 15 passed, 1 file
-      passed (checked by Nora on main `73503df06` with those two lines changed, 2026-12-24 04:28 CST).
-    land: >
-      Branch, then the Merge Train, as usual. The queue may hold on the red main; that is expected
-      until R2 is unblocked or the owner rules on it.
+    state: closed, done by `401392e6f`
   - id: R2
-    state: blocked on Kim
+    state: open question for Kim only, not a build step
     build: >
-      Only with Kim's yes: remove `src/storage/webSqliteAdapter.ts` from `schema-globs` in
-      `.github/workflows/ci.yml` (job `schema-guard`, line 420). Leave the two schema files in.
-      Do not touch `src/storage/webSqliteSchema.ts` and do not bump `SQLITE_SCHEMA_VERSION`.
-    proof: >
-      Re-run the two glob cases by hand: the diff `3d60de1df..73503df06` touched the adapter and must
-      now pass the guard, and a diff that touches `webSqliteSchema.ts` without a version line still
-      fails it.
+      Only with Kim's yes: remove `src/storage/webSqliteAdapter.ts` from `schema-globs`. Leave the two
+      schema files in. Do not touch `src/storage/webSqliteSchema.ts` and do not bump
+      `SQLITE_SCHEMA_VERSION`.
 
 notes: >
-  A third red test seen in Nora's full-suite run, `growthAndSurvivalLabResiduals.render.test.tsx >
-  scrolls a preselected comparison into view`, passes alone (15 of 15, twice). Treat it as a flake and
-  re-run before blaming a change.
-
-report: >
-  End with the merge commit, the landing tip, the CI run id and its conclusion, and say if R2 is still
-  open.
+  `growthAndSurvivalLabResiduals.render.test.tsx > scrolls a preselected comparison into view` failed
+  once in a full-suite run and passes alone (15 of 15, twice). Treat it as a flake.
