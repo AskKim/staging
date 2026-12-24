@@ -22,9 +22,9 @@
 - [ ] `REUSABILITY-ROUND2-2` **[LOW]** `sliceUtf16Safe` copy at `src/domain/backupArchive.ts:34` duplicates exported `packages/engine/src/engine/storage/opfsStream.ts:472`. Fix: import `sliceUtf16Safe` from `@engine/storage/opfsStream`.
 
 ### engine-hygiene — report `prompts/preflight/uni/reports/engine-hygiene.md`
-- [ ] `ENGINE-HYGIENE-ROUND2-1` **[LOW]** real vendor mailbox `support@everbreed.com` at `src/app/adminDocs/team/STATE_OF_PLAY.md:55`. Fix: replace with `support@vendor.example`; keep the Everbreed record and contact date.
-- [ ] `ENGINE-HYGIENE-ROUND2-2` **[LOW]** local-path fixture with an account name: `desktop-wrapper/src-tauri/src/shell_naming.rs:118` (`C:\\Users\\kim\\exports\\pedigree.htm`). Fix: use a neutral fixture account such as `C:\\Users\\tester\\exports\\pedigree.htm`.
-- [ ] `ENGINE-HYGIENE-ROUND2-3` **[LOW]** real city names in test fixtures: `src/domain/__tests__/backupFieldRoundTrip.test.ts:508,661,822` (`Springfield, IL`) and `src/components/__tests__/componentsRoutesAndPanelsTailResiduals.test.tsx:46,173` (`location: 'Bangor'`). Fix: use synthetic placeholders such as `Springfield, ST` / `Sample City, ST` while keeping assertions valid.
+- [x] `ENGINE-HYGIENE-ROUND2-1` **[LOW]** real vendor mailbox `support@everbreed.com` at `src/app/adminDocs/team/STATE_OF_PLAY.md:55`. Fix: replace with `support@vendor.example`; keep the Everbreed record and contact date.
+- [x] `ENGINE-HYGIENE-ROUND2-2` **[LOW]** local-path fixture with an account name: `desktop-wrapper/src-tauri/src/shell_naming.rs:118` (`C:\\Users\\kim\\exports\\pedigree.htm`). Fix: use a neutral fixture account such as `C:\\Users\\tester\\exports\\pedigree.htm`.
+- [x] `ENGINE-HYGIENE-ROUND2-3` **[LOW]** real city names in test fixtures: `src/domain/__tests__/backupFieldRoundTrip.test.ts:508,661,822` (`Springfield, IL`) and `src/components/__tests__/componentsRoutesAndPanelsTailResiduals.test.tsx:46,173` (`location: 'Bangor'`). Fix: use synthetic placeholders such as `Springfield, ST` / `Sample City, ST` while keeping assertions valid.
 
 ### agent-optimization-audit — report `prompts/preflight/uni/reports/agent-optimization-audit.md`
 - [ ] `AGENT-OPT-ROUND2-1` **[WARN / MED]** `AGENTS.md` is 21,212 B = 88.4% of the 24,000 B budget, above the 85% line. Fix: trim at least 812 B behind a pointer. **Needs Kim's permission** because `AGENTS.md` is protected.
@@ -59,4 +59,4 @@
 - `npm run verify:click-through` (3/3) for `CLICK-THROUGH-ROUND2-1`.
 - `npm run verify:bundle-budget` if any output/precache byte changes; no ceiling raise.
 - `npm run verify:knowledge-base` if a generated ledger changes.
-- On each landing: remove the row from its report, and remove or update the report's backlog row when its rows are all closed.
+- On each landing: remove the row from its report, and if the report's rows are all closed, remove or update its backlog row.
