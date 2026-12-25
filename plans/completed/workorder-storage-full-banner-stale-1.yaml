@@ -2,11 +2,12 @@
 id: STORAGE-FULL-BANNER-STALE-1
 kind: fix
 severity: MED
-status: open
+status: done
 tier: small
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
 owner: Nora (Buffy E)
+landed: code commit `c83531eb2`, merged to main as `a61179bc1`; state page `docs/agent/state/STORAGE-FULL-BANNER-STALE-1-2026-12-25.md`, merge `887f4d4ac`; 2026-12-25.
 goal: When storage is no longer full, the app stops saying it is. After a successful save clears the condition, the full-storage banner goes away without a reload, and a reload does not bring it back.
 source: |
   `docs/agent/state/STORAGE-FULL-FIRST-RUN-WALK-2026-12-25.md`, observation at the end of the walk, build `8565af04`: after the quota was freed and setup saved, Home still showed `This app's storage in this browser is full. Free some space, or export a backup first.`, and a reload did not clear it.
