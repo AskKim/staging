@@ -10,6 +10,10 @@ A chat is told to read the manifest, copy the files to their destinations, make 
 
 Staging works best with a `WO:` brief. The work-order reply names the work order and says complete, and the landing chat then places the files.
 
+## Copied means deleted
+
+A staged job folder is deleted as soon as its files are copied where they belong. Staging is a short-lived shelf, not history. Do not keep a folder because it might be useful later.
+
 ## What goes in staging
 
 - **Use staging:** Finished, untested files waiting to land that an assistant can author completely with no testing. Examples are findings, wording sheets, images, a manifest, a decision record and a full work order. The chat does no exploring or writing. It reads one manifest, copies the files, applies the written edits, runs checks and lands. Living docs and ideas are not staging jobs: they go directly in `AskKim/buffy`.
