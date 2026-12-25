@@ -110,3 +110,11 @@ Slotted in from Muse's developer-page rescue list; extends this packet's QR/prin
 
 - A minimal **emergency herd summary** (animal, tag, sex, parents, key dates) printable or QR-encoded even when normal export pipelines fail, so a keeper can always get a readable copy of the herd out on paper or to another phone.
 - Keep it dependency-light: it must work when backup/export is the thing that is broken.
+
+## Robustness Addendum (Muse, 2026-12-25)
+
+Before starting: confirm every Read-First path still exists (grep, don't assume); if a pointer moved, follow the symbol, note the new path in your report. Principles that override convenience: never cause data loss, hand the keeper their choices, sample animals are always sample, `9.5` is decimal / `9#5` is lb-oz. Decision-shaped unknowns go to the human queue (`src/domain/humanAttentionRegister.ts`) — don't guess-fix. Engine is a pinned npm package (alpha.5 in A3-5; alpha.6 unpublished by policy): never edit it or bump the pin. Land via merge train (`queue-*` branch) only; never Pedigree, never direct main.
+- **Changed since creation:** import-security batches landed — packet import is an import door: gated safety copy before commit, future-timestamp clamp, sample-parent guard (packet ancestor matching a sample animal must warn, never silently convert/delete), prototype-key and size caps as specified. Easy-in/easy-out principle: packet format documented in-file so other tools can read it.
+- **Edge cases:** ancestor cycle in packet (reject, don't loop); duplicate tattoo different animal (keeper choice, no silent fold); photo MIME spoofing; packet from newer version (plain refusal); genotype disclosure absent vs unknown — never fabricate homozygosity.
+- **Acceptance:** [ ] round-trip identity [ ] zero private fields (test enumerates) [ ] hostile packet suite rejected [ ] safety copy gates commit.
+- **Stop if:** owner approval for Slices B/C not explicit — Slice A only, report ready.

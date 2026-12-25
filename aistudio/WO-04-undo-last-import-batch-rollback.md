@@ -88,3 +88,11 @@ Visual check: import a 3-row CSV at **360px** and **1280px**, verify receipt sho
 
 ## Report Back Format
 Reply in 3–5 short lines: files changed, rollback safety test result, browser check result, `Verified: PASS/FAIL`, `Need from you:`.
+
+## Robustness Addendum (Muse, 2026-12-25)
+
+Before starting: confirm every Read-First path still exists (grep, don't assume); if a pointer moved, follow the symbol, note the new path in your report. Principles that override convenience: never cause data loss, hand the keeper their choices, sample animals are always sample, `9.5` is decimal / `9#5` is lb-oz. Decision-shaped unknowns go to the human queue (`src/domain/humanAttentionRegister.ts`) — don't guess-fix. Engine is a pinned npm package (alpha.5 in A3-5; alpha.6 unpublished by policy): never edit it or bump the pin. Land via merge train (`queue-*` branch) only; never Pedigree, never direct main.
+- **Changed since creation:** import batches landed — merge doors now take gated safety copies, future timestamps clamped, sample-parent import guard with keeper choice, same-name CSV identity namespaced. Rollback must compose: never remove sample-managed or keeper-chosen-kept animals silently; pre-rollback safety copy is mandatory (abort if it fails, per safety-backup gating), not 'if helper exists'.
+- **Edge cases:** batch partially undone then re-undone (idempotent); imported animal since edited (kept, listed); imported animal now a parent (kept); batch log in localStorage but records restored from older backup (ids absent → plan shows 0 removable, no error).
+- **Acceptance:** [ ] matched rows untouched [ ] safety copy failure aborts rollback [ ] kept-because-referenced list accurate [ ] species isolation.
+- **Stop if:** commit path stamps ids differently than assumed — trace actual commit action before writing UI.

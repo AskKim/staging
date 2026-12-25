@@ -93,3 +93,11 @@ Slotted in from Muse's developer-page rescue list; overlaps brainstorm **#41 Mon
 
 - **Backup health check:** monthly one-tap **"Test My Latest Backup"** drill that feeds a **regular backup** (Kimberly's preference — not snapshot-only) back through the app's own restore parser in memory, counts records + photos, verifies checksums, and stamps **"Verified OK on `<date>`"**. Show "last verified good copy" for every safety copy, not just the newest.
 - **Test-restore sandbox (extension of Compare):** restore the selected backup into a throwaway workspace and show counts/diffs against the live herd before anything touches real records. Closing the sandbox leaves the live herd untouched.
+
+## Robustness Addendum (Muse, 2026-12-25)
+
+Before starting: confirm every Read-First path still exists (grep, don't assume); if a pointer moved, follow the symbol, note the new path in your report. Principles that override convenience: never cause data loss, hand the keeper their choices, sample animals are always sample, `9.5` is decimal / `9#5` is lb-oz. Decision-shaped unknowns go to the human queue (`src/domain/humanAttentionRegister.ts`) — don't guess-fix. Engine is a pinned npm package (alpha.5 in A3-5; alpha.6 unpublished by policy): never edit it or bump the pin. Land via merge train (`queue-*` branch) only; never Pedigree, never direct main.
+- **Changed since creation:** checksum-downgrade and legacy-checksumless-backup handling are human-queue decisions; compare/health must label legacy/unsealed backups as such, never 'Verified OK'. Engine alpha.5 vault sealing is live in A3-5 via pin; alpha.6 exists on engine main, unpublished by policy — do not depend on it.
+- **Edge cases:** backup from newer schema (refuse compare with plain message); huge herd diff capped rendering but exact counts; photos-only backup; compare while another tab writes (snapshot read is point-in-time, label it).
+- **Acceptance:** [ ] preview mutates nothing (test asserts live snapshot unchanged) [ ] legacy backup labelled, not verified [ ] counts exact at 25k-cap boundary [ ] parsed backup released on close.
+- **Stop if:** restore parser can't run read-only in memory — report; don't simulate verification with counts alone.

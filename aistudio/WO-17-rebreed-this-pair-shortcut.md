@@ -52,3 +52,11 @@ Visual check: at **360px** and **1280px**, tap `Rebreed` on a past successful li
 
 ## Report Back Format
 Reply in 3–5 short lines: files changed, archived-parent guard check, browser result, `Verified: PASS/FAIL`, `Need from you:`.
+
+## Robustness Addendum (Muse, 2026-12-25)
+
+Before starting: confirm every Read-First path still exists (grep, don't assume); if a pointer moved, follow the symbol, note the new path in your report. Principles that override convenience: never cause data loss, hand the keeper their choices, sample animals are always sample, `9.5` is decimal / `9#5` is lb-oz. Decision-shaped unknowns go to the human queue (`src/domain/humanAttentionRegister.ts`) — don't guess-fix. Engine is a pinned npm package (alpha.5 in A3-5; alpha.6 unpublished by policy): never edit it or bump the pin. Land via merge train (`queue-*` branch) only; never Pedigree, never direct main.
+- **Changed since creation:** sample-parent warnings landed on pairing/kindling doors — rebreed prefill must trigger the same warning if either parent is sample-managed; genetics honesty: COI shown is recomputed for the new pairing, never copied from the old litter.
+- **Edge cases:** same pair currently bred/pending (warn, don't duplicate silently); dam within rest window (show rest indicator, keeper decides); parent sex changed since litter (validate sire/dam roles); editingPairing cleared proven by test (save creates new record).
+- **Acceptance:** [ ] prefill only, never auto-save [ ] archived/deceased/sample parents messaged [ ] new record, old untouched [ ] local date.
+- **Stop if:** pairing form state ownership moved — wire callback at current owner, don't lift state wholesale.

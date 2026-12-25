@@ -79,3 +79,11 @@ Visual check: at **360px** and **1280px**, verify the Undo toast sits cleanly ab
 
 ## Report Back Format
 Reply in 3–5 short lines: files changed, flows wired, browser check result, `Verified: PASS/FAIL`, `Need from you:`.
+
+## Robustness Addendum (Muse, 2026-12-25)
+
+Before starting: confirm every Read-First path still exists (grep, don't assume); if a pointer moved, follow the symbol, note the new path in your report. Principles that override convenience: never cause data loss, hand the keeper their choices, sample animals are always sample, `9.5` is decimal / `9#5` is lb-oz. Decision-shaped unknowns go to the human queue (`src/domain/humanAttentionRegister.ts`) — don't guess-fix. Engine is a pinned npm package (alpha.5 in A3-5; alpha.6 unpublished by policy): never edit it or bump the pin. Land via merge train (`queue-*` branch) only; never Pedigree, never direct main.
+- **Changed since creation:** concurrency batch landed (one-click concurrent-edit guard, mergeable-field rules, atomic delete+stub). Undo must restore through the same guarded write path — never resurrect a record another tab edited/deleted in the 8s window; on conflict, surface it and keep current state.
+- **Edge cases:** undo after species switch; second action replaces first (first becomes non-undoable — say so in copy if tested); Bench save that created multiple rows reverts all or none; timer across tab hide (use expiresAt, not tick counting).
+- **Acceptance:** [ ] double-tap undo fires once [ ] conflict case keeps newer edit + plain message [ ] no focus steal [ ] delete still confirm-only.
+- **Stop if:** a flow has no safe inverse — wire the other flows, list the skipped one, don't invent a partial revert.

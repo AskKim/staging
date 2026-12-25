@@ -80,3 +80,11 @@ Visual check: at **360px** and **1280px**, log a Bench entry for 1 animal, reloa
 
 ## Report Back Format
 Reply in 3–5 short lines: files changed, reload & species-isolation test result, browser check result, `Verified: PASS/FAIL`, `Need from you:`.
+
+## Robustness Addendum (Muse, 2026-12-25)
+
+Before starting: confirm every Read-First path still exists (grep, don't assume); if a pointer moved, follow the symbol, note the new path in your report. Principles that override convenience: never cause data loss, hand the keeper their choices, sample animals are always sample, `9.5` is decimal / `9#5` is lb-oz. Decision-shaped unknowns go to the human queue (`src/domain/humanAttentionRegister.ts`) — don't guess-fix. Engine is a pinned npm package (alpha.5 in A3-5; alpha.6 unpublished by policy): never edit it or bump the pin. Land via merge train (`queue-*` branch) only; never Pedigree, never direct main.
+- **Changed since creation:** weight ruling landed — delta badge uses stored grams, display follows keeper unit; `9.5` is decimal, `9#5` is lb/oz in any repeat-entry weight field. Draft-recovery work landed — session persistence must not fight draft restore (draft wins for in-progress animal).
+- **Edge cases:** previous weight same day (delta vs last prior entry, labelled); weight edited/deleted after session check (checkmark stays, delta recomputes); animal archived mid-session; dateKey timezone travel (local date, resume prompt covers it).
+- **Acceptance:** [ ] reload preserves checks [ ] species isolation [ ] prior-day prompt, never silent mix/wipe [ ] repeat-last prefills only.
+- **Stop if:** BenchScreen was split into bench/ components — wire into the owning component, don't duplicate state.

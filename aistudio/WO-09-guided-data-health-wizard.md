@@ -97,3 +97,11 @@ Slotted in from Muse's developer-page rescue list as extra check groups inside t
 
 - **Ambiguity fixer:** one group listing flagged weights, dates, and parent links whose reading is uncertain (e.g. legacy dot-notation weights), showing both readings and letting the keeper pick; record that it was a guess. Never silently reinterpret.
 - **Orphan & cycle finder:** dangling parent links, pedigree cycles, and duplicate tags, each with repair choices (relink, clear link, merge, skip) instead of silent cleanup.
+
+## Robustness Addendum (Muse, 2026-12-25)
+
+Before starting: confirm every Read-First path still exists (grep, don't assume); if a pointer moved, follow the symbol, note the new path in your report. Principles that override convenience: never cause data loss, hand the keeper their choices, sample animals are always sample, `9.5` is decimal / `9#5` is lb-oz. Decision-shaped unknowns go to the human queue (`src/domain/humanAttentionRegister.ts`) — don't guess-fix. Engine is a pinned npm package (alpha.5 in A3-5; alpha.6 unpublished by policy): never edit it or bump the pin. Land via merge train (`queue-*` branch) only; never Pedigree, never direct main.
+- **Changed since creation:** genetics-honesty and sample fixes landed — wizard must never 'fix' a sample animal into a keeper animal, and ambiguity group shows both readings (weight/date/parent) with keeper choice recorded as a guess. Concurrent-edit guard: saving a quick-fix re-checks the record hasn't changed under the wizard.
+- **Edge cases:** issue resolved in another tab (row drops with message, no overwrite); invalid inline date/weight rejected with error, not silently dropped (a11y batch honesty rule); group count changes while open; orphan repair that would create a pedigree cycle is blocked with explanation.
+- **Acceptance:** [ ] species isolation [ ] invalid input errors visibly [ ] cycle-creating relink blocked [ ] counts live-update.
+- **Stop if:** a check has no safe inline fix — open-profile fallback only; don't invent repairs.

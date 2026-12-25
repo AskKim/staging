@@ -70,3 +70,11 @@ Visual check: at **360px** and **1280px**, type `"backup"`, `"photo"`, and `"zzz
 
 ## Report Back Format
 Reply in 3–5 short lines: files changed, keyword test result, browser check result, `Verified: PASS/FAIL`, `Need from you:`.
+
+## Robustness Addendum (Muse, 2026-12-25)
+
+Before starting: confirm every Read-First path still exists (grep, don't assume); if a pointer moved, follow the symbol, note the new path in your report. Principles that override convenience: never cause data loss, hand the keeper their choices, sample animals are always sample, `9.5` is decimal / `9#5` is lb-oz. Decision-shaped unknowns go to the human queue (`src/domain/humanAttentionRegister.ts`) — don't guess-fix. Engine is a pinned npm package (alpha.5 in A3-5; alpha.6 unpublished by policy): never edit it or bump the pin. Land via merge train (`queue-*` branch) only; never Pedigree, never direct main.
+- **Changed since creation:** settings/developer organisation is sensitive (developer page = rescue infrastructure; redesign only in Muse sandbox, not here) — search must index developer/rescue tools too (error log, wipe, diagnostics keywords) and never hide a section so thoroughly a panicked keeper can't find rescue: blank query = everything, exactly as today. WO-01 sunlight/text-size keywords already in index — keep in sync if WO-01 lands first.
+- **Edge cases:** query matches section title vs keyword (title wins ordering); diacritics/case; section collapsed state preserved after clear; deep-link/jump buttons still work while filtered.
+- **Acceptance:** [ ] blank = current behaviour identical [ ] rescue keywords find developer tools [ ] Escape clears, focus retained [ ] live count announced.
+- **Stop if:** section list changed — regenerate index from actual sections; don't leave phantom entries.

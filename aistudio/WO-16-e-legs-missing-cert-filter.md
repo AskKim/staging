@@ -57,3 +57,11 @@ Visual check (with `e-legs` visible in dev/audit build only — confirm `e-legs`
 
 ## Report Back Format
 Reply in 3–5 short lines: files changed, confirmation `e-legs` stays `hidden`, browser check result, `Verified: PASS/FAIL`, `Need from you:`.
+
+## Robustness Addendum (Muse, 2026-12-25)
+
+Before starting: confirm every Read-First path still exists (grep, don't assume); if a pointer moved, follow the symbol, note the new path in your report. Principles that override convenience: never cause data loss, hand the keeper their choices, sample animals are always sample, `9.5` is decimal / `9#5` is lb-oz. Decision-shaped unknowns go to the human queue (`src/domain/humanAttentionRegister.ts`) — don't guess-fix. Engine is a pinned npm package (alpha.5 in A3-5; alpha.6 unpublished by policy): never edit it or bump the pin. Land via merge train (`queue-*` branch) only; never Pedigree, never direct main.
+- **Changed since creation:** e-legs still hidden (verify manifest first — if unhidden since, update bucket note, still don't flip it yourself). Cert-photo presence must use post-fix attachment integrity (mime/magic checks landed) — a refused/corrupt attachment counts as missing, labelled why.
+- **Edge cases:** leg with cert # but photo on another leg of same animal (per-leg, not per-animal); whitespace-only cert # counts missing; filter counts update after editing a leg without reload.
+- **Acceptance:** [ ] counts match list [ ] empty states calm [ ] manifest untouched [ ] aria-pressed + live count.
+- **Stop if:** attachment model changed — map 'has photo' from current type, don't add a parallel flag.

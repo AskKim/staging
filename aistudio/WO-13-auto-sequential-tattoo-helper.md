@@ -74,3 +74,11 @@ Visual check: at **360px** and **1280px**, set pattern `AB` + year, tap `Use nex
 
 ## Report Back Format
 Reply in 3–5 short lines: files changed, collision-test result, browser check result, `Verified: PASS/FAIL`, `Need from you:`.
+
+## Robustness Addendum (Muse, 2026-12-25)
+
+Before starting: confirm every Read-First path still exists (grep, don't assume); if a pointer moved, follow the symbol, note the new path in your report. Principles that override convenience: never cause data loss, hand the keeper their choices, sample animals are always sample, `9.5` is decimal / `9#5` is lb-oz. Decision-shaped unknowns go to the human queue (`src/domain/humanAttentionRegister.ts`) — don't guess-fix. Engine is a pinned npm package (alpha.5 in A3-5; alpha.6 unpublished by policy): never edit it or bump the pin. Land via merge train (`queue-*` branch) only; never Pedigree, never direct main.
+- **Changed since creation:** sample animals are always sample — suggested tattoo must skip sample animals' tags too (collision on sample removal/reload), and duplicate-check peers include sample set. Same-name/identity namespacing: tattoo uniqueness is within species + tattoo namespace only.
+- **Edge cases:** pattern prefix with regex/special chars (literal); year rollover Dec→Jan; gaps filled or skipped — pre-decided: next after max or first gap? State chosen rule in UI copy and test it; keeper edits suggested value (no re-suggest fight).
+- **Acceptance:** [ ] archived + sample tags skipped [ ] case-insensitive [ ] never overwrites typed input [ ] loop cap proven.
+- **Stop if:** duplicate-peer helper semantics differ — reuse it, don't write a second collision check.

@@ -84,3 +84,11 @@ Visual check: at **360px** and **1280px**, save `"For Sale"`, switch species (co
 
 ## Report Back Format
 Reply in 3–5 short lines: files changed, species-isolation check result, browser check result, `Verified: PASS/FAIL`, `Need from you:`.
+
+## Robustness Addendum (Muse, 2026-12-25)
+
+Before starting: confirm every Read-First path still exists (grep, don't assume); if a pointer moved, follow the symbol, note the new path in your report. Principles that override convenience: never cause data loss, hand the keeper their choices, sample animals are always sample, `9.5` is decimal / `9#5` is lb-oz. Decision-shaped unknowns go to the human queue (`src/domain/humanAttentionRegister.ts`) — don't guess-fix. Engine is a pinned npm package (alpha.5 in A3-5; alpha.6 unpublished by policy): never edit it or bump the pin. Land via merge train (`queue-*` branch) only; never Pedigree, never direct main.
+- **Changed since creation:** performance batch landed (COI cache, one-pass facets, search fields). Saved views must not reintroduce per-keystroke full scans; applying a preset is one filter-state write.
+- **Edge cases:** preset referencing deleted species/breed values sanitizes to INITIAL per-field, not whole-preset loss; duplicate preset names (allow, disambiguate by id); storage quota full → keep in-memory, warn once; sample-herd views don't leak into real herd scope.
+- **Acceptance:** [ ] species isolation proven [ ] checkedIds never persisted [ ] corrupt store → defaults, no crash [ ] 12-cap enforced with message.
+- **Stop if:** filter state shape changed since writing — update sanitize mapping first, don't cast.

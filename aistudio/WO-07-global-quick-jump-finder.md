@@ -88,3 +88,11 @@ Visual check: at **360px** (with small-height keyboard simulation) and **1280px*
 
 ## Report Back Format
 Reply in 3–5 short lines: files changed, keyboard & hidden-route check, browser result, `Verified: PASS/FAIL`, `Need from you:`.
+
+## Robustness Addendum (Muse, 2026-12-25)
+
+Before starting: confirm every Read-First path still exists (grep, don't assume); if a pointer moved, follow the symbol, note the new path in your report. Principles that override convenience: never cause data loss, hand the keeper their choices, sample animals are always sample, `9.5` is decimal / `9#5` is lb-oz. Decision-shaped unknowns go to the human queue (`src/domain/humanAttentionRegister.ts`) — don't guess-fix. Engine is a pinned npm package (alpha.5 in A3-5; alpha.6 unpublished by policy): never edit it or bump the pin. Land via merge train (`queue-*` branch) only; never Pedigree, never direct main.
+- **Changed since creation:** back-button/herd-detail navigation and focus/live-region fixes landed in a11y batch — jumping to an animal must use the same navigation path as herd list (Back returns to herd), and focus lands predictably.
+- **Edge cases:** duplicate names/tattoos across species (subtitle disambiguates, species switch on jump is explicit); sample animals labelled Sample in results; deleted/archived animals excluded or labelled; query with `#`/regex chars treated literally; 25k herd — index built lazily, capped, no per-keystroke full scan.
+- **Acceptance:** [ ] hidden routes never appear [ ] typing in fields never triggers [ ] ear-# exact beats substring [ ] Back behaviour matches herd list.
+- **Stop if:** shell mount point moved — find ShortcutsHelpDialog's current home; don't touch boot files.

@@ -80,3 +80,11 @@ Visual check (required before finishing): open Settings → Appearance, `Bench`,
 
 ## Report Back Format
 Reply in 3–5 short lines: files changed, what you saw in browser (phone + desktop), `Verified: PASS` or `FAIL — <check>`, and `Need from you:`.
+
+## Robustness Addendum (Muse, 2026-12-25)
+
+Before starting: confirm every Read-First path still exists (grep, don't assume); if a pointer moved, follow the symbol, note the new path in your report. Principles that override convenience: never cause data loss, hand the keeper their choices, sample animals are always sample, `9.5` is decimal / `9#5` is lb-oz. Decision-shaped unknowns go to the human queue (`src/domain/humanAttentionRegister.ts`) — don't guess-fix. Engine is a pinned npm package (alpha.5 in A3-5; alpha.6 unpublished by policy): never edit it or bump the pin. Land via merge train (`queue-*` branch) only; never Pedigree, never direct main.
+- **Changed since creation:** a11y fix batch landed — runtime theme colours are now pinned in the contrast gate; sunlight tokens must be added to that gate, not just unit-tested, or the gate will (correctly) fail. Dark-theme-default and muted-text findings were addressed; do not re-fix.
+- **Edge cases:** 140% + sunlight + custom colours together; OS font scaling on top of app scale; print/PDF unaffected by text scale; prefs survive backup restore/erase (erase clears them — verify, don't assume).
+- **Acceptance:** [ ] defaults byte-identical at 100%/off [ ] contrast gate passes incl. sunlight pairs [ ] 360px at 140% no clipped nav/controls [ ] prefs persist reload, garbage prefs fall back silently.
+- **Stop if:** theme-apply hook moved or contrast gate rejects tokens after one honest adjustment — report, don't weaken the gate.

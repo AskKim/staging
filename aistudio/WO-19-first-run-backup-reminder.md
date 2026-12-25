@@ -53,3 +53,11 @@ Visual check: at **360px** and **1280px**, verify card is **hidden** on empty he
 
 ## Report Back Format
 Reply in 3–5 short lines: files changed, trigger-rule check, browser result, `Verified: PASS/FAIL`, `Need from you:`.
+
+## Robustness Addendum (Muse, 2026-12-25)
+
+Before starting: confirm every Read-First path still exists (grep, don't assume); if a pointer moved, follow the symbol, note the new path in your report. Principles that override convenience: never cause data loss, hand the keeper their choices, sample animals are always sample, `9.5` is decimal / `9#5` is lb-oz. Decision-shaped unknowns go to the human queue (`src/domain/humanAttentionRegister.ts`) — don't guess-fix. Engine is a pinned npm package (alpha.5 in A3-5; alpha.6 unpublished by policy): never edit it or bump the pin. Land via merge train (`queue-*` branch) only; never Pedigree, never direct main.
+- **Changed since creation:** safety-backup gating + backup-health direction — reminder eligibility uses verified backup state where available ('last verified good copy'), not merely 'a backup was attempted'; a failed backup must not silence the reminder. Sample rule: real-animal count excludes sample-managed animals.
+- **Edge cases:** keeper restores old backup (reminder state follows data, not device); dismiss then herd grows past threshold again (stay dismissed — one nag max, per copy); backup exists but unverified/legacy (gentler 'verify' copy, not first-run copy).
+- **Acceptance:** [ ] never in sample mode [ ] failed backup doesn't dismiss [ ] one dismissal = permanent [ ] calm inline card only.
+- **Stop if:** backup status source ambiguous — read vault/backupSyncStatus code path; never guess eligibility.

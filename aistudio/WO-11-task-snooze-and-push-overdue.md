@@ -61,3 +61,11 @@ Visual check: at **360px** and **1280px**, create 2 overdue tasks, tap `+3d` on 
 
 ## Report Back Format
 Reply in 3–5 short lines: files changed, date-math test result, browser check result, `Verified: PASS/FAIL`, `Need from you:`.
+
+## Robustness Addendum (Muse, 2026-12-25)
+
+Before starting: confirm every Read-First path still exists (grep, don't assume); if a pointer moved, follow the symbol, note the new path in your report. Principles that override convenience: never cause data loss, hand the keeper their choices, sample animals are always sample, `9.5` is decimal / `9#5` is lb-oz. Decision-shaped unknowns go to the human queue (`src/domain/humanAttentionRegister.ts`) — don't guess-fix. Engine is a pinned npm package (alpha.5 in A3-5; alpha.6 unpublished by policy): never edit it or bump the pin. Land via merge train (`queue-*` branch) only; never Pedigree, never direct main.
+- **Changed since creation:** date-rollover fixes landed (impossible dates rejected, not rolled) — snooze helper must reject invalid due dates rather than push them; overdue-alert >7-day drop was fixed, don't reintroduce a cap.
+- **Edge cases:** snooze across month/year/leap boundaries; task due today vs overdue boundary at local midnight; batch push with mixed species (tasks are species-scoped — confirm scope before batching); recurring task snooze affects this occurrence only (verify, state in copy).
+- **Acceptance:** [ ] base is today, never old due date [ ] DST/timezone tests pass [ ] batch confirm lists count [ ] undo flow intact.
+- **Stop if:** recurrence semantics unclear in code — snooze single tasks only, report batch ambiguity.

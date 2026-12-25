@@ -55,3 +55,11 @@ Visual check: at **360px** and **1280px**, open a sample herd dashboard, step th
 
 ## Report Back Format
 Reply in 3–5 short lines: files changed, sample-flag reused, browser check result, `Verified: PASS/FAIL`, `Need from you:`.
+
+## Robustness Addendum (Muse, 2026-12-25)
+
+Before starting: confirm every Read-First path still exists (grep, don't assume); if a pointer moved, follow the symbol, note the new path in your report. Principles that override convenience: never cause data loss, hand the keeper their choices, sample animals are always sample, `9.5` is decimal / `9#5` is lb-oz. Decision-shaped unknowns go to the human queue (`src/domain/humanAttentionRegister.ts`) — don't guess-fix. Engine is a pinned npm package (alpha.5 in A3-5; alpha.6 unpublished by policy): never edit it or bump the pin. Land via merge train (`queue-*` branch) only; never Pedigree, never direct main.
+- **Changed since creation:** sample fixes landed — tour copy must match current truth: sample animals stay sample even if edited, animals with a sample parent are sample and removed with the set; removal warnings exist on creation doors. Don't promise tour edits are kept.
+- **Edge cases:** sample herd removed mid-tour (card disappears, no dead buttons); tour dismissed then sample reloaded (stays dismissed or reappears — pick one, test it); step route hidden by keeper's module choices (skip step); small-height phone card doesn't cover primary actions.
+- **Acceptance:** [ ] only active routes linked [ ] dismiss persists [ ] copy matches sample rules [ ] no focus trap.
+- **Stop if:** sample-mode flag not found — search sampleManaged helpers; don't infer from animal count.

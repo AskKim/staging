@@ -83,3 +83,11 @@ Visual check: at **360px** and **1280px**, add 1 `Dropdown` + 1 `Yes/No` field t
 
 ## Report Back Format
 Reply in 3–5 short lines: slice(s) completed, files changed, browser check result, `Verified: PASS/FAIL`, `Need from you:`.
+
+## Robustness Addendum (Muse, 2026-12-25)
+
+Before starting: confirm every Read-First path still exists (grep, don't assume); if a pointer moved, follow the symbol, note the new path in your report. Principles that override convenience: never cause data loss, hand the keeper their choices, sample animals are always sample, `9.5` is decimal / `9#5` is lb-oz. Decision-shaped unknowns go to the human queue (`src/domain/humanAttentionRegister.ts`) — don't guess-fix. Engine is a pinned npm package (alpha.5 in A3-5; alpha.6 unpublished by policy): never edit it or bump the pin. Land via merge train (`queue-*` branch) only; never Pedigree, never direct main.
+- **Changed since creation:** weight ruling landed (`9.5` decimal, `9#5` lb/oz) — custom number fields must not reinterpret weight-like input; CSV identity namespacing landed — custom columns must not collide with identity headers (prefix `custom:` mandatory, not optional).
+- **Edge cases:** renaming a field label keeps id + values; deleting then re-adding same label gets new id (old values stay hidden, not resurrected); choice list edited after values saved (orphan value displays as-is); import of CSV with custom columns — out of scope, must not crash or silently drop other columns; backup/restore round-trips defs+values.
+- **Acceptance:** [ ] 0-field species unchanged everywhere [ ] round-trip backup + CSV [ ] max-5 and validation errors plain-English [ ] search matches values case-insensitively.
+- **Stop if:** schema-change gate demands a version bump — file human-queue row, don't bump unilaterally.
