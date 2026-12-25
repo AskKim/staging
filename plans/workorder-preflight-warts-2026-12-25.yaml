@@ -1,0 +1,182 @@
+id: PREFLIGHT-WARTS-2026-12-25
+title: Resolve the 13 HIGH, 12 MED, 24 LOW and 41 INFO open preflight warts without re-running the sweep first
+repo: AskKim/A3-5
+tier: parent
+status: open, written 2026-12-25
+source: >
+  `prompts/preflight/uni/reports/final-report.md`, Wart Report table (written 2026-12-25 from the
+  `freebuff/f1d9b6e80c84192353a194a3` run). 28 of 31 steps ran: sweep steps at `20a707d0d`,
+  `release-check-p1` and `release-check-p2` at `358f4fdd7`; `ver-update`, `release-recovery` and
+  `release-plan` did not run. Totals: CRIT 0, HIGH 13, MED 12, LOW 24, INFO 41. The owner knows the
+  run is stale and will deal with that separately.
+
+finding: >
+  Open warts by step (HIGH/MED/LOW/INFO): a11y-setup 1/0/4/2, crawl-setup 1/0/0/0,
+  a11y-check 1/0/4/2, spaghetti-audit 4/2/1/0, memory-audit 0/0/0/10,
+  agent-optimization-audit 1/3/0/6, platform-check 1/1/0/3, release-check-p1 0/0/1/0,
+  ai-baseline 0/0/1/2, scripts-lint-setup 0/0/1/1, security-setup 0/1/3/2,
+  crawl-guide 1/0/1/4, backup-check 0/0/3/2, security-check 0/1/3/1, ci-guide 1/2/0/0,
+  release-check-p2 2/2/2/0, plus INFO-only rows: seed-handshake 1, ci-setup 2,
+  hardening-setup 1, data-lifecycle 1, backup-setup 1. Each report's `## Unresolved` section holds
+  the exact finding; read it before editing a row.
+
+rows:
+  - id: R1
+    state: ready
+    build: >
+      HIGH (a11y-setup + a11y-check, one shared finding). In `src/index.css:77` darken the light
+      `--workspace-control-border` until it clears 3:1 on canvas, surface and subtle (keep
+      `--workspace-border` soft). Re-enable the default-palette `control-border` pairs in
+      `scripts/verify-contrast.ts` (gate change: needs Kim's yes) and update
+      `src/domain/__tests__/themeContrastPins.test.ts`.
+    proof: >
+      `npx tsx scripts/verify-contrast.ts` passes with the default-palette pairs active, and
+      `npx vitest run src/domain/__tests__/themeContrastPins.test.ts` passes. Report the new light
+      token and its ratios.
+  - id: R2
+    state: ready
+    build: >
+      LOW + INFO a11y (8 LOW, 4 INFO across a11y-setup and a11y-check). Move the Settings privacy
+      `<footer>` out of `<main>` in `src/components/SettingsAndSyncScreen.tsx` (global footer or a
+      non-footer element; keep `privacyLinks.render.test.tsx` green). Do not touch the two
+      palette lows accepted by decision `2026-12-24-restore-alpha-1-warm-palette-and-picker`. Add
+      `aria-sort` only with the first hidden-module table fix. Run the unverified probes the report
+      lists (audit build with `REFLOW_AUDIT=1`, 320 `development`, 200% zoom, print, invalid form,
+      seeded pedigree canvas) and record each result; if a probe cannot run, say so and leave it
+      carried.
+    proof: >
+      `npx vitest run src/components/__tests__/privacyLinks.render.test.tsx` passes; a rendered
+      Settings route shows one contentinfo footer; the probe results are written into
+      `reports/a11y-check.md` (report edit only).
+  - id: R3
+    state: ready
+    build: >
+      Stale lint trio (release-check-p1 LOW 1, ai-baseline LOW 1 + INFO 2, scripts-lint LOW 1 +
+      INFO 1). After the last sweep step is logged, re-run `scripts-lint-setup` and refresh
+      `reports/scripts-lint.md` and `reports/ai-baseline.md` so they stop quoting the mid-wave lint
+      failure.
+    proof: >
+      `npm run -s preflight:lint` prints `PREFLIGHT_LINT_OK` on the final tree, and both reports
+      quote that pass. No source edit.
+  - id: R4
+    state: ready
+    build: >
+      Agent config (HIGH 1, MED 3, INFO 6). Add the claim-protocol needle and invariant in
+      `scripts/verify-agent-config.ts` (gate change: Kim's yes first). Trim `AGENTS.md` by at least
+      812 B behind a pointer, and set the stamps in `AGENTS.md` and
+      `docs/agent/rules/AGENT_READING_MAP.md`; `AGENTS.md` is owner-protected, so ask before
+      editing it. Record the report's INFO observations; no edit for them.
+    proof: >
+      `npm run verify:agent-config` exits 0 with the new needle present; `AGENTS.md` is at or under
+      24,000 B; `npm run regen:agent-config -- --check` and `npm run verify:agent-doc-links` pass.
+  - id: R5
+    state: ready
+    build: >
+      CI health (ci-guide HIGH 1, MED 2). Fix the failing/flaky
+      `src/domain/__tests__/mockHerdsFixtures.test.ts` big-herd case (`BACKUP_MISMATCH_REFUSAL`,
+      2 of 7 fail locally); do not allowlist it without evidence and Kim's yes. Exclude
+      `prompts/preflight/uni/` from `scanPromptsFolderOnDisk` in `vite.config.ts`, then re-check the
+      published prompts corpus tests. Gzip total 3,097.4 KB is over the advisory 2,900 KB budget
+      (`ci-reusable.yml:68-69`, `fail-on-exceed: false`): after the exclusion, trim to 2,900 KB or
+      ask Kim to revisit the budget (budget change needs yes).
+    proof: >
+      `npx vitest run src/domain/__tests__/mockHerdsFixtures.test.ts` passes; `npm run build`,
+      `npm run verify:indexability` and `npm run verify:bundle-budget` pass; report the new gzip
+      total and the named build/base.
+  - id: R6
+    state: ready
+    build: >
+      Crawl (crawl-setup + crawl-guide HIGH 1, LOW 1, INFO 4). HIGH is owner-only: row
+      `account-verification-strings` in `humanAttentionRegister.ts` (Kim adds the verification
+      secrets and submits the sitemap). For LOW, carry `location.search + location.hash` onto the
+      onward link in `public/404.html`, or amend crawl-guide §2 if the no-redirect design is
+      chosen. Fix the stale "Seventeen indexable URLs" comment in `public/sitemap.xml`. Leave the
+      live dev-preview INFO as recorded; it is crawled on the product origin at release.
+    proof: >
+      `npm run -s verify:site-identity` passes on the subpath build and `public/404.html` keeps the
+      query and hash. Owner row stays in the human queue.
+  - id: R7
+    state: ready
+    build: >
+      Platform (platform-check HIGH 1, MED 1, INFO 3). MED: `npm run check:worker-update` fails its
+      offline row (9 of 16; 7 hidden routes not published: growth, shows, e-legs, calendar,
+      economics, reports, journal) — offline-route those 7 or align the worker-update route list
+      with the published set. HIGH: iOS/WKWebView SQLite routing has no Apple host code in this
+      tree; it belongs to the Apple release and the owner. INFO 3 are the HUM-3 device rows.
+    proof: >
+      `npm run check:worker-update` exits 0; the report records the route decision. No iOS code is
+      written in A3-5.
+  - id: R8
+    state: ready
+    build: >
+      Security (security-setup + security-check: MED 1, LOW 3, INFO 2 + LOW 3, INFO 1). Add
+      `*.pem`, `*.p12`, `*.pfx`, `*.key` (outside `/desktop-wrapper/updater-signing.key`),
+      `keystore.properties` and `google-services.json` to `.gitignore`. Drop the
+      `|| npm install --legacy-peer-deps` fallback in `.github/workflows/release.yml:65`
+      (`release.yml:67` in the report) so `npm ci` failure fails (workflow change: Kim's yes).
+      Add the one-line rotation procedure (maintainer, GitHub Actions secrets, rotate at provider)
+      to `SECURITY.md`. MED `NativeBackupVault.kt:40-41` plaintext at rest: owner encrypts or
+      records the accepted risk in `docs/THREAT_MODEL.md` §10. Blocked settings reads and
+      `settings-rotate-leaked-key` stay owner rows.
+    proof: >
+      `git status --short` shows a new `.pem`/`.p12`/`.pfx`/`.key`/`keystore.properties`/
+      `google-services.json` file as ignored; `release.yml` has no `--legacy-peer-deps` fallback;
+      `SECURITY.md` names the rotation step.
+  - id: R9
+    state: ready
+    build: >
+      Backup and data lifecycle (backup-check LOW 3 + INFO 2, data-lifecycle INFO 1). All six are
+      device/HUM-3 rows (CSV/photo round trip, OPFS restore, native vault, device-only probes).
+      No agent code change; confirm row `HUM-3` still lists them.
+    proof: >
+      `reports/backup-check.md` and `reports/data-lifecycle.md` point at `HUM-3`; owner row
+      remains.
+  - id: R10
+    state: ready
+    build: >
+      Release track (release-check-p2 HIGH 2, MED 2, LOW 2). Freshness HIGH is handled by the
+      owner's later re-run; do not treat it as a code defect. Full-gate HIGH: fix or quarantine
+      `src/components/__tests__/eLegsScreen.render.test.tsx` (passes alone, flaky under full load)
+      with evidence. MED: run the two unrun release steps `ver-update` and `release-recovery` when
+      cutting a release so their reports exist. LOW 2 (post-deploy smoke, APK `versionCode` check)
+      are release-time/owner checks.
+    proof: >
+      `npm run verify` exits 0 on the tree; at the release cut `reports/ver-update.md` and
+      `reports/release-recovery.md` exist and the smoke and versionCode checks are recorded.
+  - id: R11
+    state: ready
+    build: >
+      Structure (spaghetti-audit HIGH 4, MED 2, LOW 1). Five clusters, each over three steps or a
+      control-flow change, so each is its own child work order before editing: split hook/component
+      bloat (top: HerdScreen 40 state/14 effects, useSettingsSyncBindings, useBreedingBindings);
+      replace the 3 switch dispatchers at `useAnimalEditorForm.ts:221`, `reportGenerators.ts:223`,
+      `syncOutbox/merge.ts:343` with handler tables and behaviour tests; merge the duplicated
+      8-line prop plumbing windows (`BreedingScreen.tsx:44` <-> `useBreedingBindings.tsx`,
+      `HerdScreen.tsx:1743` <-> `HerdOverlays.tsx`, `:1266` <-> `AnimalProfileView.tsx`) behind a
+      typed deps object; confirm dynamic/registry readers of the 47 dead-export candidates then
+      delete; split the import fan-out hooks by concern. LOW is `scan:duplicate-helpers` COUNT 0,
+      no action.
+    proof: >
+      Each child order re-runs the report's measuring command and `npm run verify`. Do not mix two
+      clusters in one commit.
+  - id: R12
+    state: ready
+    build: >
+      INFO-only records: seed-handshake 1 (Node 24.22.1 vs `.nvmrc` 22), ci-setup 2, memory-audit
+      10, hardening-setup 1, backup-setup 1. These are observations, not defects. Decide on Node
+      22.x for trusted runs or record the warning as accepted; no file edit for the rest.
+    proof: >
+      `reports/final-report.md` on the next run shows the INFO counts unchanged or lower with no
+      new finding added.
+
+constraints:
+  - The source run is stale (`20a707d0d` sweep, `358f4fdd7` release checks). Re-check each row on current `main` first; if an item is already fixed, record the evidence and close that row instead of redoing it.
+  - No new scripts. No gate, cap, ceiling, boot-lock, workflow or `AGENTS.md` change without Kim's written yes; rows R1 (verify-contrast pairs), R4 (agent-config gate and AGENTS.md), R5 (prompts corpus, budget) and R8 (release.yml) need it. If the yes is absent, finish the other rows and report what is left.
+  - Follow `docs/user-terms/WORK_ORDER_PROTOCOL.md` and `aistudio/WO-COMMON.md`; one row per commit; land through the Merge Train; no `as any` or `@ts-ignore`; keep boot files, engine pin and protected files untouched.
+  - Child orders for R11 are files `workorder-preflight-warts-2026-12-25-<letter>.yaml` beside this one and are claimed with this plan.
+
+verified: pending
+next_action: >
+  Start with R8 (three one-line fixes) then R1; read `prompts/preflight/uni/reports/security-check.md`
+  and `reports/a11y-check.md` `## Unresolved` before editing. Confirm the stale items against
+  current `main` first.
