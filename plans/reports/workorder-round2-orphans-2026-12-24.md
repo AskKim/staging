@@ -18,8 +18,8 @@
 - [x] `CLICK-THROUGH-ROUND2-1` **[HIGH]** `first-run` journey fails: after setup the app stays on Home (`All Species`) while `scripts/click-through-browser.ts:142-144` requires `Species Hub`. `completeGettingStartedAction` (`src/hooks/workspaceStore/useSpeciesDataActions.ts:666`) sets route `home` when no pending route exists (commit `38eace21d`). Fix: choose one onboarding landing or one gate expectation and update the other side plus its test. Done when `npm run verify:click-through` passes 3/3 and this row is removed from the report.
 
 ### reusability-audit — report `prompts/preflight/uni/reports/reusability-audit.md`
-- [ ] `REUSABILITY-ROUND2-1` **[LOW]** `formatUtcStamp` copy at `src/domain/calendarExport.ts:45` duplicates exported `packages/engine/src/engine/codecs/icsStamp.ts:11`. Fix: import `formatUtcStamp` from `@engine/codecs/icsStamp`.
-- [ ] `REUSABILITY-ROUND2-2` **[LOW]** `sliceUtf16Safe` copy at `src/domain/backupArchive.ts:34` duplicates exported `packages/engine/src/engine/storage/opfsStream.ts:472`. Fix: import `sliceUtf16Safe` from `@engine/storage/opfsStream`.
+- [x] `REUSABILITY-ROUND2-1` **[LOW]** `formatUtcStamp` copy at `src/domain/calendarExport.ts:45` duplicates exported `packages/engine/src/engine/codecs/icsStamp.ts:11`. Fix: import `formatUtcStamp` from `@engine/codecs/icsStamp`.
+- [x] `REUSABILITY-ROUND2-2` **[LOW]** `sliceUtf16Safe` copy at `src/domain/backupArchive.ts:34` duplicates exported `packages/engine/src/engine/storage/opfsStream.ts:472`. Fix: import `sliceUtf16Safe` from `@engine/storage/opfsStream`.
 
 ### engine-hygiene — report `prompts/preflight/uni/reports/engine-hygiene.md`
 - [x] `ENGINE-HYGIENE-ROUND2-1` **[LOW]** real vendor mailbox `support@everbreed.com` at `src/app/adminDocs/team/STATE_OF_PLAY.md:55`. Fix: replace with `support@vendor.example`; keep the Everbreed record and contact date.
