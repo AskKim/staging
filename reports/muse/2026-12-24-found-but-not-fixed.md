@@ -1,5 +1,46 @@
 # Found but not fixed — Muse adversarial audits, 2026-12-24
 
+## Final status 2026-12-25: fix program complete, remainder is owned
+
+Batches 1-7 landed on A3-5 main; batches 8-13 restacked as one stack and
+queued as a single queue branch; engine batch 12 landed on
+`offline-pwa-engine` main as `d53123e` (0.1.0-alpha.6). Every finding in
+the lists below was addressed in batches 1-13 except the items named here,
+each with its reason:
+
+### Not fixed, with reason
+- **Engine alpha.6 publish + A3-5 pin bump** — publish pending (Actions →
+  Publish npm, alpha tag, or a GitHub Release); pin bump delegated to
+  Kimberly's on-deck person. Until then A3-5 runs alpha.5 engine behavior
+  for batch-12 engine fixes (app-side guards cover the keeper paths).
+- **Intent items (human queue, with recommendations, not guess-fixed):**
+  1.3 native bridge missing/'null' origin (recommend fail closed after
+  wrapper proof); 7-9 stale-shell once-per-load (recommend refocus + long
+  TTL); 9.6 sandbox module overrides unscoped/runtime (recommend
+  deployment-scoped key, dev/sandbox-only honouring).
+- **Policy/wording decisions (human queue):** legacy checksum-less backups,
+  25k row cap, cloud uploaded-op cursor, unresolved conflicts over cap,
+  genetics unknown-locus and COI cycle/Other wording, sync tombstone/merge
+  semantics, sync retention unexported cap, stale-shell TTL, bfcache lease,
+  importer duplicate/refusal rules, species-migration split links,
+  partial-save/background-kill wording, glove density/type, draft-recovery
+  scope, custom-theme contrast, binder default in backup, save-coalescing
+  durability, thumbnail visibility budget, engine external-URL http-vs-https,
+  engine fnv rename/migration, engine compiled dist vs alias source,
+  install-budget room rule.
+- **Device-verify only:** real-browser OPFS eviction/quota, iOS ITP purge,
+  true multi-tab and service-worker takeover, native wrappers (incl. 1.3
+  origin proof per wrapper), real screen readers/gloves/sunlight,
+  multi-device sync transport, camera QR, phone timings, stranger-install
+  of the packed engine tarball into a fresh host app.
+- **Performance residuals by design:** whole-image save remains (word-wise
+  verify + patched mirror made it measured-fast); save-coalescing is a
+  durability decision in the human queue, not a silent change.
+
+The historical lists below are kept as the audit record; read them with
+this final status, not as current open work.
+
+
 > **Final status, 2026-12-24:** Kimberly approved engine fixes + npm
 > publish. Items 1–7 of the engine list below (follower saves, print
 > sanitiser, vault seal/AAD/guards, silent CSV truncation, merge comparator,

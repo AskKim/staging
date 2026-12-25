@@ -117,3 +117,36 @@ permission, so publishing needs Kimberly to run Actions → Publish npm with
 intentionally skipped (Kimberly's on-deck person owns it). Weight notation
 and decisions batches landed on A3-5 main (above). Access to `AskKim/Muse`
 and `AskKim/A3-6` verified read/write, per Kimberly's explicit permission.
+
+## Final update 2026-12-25: fix program batches 1-13
+
+Kimberly approved tackling every remaining item. Thirteen batches:
+1 storage HIGH, 2 concurrency, 3 security, 4 genetics/domain, 5 sync/cloud/P2P,
+6 service worker/offline, 7 importers, 8 species/errors, 9 storage/backup,
+10 accessibility/UX, 11 performance, 12 engine, 13 LOW sweep + human queue.
+
+- Batches 1-7 landed on A3-5 main (snapshot `e4ab71198`, main `c6355f618`).
+- Batches 8-13 restacked onto current main as one stack and queued as a
+  single queue branch for the merge train.
+- Engine batch 12 landed on `offline-pwa-engine` main as `d53123e`,
+  version **0.1.0-alpha.6**: formula/URL guards, decrypt salt/IV validation,
+  whitespace-passphrase refusal, CSV date/currency guards, WebRTC transfer
+  bounds, ICS/base64/weight fixes, measured ink contrast, dialog inert
+  refcount, QR codec guards, packaging README + explicit exports, and
+  mutation-gap tests (passphrase uniqueness/tamper, SHA-256 known answers).
+  Alpha.6 is **not yet published to npm** and the A3-5 pin bump remains
+  delegated (no pin bump by Muse).
+- Performance (batch 11, measured at 5k animals): save read-back compare
+  503ms to 15ms, CSV matching 6.25s to 33ms, facet counts one pass,
+  binder 650ms/59.4MiB to 101ms/5.3MiB with opt-in thumbnails.
+- Accessibility (batch 10): runtime contrast gate over every preset/mode,
+  safe focus on destructive guards, invalid-entry honesty, 7-day draft
+  recovery, detail Back returns to herd list, live regions, 48px touch floor.
+- LOW sweep (batch 13): canonical backup seal (key-order independent,
+  legacy seals still verify), locale/duplicate-safe snapshot checksum with
+  stated 0/false/'' distinguished in restore verification, malformed SDP
+  fingerprint lines void the pairing code, delete usage counts restored for
+  rows stating no species, stale batch 7/8 test expectations repaired.
+
+Everything not fixed is a named human-queue decision, a publish/pin step, or
+a device proof — see the companion report. No unowned findings remain.
