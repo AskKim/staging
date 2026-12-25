@@ -90,3 +90,10 @@ Visual check: at **360px** and **1280px**, open **Tidy Herd** on a herd with at 
 
 ## Report Back Format
 Reply in 3–5 short lines: files changed, species-isolation check, browser result, `Verified: PASS/FAIL`, `Need from you:`.
+
+## Muse Addition (2026-12-25) — Ambiguity Fixer + Orphan/Cycle Finder Check Groups
+
+Slotted in from Muse's developer-page rescue list as extra check groups inside this wizard (same screen shape, hand-the-keeper-their-choices):
+
+- **Ambiguity fixer:** one group listing flagged weights, dates, and parent links whose reading is uncertain (e.g. legacy dot-notation weights), showing both readings and letting the keeper pick; record that it was a guess. Never silently reinterpret.
+- **Orphan & cycle finder:** dangling parent links, pedigree cycles, and duplicate tags, each with repair choices (relink, clear link, merge, skip) instead of silent cleanup.

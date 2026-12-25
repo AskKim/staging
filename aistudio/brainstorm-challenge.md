@@ -1,7 +1,7 @@
 # Brainstormed Improvements — Sorted by Complexity & Tokens Needed
 
 - **Updated:** 2026-12-24
-- **Source:** All **106** entries copied verbatim from `export/brainstorm.md` (original `#` IDs preserved).
+- **Source:** All **106** original entries copied verbatim from `export/brainstorm.md` (original `#` IDs preserved), plus **5 Muse additions (#117–#121, 2026-12-25)** tiered below.
 - **How to read:** Tiers estimate engineering complexity and typical agent token/slice cost — useful for picking small safe wins or sizing work orders.
 
 ## Tier Summary
@@ -9,10 +9,10 @@
 | Tier | Count | Typical Scope |
 | --- | ---: | --- |
 | Tier 1 — Quick Wins (Low Complexity · Low Tokens) | 11 | Usually 1 small edit/slice · 1 short chat turn · minimal risk |
-| Tier 2 — Moderate (Medium Complexity · Medium Tokens) | 47 | Usually 1 focused work order · touches 1–2 screens + small helper/state |
-| Tier 3 — Substantial (High Complexity · High Tokens) | 41 | Usually 2–3 slices · multi-component UI, cross-screen data joins, print/PDF builders, or visual engines |
-| Tier 4 — Architectural / XL (Very High Complexity · Very High Tokens) | 7 | Multi-work-order · cross-layer contracts, new protocols/camera APIs, schema extensions, or rollback/undo infrastructure |
-| **Total** | **106** | |
+| Tier 2 — Moderate (Medium Complexity · Medium Tokens) | 49 | Usually 1 focused work order · touches 1–2 screens + small helper/state |
+| Tier 3 — Substantial (High Complexity · High Tokens) | 43 | Usually 2–3 slices · multi-component UI, cross-screen data joins, print/PDF builders, or visual engines |
+| Tier 4 — Architectural / XL (Very High Complexity · Very High Tokens) | 8 | Multi-work-order · cross-layer contracts, new protocols/camera APIs, schema extensions, or rollback/undo infrastructure |
+| **Total** | **111** | |
 
 ---
 
@@ -87,7 +87,7 @@
 
 ---
 
-## Tier 2 — Moderate (Medium Complexity · Medium Tokens) (47)
+## Tier 2 — Moderate (Medium Complexity · Medium Tokens) (49)
 *Usually 1 focused work order · touches 1–2 screens + small helper/state*
 
 ### 8. Saved Herd Views & Remembered Filters
@@ -374,7 +374,21 @@
 
 ---
 
-## Tier 3 — Substantial (High Complexity · High Tokens) (41)
+### 119. Quarantine Viewer for Set-Aside Copies
+- **Muse addition (2026-12-25):** developer-page self-rescue tool.
+- **Complexity note:** List/download/delete over existing quarantined copies; one diagnostics surface.
+- **Where:** Developer page / storage diagnostics
+- **Idea:** Show corrupt or set-aside database/image copies that quarantine already preserves, with date, size, reason, and download/delete choices.
+- **Why:** Quarantined copies are currently invisible, so keepers cannot recover or clean them up.
+
+### 120. Storage Forecast ("You Fill Up Around…")
+- **Muse addition (2026-12-25):** developer-page self-rescue tool.
+- **Complexity note:** Quota/growth estimation + contributor ranking; display only.
+- **Where:** Settings / developer page storage diagnostics
+- **Idea:** Show quota used, recent growth rate, a plain-English fill-up estimate, and the biggest photo/record contributors, with choices to trim.
+- **Why:** Quota-full is a data-loss trigger; warning weeks ahead beats rescuing after.
+
+## Tier 3 — Substantial (High Complexity · High Tokens) (43)
 *Usually 2–3 slices · multi-component UI, cross-screen data joins, print/PDF builders, or visual engines*
 
 ### 1. Text-Size Scale & High-Contrast "Barn Sunlight" Theme
@@ -628,7 +642,21 @@
 
 ---
 
-## Tier 4 — Architectural / XL (Very High Complexity · Very High Tokens) (7)
+### 117. One-Tap Rescue Bundle for a Helper
+- **Muse addition (2026-12-25):** developer-page self-rescue tool.
+- **Complexity note:** Multi-source bundle assembly (DB image, mirror, rolling copies, log, lane/epoch state) + download path.
+- **Where:** Developer page / `UnifiedBackupVaultPanel.tsx`
+- **Idea:** One tap downloads a single zip with the database image, JSON mirror, rolling safety copies, error log, and storage-lane/epoch state, so a keeper can hand everything to whoever is helping them — even if the app will not boot normally.
+- **Why:** Today's rescue tools save pieces; a panicked keeper should not have to know which pieces matter.
+
+### 121. Scoped Cache & Service-Worker Reset
+- **Muse addition (2026-12-25):** developer-page self-rescue tool.
+- **Complexity note:** Deployment-scoped cache/SW clearing with sibling-safety proof + preview.
+- **Where:** Developer page
+- **Idea:** Clear only this deployment's caches and service worker — never a sibling deployment on the same origin — with a plain-English preview of exactly what will be cleared.
+- **Why:** A stuck shell needs a reset button that cannot reach the live herd next door.
+
+## Tier 4 — Architectural / XL (Very High Complexity · Very High Tokens) (8)
 *Multi-work-order · cross-layer contracts, new protocols/camera APIs, schema extensions, or rollback/undo infrastructure*
 
 ### 3. Global Quick-Jump Finder (`/` or Single Tap)
@@ -672,3 +700,10 @@
 - **Where:** `src/components/ExternalImporterPanel.tsx`
 - **Idea:** Stamp every external import with a lightweight batch ID and add an **Undo This Import** button inside the Import Receipt so keepers can safely reverse a messy spreadsheet test or double-import without digging through backups.
 - **Why:** Makes importing outside spreadsheets stress-free and forgiving for non-technical users.
+
+### 118. Read-Only Safe Mode (Export First, Writes Off)
+- **Muse addition (2026-12-25):** developer-page self-rescue tool.
+- **Complexity note:** Cross-layer write gating at boot; every save path must honour it.
+- **Where:** Boot / developer page
+- **Idea:** Boot with all writes disabled when storage looks corrupt or conflicting: browse and export the herd with zero risk of a save making things worse, then exit safe mode deliberately.
+- **Why:** A keeper in a storage crisis needs a way to look and get data out without touching it.

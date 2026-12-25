@@ -103,3 +103,10 @@ Visual check (Slices B/C): at **360px** and **1280px**, export one animal packet
 
 ## Report Back Format
 Reply in 3–5 short lines: slice(s) completed, privacy/validation test result, browser result (if UI slice), `Verified: PASS/FAIL`, `Need from you:`.
+
+## Muse Addition (2026-12-25) — Emergency QR/Print Herd Summary (Failure Mode)
+
+Slotted in from Muse's developer-page rescue list; extends this packet's QR/print pieces:
+
+- A minimal **emergency herd summary** (animal, tag, sex, parents, key dates) printable or QR-encoded even when normal export pipelines fail, so a keeper can always get a readable copy of the herd out on paper or to another phone.
+- Keep it dependency-light: it must work when backup/export is the thing that is broken.

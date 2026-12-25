@@ -1,7 +1,7 @@
 # Brainstormed Improvements — Now vs. Later (Keeper Build Visibility)
 
 - **Updated:** 2026-12-24
-- **Source:** All **106** entries copied verbatim from `export/brainstorm.md` (original `#` IDs preserved).
+- **Source:** All **106** original entries copied verbatim from `export/brainstorm.md` (original `#` IDs preserved), plus **5 Muse additions (#117–#121, 2026-12-25)**, all **Now** (developer-page rescue affects current keeper experience).
 - **Verified against:** `src/app/contentPluginManifest.ts` and `src/app/moduleHiderIds.ts` (keeper build defaults).
 
 ## Keeper-Build Visibility Legend
@@ -15,13 +15,13 @@
 
 | Bucket | Count |
 | --- | ---: |
-| **Now** (active today) | 62 |
+| **Now** (active today) | 67 |
 | **Later** (hidden or new) | 44 |
-| **Total** | **106** |
+| **Total** | **111** |
 
 ---
 
-## Now — Visible / Active Modules in Keeper Build (62)
+## Now — Visible / Active Modules in Keeper Build (67)
 *Affects screens, modals, and framework plumbing that are **active** to the user today. Hybrid entries that also mention a hidden module note which smaller piece waits for Later.*
 
 ### 1. Text-Size Scale & High-Contrast "Barn Sunlight" Theme
@@ -351,6 +351,36 @@
 - **Why:** Keeps seasonal maintenance from slipping through the cracks when weather shifts fast.
 
 ---
+
+### 117. One-Tap Rescue Bundle for a Helper
+- **Muse addition (2026-12-25):** developer-page self-rescue tool.
+- **Where:** Developer page / `UnifiedBackupVaultPanel.tsx`
+- **Idea:** One tap downloads a single zip with the database image, JSON mirror, rolling safety copies, error log, and storage-lane/epoch state, so a keeper can hand everything to whoever is helping them — even if the app will not boot normally.
+- **Why:** Today's rescue tools save pieces; a panicked keeper should not have to know which pieces matter.
+
+### 118. Read-Only Safe Mode (Export First, Writes Off)
+- **Muse addition (2026-12-25):** developer-page self-rescue tool.
+- **Where:** Boot / developer page
+- **Idea:** Boot with all writes disabled when storage looks corrupt or conflicting: browse and export the herd with zero risk of a save making things worse, then exit safe mode deliberately.
+- **Why:** A keeper in a storage crisis needs a way to look and get data out without touching it.
+
+### 119. Quarantine Viewer for Set-Aside Copies
+- **Muse addition (2026-12-25):** developer-page self-rescue tool.
+- **Where:** Developer page / storage diagnostics
+- **Idea:** Show corrupt or set-aside database/image copies that quarantine already preserves, with date, size, reason, and download/delete choices.
+- **Why:** Quarantined copies are currently invisible, so keepers cannot recover or clean them up.
+
+### 120. Storage Forecast ("You Fill Up Around…")
+- **Muse addition (2026-12-25):** developer-page self-rescue tool.
+- **Where:** Settings / developer page storage diagnostics
+- **Idea:** Show quota used, recent growth rate, a plain-English fill-up estimate, and the biggest photo/record contributors, with choices to trim.
+- **Why:** Quota-full is a data-loss trigger; warning weeks ahead beats rescuing after.
+
+### 121. Scoped Cache & Service-Worker Reset
+- **Muse addition (2026-12-25):** developer-page self-rescue tool.
+- **Where:** Developer page
+- **Idea:** Clear only this deployment's caches and service worker — never a sibling deployment on the same origin — with a plain-English preview of exactly what will be cleared.
+- **Why:** A stuck shell needs a reset button that cannot reach the live herd next door.
 
 ## Later — Hidden Modules/Plugins or New Capabilities (44)
 *Builds on modules/plugins currently **hidden** in `src/app/contentPluginManifest.ts` or `src/app/moduleHiderIds.ts`, OR introduces an entirely new module, browser API, or transfer protocol.*

@@ -1,7 +1,7 @@
 # Brainstormed Improvements — Sorted by Category
 
 - **Updated:** 2026-12-24
-- **Source:** All **106** entries copied verbatim from `export/brainstorm.md` (none dropped or reworded; original `#` IDs preserved).
+- **Source:** All **106** original entries copied verbatim from `export/brainstorm.md` (none dropped or reworded; original `#` IDs preserved), plus **5 Muse additions (#117–#121, 2026-12-25)** in Import, Export, Backup, Data Health & OCR.
 - **Outside:** `ADVERSARIAL_AUDIT.md`.
 
 ## Category Index
@@ -20,9 +20,9 @@
 | Tasks, Calendar & Scheduling | 7 |
 | Feed, Economics, Processing, Fiber & Tax | 11 |
 | Client CRM, Sales & Barn Journal | 6 |
-| Import, Export, Backup, Data Health & OCR | 12 |
+| Import, Export, Backup, Data Health & OCR | 17 |
 | Printing, Packets, Reports & Onboarding | 10 |
-| **Total** | **106** |
+| **Total** | **111** |
 
 ---
 
@@ -509,7 +509,7 @@
 
 ---
 
-## Import, Export, Backup, Data Health & OCR (12)
+## Import, Export, Backup, Data Health & OCR (17)
 *Safer spreadsheets, rollback history, QR/transfer handoffs, backup confidence, Cold Store peeks, and OCR helpers.*
 
 ### 5. In-App Camera QR Scanner for Printed Cage Cards
@@ -573,6 +573,36 @@
 - **Why:** Protects non-technical keepers against lost phones or cleared browser data.
 
 ---
+
+### 117. One-Tap Rescue Bundle for a Helper
+- **Muse addition (2026-12-25):** developer-page self-rescue tool.
+- **Where:** Developer page / `UnifiedBackupVaultPanel.tsx`
+- **Idea:** One tap downloads a single zip with the database image, JSON mirror, rolling safety copies, error log, and storage-lane/epoch state, so a keeper can hand everything to whoever is helping them — even if the app will not boot normally.
+- **Why:** Today's rescue tools save pieces; a panicked keeper should not have to know which pieces matter.
+
+### 118. Read-Only Safe Mode (Export First, Writes Off)
+- **Muse addition (2026-12-25):** developer-page self-rescue tool.
+- **Where:** Boot / developer page
+- **Idea:** Boot with all writes disabled when storage looks corrupt or conflicting: browse and export the herd with zero risk of a save making things worse, then exit safe mode deliberately.
+- **Why:** A keeper in a storage crisis needs a way to look and get data out without touching it.
+
+### 119. Quarantine Viewer for Set-Aside Copies
+- **Muse addition (2026-12-25):** developer-page self-rescue tool.
+- **Where:** Developer page / storage diagnostics
+- **Idea:** Show corrupt or set-aside database/image copies that quarantine already preserves, with date, size, reason, and download/delete choices.
+- **Why:** Quarantined copies are currently invisible, so keepers cannot recover or clean them up.
+
+### 120. Storage Forecast ("You Fill Up Around…")
+- **Muse addition (2026-12-25):** developer-page self-rescue tool.
+- **Where:** Settings / developer page storage diagnostics
+- **Idea:** Show quota used, recent growth rate, a plain-English fill-up estimate, and the biggest photo/record contributors, with choices to trim.
+- **Why:** Quota-full is a data-loss trigger; warning weeks ahead beats rescuing after.
+
+### 121. Scoped Cache & Service-Worker Reset
+- **Muse addition (2026-12-25):** developer-page self-rescue tool.
+- **Where:** Developer page
+- **Idea:** Clear only this deployment's caches and service worker — never a sibling deployment on the same origin — with a plain-English preview of exactly what will be cleared.
+- **Why:** A stuck shell needs a reset button that cannot reach the live herd next door.
 
 ## Printing, Packets, Reports & Onboarding (10)
 *Binder packs, barn posters, thermal labels, vet packets, progeny/annual summaries, and first-run tours.*

@@ -86,3 +86,10 @@ Visual check: at **360px** and **1280px**, click **Compare** on a backup after a
 
 ## Report Back Format
 Reply in 3–5 short lines: files changed, diff check result, browser check result, `Verified: PASS/FAIL`, `Need from you:`.
+
+## Muse Addition (2026-12-25) — Backup Health Check + Test-Restore Sandbox
+
+Slotted in from Muse's developer-page rescue list; overlaps brainstorm **#41 Monthly "Backup Drill"** and extends this work order's compare preview. Build once, together:
+
+- **Backup health check:** monthly one-tap **"Test My Latest Backup"** drill that feeds a **regular backup** (Kimberly's preference — not snapshot-only) back through the app's own restore parser in memory, counts records + photos, verifies checksums, and stamps **"Verified OK on `<date>`"**. Show "last verified good copy" for every safety copy, not just the newest.
+- **Test-restore sandbox (extension of Compare):** restore the selected backup into a throwaway workspace and show counts/diffs against the live herd before anything touches real records. Closing the sandbox leaves the live herd untouched.
