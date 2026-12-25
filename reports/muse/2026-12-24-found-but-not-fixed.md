@@ -1,20 +1,18 @@
 # Found but not fixed — Muse adversarial audits, 2026-12-24
 
-> **Update later on 2026-12-24:** Kimberly approved engine fixes + npm
+> **Final status, 2026-12-24:** Kimberly approved engine fixes + npm
 > publish. Items 1–7 of the engine list below (follower saves, print
 > sanitiser, vault seal/AAD/guards, silent CSV truncation, merge comparator,
 > plus batches 3/6 lock + OPFS abort) are implemented as 0.1.0-alpha.5
-> and have **landed on `offline-pwa-engine` main** as snapshot commit
-> `c169fd134e9545969fc58eef957d659212bfaf93` (971 tests green, rebased
-> onto `e605218`). The npm publish is **not yet done**: the connector
-> lacks workflow-dispatch/workflows permission, so publishing needs
-> Kimberly to dispatch the repo's npm workflow from GitHub Actions with
-> `dry_run=false`, or to cut a GitHub Release. The A3-5 pin bump to
-> alpha.5 and queueing of the weight/decisions batches are in progress
-> (not yet done). Everything else below remains open as written;
-> cherry-picking the weight/decisions batches onto current main conflicts
-> only in generated files (KNOWLEDGE_BASE / reading map / decisions
-> index), resolved by regenerating.
+> and have **landed on `offline-pwa-engine` main** as commit `c169fd1`
+> (971 tests green). **Not yet on npm:** the connector lacks
+> workflow-dispatch permission, so publishing needs Kimberly to run
+> Actions → Publish npm with `dry_run=false`, or cut a GitHub Release.
+> The A3-5 pin bump was intentionally skipped (Kimberly's on-deck person
+> owns it). Weight notation **landed** on A3-5 main (`8ae6b759a`);
+> decisions **landed** (`634401ba9`, 143 decisions). Access to
+> `AskKim/Muse` and `AskKim/A3-6` verified read/write. Everything else
+> below remains open as written.
 
 Companion to `2026-12-24-biggest-wins.md`. Everything below was found by the
 16 audits (8 on AskKim/A3-5, 8 on AskKim/offline-pwa-engine) and **not**
@@ -25,21 +23,15 @@ Kimberly have file:line, reproductions, and killing tests.
 
 ## Blocked on Kimberly's decision
 
-- **Engine batches 3 + 6** (A3-5 audit #1): cross-tab lock falls back
-  *unlocked* after 5s (hiding the tab triggers it in 25ms; reproduced second
-  tab writing while first held the lock), and OPFS `createWritable` error
-  path `close()`s, committing a partial file — `abort()` is never called and
-  the interface has no abort. Both verified still present in the engine.
-  Landing = engine repo change + npm publish + A3-5 pin bump. Not done:
-  no go-ahead yet. Recommendation: the engine release carrying these should
-  also carry the next five items, since A3-5 semantics assume
-  save-happened-or-not, lock-excludes, follower-reported, preview-complete,
-  labels-vouched.
-- **Weight + decisions batches** built locally, not queued: `9.5` always
-  decimal, `9#5` = 9 lb 5 oz, ambiguous imported dot weights flagged for the
-  keeper. Open questions: store ambiguous imports as decimal pending
-  correction vs leave unweighed; remove/relabel the ARBA lbs.oz dot export
-  (round-trip trap).
+- **Engine alpha.5 publish + pin bump:** fixes landed on engine main
+  (`c169fd1`) but alpha.5 is **not yet on npm** — Kimberly needs to run
+  Actions → Publish npm with `dry_run=false` or cut a GitHub Release
+  (connector lacks workflow dispatch). A3-5 pin bump intentionally skipped;
+  Kimberly's on-deck person owns it. Until publish + pin bump, A3-5 still
+  runs alpha.4 behavior (lock fallback, partial-commit writes, etc.).
+- **Weight open questions** (batch itself landed, `8ae6b759a`): ambiguous
+  imported dot weights stored decimal pending correction vs left unweighed;
+  remove/relabel the ARBA lbs.oz dot export (round-trip trap).
 - **Stranger-install test** for the engine package was blocked by a runtime
   security check on the packed tarball; alias/export findings below are
   labelled inferred until someone installs it into a fresh host app. Single
@@ -126,9 +118,8 @@ depending on these are labelled inference in the full reports.
 
 ## Suggested order when Kimberly says go
 
-Engine release first (abort-on-error writes, lock fails closed, follower
-writes refuse loudly, print sanitiser, vault checksum/AAD + epoch guards,
-stop silent CSV truncation, comparator total order), then A3-5: 25k cap,
+Publish alpha.5 to npm + A3-5 pin bump first (engine fixes already on
+engine main), then A3-5: 25k cap,
 merge-door safety copies + future-stamp clamp, print-title escaping,
 genetics honesty, contrast gate, sample-guard focus, draft recovery,
 back-button herd list, dam-line COI tests.

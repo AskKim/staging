@@ -52,10 +52,17 @@ places the edges drifted from those principles, not a fragile app.
    previews flagging newly sample-managed animals with keeper choice across
    CSV, HerdBoss, JSON, Evans, OCR, kindling, and calendar imports.
 
-Batches 1, 2, 4, 5 landed; the A3-5 pin bump to engine alpha.5 and
-queueing of the weight-notation (`9.5` decimal, `9#5` lb/oz) and
-decisions-ledger batches are in progress (not yet done — see the update
-below).
+5. **Weight notation** (`8ae6b759a`) — `9.5` is always decimal (9½ lb or
+   9.5 kg by regional unit); `9#5` is the only lb/oz shorthand; ambiguous
+   imported dot weights are flagged for the keeper instead of silently
+   reinterpreted.
+6. **Decisions ledger** (`634401ba9`, 143 decisions) — Kimberly's principles
+   logged for the whole team: hand the user their choices, never cause data
+   loss, easy in / easy out (Rosetta Stone as theory).
+
+Batches 1, 2, 4, 5 plus weight and decisions all landed on A3-5 main.
+The A3-5 pin bump to engine alpha.5 was intentionally skipped — Kimberly
+has someone on deck for that.
 
 ## Engine: what proved strong
 
@@ -102,12 +109,11 @@ script gates green; A3-5 typechecks clean against the packed alpha.5):
 7. Sync merge comparator is a total order; merge converges and replays
    idempotently, with the first-ever genericSync test suite.
 
-**Status as of this update:** the alpha.5 fixes have **landed on
-`offline-pwa-engine` main** as snapshot commit
-`c169fd134e9545969fc58eef957d659212bfaf93` (971 tests green, rebased onto
-`e605218`). The npm publish is **not yet done**: the connector lacks
-workflow-dispatch/workflows permission, so publishing needs Kimberly to
-dispatch the repo's npm workflow from GitHub Actions with
-`dry_run=false`, or to cut a GitHub Release. The A3-5 pin bump to alpha.5
-and queueing of the weight and decisions batches are in progress; neither
-the pin bump nor those queueings should be read as done yet.
+**Final status:** the alpha.5 fixes have **landed on
+`offline-pwa-engine` main** as commit `c169fd1` (971 tests green). The npm
+publish is **not yet on npm**: the connector lacks workflow-dispatch
+permission, so publishing needs Kimberly to run Actions → Publish npm with
+`dry_run=false`, or cut a GitHub Release. The A3-5 pin bump was
+intentionally skipped (Kimberly's on-deck person owns it). Weight notation
+and decisions batches landed on A3-5 main (above). Access to `AskKim/Muse`
+and `AskKim/A3-6` verified read/write, per Kimberly's explicit permission.
