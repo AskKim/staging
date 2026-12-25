@@ -5,25 +5,23 @@
 - **Target Model:** Small/fast coding model (split into tiny slices; Slice A is 100% pure, zero UI risk)
 - **Slices:** 3 small slices
 
+> Read `WO-COMMON.md` once first — token rules, principles, never-touch, a11y baseline, report format. Below is WO-specific only.
+
 ## Goal
 Create a **versioned, self-contained, 100% offline** `.pedigree-transfer.json` packet holding **one animal** plus its 3–4 generation ancestor tree, optional photo, genotype/carrier disclosures, and show honors — so a breeder can hand an importable pedigree to a buyer at a show with zero cell service, zero cloud, and zero accounts.
 
-## Read First (ONLY these — do not scan the repo)
+## Read first only
 1. `src/domain/qrCode.ts` (full file, 100 lines — note it explicitly mentions record transfer is not built yet!)
 2. `src/components/pedigree/PedigreeControlsPanel.tsx` (top 80 lines — future UI home for Export button)
 3. `src/components/ExternalImporterPanel.tsx` (full file, 110 lines — future UI home for 1-tap Import)
 4. `src/domain/pedigreeCalculator.ts` (grep `ancestor` / `export function` — reuse tree traversal, do NOT rewrite!)
 
 ## Do NOT Touch
-- `src/main.tsx`, `src/App.tsx`, `index.html`
-- `node_modules/@askkim/offline-pwa-engine/`
-- `AGENTS.md`, `GEMINI.md`, `.ai-studio-slim-meta.json`
 - Do NOT flip `qr-codes` from `hidden` to `active` in `src/app/contentPluginManifest.ts` without explicit owner approval!
 - **Security/Privacy rule:** NEVER include seller's private Client CRM data, buyer emails/phones, financial prices, unrelated herd animals, or internal notes inside the transfer packet!
 - **Validation rule:** Treat every imported `.pedigree-transfer.json` as **untrusted external data** — validate version, types, string lengths, photo MIME/size, and reject prototype-pollution keys (`__proto__`, `constructor`, `prototype`)!
-- Do NOT use `as any`, `@ts-ignore`, `@ts-expect-error`, or `window.alert`.
 
-## Pre-Decided Design (Copy This Exactly)
+## Design (copy exactly)
 
 ### Portable Envelope Schema (`src/domain/transferPacket.ts`)
 Pure TypeScript — zero DOM/React imports, reusable for single-animal handoffs, bloodline subset exports (`#60`), and future P2P sharing!
@@ -88,32 +86,30 @@ Pure functions:
 1. Register `.pedigree-transfer.json` inside `ExternalImporterPanel.tsx` / importer flow with plain-English preview: subject animal, ancestor count, possible duplicate warnings, and species match check before committing.
 2. Stamp imported records with `importBatchId` if WO-04 exists (free Undo support!).
 
-## Accessibility Checklist (Mandatory)
+## A11y (plus WO-COMMON baseline)
 - Export/Import dialogs: `role="dialog"`, `aria-modal="true"`, `aria-labelledby`, Escape closes, focus returns to opener.
 - Toggle/radio options (`3 gen` / `4 gen`, `Include photo`): `min-h-11`, explicit `<label htmlFor>`.
 - Duplicate and species-mismatch warnings use plain-English `role="alert"` text + icon (never color alone).
 - Privacy confirmation text uses clear `text-sm` body font (never tiny fine print).
 - Zero horizontal overflow at `360px` phone width.
 
-## Guardrails & Verification
+## Verify
 ```bash
 npm run verify:fast && npm run verify:a11y-targets && npm run verify:a11y-keyboard && npm run verify:layers && npm run verify:silent-catches && npm run build
 ```
 Visual check (Slices B/C): at **360px** and **1280px**, export one animal packet, import it into a fresh test herd of the same species, verify ancestors link properly, confirm zero private notes leaked, and verify importing into a different species shows a clear blocked warning.
 
-## Report Back Format
-Reply in 3–5 short lines: slice(s) completed, privacy/validation test result, browser result (if UI slice), `Verified: PASS/FAIL`, `Need from you:`.
+Report per WO-COMMON; WO-specific: Reply in 3–5 short lines: slice(s) completed, privacy/validation test result, browser result (if UI slice), `Verified: PASS/FAIL`, `Need from you:`.
 
-## Muse Addition (2026-12-25) — Emergency QR/Print Herd Summary (Failure Mode)
+## Muse addition — Emergency QR/Print Herd Summary (Failure Mode)
 
 Slotted in from Muse's developer-page rescue list; extends this packet's QR/print pieces:
 
 - A minimal **emergency herd summary** (animal, tag, sex, parents, key dates) printable or QR-encoded even when normal export pipelines fail, so a keeper can always get a readable copy of the herd out on paper or to another phone.
 - Keep it dependency-light: it must work when backup/export is the thing that is broken.
 
-## Robustness Addendum (Muse, 2026-12-25)
+## Addendum (2026-12-25)
 
-Before starting: confirm every Read-First path still exists (grep, don't assume); if a pointer moved, follow the symbol, note the new path in your report. Principles that override convenience: never cause data loss, hand the keeper their choices, sample animals are always sample, `9.5` is decimal / `9#5` is lb-oz. Decision-shaped unknowns go to the human queue (`src/domain/humanAttentionRegister.ts`) — don't guess-fix. Engine is a pinned npm package (alpha.5 in A3-5; alpha.6 unpublished by policy): never edit it or bump the pin. Land via merge train (`queue-*` branch) only; never Pedigree, never direct main.
 - **Changed since creation:** import-security batches landed — packet import is an import door: gated safety copy before commit, future-timestamp clamp, sample-parent guard (packet ancestor matching a sample animal must warn, never silently convert/delete), prototype-key and size caps as specified. Easy-in/easy-out principle: packet format documented in-file so other tools can read it.
 - **Edge cases:** ancestor cycle in packet (reject, don't loop); duplicate tattoo different animal (keeper choice, no silent fold); photo MIME spoofing; packet from newer version (plain refusal); genotype disclosure absent vs unknown — never fabricate homozygosity.
 - **Acceptance:** [ ] round-trip identity [ ] zero private fields (test enumerates) [ ] hostile packet suite rejected [ ] safety copy gates commit.

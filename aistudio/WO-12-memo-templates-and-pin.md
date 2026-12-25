@@ -2,26 +2,23 @@
 
 - **Brainstorm ID:** `#28` (Tier 1 Quick Win — #2 easiest in `brainstorm-challenge.md`)
 - **Bucket:** `Now` (visible in keeper build — `memo` and `dashboard` are `active`)
-- **Target Model:** Small/fast coding model (all design decisions pre-made below)
 - **Slices:** 2 tiny slices
+
+> Read `WO-COMMON.md` once first — token rules, principles, never-touch, a11y baseline, report format. Below is WO-specific only.
 
 ## Goal
 Add 4 starter templates (**Feed Mixing Ratio**, **Emergency Vet Contacts**, **Show Check-In Numbers**, **Barn Checklist**) inside `SpeciesMemoScreen` and a toggle to pin a compact, safe **read-only excerpt** of that species' memo onto `SpeciesDashboardScreen`.
 
-## Read First (ONLY these — do not scan the repo)
+## Read first only
 1. `src/domain/speciesMemo.ts` (lines 20–50 and 95–120 — `MAX_SPECIES_MEMO_CHARS`, `sanitizeSpeciesMemo`, `parseMemoBlocks`)
 2. `src/components/SpeciesMemoScreen.tsx` (lines 1–60 + search where toolbar buttons render)
 3. `src/components/SpeciesDashboardScreen.tsx` (search `SpeciesHubBlocks` or top block area — read ±30 lines)
 
 ## Do NOT Touch
-- `src/main.tsx`, `src/App.tsx`, `index.html`
-- `node_modules/@askkim/offline-pwa-engine/`
-- `AGENTS.md`, `GEMINI.md`, `.ai-studio-slim-meta.json`
 - **Security rule:** Render pinned dashboard excerpts ONLY through `parseMemoBlocks` / plain text React elements — **NEVER** `dangerouslySetInnerHTML`!
 - Do NOT overwrite existing memo text silently when inserting a template — always **append** below a blank line (or ask inline if non-empty!).
-- Do NOT use `as any`, `@ts-ignore`, `@ts-expect-error`, or `window.confirm`.
 
-## Pre-Decided Design (Copy This Exactly)
+## Design (copy exactly)
 
 ### 1. Templates & Pin Preference (`src/domain/memoTemplates.ts` — zero DOM/React imports)
 ```ts
@@ -59,25 +56,23 @@ export function buildPinnedMemoExcerpt(rawText: string, maxLines = 5, maxChars =
 1. Add **Insert Template** menu + **Pin excerpt to Dashboard** toggle in `SpeciesMemoScreen.tsx`.
 2. Render read-only pinned excerpt card in `SpeciesDashboardScreen.tsx`.
 
-## Accessibility Checklist (Mandatory)
+## A11y (plus WO-COMMON baseline)
 - Every button/toggle: `min-h-11` (`>= 44px`).
 - Pin toggle uses `role="switch"` + `aria-checked` + explicit `<label>`.
 - Template menu supports `Escape` to close and returns focus to `Insert Template` button.
 - Announce template insert via `role="status"` `aria-live="polite"`.
 - Zero horizontal overflow at `360px` width; excerpt text at least `text-sm`.
 
-## Guardrails & Verification
+## Verify
 ```bash
 npm run verify:fast && npm run verify:a11y-targets && npm run verify:a11y-keyboard && npm run verify:layers && npm run build
 ```
 Visual check: at **360px** and **1280px**, insert a template into Rabbit memo, toggle **Pin excerpt to Dashboard**, check Rabbit Dashboard shows it safely, then switch to another species and confirm it does NOT bleed over.
 
-## Report Back Format
-Reply in 3–5 short lines: files changed, species-isolation & XSS-safe check, browser result, `Verified: PASS/FAIL`, `Need from you:`.
+Report per WO-COMMON; WO-specific: Reply in 3–5 short lines: files changed, species-isolation & XSS-safe check, browser result, `Verified: PASS/FAIL`, `Need from you:`.
 
-## Robustness Addendum (Muse, 2026-12-25)
+## Addendum (2026-12-25)
 
-Before starting: confirm every Read-First path still exists (grep, don't assume); if a pointer moved, follow the symbol, note the new path in your report. Principles that override convenience: never cause data loss, hand the keeper their choices, sample animals are always sample, `9.5` is decimal / `9#5` is lb-oz. Decision-shaped unknowns go to the human queue (`src/domain/humanAttentionRegister.ts`) — don't guess-fix. Engine is a pinned npm package (alpha.5 in A3-5; alpha.6 unpublished by policy): never edit it or bump the pin. Land via merge train (`queue-*` branch) only; never Pedigree, never direct main.
 - **Changed since creation:** print-sanitiser/XSS fixes landed — pinned excerpt rendering stays plain-text/React only, including template-inserted content; no HTML path even for 'trusted' templates.
 - **Edge cases:** template insert at max-chars boundary (truncate template, never existing text; warn); pin excerpt of memo edited/deleted (dashboard updates or hides, never stale); species switch swaps pin; memo with only whitespace.
 - **Acceptance:** [ ] append never overwrites [ ] excerpt plain-text proven by test with markup input [ ] per-species pin isolation [ ] max-chars respected.

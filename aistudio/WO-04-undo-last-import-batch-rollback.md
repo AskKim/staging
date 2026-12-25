@@ -2,27 +2,24 @@
 
 - **Brainstorm ID:** `#98` (Rank #4 in `brainstorm-biggestwins.md`)
 - **Bucket:** `Now` (visible in keeper build — `csv-importer` is `active`)
-- **Target Model:** Small/fast coding model (all design decisions pre-made below)
 - **Slices:** 2 small slices (keep Slice A pure logic before touching UI!)
+
+> Read `WO-COMMON.md` once first — token rules, principles, never-touch, a11y baseline, report format. Below is WO-specific only.
 
 ## Goal
 Stamp newly imported records from external spreadsheets with a lightweight `importBatchId` and add a safe **Undo This Import** button inside the Import Receipt (plus recent batch history) so a keeper can reverse a messy test import or double-import in one tap — without deleting animals that were later edited by hand unless explicitly confirmed.
 
-## Read First (ONLY these — do not scan the repo)
+## Read first only
 1. `src/components/ExternalImporterPanel.tsx` (full file, 110 lines)
 2. `src/domain/importers/importerTypes.ts` (search `receipt`, `Receipt`, `Batch`, `Animal`)
 3. `src/domain/importers/csvPedigreeImporter.ts` (search where imported records are returned — read only matching window)
 4. `src/hooks/workspaceStore/` — grep `importReceipt` to find the exact action that commits an import.
 
 ## Do NOT Touch
-- `src/main.tsx`, `src/App.tsx`, `index.html`
-- `node_modules/@askkim/offline-pwa-engine/`
-- `AGENTS.md`, `GEMINI.md`, `.ai-studio-slim-meta.json`
 - Do NOT modify hidden importers (`src/domain/importers/herdBoss*`, `src/domain/importers/evans/*`, `ocr-parser`).
 - Do NOT break existing workspace backup/JSON schema validation — `importBatchId` MUST be **optional** (`importBatchId?: string`).
-- Do NOT use `as any`, `@ts-ignore`, `@ts-expect-error`, or `window.confirm`.
 
-## Pre-Decided Design (Copy This Exactly)
+## Design (copy exactly)
 
 ### 1. Optional Provenance Field & Batch Record (`src/domain/importers/importBatchHistory.ts`)
 - Add optional `importBatchId?: string` on imported animal records (and preserve it cleanly in snapshots — NO destructive migration needed!).
@@ -73,25 +70,23 @@ export interface ImportRollbackPlan {
 2. Add rollback action removing only `plan.removableAnimalIds` and marking batch `undoneAt`.
 3. Add inline **Undo This Import** + **Recent Imports** UI in `ExternalImporterPanel.tsx`.
 
-## Accessibility Checklist (Mandatory)
+## A11y (plus WO-COMMON baseline)
 - Every button (`Undo This Import`, `Yes, remove`, `Cancel`, `Recent Imports` toggle): `min-h-11`.
 - Inline confirm panel uses `role="region"` / `role="alertdialog"` with `aria-labelledby`, Escape cancels, focus moves cleanly to `Cancel` (safe default!).
 - Status badge uses text (`Undone` / `Active`), never color alone.
 - Live status update via `role="status"` `aria-live="polite"`: *"Removed 4 animals from import."*
 - Check `check:schema-change-bump` — note `importBatchId` is purely optional; do NOT bump schema destructively!
 
-## Guardrails & Verification
+## Verify
 ```bash
 npm run verify:fast && npm run check:schema-change-bump && npm run verify:a11y-targets && npm run verify:layers && npm run verify:silent-catches && npm run build
 ```
 Visual check: import a 3-row CSV at **360px** and **1280px**, verify receipt shows **Undo This Import**, cancel once, then confirm Undo removes only those 3 rows while leaving existing animals untouched.
 
-## Report Back Format
-Reply in 3–5 short lines: files changed, rollback safety test result, browser check result, `Verified: PASS/FAIL`, `Need from you:`.
+Report per WO-COMMON; WO-specific: Reply in 3–5 short lines: files changed, rollback safety test result, browser check result, `Verified: PASS/FAIL`, `Need from you:`.
 
-## Robustness Addendum (Muse, 2026-12-25)
+## Addendum (2026-12-25)
 
-Before starting: confirm every Read-First path still exists (grep, don't assume); if a pointer moved, follow the symbol, note the new path in your report. Principles that override convenience: never cause data loss, hand the keeper their choices, sample animals are always sample, `9.5` is decimal / `9#5` is lb-oz. Decision-shaped unknowns go to the human queue (`src/domain/humanAttentionRegister.ts`) — don't guess-fix. Engine is a pinned npm package (alpha.5 in A3-5; alpha.6 unpublished by policy): never edit it or bump the pin. Land via merge train (`queue-*` branch) only; never Pedigree, never direct main.
 - **Changed since creation:** import batches landed — merge doors now take gated safety copies, future timestamps clamped, sample-parent import guard with keeper choice, same-name CSV identity namespaced. Rollback must compose: never remove sample-managed or keeper-chosen-kept animals silently; pre-rollback safety copy is mandatory (abort if it fails, per safety-backup gating), not 'if helper exists'.
 - **Edge cases:** batch partially undone then re-undone (idempotent); imported animal since edited (kept, listed); imported animal now a parent (kept); batch log in localStorage but records restored from older backup (ids absent → plan shows 0 removable, no error).
 - **Acceptance:** [ ] matched rows untouched [ ] safety copy failure aborts rollback [ ] kept-because-referenced list accurate [ ] species isolation.

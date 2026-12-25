@@ -2,26 +2,23 @@
 
 - **Brainstorm ID:** `#1` (Rank #1 in `brainstorm-biggestwins.md`)
 - **Bucket:** `Now` (visible in keeper build)
-- **Target Model:** Small/fast coding model (all design decisions pre-made below)
 - **Slices:** 2 small slices (stop after Slice A if context/time is tight)
+
+> Read `WO-COMMON.md` once first — token rules, principles, never-touch, a11y baseline, report format. Below is WO-specific only.
 
 ## Goal
 Let keepers pick a saved text-size scale (`100% / 112% / 125% / 140%`) and a high-contrast **Barn Sunlight** appearance mode so micro-labels (`10px–11px`) and borders stay readable on small Android phones outdoors with weak eyes.
 
-## Read First (ONLY these — do not scan the repo)
+## Read first only
 1. `src/domain/themePalette.ts` (top 80 lines — pure color math importing `@engine/primitives/themeColor`)
 2. `src/components/settings-sync/AppearanceSection.tsx` (full file)
 3. `src/components/settings-sync/settingsSyncTypes.tsx` (search `theme` / `CustomThemeColors`)
 4. `src/index.css` (lines 1–120 — CSS variables & font/border tokens)
 
 ## Do NOT Touch
-- `src/main.tsx`, `src/App.tsx`, `index.html` (protected by `BOOT_ENTRY_LOCK_CHECKSUMS`)
-- `node_modules/@askkim/offline-pwa-engine/` (read-only package; do NOT edit)
-- `AGENTS.md`, `GEMINI.md`, `.ai-studio-slim-meta.json`
 - Do NOT rewrite existing light/dark theme math; keep defaults identical when `textScale === '100'` and `sunlight === false`.
-- Do NOT use `as any`, `@ts-ignore`, `@ts-expect-error`, `window.alert`, or inline `<style>` tags.
 
-## Pre-Decided Design (Copy This Exactly)
+## Design (copy exactly)
 
 ### Storage Keys & Types (in `src/domain/themePalette.ts` or new `src/domain/displayPrefs.ts`)
 ```ts
@@ -62,7 +59,7 @@ export const DEFAULT_DISPLAY_PREFS: DisplayAccessibilityPrefs = {
 2. Keep the existing 400ms double-tap guard pattern (`runThemeAction`).
 3. Ensure changing Text Size to `140%` does not clip or break `MobileBottomNav`, `PrimaryNav`, or `AppearanceSection` at `360px` width.
 
-## Accessibility Checklist (Mandatory)
+## A11y (plus WO-COMMON baseline)
 - Every button/toggle: `min-h-11 min-w-11` (`>= 44×44px` tap target).
 - Text-size group uses `role="radiogroup"` with `aria-label="Text size"` and `aria-checked` on each button (or `aria-pressed`).
 - Sunlight toggle uses `role="switch"` + `aria-checked` + plain-English `<label>`.
@@ -71,19 +68,17 @@ export const DEFAULT_DISPLAY_PREFS: DisplayAccessibilityPrefs = {
 - No color-only state (selected button also shows bold border + checkmark/underline).
 - Verify no horizontal overflow at `360px` width at `140%` scale.
 
-## Guardrails & Verification
+## Verify
 Run in one command:
 ```bash
 npm run verify:fast && npm run verify:a11y-targets && npm run verify:reflow && npm run verify:layers && npm run verify:naming && npm run build
 ```
 Visual check (required before finishing): open Settings → Appearance, `Bench`, and `Herd` at **360px** and **1280px** widths with console open; test `100%`, `140%`, and **Barn Sunlight** ON/OFF. Confirm zero console errors and zero clipped controls.
 
-## Report Back Format
-Reply in 3–5 short lines: files changed, what you saw in browser (phone + desktop), `Verified: PASS` or `FAIL — <check>`, and `Need from you:`.
+Report per WO-COMMON; WO-specific: Reply in 3–5 short lines: files changed, what you saw in browser (phone + desktop), `Verified: PASS` or `FAIL — <check>`, and `Need from you:`.
 
-## Robustness Addendum (Muse, 2026-12-25)
+## Addendum (2026-12-25)
 
-Before starting: confirm every Read-First path still exists (grep, don't assume); if a pointer moved, follow the symbol, note the new path in your report. Principles that override convenience: never cause data loss, hand the keeper their choices, sample animals are always sample, `9.5` is decimal / `9#5` is lb-oz. Decision-shaped unknowns go to the human queue (`src/domain/humanAttentionRegister.ts`) — don't guess-fix. Engine is a pinned npm package (alpha.5 in A3-5; alpha.6 unpublished by policy): never edit it or bump the pin. Land via merge train (`queue-*` branch) only; never Pedigree, never direct main.
 - **Changed since creation:** a11y fix batch landed — runtime theme colours are now pinned in the contrast gate; sunlight tokens must be added to that gate, not just unit-tested, or the gate will (correctly) fail. Dark-theme-default and muted-text findings were addressed; do not re-fix.
 - **Edge cases:** 140% + sunlight + custom colours together; OS font scaling on top of app scale; print/PDF unaffected by text scale; prefs survive backup restore/erase (erase clears them — verify, don't assume).
 - **Acceptance:** [ ] defaults byte-identical at 100%/off [ ] contrast gate passes incl. sunlight pairs [ ] 360px at 140% no clipped nav/controls [ ] prefs persist reload, garbage prefs fall back silently.

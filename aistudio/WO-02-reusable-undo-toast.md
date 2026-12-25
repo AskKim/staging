@@ -2,27 +2,24 @@
 
 - **Brainstorm ID:** `#36` (Rank #2 in `brainstorm-biggestwins.md`)
 - **Bucket:** `Now` (visible in keeper build)
-- **Target Model:** Small/fast coding model (all design decisions pre-made below)
 - **Slices:** 2 small slices
+
+> Read `WO-COMMON.md` once first — token rules, principles, never-touch, a11y baseline, report format. Below is WO-specific only.
 
 ## Goal
 Extract one tiny, reusable **8-second Undo toast** pattern (matching what `TasksScreen` already does for ticked chores) and wire it to routine reversible barn edits: **archive/restore**, **status changes**, and **quick Bench saves** — so a gloved mis-tap is always one tap away from reverting.
 
-## Read First (ONLY these — do not scan the repo)
+## Read first only
 1. `src/components/TasksScreen.tsx` (lines 130–200 and lines 690–720 — existing `Undo` button pattern)
 2. `src/components/herd/HerdBulkActionBar.tsx` (full file, ~180 lines)
 3. `src/components/BenchScreen.tsx` (search `setLoggedSessionMap`, `save`, `toast` — only read matching windows)
 4. `src/components/SpeciesDashboardScreen.tsx` (search `archive` / `Undo` / `toast` — only matching window)
 
 ## Do NOT Touch
-- `src/main.tsx`, `src/App.tsx`, `index.html`
-- `node_modules/@askkim/offline-pwa-engine/`
-- `AGENTS.md`, `GEMINI.md`, `.ai-studio-slim-meta.json`
 - Do NOT make **permanent Delete** undoable through this toast (keep delete confirmation dialog!).
-- Do NOT use `as any`, `@ts-ignore`, `@ts-expect-error`, or `window.alert`.
 - Do NOT refactor working `TasksScreen` internals beyond optional reuse of the shared hook/UI later.
 
-## Pre-Decided Design (Copy This Exactly)
+## Design (copy exactly)
 
 ### 1. Reusable Undo Toast Hook (`src/hooks/useUndoToast.ts`)
 Zero livestock terms — pure reusable hook so future modules (`Facility`, `Shows`, `CRM`, `Feed`) can reuse it directly.
@@ -63,7 +60,7 @@ Rules:
 2. `BenchScreen.tsx`: after saving a quick Bench weight/care/trim log, call `showUndo(\`Saved for ${animalName}\`, revertLastBenchSave)` (reverts the created weight/care entry and removes the session checkmark).
 3. `SpeciesDashboardScreen.tsx`: only if an inline reversible toggle exists (e.g., marking a quick task done or archiving); otherwise leave untouched and note it.
 
-## Accessibility Checklist (Mandatory)
+## A11y (plus WO-COMMON baseline)
 - Container: `role="status"` and `aria-live="polite"` (NOT `assertive`, so screen readers aren't jolted).
 - **Undo** and **Dismiss** buttons: `min-h-11 min-w-11` (`>= 44×44px`).
 - Dismiss button MUST have `aria-label="Dismiss notification"`.
@@ -71,18 +68,16 @@ Rules:
 - Do NOT auto-steal keyboard focus away from Bench inputs when the toast appears!
 - Respect `prefers-reduced-motion: reduce` (no slide/bounce animation).
 
-## Guardrails & Verification
+## Verify
 ```bash
 npm run verify:fast && npm run verify:a11y-targets && npm run verify:a11y-keyboard && npm run verify:silent-catches && npm run verify:layers && npm run build
 ```
 Visual check: at **360px** and **1280px**, verify the Undo toast sits cleanly above `MobileBottomNav`, never covers primary Save buttons, and tapping **Undo** restores state in both Herd bulk Archive and Bench save.
 
-## Report Back Format
-Reply in 3–5 short lines: files changed, flows wired, browser check result, `Verified: PASS/FAIL`, `Need from you:`.
+Report per WO-COMMON; WO-specific: Reply in 3–5 short lines: files changed, flows wired, browser check result, `Verified: PASS/FAIL`, `Need from you:`.
 
-## Robustness Addendum (Muse, 2026-12-25)
+## Addendum (2026-12-25)
 
-Before starting: confirm every Read-First path still exists (grep, don't assume); if a pointer moved, follow the symbol, note the new path in your report. Principles that override convenience: never cause data loss, hand the keeper their choices, sample animals are always sample, `9.5` is decimal / `9#5` is lb-oz. Decision-shaped unknowns go to the human queue (`src/domain/humanAttentionRegister.ts`) — don't guess-fix. Engine is a pinned npm package (alpha.5 in A3-5; alpha.6 unpublished by policy): never edit it or bump the pin. Land via merge train (`queue-*` branch) only; never Pedigree, never direct main.
 - **Changed since creation:** concurrency batch landed (one-click concurrent-edit guard, mergeable-field rules, atomic delete+stub). Undo must restore through the same guarded write path — never resurrect a record another tab edited/deleted in the 8s window; on conflict, surface it and keep current state.
 - **Edge cases:** undo after species switch; second action replaces first (first becomes non-undoable — say so in copy if tested); Bench save that created multiple rows reverts all or none; timer across tab hide (use expiresAt, not tick counting).
 - **Acceptance:** [ ] double-tap undo fires once [ ] conflict case keeps newer edit + plain message [ ] no focus steal [ ] delete still confirm-only.

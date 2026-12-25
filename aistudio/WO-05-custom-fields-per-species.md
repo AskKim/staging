@@ -2,27 +2,24 @@
 
 - **Brainstorm ID:** `#52` (Rank #5 in `brainstorm-biggestwins.md`)
 - **Bucket:** `Now` (visible in keeper build — `SpeciesEditorModal`, `AnimalEditorModal`, `Herd`, and CSV export are `active`)
-- **Target Model:** Small/fast coding model (all design decisions pre-made below)
 - **Slices:** 3 tiny slices (do NOT combine all 3 in one giant pass!)
+
+> Read `WO-COMMON.md` once first — token rules, principles, never-touch, a11y baseline, report format. Below is WO-specific only.
 
 ## Goal
 Let each species define **up to 5 optional custom fields** (e.g., *Horn Status*, *Fleece Micron*, *Temperament*, *Leg Band Color*) that appear automatically in `AnimalEditorModal`, Herd search, and CSV export — keeping default forms clean for users who add zero custom fields.
 
-## Read First (ONLY these — do not scan the repo)
+## Read first only
 1. `src/components/SpeciesEditorModal.tsx` (lines 70–130 + grep `export` / `save` handler)
 2. `src/components/AnimalEditorModal.tsx` (grep `AnimalEditorSpeciesFields` / `AnimalSaveDraft`)
 3. `src/components/herd/herdSelectors.ts` (search matching logic — read ±30 lines)
 4. `src/domain/importers/csvPedigreeImporter.ts` (search header/column export mapping only if editing CSV)
 
 ## Do NOT Touch
-- `src/main.tsx`, `src/App.tsx`, `index.html`
-- `node_modules/@askkim/offline-pwa-engine/`
-- `AGENTS.md`, `GEMINI.md`, `.ai-studio-slim-meta.json`
 - Do NOT alter existing built-in rabbit/goat/species fields or break records with no custom fields!
 - Do NOT add `customFields` UI into hidden modules (`shows`, `crm`, `genetics`, `wool`).
-- Do NOT use `as any`, `@ts-ignore`, `@ts-expect-error`.
 
-## Pre-Decided Design (Copy This Exactly)
+## Design (copy exactly)
 
 ### Pure Schema & Validation (`src/domain/customSpeciesFields.ts`)
 Zero React/DOM imports — pure TypeScript schema reusable by editors, search, CSV, and future print cards!
@@ -68,25 +65,23 @@ export const MAX_CUSTOM_FIELDS_PER_SPECIES = 5;
 3. Include `animalMatchesCustomFieldQuery` in `herdSelectors.ts` search matching.
 4. Append species custom-field columns cleanly in the active CSV exporter (`custom:<id>` or field label) — omit when species has 0 custom fields.
 
-## Accessibility Checklist (Mandatory)
+## A11y (plus WO-COMMON baseline)
 - Every input/select/checkbox has an explicit `<label htmlFor>` (never placeholder-only).
 - Choice buttons / Yes-No controls: `min-h-11`, `aria-pressed` or native `<select>`.
 - Remove-field button: `aria-label="Remove custom field <label>"`.
 - Validation errors rendered directly below the field with `role="alert"` and linked via `aria-describedby`.
 - Zero horizontal overflow at `360px` phone width.
 
-## Guardrails & Verification
+## Verify
 ```bash
 npm run verify:fast && npm run check:schema-change-bump && npm run verify:a11y-targets && npm run verify:layers && npm run verify:naming && npm run build
 ```
 Visual check: at **360px** and **1280px**, add 1 `Dropdown` + 1 `Yes/No` field to a species, save an animal with values, search by that custom value in Herd, and verify a species with 0 custom fields looks 100% unchanged!
 
-## Report Back Format
-Reply in 3–5 short lines: slice(s) completed, files changed, browser check result, `Verified: PASS/FAIL`, `Need from you:`.
+Report per WO-COMMON; WO-specific: Reply in 3–5 short lines: slice(s) completed, files changed, browser check result, `Verified: PASS/FAIL`, `Need from you:`.
 
-## Robustness Addendum (Muse, 2026-12-25)
+## Addendum (2026-12-25)
 
-Before starting: confirm every Read-First path still exists (grep, don't assume); if a pointer moved, follow the symbol, note the new path in your report. Principles that override convenience: never cause data loss, hand the keeper their choices, sample animals are always sample, `9.5` is decimal / `9#5` is lb-oz. Decision-shaped unknowns go to the human queue (`src/domain/humanAttentionRegister.ts`) — don't guess-fix. Engine is a pinned npm package (alpha.5 in A3-5; alpha.6 unpublished by policy): never edit it or bump the pin. Land via merge train (`queue-*` branch) only; never Pedigree, never direct main.
 - **Changed since creation:** weight ruling landed (`9.5` decimal, `9#5` lb/oz) — custom number fields must not reinterpret weight-like input; CSV identity namespacing landed — custom columns must not collide with identity headers (prefix `custom:` mandatory, not optional).
 - **Edge cases:** renaming a field label keeps id + values; deleting then re-adding same label gets new id (old values stay hidden, not resurrected); choice list edited after values saved (orphan value displays as-is); import of CSV with custom columns — out of scope, must not crash or silently drop other columns; backup/restore round-trips defs+values.
 - **Acceptance:** [ ] 0-field species unchanged everywhere [ ] round-trip backup + CSV [ ] max-5 and validation errors plain-English [ ] search matches values case-insensitively.

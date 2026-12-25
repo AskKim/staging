@@ -2,25 +2,22 @@
 
 - **Brainstorm ID:** `#46` (Tier 1 Quick Win — #4 easiest in `brainstorm-challenge.md`)
 - **Bucket:** `Now` (visible in keeper build — `home` & `dashboard` are `active`)
-- **Target Model:** Small/fast coding model (all design decisions pre-made below)
 - **Slices:** 1 small slice
+
+> Read `WO-COMMON.md` once first — token rules, principles, never-touch, a11y baseline, report format. Below is WO-specific only.
 
 ## Goal
 Offer an optional, calm, **4-card dismissible walkthrough** on `SpeciesDashboardScreen` when a keeper explores the sample herd (*1. Open an animal → 2. Try Bench → 3. Plan a breeding → 4. Remove sample herd when ready*) so brand-new users see the app's best tools in 60 seconds without reading manuals.
 
-## Read First (ONLY these — do not scan the repo)
+## Read first only
 1. `src/components/GettingStartedScreen.tsx` (lines 85–120 — understand how sample mode is launched)
 2. `src/components/SpeciesDashboardScreen.tsx` (lines 118–160 + search `sample` to find the existing boolean/flag for sample herd mode!)
 
 ## Do NOT Touch
-- `src/main.tsx`, `src/App.tsx`, `index.html`
-- `node_modules/@askkim/offline-pwa-engine/`
-- `AGENTS.md`, `GEMINI.md`, `.ai-studio-slim-meta.json`
 - Do NOT point tour steps at **hidden** modules (`genetics`, `shows`, `crm`, `feed`, `cages`, `reports`)! Every step MUST link only to **active** keeper-build routes (`herd`, `bench`, `breeding`, `pedigree`, `tasks`, `settings`).
 - Do NOT trap focus in a full-screen blocking overlay — make it a calm, inline dismissible card at the top of the dashboard!
-- Do NOT use `as any`, `@ts-ignore`, `@ts-expect-error`.
 
-## Pre-Decided Design (Copy This Exactly)
+## Design (copy exactly)
 
 ### Storage & Pure Steps (`src/components/speciesDashboard/SampleHerdTourCard.tsx`)
 Storage key: `'pedigree.sampleTour.v1'` (JSON `{ dismissed: boolean; step: number }`, wrapped in `try/catch`).
@@ -39,7 +36,7 @@ Controls on card:
 - **`Back`**, **`Next`**, route action button, and **`Dismiss tour`** (`×` / text button — always easy to skip on Step 1!).
 - Remember current step in `localStorage` so navigating to `Bench` and coming back lands on the next step cleanly.
 
-## Accessibility Checklist (Mandatory)
+## A11y (plus WO-COMMON baseline)
 - Card container: `role="region"` with `aria-label="Sample herd quick tour"`.
 - Every button: `min-h-11` (`>= 44px`).
 - Dismiss button has clear text or `aria-label="Dismiss quick tour"`.
@@ -47,18 +44,16 @@ Controls on card:
 - Text size >= `text-sm` for body copy, strong contrast, zero horizontal overflow at `360px`.
 - Respect `prefers-reduced-motion: reduce` (no sliding transitions).
 
-## Guardrails & Verification
+## Verify
 ```bash
 npm run verify:fast && npm run verify:a11y-targets && npm run verify:reflow && npm run verify:layers && npm run build
 ```
 Visual check: at **360px** and **1280px**, open a sample herd dashboard, step through cards 1–4, verify every route button opens an active screen, dismiss tour, reload page, and verify it stays dismissed.
 
-## Report Back Format
-Reply in 3–5 short lines: files changed, sample-flag reused, browser check result, `Verified: PASS/FAIL`, `Need from you:`.
+Report per WO-COMMON; WO-specific: Reply in 3–5 short lines: files changed, sample-flag reused, browser check result, `Verified: PASS/FAIL`, `Need from you:`.
 
-## Robustness Addendum (Muse, 2026-12-25)
+## Addendum (2026-12-25)
 
-Before starting: confirm every Read-First path still exists (grep, don't assume); if a pointer moved, follow the symbol, note the new path in your report. Principles that override convenience: never cause data loss, hand the keeper their choices, sample animals are always sample, `9.5` is decimal / `9#5` is lb-oz. Decision-shaped unknowns go to the human queue (`src/domain/humanAttentionRegister.ts`) — don't guess-fix. Engine is a pinned npm package (alpha.5 in A3-5; alpha.6 unpublished by policy): never edit it or bump the pin. Land via merge train (`queue-*` branch) only; never Pedigree, never direct main.
 - **Changed since creation:** sample fixes landed — tour copy must match current truth: sample animals stay sample even if edited, animals with a sample parent are sample and removed with the set; removal warnings exist on creation doors. Don't promise tour edits are kept.
 - **Edge cases:** sample herd removed mid-tour (card disappears, no dead buttons); tour dismissed then sample reloaded (stays dismissed or reappears — pick one, test it); step route hidden by keeper's module choices (skip step); small-height phone card doesn't cover primary actions.
 - **Acceptance:** [ ] only active routes linked [ ] dismiss persists [ ] copy matches sample rules [ ] no focus trap.

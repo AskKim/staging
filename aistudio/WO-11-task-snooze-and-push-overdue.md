@@ -2,23 +2,20 @@
 
 - **Brainstorm ID:** `#13` (Tier 1 Quick Win — #1 easiest in `brainstorm-challenge.md`)
 - **Bucket:** `Now` (visible in keeper build — `tasks` is `active`)
-- **Target Model:** Small/fast coding model (all design decisions pre-made below)
 - **Slices:** 1 small slice
+
+> Read `WO-COMMON.md` once first — token rules, principles, never-touch, a11y baseline, report format. Below is WO-specific only.
 
 ## Goal
 Add quick **`Tomorrow`**, **`+3d`**, and **`+1 wk`** snooze buttons on overdue/today task rows in `TasksScreen`, plus a single **`Reschedule all overdue → Tomorrow`** batch action so returning from a busy week takes one tap instead of editing each chore one by one.
 
-## Read First (ONLY these — do not scan the repo)
+## Read first only
 1. `src/components/TasksScreen.tsx` (lines 40–115 for `onSaveTask` / `dueDateIso` / `todayIso` helpers, and search where task row action buttons render)
 
 ## Do NOT Touch
-- `src/main.tsx`, `src/App.tsx`, `index.html`
-- `node_modules/@askkim/offline-pwa-engine/`
-- `AGENTS.md`, `GEMINI.md`, `.ai-studio-slim-meta.json`
 - Do NOT break the existing `Undo` flow for ticked tasks in `TasksScreen.tsx`!
-- Do NOT use `as any`, `@ts-ignore`, `@ts-expect-error`, or `window.confirm`.
 
-## Pre-Decided Design (Copy This Exactly)
+## Design (copy exactly)
 
 ### Pure Date Helper (in `src/domain/taskSnooze.ts` — zero DOM/React imports)
 ```ts
@@ -46,25 +43,23 @@ export function listOverdueTasks<T extends { dueDateIso?: string; completed?: bo
    - Clicking opens a tiny inline confirm bar (NO `window.confirm`!) showing `"Move N overdue tasks to <readable Tomorrow>?"` with **`Move N tasks`** and **`Cancel`**.
    - Announce result with existing live status region (or `role="status"`): `"Moved N tasks to <date>."`
 
-## Accessibility Checklist (Mandatory)
+## A11y (plus WO-COMMON baseline)
 - Every snooze/batch button: `min-h-11` (`>= 44px` tall) for thumb tapping.
 - Button `aria-label` includes task title so screen readers stay clear: e.g. `aria-label="Snooze <title> to tomorrow"`.
 - Inline batch confirm uses `role="region"` with `Escape` canceling and focus moving safely to `Cancel`.
 - No color-only signaling — overdue text already uses `"Overdue:"` prefix (`TasksScreen.tsx` line 95).
 - Zero horizontal overflow at `360px` phone width (wrap snooze chips cleanly with `flex-wrap`).
 
-## Guardrails & Verification
+## Verify
 ```bash
 npm run verify:fast && npm run verify:a11y-targets && npm run verify:reflow && npm run verify:layers && npm run build
 ```
 Visual check: at **360px** and **1280px**, create 2 overdue tasks, tap `+3d` on one, verify date moves from `todayIso` + 3 days, then tap `Push all overdue to Tomorrow` on remaining items. Confirm zero console errors.
 
-## Report Back Format
-Reply in 3–5 short lines: files changed, date-math test result, browser check result, `Verified: PASS/FAIL`, `Need from you:`.
+Report per WO-COMMON; WO-specific: Reply in 3–5 short lines: files changed, date-math test result, browser check result, `Verified: PASS/FAIL`, `Need from you:`.
 
-## Robustness Addendum (Muse, 2026-12-25)
+## Addendum (2026-12-25)
 
-Before starting: confirm every Read-First path still exists (grep, don't assume); if a pointer moved, follow the symbol, note the new path in your report. Principles that override convenience: never cause data loss, hand the keeper their choices, sample animals are always sample, `9.5` is decimal / `9#5` is lb-oz. Decision-shaped unknowns go to the human queue (`src/domain/humanAttentionRegister.ts`) — don't guess-fix. Engine is a pinned npm package (alpha.5 in A3-5; alpha.6 unpublished by policy): never edit it or bump the pin. Land via merge train (`queue-*` branch) only; never Pedigree, never direct main.
 - **Changed since creation:** date-rollover fixes landed (impossible dates rejected, not rolled) — snooze helper must reject invalid due dates rather than push them; overdue-alert >7-day drop was fixed, don't reintroduce a cap.
 - **Edge cases:** snooze across month/year/leap boundaries; task due today vs overdue boundary at local midnight; batch push with mixed species (tasks are species-scoped — confirm scope before batching); recurring task snooze affects this occurrence only (verify, state in copy).
 - **Acceptance:** [ ] base is today, never old due date [ ] DST/timezone tests pass [ ] batch confirm lists count [ ] undo flow intact.

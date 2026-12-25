@@ -2,25 +2,22 @@
 
 - **Brainstorm ID:** `#30` (Tier 1 Quick Win — #3 easiest in `brainstorm-challenge.md`)
 - **Bucket:** `Now` (visible in keeper build — `AnimalEditorModal` & `BenchQuickAddModal` are `active`)
-- **Target Model:** Small/fast coding model (all design decisions pre-made below)
 - **Slices:** 2 tiny slices
+
+> Read `WO-COMMON.md` once first — token rules, principles, never-touch, a11y baseline, report format. Below is WO-specific only.
 
 ## Goal
 Store a simple optional ID pattern per species (e.g., `WC26-01`, prefix + 2-digit year + counter) and show a 1-tap **`Use next: WC26-04`** chip right beside the tattoo/ear-tag input in `AnimalEditorModal` and `BenchQuickAddModal` — automatically skipping IDs already used in that species!
 
-## Read First (ONLY these — do not scan the repo)
+## Read first only
 1. `src/components/bench/BenchQuickAddModal.tsx` (lines 100–145 and search `setTattoo`)
 2. `src/components/AnimalEditorModal.tsx` (search `findAllSpeciesDuplicateTattooPeers` or `tattoo` input — read ±30 lines only)
 
 ## Do NOT Touch
-- `src/main.tsx`, `src/App.tsx`, `index.html`
-- `node_modules/@askkim/offline-pwa-engine/`
-- `AGENTS.md`, `GEMINI.md`, `.ai-studio-slim-meta.json`
 - Do NOT auto-fill/overwrite a tattoo field if the keeper already typed something or is editing an existing animal!
 - Do NOT share patterns or collision checks across species (strict species isolation!).
-- Do NOT use `as any`, `@ts-ignore`, `@ts-expect-error`.
 
-## Pre-Decided Design (Copy This Exactly)
+## Design (copy exactly)
 
 ### Pure Helper (`src/domain/sequentialTattooId.ts` — zero DOM/React imports)
 ```ts
@@ -60,24 +57,22 @@ Rules:
 1. Create tiny shared component `src/components/common/NextTattooChip.tsx` (reused by both modals — zero duplication!).
 2. Mount directly below the tattoo/ear-tag input in `BenchQuickAddModal.tsx` and `AnimalEditorModal.tsx` (new-animal mode only).
 
-## Accessibility Checklist (Mandatory)
+## A11y (plus WO-COMMON baseline)
 - **`Use next`** chip and inline controls: `min-h-11` (`>= 44px`).
 - Inline pattern inputs have explicit `<label htmlFor>` elements.
 - Announce *"Filled tattoo WC26-03"* via `role="status"` `aria-live="polite"`.
 - Keep inline pattern editor collapsible and clean at `360px` phone width.
 
-## Guardrails & Verification
+## Verify
 ```bash
 npm run verify:fast && npm run verify:a11y-targets && npm run verify:reflow && npm run verify:layers && npm run build
 ```
 Visual check: at **360px** and **1280px**, set pattern `AB` + year, tap `Use next`, save animal `AB26-01`, open Quick Add again, confirm chip suggests `AB26-02`.
 
-## Report Back Format
-Reply in 3–5 short lines: files changed, collision-test result, browser check result, `Verified: PASS/FAIL`, `Need from you:`.
+Report per WO-COMMON; WO-specific: Reply in 3–5 short lines: files changed, collision-test result, browser check result, `Verified: PASS/FAIL`, `Need from you:`.
 
-## Robustness Addendum (Muse, 2026-12-25)
+## Addendum (2026-12-25)
 
-Before starting: confirm every Read-First path still exists (grep, don't assume); if a pointer moved, follow the symbol, note the new path in your report. Principles that override convenience: never cause data loss, hand the keeper their choices, sample animals are always sample, `9.5` is decimal / `9#5` is lb-oz. Decision-shaped unknowns go to the human queue (`src/domain/humanAttentionRegister.ts`) — don't guess-fix. Engine is a pinned npm package (alpha.5 in A3-5; alpha.6 unpublished by policy): never edit it or bump the pin. Land via merge train (`queue-*` branch) only; never Pedigree, never direct main.
 - **Changed since creation:** sample animals are always sample — suggested tattoo must skip sample animals' tags too (collision on sample removal/reload), and duplicate-check peers include sample set. Same-name/identity namespacing: tattoo uniqueness is within species + tattoo namespace only.
 - **Edge cases:** pattern prefix with regex/special chars (literal); year rollover Dec→Jan; gaps filled or skipped — pre-decided: next after max or first gap? State chosen rule in UI copy and test it; keeper edits suggested value (no re-suggest fight).
 - **Acceptance:** [ ] archived + sample tags skipped [ ] case-insensitive [ ] never overwrites typed input [ ] loop cap proven.

@@ -2,26 +2,23 @@
 
 - **Brainstorm ID:** `#44` (Rank #9 in `brainstorm-biggestwins.md`)
 - **Bucket:** `Now` (visible in keeper build — `dataHealthCheck.ts` and Diagnostics are `active`; `ReportsScreen` door waits until `reports` is active)
-- **Target Model:** Small/fast coding model (all design decisions pre-made below)
 - **Slices:** 2 small slices
+
+> Read `WO-COMMON.md` once first — token rules, principles, never-touch, a11y baseline, report format. Below is WO-specific only.
 
 ## Goal
 Wrap the existing `dataHealthCheck.ts` checks in a calm, step-by-step **5-Minute Tidy Card** showing grouped counts (e.g., *"3 animals missing birth dates · 2 missing ear # · 4 missing sex"*) with **inline quick-fix inputs** so keepers fix messy records right inside one screen without hunting through profiles one by one.
 
-## Read First (ONLY these — do not scan the repo)
+## Read first only
 1. `src/domain/dataHealthCheck.ts` (lines 55–115 — `HealthIssue`, `HealthIssueCode`, `HealthReport`, `HealthRepairResult`)
 2. `src/components/diagnostics/useDiagnosticsBindings.ts` (top 80 lines — see how `HealthReport` is already computed and consumed!)
 3. `src/components/SpeciesDashboardScreen.tsx` (search `dataHealth` or `Diagnostics` — read ±25 lines only)
 
 ## Do NOT Touch
-- `src/main.tsx`, `src/App.tsx`, `index.html`
-- `node_modules/@askkim/offline-pwa-engine/`
-- `AGENTS.md`, `GEMINI.md`, `.ai-studio-slim-meta.json`
 - Do NOT rewrite existing `dataHealthCheck.ts` math or break its existing auto-repair contract!
 - Do NOT touch hidden `ReportsScreen.tsx` (mount the entry card/button in an **active** screen: `SpeciesDashboardScreen` or Diagnostics!).
-- Do NOT use `as any`, `@ts-ignore`, `@ts-expect-error`, or `window.alert`.
 
-## Pre-Decided Design (Copy This Exactly)
+## Design (copy exactly)
 
 ### 1. Reusable Rule → Quick-Fix Pipeline (`src/domain/dataHealthFixers.ts`)
 Pure logic — zero React/DOM imports! Turns `HealthReport` issues into grouped plain-English wizard steps that future checks (import receipts, pre-show checks) can reuse:
@@ -75,32 +72,30 @@ Rules:
 1. Create `src/components/diagnostics/HerdTidyWizardModal.tsx` (lazy-loaded!).
 2. Mount a compact **`Tidy Herd (N)`** button in the active Diagnostics view (and optionally in `SpeciesDashboardScreen` health area only if clean and non-intrusive).
 
-## Accessibility Checklist (Mandatory)
+## A11y (plus WO-COMMON baseline)
 - Modal: `role="dialog"`, `aria-modal="true"`, `aria-labelledby`, Escape closes, focus returns to opener.
 - Every inline input has an explicit `<label>` (visually paired with animal name, e.g. `Birth date for Bramble`).
 - Every button (`Save`, `Skip`, `Back`, `Next`, `Open full profile`): `min-h-11`.
 - Saving an item announces `"Saved birth date for Bramble. 3 left."` via `role="status"` `aria-live="polite"`.
 - Zero horizontal overflow at `360px` phone width; stack label → input → Save button vertically on small screens.
 
-## Guardrails & Verification
+## Verify
 ```bash
 npm run verify:fast && npm run verify:a11y-targets && npm run verify:a11y-keyboard && npm run verify:reflow && npm run verify:layers && npm run build
 ```
 Visual check: at **360px** and **1280px**, open **Tidy Herd** on a herd with at least 1 missing DOB and 1 missing ear #, fix both inline, verify count drops to `0` and shows the *"All clear!"* message.
 
-## Report Back Format
-Reply in 3–5 short lines: files changed, species-isolation check, browser result, `Verified: PASS/FAIL`, `Need from you:`.
+Report per WO-COMMON; WO-specific: Reply in 3–5 short lines: files changed, species-isolation check, browser result, `Verified: PASS/FAIL`, `Need from you:`.
 
-## Muse Addition (2026-12-25) — Ambiguity Fixer + Orphan/Cycle Finder Check Groups
+## Muse addition — Ambiguity Fixer + Orphan/Cycle Finder Check Groups
 
 Slotted in from Muse's developer-page rescue list as extra check groups inside this wizard (same screen shape, hand-the-keeper-their-choices):
 
 - **Ambiguity fixer:** one group listing flagged weights, dates, and parent links whose reading is uncertain (e.g. legacy dot-notation weights), showing both readings and letting the keeper pick; record that it was a guess. Never silently reinterpret.
 - **Orphan & cycle finder:** dangling parent links, pedigree cycles, and duplicate tags, each with repair choices (relink, clear link, merge, skip) instead of silent cleanup.
 
-## Robustness Addendum (Muse, 2026-12-25)
+## Addendum (2026-12-25)
 
-Before starting: confirm every Read-First path still exists (grep, don't assume); if a pointer moved, follow the symbol, note the new path in your report. Principles that override convenience: never cause data loss, hand the keeper their choices, sample animals are always sample, `9.5` is decimal / `9#5` is lb-oz. Decision-shaped unknowns go to the human queue (`src/domain/humanAttentionRegister.ts`) — don't guess-fix. Engine is a pinned npm package (alpha.5 in A3-5; alpha.6 unpublished by policy): never edit it or bump the pin. Land via merge train (`queue-*` branch) only; never Pedigree, never direct main.
 - **Changed since creation:** genetics-honesty and sample fixes landed — wizard must never 'fix' a sample animal into a keeper animal, and ambiguity group shows both readings (weight/date/parent) with keeper choice recorded as a guess. Concurrent-edit guard: saving a quick-fix re-checks the record hasn't changed under the wizard.
 - **Edge cases:** issue resolved in another tab (row drops with message, no overwrite); invalid inline date/weight rejected with error, not silently dropped (a11y batch honesty rule); group count changes while open; orphan repair that would create a pedigree cycle is blocked with explanation.
 - **Acceptance:** [ ] species isolation [ ] invalid input errors visibly [ ] cycle-creating relink blocked [ ] counts live-update.
