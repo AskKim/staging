@@ -1,0 +1,42 @@
+# Written 2026-12-25 by Nora from the storage-full first-run walk and the outcome-wire fix.
+id: STORAGE-FULL-BANNER-STALE-1
+kind: fix
+severity: MED
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+owner: Nora (Buffy E)
+goal: When storage is no longer full, the app stops saying it is. After a successful save clears the condition, the full-storage banner goes away without a reload, and a reload does not bring it back.
+source: |
+  `docs/agent/state/STORAGE-FULL-FIRST-RUN-WALK-2026-12-25.md`, observation at the end of the walk, build `8565af04`: after the quota was freed and setup saved, Home still showed `This app's storage in this browser is full. Free some space, or export a backup first.`, and a reload did not clear it.
+  `docs/agent/state/STORAGE-FULL-OUTCOME-WIRE-1-2026-12-25.md`: the alert button and the first-run route hold are fixed; the banner was out of scope there and is still stale.
+
+prethinking: |
+  The app keeps a full-storage flag that drives `StorageWarningBanner`. The walk shows the flag is set when a write hits a full quota and is not cleared when a later write succeeds, so the keeper is told storage is full after they fixed it.
+  The flag has to be cleared at the point a write succeeds, and the clear has to be stored, or the reload will read the old value. Read how the flag is written before you change it; do not guess the key or the shape.
+  Keep the banner while storage is genuinely full. A false clear is worse than a stale banner: a keeper who is out of room must see it.
+  Words already on screen and unchanged by this row: the banner sentence `This app's storage in this browser is full. Free some space, or export a backup first.` and the keeper terms `Backup Copy`, `Animal`, `Restore to Active`, `Archived`, `Breeding Certificate`.
+
+steps:
+  0_read: |
+    Find the flag and name it in your report: the key or row, where it is written, where it is read, and which component shows the banner. Read `StorageWarningBanner.tsx`, the storage status hook that feeds it, and the write path that sets it on a full-quota failure.
+  1_clear: |
+    Clear the flag when a write succeeds and the condition is no longer true. Clear the stored copy too, so a reload agrees. Do not clear it on a write that failed.
+  2_check: |
+    One test, failing first: a full-quota failure sets the banner, a later successful write clears it, and a rejected write does not. Show it red on the current tree.
+  3_walk: |
+    Cap the quota, make a write fail, free the quota, make a write succeed at 390 x 844, and record that the banner is gone without a reload and still gone after a reload. Then check the reverse: a full quota still shows the banner.
+  4_land: |
+    Run `npm run verify:gates -- --skip-build` and `npm run verify:landing-tree`. Land as one commit through the Merge Train, write a dated state page with the walk numbers, and time the train wait in seconds.
+
+done_when:
+  - A successful save after storage is freed removes the banner, with no reload.
+  - A reload does not bring the banner back.
+  - A genuinely full quota still shows the banner.
+  - One failing-first test covers the clear and the no-clear case.
+  - A dated state page records the walk and the merge.
+
+out_of_scope:
+  - No engine change, no npm publish, no prompt, `AGENTS.md`, gate, cap, ceiling or deploy file.
+  - No change to the banner sentence or the five keeper terms.
