@@ -15,12 +15,11 @@
 
 ---
 
-## Current App Suggestions & Remediation List (4 Remaining)
+## Current App Suggestions & Remediation List (3 Remaining)
 
 Round-2 report orphan sweep (2026-12-24) — work order: `plans/reports/workorder-round2-orphans-2026-12-24.md`. Each row names its report file.
 
 - **AGENT-OPT-ROUND2** — `prompts/preflight/uni/reports/agent-optimization-audit.md` — 4 WARN findings.
-- **MEMORY-ROUND2** — `prompts/preflight/uni/reports/memory-audit.md` — 1 WARN whole-entry ZIP buffer finding.
 - **PLATFORM-ROUND2** — `prompts/preflight/uni/reports/platform-audit.md` — 2 HIGH unverified rows and 1 INFO bridge documentation gap.
 - **SPAGHETTI-ROUND2** — `prompts/preflight/uni/reports/spaghetti-audit.md` — 3 HIGH, 2 MED and 1 LOW open rows, plus 3 engine-only helper pairs.
 

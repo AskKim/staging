@@ -106,10 +106,10 @@ None of these changes a keeper word or adds a screen. Each waits for a free slot
 - **What:** the pruner that finds photos no animal uses exists today only on the Diagnostics screen (`src/domain/photoMaintenance.ts`, `src/components/diagnostics/DiagnosticsPhotoPrunerCard.tsx`). Run a safe pass after an animal delete and show the bytes freed in plain words. Slot: the photo and storage work of `workorder-mvp-transfer-importers-and-photos.yaml`.
 - **Waits for:** a free slot beside the photo work.
 
-### EXPORT-MEMORY-GUARD-1
+### EXPORT-MEMORY-GUARD-1 (closed)
 
 - **What:** the backup ZIP is built in memory. Measure one big photo herd, then stream the ZIP or warn before memory spikes. Slot: the round trip row of `workorder-mvp-transfer-importers-and-photos.yaml`.
-- **Waits for:** that order.
+- **Closed by:** MEMORY-ROUND2-1 (`StreamingZipWriter.ad` peak-memory fix in `src/domain/backupArchive.ts`).
 
 ### SYNC-RETRY-1
 
