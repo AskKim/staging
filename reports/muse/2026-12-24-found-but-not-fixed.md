@@ -3,7 +3,7 @@
 ## Final status 2026-12-25: fix program complete, remainder is owned
 
 Batches 1-7 landed on A3-5 main; batches 8-13 restacked as one stack and
-queued as a single queue branch; engine batch 12 landed on
+landed via a single queue branch (main `f3da5717c`); engine batch 12 landed on
 `offline-pwa-engine` main as `d53123e` (0.1.0-alpha.6). Every finding in
 the lists below was addressed in batches 1-13 except the items named here,
 each with its reason:

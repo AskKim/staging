@@ -126,8 +126,8 @@ Kimberly approved tackling every remaining item. Thirteen batches:
 10 accessibility/UX, 11 performance, 12 engine, 13 LOW sweep + human queue.
 
 - Batches 1-7 landed on A3-5 main (snapshot `e4ab71198`, main `c6355f618`).
-- Batches 8-13 restacked onto current main as one stack and queued as a
-  single queue branch for the merge train.
+- Batches 8-13 restacked onto current main as one stack and landed via a
+  single queue branch through the merge train (main `f3da5717c`).
 - Engine batch 12 landed on `offline-pwa-engine` main as `d53123e`,
   version **0.1.0-alpha.6**: formula/URL guards, decrypt salt/IV validation,
   whitespace-passphrase refusal, CSV date/currency guards, WebRTC transfer
