@@ -4,7 +4,7 @@
 - **Bucket:** `Now` (visible in keeper build — `memo` and `dashboard` are `active`)
 - **Slices:** 2 tiny slices
 
-> Read `WO-COMMON.md` once first — token rules, principles, never-touch, a11y baseline, report format. Below is WO-specific only.
+> +`WO-COMMON.md` (read once). Below: WO-specific only.
 
 ## Goal
 Add 4 starter templates (**Feed Mixing Ratio**, **Emergency Vet Contacts**, **Show Check-In Numbers**, **Barn Checklist**) inside `SpeciesMemoScreen` and a toggle to pin a compact, safe **read-only excerpt** of that species' memo onto `SpeciesDashboardScreen`.

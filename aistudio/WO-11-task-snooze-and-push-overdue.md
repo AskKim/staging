@@ -4,7 +4,7 @@
 - **Bucket:** `Now` (visible in keeper build — `tasks` is `active`)
 - **Slices:** 1 small slice
 
-> Read `WO-COMMON.md` once first — token rules, principles, never-touch, a11y baseline, report format. Below is WO-specific only.
+> +`WO-COMMON.md` (read once). Below: WO-specific only.
 
 ## Goal
 Add quick **`Tomorrow`**, **`+3d`**, and **`+1 wk`** snooze buttons on overdue/today task rows in `TasksScreen`, plus a single **`Reschedule all overdue → Tomorrow`** batch action so returning from a busy week takes one tap instead of editing each chore one by one.

@@ -4,7 +4,7 @@
 - **Bucket:** `Now` (visible in keeper build — `settings` shell route is `active`)
 - **Slices:** 1 small slice
 
-> Read `WO-COMMON.md` once first — token rules, principles, never-touch, a11y baseline, report format. Below is WO-specific only.
+> +`WO-COMMON.md` (read once). Below: WO-specific only.
 
 ## Goal
 Add a simple, live **Search Settings** box at the top of `SettingsAndSyncScreen` (e.g., typing `"photo"`, `"ARBA"`, `"backup"`, `"color"`, `"alarm"`, or `"unit"`) that filters and auto-expands matching collapsible sections so keepers stop tapping through all 6 closed panels on a phone screen.

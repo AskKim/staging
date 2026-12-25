@@ -4,7 +4,7 @@
 - **Bucket:** `Now` (visible in keeper build — `home` & `dashboard` are `active`)
 - **Slices:** 1 small slice
 
-> Read `WO-COMMON.md` once first — token rules, principles, never-touch, a11y baseline, report format. Below is WO-specific only.
+> +`WO-COMMON.md` (read once). Below: WO-specific only.
 
 ## Goal
 Offer an optional, calm, **4-card dismissible walkthrough** on `SpeciesDashboardScreen` when a keeper explores the sample herd (*1. Open an animal → 2. Try Bench → 3. Plan a breeding → 4. Remove sample herd when ready*) so brand-new users see the app's best tools in 60 seconds without reading manuals.

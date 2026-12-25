@@ -4,7 +4,7 @@
 - **Bucket:** `Now` (visible in keeper build)
 - **Slices:** 2 small slices (stop after Slice A if context/time is tight)
 
-> Read `WO-COMMON.md` once first — token rules, principles, never-touch, a11y baseline, report format. Below is WO-specific only.
+> +`WO-COMMON.md` (read once). Below: WO-specific only.
 
 ## Goal
 Let keepers pick a saved text-size scale (`100% / 112% / 125% / 140%`) and a high-contrast **Barn Sunlight** appearance mode so micro-labels (`10px–11px`) and borders stay readable on small Android phones outdoors with weak eyes.

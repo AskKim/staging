@@ -4,7 +4,7 @@
 - **Bucket:** `Now` (visible in keeper build — `herd` & `bench` are `active`)
 - **Slices:** 1 small slice
 
-> Read `WO-COMMON.md` once first — token rules, principles, never-touch, a11y baseline, report format. Below is WO-specific only.
+> +`WO-COMMON.md` (read once). Below: WO-specific only.
 
 ## Goal
 Format animal ages automatically in the exact unit breeders think in — **days** under 4 weeks (`18d`), **weeks** up to 6 months (`11w`), and **years/months** after (`1y 4m`) — on `HerdListCard` and `BenchScreen` so keepers stop doing mental calendar math!

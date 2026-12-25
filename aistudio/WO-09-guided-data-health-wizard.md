@@ -4,7 +4,7 @@
 - **Bucket:** `Now` (visible in keeper build — `dataHealthCheck.ts` and Diagnostics are `active`; `ReportsScreen` door waits until `reports` is active)
 - **Slices:** 2 small slices
 
-> Read `WO-COMMON.md` once first — token rules, principles, never-touch, a11y baseline, report format. Below is WO-specific only.
+> +`WO-COMMON.md` (read once). Below: WO-specific only.
 
 ## Goal
 Wrap the existing `dataHealthCheck.ts` checks in a calm, step-by-step **5-Minute Tidy Card** showing grouped counts (e.g., *"3 animals missing birth dates · 2 missing ear # · 4 missing sex"*) with **inline quick-fix inputs** so keepers fix messy records right inside one screen without hunting through profiles one by one.

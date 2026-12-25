@@ -4,7 +4,7 @@
 - **Bucket:** `Now` (visible in keeper build — `SpeciesEditorModal`, `AnimalEditorModal`, `Herd`, and CSV export are `active`)
 - **Slices:** 3 tiny slices (do NOT combine all 3 in one giant pass!)
 
-> Read `WO-COMMON.md` once first — token rules, principles, never-touch, a11y baseline, report format. Below is WO-specific only.
+> +`WO-COMMON.md` (read once). Below: WO-specific only.
 
 ## Goal
 Let each species define **up to 5 optional custom fields** (e.g., *Horn Status*, *Fleece Micron*, *Temperament*, *Leg Band Color*) that appear automatically in `AnimalEditorModal`, Herd search, and CSV export — keeping default forms clean for users who add zero custom fields.

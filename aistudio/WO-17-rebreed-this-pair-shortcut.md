@@ -4,7 +4,7 @@
 - **Bucket:** `Now` (visible in keeper build — `breeding` is `active`)
 - **Slices:** 1 small slice
 
-> Read `WO-COMMON.md` once first — token rules, principles, never-touch, a11y baseline, report format. Below is WO-specific only.
+> +`WO-COMMON.md` (read once). Below: WO-specific only.
 
 ## Goal
 Add a **`Rebreed This Pair`** button on past breeding/litter rows in `BreedingLedgerSection` that pre-fills the same **sire**, **dam**, and **today's date** inside `PairingLoggerSection` — so repeating a proven mating takes one tap and immediately shows updated COI and rest-window checks.

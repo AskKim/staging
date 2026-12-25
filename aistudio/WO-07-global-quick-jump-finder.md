@@ -4,7 +4,7 @@
 - **Bucket:** `Now` (visible in keeper build — shell + active routes)
 - **Slices:** 2 small slices (Slice A pure index, Slice B lazy modal + triggers)
 
-> Read `WO-COMMON.md` once first — token rules, principles, never-touch, a11y baseline, report format. Below is WO-specific only.
+> +`WO-COMMON.md` (read once). Below: WO-specific only.
 
 ## Goal
 Add a fast, 100% offline **Quick-Jump Finder** triggered by `/` or `Ctrl+K` on desktop, or a **Search** magnifier button on mobile — searching **animals** (name, ear #, tattoo), **open tasks**, **memo notes**, and **active screens** in one clean list. Built around a reusable provider contract so hidden modules contribute **zero bytes** when off and plug in automatically when enabled.

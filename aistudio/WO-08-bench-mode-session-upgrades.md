@@ -4,7 +4,7 @@
 - **Bucket:** `Now` (visible in keeper build — `bench` is `active`)
 - **Slices:** 2 small slices
 
-> Read `WO-COMMON.md` once first — token rules, principles, never-touch, a11y baseline, report format. Below is WO-specific only.
+> +`WO-COMMON.md` (read once). Below: WO-specific only.
 
 ## Goal
 Make `BenchScreen` survive Android phone tab reloads without losing green session checkmarks, show a live **weight delta badge** next to `Current:` (e.g., `+4 oz since 12/01`), and add a 1-tap **"Repeat Last Entry"** shortcut for routine rows (nail trims, identical notes, or quick checks).

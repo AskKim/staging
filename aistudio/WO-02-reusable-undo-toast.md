@@ -4,7 +4,7 @@
 - **Bucket:** `Now` (visible in keeper build)
 - **Slices:** 2 small slices
 
-> Read `WO-COMMON.md` once first — token rules, principles, never-touch, a11y baseline, report format. Below is WO-specific only.
+> +`WO-COMMON.md` (read once). Below: WO-specific only.
 
 ## Goal
 Extract one tiny, reusable **8-second Undo toast** pattern (matching what `TasksScreen` already does for ticked chores) and wire it to routine reversible barn edits: **archive/restore**, **status changes**, and **quick Bench saves** — so a gloved mis-tap is always one tap away from reverting.

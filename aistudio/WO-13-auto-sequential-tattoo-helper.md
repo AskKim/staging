@@ -4,7 +4,7 @@
 - **Bucket:** `Now` (visible in keeper build — `AnimalEditorModal` & `BenchQuickAddModal` are `active`)
 - **Slices:** 2 tiny slices
 
-> Read `WO-COMMON.md` once first — token rules, principles, never-touch, a11y baseline, report format. Below is WO-specific only.
+> +`WO-COMMON.md` (read once). Below: WO-specific only.
 
 ## Goal
 Store a simple optional ID pattern per species (e.g., `WC26-01`, prefix + 2-digit year + counter) and show a 1-tap **`Use next: WC26-04`** chip right beside the tattoo/ear-tag input in `AnimalEditorModal` and `BenchQuickAddModal` — automatically skipping IDs already used in that species!

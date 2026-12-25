@@ -4,7 +4,7 @@
 - **Bucket:** `Now` (visible in keeper build — shell `ActiveSpeciesSwitcher` is `active`)
 - **Slices:** 1 small slice
 
-> Read `WO-COMMON.md` once first — token rules, principles, never-touch, a11y baseline, report format. Below is WO-specific only.
+> +`WO-COMMON.md` (read once). Below: WO-specific only.
 
 ## Goal
 Show plain, accurate **due-today / overdue task counts** per species inside `ActiveSpeciesSwitcher` (e.g., `Rabbit — 3 due` or `Goat — 1 overdue`) plus a tiny summary indicator beside the dropdown so multi-species homesteaders immediately see which barn area needs attention first.

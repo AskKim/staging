@@ -4,7 +4,7 @@
 - **Bucket:** `Now` (visible in keeper build)
 - **Slices:** 2 small slices
 
-> Read `WO-COMMON.md` once first — token rules, principles, never-touch, a11y baseline, report format. Below is WO-specific only.
+> +`WO-COMMON.md` (read once). Below: WO-specific only.
 
 ## Goal
 Remember the last active Herd filter/sort per species and let keepers save 1-tap named filter views (e.g., `"For Sale"`, `"Active Withdrawal"`, `"Needs Fix"`) using a **reusable persisted view-spec pattern** that other list screens can adopt later.

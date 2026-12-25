@@ -4,7 +4,7 @@
 - **Bucket:** `Later` (`e-legs` module is currently **hidden** in `src/app/contentPluginManifest.ts`)
 - **Slices:** 1 small slice
 
-> Read `WO-COMMON.md` once first — token rules, principles, never-touch, a11y baseline, report format. Below is WO-specific only.
+> +`WO-COMMON.md` (read once). Below: WO-specific only.
 
 ## Goal
 Add two tiny filter chips on `ELegsScreen` — **`Missing Photo`** and **`Missing Cert #`** (plus **`All`**) — so exhibitors can catch incomplete championship proof before a submission deadline without opening every leg row individually.

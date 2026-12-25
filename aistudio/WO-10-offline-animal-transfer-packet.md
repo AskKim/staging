@@ -5,7 +5,7 @@
 - **Target Model:** Small/fast coding model (split into tiny slices; Slice A is 100% pure, zero UI risk)
 - **Slices:** 3 small slices
 
-> Read `WO-COMMON.md` once first — token rules, principles, never-touch, a11y baseline, report format. Below is WO-specific only.
+> +`WO-COMMON.md` (read once). Below: WO-specific only.
 
 ## Goal
 Create a **versioned, self-contained, 100% offline** `.pedigree-transfer.json` packet holding **one animal** plus its 3–4 generation ancestor tree, optional photo, genotype/carrier disclosures, and show honors — so a breeder can hand an importable pedigree to a buyer at a show with zero cell service, zero cloud, and zero accounts.

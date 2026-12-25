@@ -4,7 +4,7 @@
 - **Bucket:** `Now` (visible in keeper build — `backup-vault` is `active`)
 - **Slices:** 2 small slices
 
-> Read `WO-COMMON.md` once first — token rules, principles, never-touch, a11y baseline, report format. Below is WO-specific only.
+> +`WO-COMMON.md` (read once). Below: WO-specific only.
 
 ## Goal
 Before a keeper clicks **Restore** on a backup in `UnifiedBackupVaultPanel`, offer a **read-only "Compare With Now"** preview showing animal count difference, newest edit date in the backup, and which animals would be **added** or **lost** compared to the live workspace — built as one pure diff helper reusable for Cold Store and future sync previews.

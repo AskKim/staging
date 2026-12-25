@@ -4,7 +4,7 @@
 - **Bucket:** `Now` (visible in keeper build — `dashboard` & `backup-vault` are `active`)
 - **Slices:** 1 small slice
 
-> Read `WO-COMMON.md` once first — token rules, principles, never-touch, a11y baseline, report format. Below is WO-specific only.
+> +`WO-COMMON.md` (read once). Below: WO-specific only.
 
 ## Goal
 Once a keeper leaves sample mode and has saved their **first 5 real animals** (never on an empty install or sample herd!), show one calm, dismissible card on `SpeciesDashboardScreen` offering a **1-tap backup download** or **Open Backup Vault** — then dismiss cleanly once backed up or dismissed.

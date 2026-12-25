@@ -4,7 +4,7 @@
 - **Bucket:** `Now` (visible in keeper build — `csv-importer` is `active`)
 - **Slices:** 2 small slices (keep Slice A pure logic before touching UI!)
 
-> Read `WO-COMMON.md` once first — token rules, principles, never-touch, a11y baseline, report format. Below is WO-specific only.
+> +`WO-COMMON.md` (read once). Below: WO-specific only.
 
 ## Goal
 Stamp newly imported records from external spreadsheets with a lightweight `importBatchId` and add a safe **Undo This Import** button inside the Import Receipt (plus recent batch history) so a keeper can reverse a messy test import or double-import in one tap — without deleting animals that were later edited by hand unless explicitly confirmed.
