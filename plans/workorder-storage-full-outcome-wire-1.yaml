@@ -2,11 +2,12 @@
 id: STORAGE-FULL-OUTCOME-WIRE-1
 kind: fix
 severity: HIGH
-status: open
+status: done
 tier: small
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
 owner: Nora (Buffy E)
+landed: code commit `8fa687981`, merged as `112741534` (queue merge `aa43a441e`), 2026-12-25; docs state page merged as `12ac414ed` (commit `5492d014d`). Walk on build `8fa68798` (entry `assets/index-DOK0-Bnr.js`): alert in 60 ms, its own button opens the Import/Export hub (`Imports`) in 53 ms, step 3 intact, nothing saved. Train wait 235 s for code, 80 s for docs.
 goal: Under a full browser quota, `Finish setup` on Getting Started step 3 shows the storage-full alert with its own `Open Recovery & Backups` button, and that button opens the Recovery & Backups screen. A keeper can reach both.
 source: |
   Walk page `docs/agent/state/STORAGE-FULL-FIRST-RUN-WALK-2026-12-25.md`, build `8565af04` (entry `assets/index-wxoh9nWI.js`, `builtAt` 2026-12-25T09:04:44.477Z), 390 x 844, quota capped to usage + 10,000 B.
@@ -16,7 +17,7 @@ source: |
 prethinking: |
   Two separate gaps, and both must close or the sentence is still a dead end.
 
-  Gap 1, the outcome is dropped. `src/App.tsx:940-942` passes `onComplete={async (choice) => { await store.completeGettingStarted(choice); }}`. The wrapper returns `undefined`. `src/components/GettingStartedScreen.tsx:310-328` shows the alert only when the outcome is `'storage-full'`. `GettingStartedScreen.tsx:59-61` types `onComplete` as returning `void | Promise<void>` or an outcome, so `tsc --noEmit` never caught it. The component test passed because the test handed the screen a mock that returns `'storage-full'`; no test covers the real wire from `App.tsx`.
+  Gap 1, the outcome is dropped. `src/App.tsx:940-942` passed `onComplete={async (choice) => { await store.completeGettingStarted(choice); }}`. The wrapper returned `undefined`. `src/components/GettingStartedScreen.tsx:310-328` shows the alert only when the outcome is `'storage-full'`. `GettingStartedScreen.tsx:59-61` typed `onComplete` as returning `void | Promise<void>` or an outcome, so `tsc --noEmit` never caught it. The component test passed because the test handed the screen a mock that returns `'storage-full'`; no test covered the real wire from `App.tsx`.
 
   Gap 2, the wizard holds every route. `src/hooks/workspaceStore/workspaceRoutes.ts:116-121` `shouldShowFirstRunWizard` returns `needsGettingStarted` for every route, so `onOpenImport` reaching `openImportExportHub("imports")` or `openImportExportHub("backup")` changes the address and the wizard stays mounted over the hub. Fixing only gap 1 gives a visible alert with a button that still cannot open Recovery & Backups.
 
@@ -51,4 +52,4 @@ done_when:
 out_of_scope:
   - No engine change, no npm publish, no prompt, `AGENTS.md`, gate, cap, ceiling or deploy file.
   - No change to the five keeper terms named above.
-  - The stale full-storage banner after storage is freed is a separate row; note it if you see it, do not fix it here.
+  - The stale full-storage banner after storage is freed is a separate row (`STORAGE-FULL-BANNER-STALE-1`); note it if you see it, do not fix it here.
