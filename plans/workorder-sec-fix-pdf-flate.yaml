@@ -2,7 +2,8 @@
 id: SEC-FIX-PDF-FLATE-1
 kind: temporary
 severity: HIGH
-status: open
+status: fixed
+closed_by: A3-5 alpha.5 engine pin landing (merge 96b449df69799f5dcde2bb4b3d0a3273806440c0); @askkim/offline-pwa-engine 0.1.0-alpha.5.
 tier: small
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
