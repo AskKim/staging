@@ -1,0 +1,45 @@
+# Written 2026-12-25 by Nora from the shape 8 walk page. Fixes STORAGE-FULL-FIRST-RUN-STALL-1.
+id: STORAGE-FULL-FIRST-RUN-STALL-1
+kind: fix
+severity: MED
+status: done
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+owner: Nora (Buffy E)
+landed: merge `decbea1f01a60294564c68b3eb8c9e2c6e026d86` (code `384aaa441`), 2026-12-25; state page `docs/agent/state/STORAGE-FULL-FIRST-RUN-STALL-1-2026-12-25.md`. Train wait 455 s.
+goal: When browser storage is full, `Finish setup` tells the keeper in plain words that storage is full, keeps them on step 3, and offers a working `Open Recovery & Backups` button. The import refusal says storage is full instead of `Try that file again`.
+source: `docs/agent/state/SHAPE-8-NETWORK-FULL-STORAGE-2026-12-25.md` (merge `59c3e34f7`), walked on build `639c1e37`. One true stall: first run stayed on Getting Started step 3 for 30.7 s with only the banner and the line `Not saved. Open the warning`.
+
+prethinking: |
+  The screen does not open Home because `replaceSnapshot` throws under a full quota before `setRoute` runs. `src/hooks/workspaceStore/useSpeciesDataActions.ts:548-620` holds `completeGettingStartedAction`: `replaceSnapshot` at `:593`, `setRoute` at `:605`, and the catch at `:618` calls only `reportPersistenceFailure('finish workspace setup', err)`, which drives the shared banner and the short `Not saved. Open the warning` line. Nothing in a dialog names the failure, so a keeper taps `Finish setup` again and again with no answer.
+
+  The shape to copy already exists and is the good model: the Add Rabbit save refusal at `src/components/AnimalEditorModal.tsx:1008-1012` keeps the typed entries, says what failed, and gives a button. Use the same alert + button shape on the first-run screen.
+
+  The import refusal at `src/components/hub/backupSentences.ts:189-210` says `Try that file again, or pick another backup.` That advice does not help while storage is full. When the failure is a quota or storage error, name storage and give the recovery button; keep the existing sentence for a truly bad file.
+
+  Copy is fixed here, so no new words are invented by the agent. First run: `Could not save your workspace to browser storage — storage is full. Free some space, or export a backup, then try again.` with button `Open Recovery & Backups`. Import: `"<file name>" could not be restored because storage is full. Nothing in your records was changed. Free some space, then try that file again.` with button `Open Recovery & Backups`.
+
+  Keeper-facing terms stay as they are: `Backup Copy`, `Animal`, `Restore to Active`, `Archived`, `Breeding Certificate` are unchanged by this row.
+
+steps:
+  0_read: |
+    Read these first and name them in your report: `src/hooks/workspaceStore/useSpeciesDataActions.ts` (around `:548-620`), `src/components/SaveFailureNotice.tsx`, `src/components/StorageWarningBanner.tsx`, `src/components/AnimalEditorModal.tsx` (around `:1000-1020`), `src/components/hub/backupSentences.ts` (around `:180-215`), and the shape 8 page section `Stops in order`.
+  1_first_run: |
+    On the first-run screen, catch the storage failure on `Finish setup`, stay on step 3, and show one alert in the same shape as the Add Rabbit refusal, with the first-run sentence and the `Open Recovery & Backups` button above. Keep the existing banner and the short line. Do not change what setup does when storage has room.
+  2_import_words: |
+    When a restore or import fails because storage is full, show the import sentence above with the `Open Recovery & Backups` button. When the file itself is bad, keep the current sentence unchanged. Read how the failure arrives (error type, message or code) before you choose the branch; do not match on a string you have not seen.
+  3_check: |
+    Add one failing-first check that the first-run refusal under a full quota shows the alert, keeps the keeper on step 3, and offers the button. Run only that test file plus the nearest existing tests for the two sentences. Do not run the full suite.
+  4_land: |
+    Run `npm run verify:gates -- --skip-build` and `npm run verify:landing-tree`. Land through the Merge Train as one commit, write a dated state page under `docs/agent/state/` naming the files and lines changed with the walk evidence, and time the train wait in seconds.
+
+done_when:
+  - First run under full storage shows the plain alert with a working `Open Recovery & Backups` button and stays on step 3.
+  - The import refusal names storage when storage is the cause, and the bad-file sentence still shows for a bad file.
+  - One failing-first check covers the first-run refusal.
+  - A dated state page names the files, lines and merge.
+
+out_of_scope:
+  - No engine change, no npm publish, no change to the storage banner, no new screen, no prompt, `AGENTS.md`, gate, cap, ceiling or deploy file.
+  - No change to the five keeper terms named above.
