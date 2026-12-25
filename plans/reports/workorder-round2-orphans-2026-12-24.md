@@ -32,10 +32,6 @@
 - [ ] `AGENT-OPT-ROUND2-3` **[WARN / MED]** `docs/agent/rules/PLATFORM_RULES_FINDINGS.md:35` says the repo pins two bullets (`claim`, `injection`), while the gate's `AGREED_BULLETS` carries one (`injection`). Fix: correct the count and names to one (`injection`).
 - [ ] `AGENT-OPT-ROUND2-4` **[WARN / MED]** `prompts/preflight/uni/run/agent-optimization-audit.md:43,68` and `prompts/preflight/uni/run/read/agent-optimization-audit-readme.md:29` state `docs/decisions/decisions.json` is 139,276 B, while the file and reading-map skip row measure 139,647 B. Fix: update both figures or point at the skip row.
 
-### a11y-check — report `prompts/preflight/uni/reports/a11y-check.md`
-- [ ] `A11Y-ROUND2-1` **[INFO / KNOWN-OPEN]** no `aria-sort` on sortable tables. There are 0 tables on shipped routes; tables exist only in hidden modules. Fix: add `aria-sort` with the first hidden-module table fix, and keep the report row until then.
-- [ ] `A11Y-ROUND2-2` **[INFO / UNVERIFIED]** 16 hidden module routes are not in the keeper build. Fix: audit them with the audit build (`build:audit`) or `REFLOW_AUDIT=1` and record the result or a fixable finding in the report.
-
 ### memory-audit — report `prompts/preflight/uni/reports/memory-audit.md`
 - [ ] `MEMORY-ROUND2-1` **[WARN / MED]** `src/domain/backupArchive.ts:738-758,800-815` — `StreamingZipWriter.ad` buffers every chunk of a streamed entry in `chunks`, copies them into one `Uint8Array`, then calls `deflateSync(raw)`; peak memory is about 2x the uncompressed entry plus compressed output. This affects Complete Backup and Photos ZIP export. Fix: spool the deflate output to a temp/OPFS file, or use a two-pass temp-file approach, so the local header can still carry the real size and CRC. Add a focused test. Note: parked row `EXPORT-MEMORY-GUARD-1` in `plans/parked-rows-2026-12-22.md` covers the generic "backup ZIP built in memory" risk, but is in its "no home yet" section and names no file or entry; its slot order (`plans/workorder-mvp-transfer-importers-and-photos.yaml`) has no row for it.
 
