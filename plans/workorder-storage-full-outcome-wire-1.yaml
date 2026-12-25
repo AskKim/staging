@@ -1,0 +1,54 @@
+# Written 2026-12-25 by Nora from the storage-full first-run browser walk and the shape 19 sweep.
+id: STORAGE-FULL-OUTCOME-WIRE-1
+kind: fix
+severity: HIGH
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+owner: Nora (Buffy E)
+goal: Under a full browser quota, `Finish setup` on Getting Started step 3 shows the storage-full alert with its own `Open Recovery & Backups` button, and that button opens the Recovery & Backups screen. A keeper can reach both.
+source: |
+  Walk page `docs/agent/state/STORAGE-FULL-FIRST-RUN-WALK-2026-12-25.md`, build `8565af04` (entry `assets/index-wxoh9nWI.js`, `builtAt` 2026-12-25T09:04:44.477Z), 390 x 844, quota capped to usage + 10,000 B.
+  Items 3a and 3c FAIL: no alert within 30,028 ms. Item 4 FAIL: the only `Open Recovery & Backups` button is the top banner's; tapping it changes the URL `/` to `/import-export/` and leaves Getting Started step 3 on screen.
+  Also listed as the top keeper risk in `docs/agent/state/SHAPE-19-DONE-WITHOUT-CHECK-2026-12-25.md`.
+
+prethinking: |
+  Two separate gaps, and both must close or the sentence is still a dead end.
+
+  Gap 1, the outcome is dropped. `src/App.tsx:940-942` passes `onComplete={async (choice) => { await store.completeGettingStarted(choice); }}`. The wrapper returns `undefined`. `src/components/GettingStartedScreen.tsx:310-328` shows the alert only when the outcome is `'storage-full'`. `GettingStartedScreen.tsx:59-61` types `onComplete` as returning `void | Promise<void>` or an outcome, so `tsc --noEmit` never caught it. The component test passed because the test handed the screen a mock that returns `'storage-full'`; no test covers the real wire from `App.tsx`.
+
+  Gap 2, the wizard holds every route. `src/hooks/workspaceStore/workspaceRoutes.ts:116-121` `shouldShowFirstRunWizard` returns `needsGettingStarted` for every route, so `onOpenImport` reaching `openImportExportHub("imports")` or `openImportExportHub("backup")` changes the address and the wizard stays mounted over the hub. Fixing only gap 1 gives a visible alert with a button that still cannot open Recovery & Backups.
+
+  The wanted shape is the Add Animal refusal, which keeps the keeper in place, names what failed, and gives a button that works.
+
+  Copy is fixed here, so do not invent words. First-run alert: `Could not save your workspace to browser storage — storage is full. Free some space, or export a backup, then try again.` with button `Open Recovery & Backups`. Keeper terms `Backup Copy`, `Animal`, `Restore to Active`, `Archived`, `Breeding Certificate` stay as they are.
+
+  Boot lock: a first attempt on this defect was quarantined on `modularLayerArchitecture.test.ts` for touching `App.tsx`. Read that test and its rule before you edit. If the rule forbids the change, say exactly what it forbids and where, and report back instead of forcing it.
+
+steps:
+  0_read: |
+    Read and name in your report: `src/App.tsx` around `:930-960`, `src/components/GettingStartedScreen.tsx` `:55-65` and `:300-335`, `src/hooks/workspaceStore/workspaceRoutes.ts` `:100-130`, `src/hooks/workspaceStore/useSpeciesDataActions.ts` `completeGettingStartedAction` (the returned outcome), `src/components/__tests__/gettingStarted.render.test.tsx` (how the mock hands back `'storage-full'`), and `src/domain/__tests__/modularLayerArchitecture.test.ts` (the boot lock).
+  1_wire: |
+    Make the `App.tsx` wiring return the outcome from `store.completeGettingStarted(choice)` unchanged, and tighten the `onComplete` prop type so a wrapper that drops the value fails `tsc`. Change nothing else in `App.tsx`.
+  2_route: |
+    Make the alert's `Open Recovery & Backups` button reach the Recovery & Backups screen while the wizard would otherwise hold the route. Choose the smallest change in `workspaceRoutes.ts` or in the wizard's hold, keep the wizard in place for every other route, and keep setup unsaved and step 3 intact under a full quota.
+  3_check: |
+    Add one failing-first test that covers the real wire, not a mock of the screen's callback. It must fail on the current tree and pass after the fix. State the failure you saw before the fix.
+  4_walk: |
+    Build the branch, serve it, and repeat the storage walk in `docs/agent/state/STORAGE-FULL-FIRST-RUN-WALK-2026-12-25.md` items 2, 3a, 3c and 4 at 390 x 844 with a fresh profile and the same quota cap. Record the milliseconds and the exact words. If the alert's own button opens the hub, say which screen.
+  5_land: |
+    Run `npm run verify:gates -- --skip-build`, `npm run verify:landing-tree` and the boot lock test. Land through the Merge Train as one commit, write a dated state page naming files, lines, the walk numbers and the merge, and time the train wait in seconds.
+
+done_when:
+  - Under a full quota, `Finish setup` shows the alert sentence within a few seconds, with its own `Open Recovery & Backups` button.
+  - The alert's button opens the Recovery & Backups screen.
+  - The keeper stays on step 3 and nothing is saved while the quota is full.
+  - One failing-first test covers the real wire.
+  - A dated state page records the repeat walk and the merge.
+  - `modularLayerArchitecture.test.ts` and every other gate pass, or the report names the exact rule that refused the change.
+
+out_of_scope:
+  - No engine change, no npm publish, no prompt, `AGENTS.md`, gate, cap, ceiling or deploy file.
+  - No change to the five keeper terms named above.
+  - The stale full-storage banner after storage is freed is a separate row; note it if you see it, do not fix it here.
