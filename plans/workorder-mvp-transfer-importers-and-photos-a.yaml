@@ -1,10 +1,12 @@
 # Child of workorder-mvp-transfer-importers-and-photos.yaml (row group T4, storage and photo hardening).
 # Written 2026-12-22 17:58 by Dana from Kim's word; facts checked on main at 29c996d25.
+# Closed 2026-12-25 by Dana after checking main: both changes are built and landed.
 id: PHOTO-PERSIST-HARDENING-1
-status: open
+status: done
 tier: small
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
+landed: code `729dc05ba` (2026-12-23) and follow-up `ec1f64272`, both on AskKim/A3-5 main; state page `docs/agent/state/PHOTO-PERSIST-HARDENING-1-2026-12-23.md`. Checked on main 2026-12-25 at `9bb6c74a7`: `useAnimalsCrud.ts` frees orphan photos on delete, `slicePorts.ts` asks `navigator.storage.persist()` once per session after a successful save, and both tests exist.
 goal: two small storage changes with no new screen: unused photos are freed after an animal delete, and the browser is asked to keep storage once after the keeper's first real save.
 source: Kim 2026-12-22 17:58; parked rows ORPHAN-PHOTO-CLEANUP-1 and PERSIST-AT-FIRST-SAVE-1 in plans/parked-rows-2026-12-22.md.
 steps:
