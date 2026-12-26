@@ -1,0 +1,31 @@
+# A11Y test debt 1 — the F3 blank-title alert test
+# Written by Dana, 2026-12-26 02:2x CST, from Kim's pre-v4 list in A3-5 docs/agent/state/REMAINING_WORK.md
+# (row: `A11Y F3 Add Task blank submit test`, owner chats).
+# One row, one landing, tests only.
+
+id: workorder-a11y-test-debt-1
+title: A11Y F3 Add Task blank submit test
+created: 2026-12-26
+rows:
+  - id: A11Y-F3-TASK-ALERT-TEST-1
+    state: WIP
+    next_action: >
+      Add one rendered case to src/components/__tests__/tasksScreen.render.test.tsx that submits the
+      New Task form with no title and pins the alert and its two ARIA attributes on the title input.
+    files:
+      - src/components/__tests__/tasksScreen.render.test.tsx
+    regions:
+      - src/components/TasksScreen.tsx:428-435 (submitTaskForm trims the title, sets taskTitleError and returns)
+      - src/components/speciesDashboard/NewTaskForm.tsx:76-79 (aria-invalid, aria-describedby='err')
+      - src/components/speciesDashboard/NewTaskForm.tsx:99-103 (p id='err' role='alert', text 'Task title is required.')
+    acceptance:
+      - The new case fails when the alert block loses role='alert' or either attribute is removed (proof run, then restored).
+      - npx vitest run src/components/__tests__/tasksScreen.render.test.tsx passes; the count is named.
+      - onSaveTask is not called on the blank submit.
+      - The alert clears and aria-invalid goes when a title is typed.
+    out_of_scope:
+      - No app code, no styling, no gate, cap, ceiling, budget, boot lock, workflow file, AGENTS.md or prompt change.
+      - Rows A11Y F2 (footer landmark) and A11Y F4 (import input names) are not part of this order.
+    landing: >
+      Claim the row on the wire, land through the Merge Train, and write the wire entry with the two UTC
+      times and the wait. Dana ticks this row and moves the file to plans/completed/ after the merge.
