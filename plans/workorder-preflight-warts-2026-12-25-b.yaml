@@ -1,7 +1,8 @@
 # Child of workorder-preflight-warts-2026-12-25.yaml (row R11, cluster B: switch dispatchers to handler tables).
 # Written 2026-12-25 19:32 by Bo from Kim's order; sites come from the spaghetti-audit entries in the parent plan.
 id: PREFLIGHT-WARTS-R11-B-DISPATCH-TABLES
-status: open
+status: done
+# Closed 2026-12-26 by Nora: R11-B landed; proof row in the same status file (`600104427`, `e71d2a9dc`, `23f127257`, merge `4e4b58866`).
 tier: small
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
