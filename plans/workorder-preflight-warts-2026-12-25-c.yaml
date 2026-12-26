@@ -1,0 +1,30 @@
+# Child of workorder-preflight-warts-2026-12-25.yaml (row R11, cluster C: duplicated prop plumbing).
+# Written 2026-12-25 19:32 by Bo from Kim's order; pairs come from the spaghetti-audit entries in the parent plan.
+id: PREFLIGHT-WARTS-R11-C-PROP-PLUMBING
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+parent: plans/workorder-preflight-warts-2026-12-25.yaml row R11
+source: spaghetti-audit, cluster C. Parent row R11.
+goal: merge each duplicated 8-line prop plumbing window behind one typed deps object, so a screen and its hook pass one object instead of the same long list twice.
+pairs:
+  - src/components/BreedingScreen.tsx around line 44 and useBreedingBindings (find it with `grep -rn "useBreedingBindings" src`)
+  - src/components/HerdScreen.tsx around line 1743 and src/components/herd/HerdOverlays.tsx
+  - src/components/HerdScreen.tsx around line 1266 and src/components/animal/AnimalProfileView.tsx
+steps:
+  0_read: |
+    Read each pair and write down the exact prop list passed twice, with file and lines. Check current `main` first: if a pair is already merged, record the evidence and leave it.
+  1_types: |
+    Define one typed deps object per pair, named for the screen, with every field typed from what is passed today. Change the receiver to read the object. Keep every prop name and every value the same at the call site.
+  2_check: |
+    Confirm no prop is dropped or added: list every field of the new object beside the old prop list in your report.
+  3_land: |
+    Run `tsc --noEmit`, the unit tests for every file you touched, then `npm run verify:test-baseline` and `npm run verify:gates`. Land through the Merge Train. Write a dated state page under `docs/agent/state/` naming each pair, its object type and its fields.
+done_when:
+  - Each of the three pairs passes one typed deps object instead of two copies of the same list.
+  - The field list is identical to the old prop list, and the same screens render the same thing.
+  - `tsc --noEmit`, the touched tests, `verify:test-baseline` and `verify:gates` pass, and the work is on main.
+out_of_scope:
+  - No keeper wording, no new screen, no new dependency, no render or layout change, no gate, cap, ceiling, boot file, engine pin, deploy file or `AGENTS.md` change. No new script. No `as any` or `@ts-ignore`.
+report_shape: AR: shape. Per pair the two files, the object type, its field count, checks PASS, landed commit, Need from you: nothing. Eight lines at most.
