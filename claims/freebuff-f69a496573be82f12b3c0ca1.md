@@ -2,8 +2,8 @@ who: buffy
 chat: f69a496573be82f12b3c0ca1
 holder: buffy
 claimed: 2026-12-26T00:34:00Z
-heartbeat: 2026-12-26T02:02:00Z
+heartbeat: 2026-12-26T02:24:00Z
 holds:
   - plan: workorder-preflight-warts-2026-12-25.yaml
     row: *
-note: R2 landed on A3-5 main as e0e8b3dc3 (commit 97b189ff3). R4 is closed as overtaken by the paperwork prune 78c9839bf (merge 4e2a1580a), see plans/workorder-preflight-warts-2026-12-25-r4-overtaken.md. Plan stays open for R3 and R5 to R12.
+note: R1 landed 9b318326a (cdc37258c). R4 closed as overtaken (prune 78c9839bf). R5 landed docs-only 1f30b8104, merge f986c29d9; row marked done. R2 landed e0e8b3dc3. R10 landed c19844ddf. R6 now claimed by chat 045b88c9 (404 onward link + sitemap comment). Plan stays open for R3 and R7 to R12.

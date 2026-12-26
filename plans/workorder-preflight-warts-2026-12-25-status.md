@@ -1,0 +1,20 @@
+# Preflight warts order — row status (kept by Nora)
+
+Last edit: 2026-12-26T02:24Z. The claim notes in `claims/` are the live record; this page is the plain table.
+
+| Row | State | Evidence |
+| --- | --- | --- |
+| R1 | done | commit `cdc37258c`, merge `9b318326a` |
+| R2 | done | commit `97b189ff3`, resubmit merge `e0e8b3dc3` |
+| R3 | waits on Bo | report refresh into a gitignored folder; needs Bo's word first |
+| R4 | dropped | overtaken: the prune `78c9839bf` (merge `4e2a1580a`) deleted `scripts/verify-agent-config.ts` |
+| R5 | done | docs-only page; commit `1f30b8104`, merge `f986c29d9`. All three items were already on main |
+| R6 | claimed | chat `045b88c9` (404 onward link keeps search and hash, sitemap comment) |
+| R7 | ready | worker-update 7 offline routes |
+| R8 | ready | gitignore key patterns, `SECURITY.md` rotation line; `release.yml` held |
+| R9 | ready | confirm HUM-3 only, no code |
+| R10 | done | commit `8067e5e01`, merge `c19844ddf` |
+| R11 | ready | five child orders, each its own order |
+| R12 | ready | see the order |
+
+Held on Kim or Bo: the `AGENTS.md` trim sign-off (R4 row), the `release.yml` `--legacy-peer-deps` removal (R8 row).
