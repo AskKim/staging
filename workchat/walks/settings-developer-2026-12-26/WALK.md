@@ -9,10 +9,10 @@ No A3-5 page written (reporting rules, 2026-12-25). This folder is the record an
 - 14 OPEN | Developer | Sync Outbox, Cloud Gate & Native Events | 390, 1280 | Open Sync & Delta Channel UI | label promises a sync channel; opens Import/Export with no sync UI | 0 sync tabs, 0 sync headings; 4 tabs: All Sections, System Backup, Imports, Exporters
 - 15 OPEN | Developer | Host Telemetry Summary | 390, 1280 | section has no heading element | title is button text
 - 16 OPEN | Developer | Testing Fixture Generator | 390, 1280 | section has no heading element | title is a div
-- 17 OPEN | Developer | Device Tier | 390 | hardware line clipped | scrollWidth 574 vs clientWidth 292
-- 18 OPEN | Developer | Device Tier | 1280 | hardware line clipped | scrollWidth 574 vs clientWidth 256
-- 19 OPEN | Developer | OPFS Namespace | 390 | pre-reset vault zip name clipped | scrollWidth 277 vs clientWidth 248
-- 20 OPEN | Developer | Testing Fixture Generator | 390 | seed description clipped | scrollWidth 280 vs clientWidth 272
+- 17 DONE | Developer | Device Tier | 390 | hardware line clipped | now wraps; scrollWidth 574 vs clientWidth 292 -> scrollWidth 292 vs clientWidth 292; landed 4bdd9be80
+- 18 DONE | Developer | Device Tier | 1280 | hardware line clipped | now wraps; scrollWidth 574 vs clientWidth 256 -> scrollWidth 256 vs clientWidth 256; landed 4bdd9be80
+- 19 DONE | Developer | OPFS Namespace | 390 | pre-reset vault zip name clipped | now wraps; measured manual-vault-202612260835155-233a49.vault.zip scrollWidth 297 vs clientWidth 248 -> scrollWidth 248 vs clientWidth 248; landed 4bdd9be80
+- 20 DONE | Developer | Testing Fixture Generator | 390 | seed description clipped | now wraps; scrollWidth 280 vs clientWidth 272 -> scrollWidth 272 vs clientWidth 272; landed 4bdd9be80
 - 21 OPEN | Developer | Database Health | 390, 1280 | Purge Stale Caches + Retain Backup | no confirm step | cleared 1 cache and 1 service worker at once
 - 12 CLOSED BY RULING (Bo) | Settings | Calendar | disabled Connect Google Calendar, contrast 3.08:1 | disabled controls are exempt, no fix
 - 13 CLOSED BY RULING (Bo) | Settings | Calendar | disabled Use access token, contrast 3.09:1 | disabled controls are exempt, no fix
