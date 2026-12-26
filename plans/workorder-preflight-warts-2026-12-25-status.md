@@ -1,6 +1,6 @@
 # Preflight warts order — row status (kept by Nora)
 
-Last edit: 2026-12-26T05:40Z. The claim notes in `claims/` are the live record; this page is the plain table.
+Last edit: 2026-12-26T05:43Z. The claim notes in `claims/` are the live record; this page is the plain table.
 
 | Row | State | Evidence |
 | --- | --- | --- |
@@ -16,7 +16,8 @@ Last edit: 2026-12-26T05:40Z. The claim notes in `claims/` are the live record; 
 | R10 | done | commit `8067e5e01`, merge `c19844ddf` |
 | R11-A | done (Bo) | `bf7102ec8`, merge `8e430ed66`; a confirmation run changed nothing |
 | R11-B | done (Bo) | `600104427`, `e71d2a9dc`, `23f127257`, merge `4e4b58866`; my chat `93f43ec9` stopped on the duplicate and changed nothing |
-| R11-C, R11-D, R11-E | ready | child orders `-c.yaml`, `-d.yaml`, `-e.yaml`, each its own run. C pair 1 (BreedingScreen <-> useBreedingBindings) already passes one `props` object and the panels take `BreedingBindings`, so re-measure before editing |
+| R11-D | running | chat `b4fe0cc3`, sent 2026-12-26T05:42Z; child order `-d.yaml`, dead-export candidates, measure before editing since `2a2875261` removed 87 names |
+| R11-C, R11-E | ready | child orders `-c.yaml`, `-e.yaml`, each its own run. C pair 1 (BreedingScreen <-> useBreedingBindings) already passes one `props` object and the panels take `BreedingBindings`, so re-measure before editing |
 | R12 | done | commit `1c22b012d`, merge `02c7f4447`; INFO counts recorded, unverified against the absent reports. The Node choice waits on Kim |
 
 ## Held on Kim or Bo
@@ -28,7 +29,7 @@ The `AGENTS.md` trim sign-off (R4 row), the `release.yml` `--legacy-peer-deps` r
 `78c9839bf` deleted `scripts/verify-live-docs.ts` and its `package.json` entry, so `npm run verify:live-docs` cannot run. `scripts/README.md:162` still described it as a live check.
 Landed: `b3ac3e168`, merge `c5c97b878` (row `LIVE-DOCS-1`, chat `b4fe0cc3`).
 Premise correction from the run: the R6, R7 and R8 state pages on `origin/main` did not carry a false pass line; the R12 page already said the script does not exist. Only the README row was wrong, so no withdrawal note was needed. The earlier reply text in the R6 and R7 chats did name the check, which is what the order was written from.
-Still stale: `docs/agent/LIVE_DOCS.txt:17`, `docs/agent/rules/MEASURING.md:214`, `docs/agent/state/ARCHIVE.md:22`. Follow-up sent 2026-12-26T05:39Z to the same chat `b4fe0cc3`, paper only, watched.
+All three stale mentions are fixed: `docs/agent/LIVE_DOCS.txt:17`, `docs/agent/rules/MEASURING.md:214`, `docs/agent/state/ARCHIVE.md:22`. Commit `1910a6f06`, merge `d9284bb76`; `npm run verify:docs` PASS. LIVE-DOCS-1 is closed.
 
 ## Carried out of R2
 
