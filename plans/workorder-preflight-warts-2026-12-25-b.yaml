@@ -1,0 +1,30 @@
+# Child of workorder-preflight-warts-2026-12-25.yaml (row R11, cluster B: switch dispatchers to handler tables).
+# Written 2026-12-25 19:32 by Bo from Kim's order; sites come from the spaghetti-audit entries in the parent plan.
+id: PREFLIGHT-WARTS-R11-B-DISPATCH-TABLES
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+parent: plans/workorder-preflight-warts-2026-12-25.yaml row R11
+source: spaghetti-audit, cluster B. Parent row R11.
+goal: replace three large switch dispatchers with handler tables, so each case is one small named function, and cover each table with a behaviour test.
+sites:
+  - src/hooks/animalEditor/useAnimalEditorForm.ts around line 221 (find the switch with `grep -n "switch"` in that file)
+  - src/features/reports/reportGenerators.ts around line 223
+  - src/data/syncOutbox/merge.ts around line 343
+steps:
+  0_read: |
+    Read each of the three switches whole and name file and lines in your report. Check current `main` first: if a switch is already a table, record the evidence and leave it.
+  1_tables: |
+    For each switch, build a typed handler table keyed by the same case values, with one small named function per case. Keep the same outputs, the same order of effects and the same side effects. No `as any`, no `@ts-ignore`, and no change to any exported signature.
+  2_tests: |
+    Add one focused behaviour test per table: every case value routes to its handler and returns what the switch returned. Do not add a snapshot test and do not add a test for the table shape alone.
+  3_land: |
+    Run `tsc --noEmit`, the tests for the three source files and the new test files, then `npm run verify:test-baseline` and `npm run verify:gates`. Land through the Merge Train. Write a dated state page under `docs/agent/state/` naming each file, its table and its test.
+done_when:
+  - The three switches are handler tables with one named function per case and the same behaviour.
+  - Each table has a behaviour test that passes, and the full checks pass.
+  - The work is on main.
+out_of_scope:
+  - No new screen, no keeper wording, no new dependency, no exported signature change, no gate, cap, ceiling, boot file, engine pin, deploy file or `AGENTS.md` change. No new script. No `as any` or `@ts-ignore`.
+report_shape: AR: shape. Per site the file, case count, table name, test name, checks PASS, landed commit, Need from you: nothing. Eight lines at most.
