@@ -158,3 +158,236 @@ One line per branch: name | last moved (UTC) | source | [tip commit subject, for
 - freebuff/628a3c7affe4c08379be0204 | 2026-12-25 | freebuff chat 628a3c7a | in main (ancestor)
 - freebuff/64196dfe54b34dbd10fe0201 | 2026-12-15 | freebuff chat 64196dfe | in main (ancestor)
 - freebuff/6a3fffc4dc0f7de3c81ce988 | 2026-12-13 | freebuff chat 6a3fffc4 | in main (ancestor)
+- freebuff/6b38ffd1b0270708fe55e783 | 2026-12-15 | freebuff chat 6b38ffd1 | in main (ancestor)
+- freebuff/6c41a22de95cc7748aebb01a | 2026-12-17 | freebuff chat 6c41a22d | in main (ancestor)
+- freebuff/6e17cdf2217a771b9c599c6b | 2026-12-18 | freebuff chat 6e17cdf2 | in main (ancestor)
+- freebuff/6e6556792824666586a4026e | 2026-12-18 | freebuff chat 6e655679 | in main (ancestor)
+- freebuff/7679ed17f00ac9b4f7cbd72d | 2026-12-25 | freebuff chat 7679ed17 | in main (ancestor)
+- freebuff/802aa3797a2fa136339e78f0 | 2026-12-14 | freebuff chat 802aa379 | in main (ancestor)
+- freebuff/80cd5dbe2c4d09391aa966e5 | 2026-12-12 | freebuff chat 80cd5dbe | in main (ancestor)
+- freebuff/875917f4fe7d7ee285880293 | 2026-12-21 | freebuff chat 875917f4 | in main (ancestor)
+- freebuff/885684d4305b8e32b3162db5 | 2026-12-21 | freebuff chat 885684d4 | in main (ancestor)
+- freebuff/8a9de0a57801455a709cde40 | 2026-12-14 | freebuff chat 8a9de0a5 | in main (ancestor)
+- freebuff/8b75ddd35f83d1f07dbc1a3c | 2026-12-15 | freebuff chat 8b75ddd3 | in main (ancestor)
+- freebuff/8ba98f9bc7f28e7f75061f15 | 2026-12-15 | freebuff chat 8ba98f9b | in main (ancestor)
+- freebuff/8cf9b5ede951a48b50443728 | 2026-12-19 | freebuff chat 8cf9b5ed | in main (ancestor)
+- freebuff/8f304e48099e7fbd027afa81 | 2026-12-17 | freebuff chat 8f304e48 | in main (ancestor)
+- freebuff/91263f0aa3b962e2f8bfd190 | 2026-12-24 | freebuff chat 91263f0a | in main (ancestor)
+- freebuff/922d914d0edc9d6a80470fa3 | 2026-12-15 | freebuff chat 922d914d | in main (ancestor)
+- freebuff/936944802a14be451558ab1c | 2026-12-18 | freebuff chat 93694480 | in main (ancestor)
+- freebuff/9cf7cf9805c01d1965093f9b | 2026-12-14 | freebuff chat 9cf7cf98 | in main (ancestor)
+- freebuff/9eff2abc985d475c6cf47d7e | 2026-12-15 | freebuff chat 9eff2abc | in main by patch (not ancestor; cherry 0+ of 2)
+- freebuff/a11y-walk | 2026-12-24 | freebuff chat a11y-wal | in main (ancestor)
+- freebuff/a1205c721a1f0efcbb32e81e | 2026-12-20 | freebuff chat a1205c72 | in main (ancestor)
+- freebuff/a3e6711558b8a776e1735568 | 2026-12-19 | freebuff chat a3e67115 | in main (ancestor)
+- freebuff/a95666745263605b7690dd6b | 2026-12-19 | freebuff chat a9566674 | in main (ancestor)
+- freebuff/a9fa99fbf7c69711b36fce4f | 2026-12-15 | freebuff chat a9fa99fb | in main (ancestor)
+- freebuff/aa50237efd0741dc93c418c6 | 2026-12-11 | freebuff chat aa50237e | in main (ancestor)
+- freebuff/aaa2bb257e276733df65b7c7 | 2026-12-17 | freebuff chat aaa2bb25 | in main (ancestor)
+- freebuff/b044035a89351c7633cc92b6 | 2026-12-21 | freebuff chat b044035a | in main (ancestor)
+- freebuff/b04dc56fff7214a86da69c9a | 2026-12-18 | freebuff chat b04dc56f | in main (ancestor)
+- freebuff/b099ec94230427a8a1395e30 | 2026-12-18 | freebuff chat b099ec94 | in main (ancestor)
+- freebuff/b0eff1fc8f80527de81211e3 | 2026-12-11 | freebuff chat b0eff1fc | in main (ancestor)
+- freebuff/b30bc983814f6055639082dd | 2026-12-21 | freebuff chat b30bc983 | in main (ancestor)
+- freebuff/b3e8d40e8eb690ad93302099 | 2026-12-14 | freebuff chat b3e8d40e | in main (ancestor)
+- freebuff/b52e1b58fc071956842333aa | 2026-12-25 | freebuff chat b52e1b58 | in main (ancestor)
+- freebuff/b817bfa267a888f20c373f7a | 2026-12-24 | freebuff chat b817bfa2 | in main (ancestor)
+- freebuff/b89944113aa90e257610e9b6 | 2026-12-24 | freebuff chat b8994411 | in main (ancestor)
+- freebuff/bc46d79ffddda1f9a9b81b5b | 2026-12-21 | freebuff chat bc46d79f | in main (ancestor)
+- freebuff/bd5e3cc098e2cd80baf888fc | 2026-12-14 | freebuff chat bd5e3cc0 | in main (ancestor)
+- freebuff/c13c4a6c7ce963389a881ae3 | 2026-12-18 | freebuff chat c13c4a6c | in main (ancestor)
+- freebuff/c5b9fcf3dcd0c36bdc0d78ff | 2026-12-20 | freebuff chat c5b9fcf3 | in main (ancestor)
+- freebuff/c77667a905c6825311be4cb5 | 2026-12-18 | freebuff chat c77667a9 | in main (ancestor)
+- freebuff/cf1e8f13bf03a4db7a74e98a | 2026-12-18 | freebuff chat cf1e8f13 | in main (ancestor)
+- freebuff/d22dbb5a3ea1db88b1d9cc19 | 2026-12-15 | freebuff chat d22dbb5a | in main (ancestor)
+- freebuff/d3111cc142fa1318e337b90e | 2026-12-16 | freebuff chat d3111cc1 | in main (ancestor)
+- freebuff/d3fa31dd308ebacd5a5e7d8c | 2026-12-11 | freebuff chat d3fa31dd | in main (ancestor)
+- freebuff/da5983e813b39022c5d693cc | 2026-12-16 | freebuff chat da5983e8 | in main (ancestor)
+- freebuff/dddf215902f0d9584c69d225 | 2026-12-21 | freebuff chat dddf2159 | in main (ancestor)
+- freebuff/decision-index-repair-1 | 2026-12-22 | freebuff chat decision | in main (ancestor)
+- freebuff/decision-index-rewrite-2 | 2026-12-22 | freebuff chat decision | in main (ancestor)
+- freebuff/ed3411b087e9e735a0d625c9 | 2026-12-18 | freebuff chat ed3411b0 | in main (ancestor)
+- freebuff/f10-7-import-counts | 2026-12-14 | freebuff chat f10-7-im | in main (ancestor)
+- freebuff/f3b969fbe2989909e8c9be57 | 2026-12-18 | freebuff chat f3b969fb | in main (ancestor)
+- freebuff/f605b31a7dbca16af0c44f17 | 2026-12-15 | freebuff chat f605b31a | in main (ancestor)
+- freebuff/f95d167b79fdef589d0128da | 2026-12-14 | freebuff chat f95d167b | in main (ancestor)
+- freebuff/fix-eight-tests | 2026-12-20 | freebuff chat fix-eigh | in main (ancestor)
+- freebuff/m8-a3-animal-csv-config | 2026-12-18 | freebuff chat m8-a3-an | in main (ancestor)
+- freebuff/nora-team-seat | 2026-12-20 | freebuff chat nora-tea | in main (ancestor)
+- freebuff/offline-readiness-2026-12-14 | 2026-12-14 | freebuff chat offline- | in main (ancestor)
+- freebuff/pointer-shift-rule-1 | 2026-12-22 | freebuff chat pointer- | in main (ancestor)
+- freebuff/recovery-warning-order-1 | 2026-12-22 | freebuff chat recovery | in main (ancestor)
+- freebuff/site-field-guide-read-2026-12-20 | 2026-12-21 | freebuff chat site-fie | in main (ancestor)
+- freebuff/t2-scripts-lib-fresh | 2026-12-20 | freebuff chat t2-scrip | in main (ancestor)
+- freebuff/t2-zero-behavior-cuts | 2026-12-20 | freebuff chat t2-zero- | in main (ancestor)
+- job-10-delete-restore-counts | 2026-12-16 | job: 10-delete-restore-counts | in main (ancestor)
+- job-13-qr-handoff | 2026-12-16 | job: 13-qr-handoff | in main (ancestor)
+- job-15-check-cost | 2026-12-16 | job: 15-check-cost | in main (ancestor)
+- job-16-cheap-check | 2026-12-16 | job: 16-cheap-check | in main (ancestor)
+- job-23-one-thing-two-names | 2026-12-16 | job: 23-one-thing-two-names | in main (ancestor)
+- job-46-network-cut-mid-save | 2026-12-17 | job: 46-network-cut-mid-save | in main (ancestor)
+- job-8-network-and-full-storage | 2026-12-16 | job: 8-network-and-full-storage | in main (ancestor)
+- job4-empty-states-2026-12-14 | 2026-12-14 | job: empty-states-2026-12-14 | in main (ancestor)
+- lean/keeper-bytes-2026-12-25 | 2026-12-25 | other branch | in main (ancestor)
+- measure/keeper-build-2026-12-14 | 2026-12-14 | other branch | in main (ancestor)
+- measure/sample-row-counts | 2026-12-14 | other branch | in main (ancestor)
+- nora-doc-verdict-index-1 | 2026-12-22 | other branch | in main (ancestor)
+- nora-state-build-lines-1 | 2026-12-22 | other branch | in main (ancestor)
+- perf/entry-chunk-room-372 | 2026-12-15 | perf branch | in main (ancestor)
+- photo-persist-pending | 2026-12-23 | other branch | in main (ancestor)
+- preflight-alpha4-sweep-2026-12-24 | 2026-12-24 | other branch | in main (ancestor)
+- queue-!0-3e4d21d9c | 2026-12-21 | queue-* Merge Train | in main (ancestor)
+- queue-1797851437-r8rows789b | 2026-12-21 | queue-* Merge Train | in main (ancestor)
+- queue-halfwrite-fix | 2026-12-21 | queue-* Merge Train | in main by patch (not ancestor; cherry 0+ of 1)
+- queue/ceiling-5007-held-splits-2026-12-24 | 2026-12-25 | other branch | in main (ancestor)
+- refactor/duplicate-helpers-2026-12-25 | 2026-12-25 | other branch | in main (ancestor)
+- regression-walk-2026-12-14 | 2026-12-15 | other branch | in main (ancestor)
+- regression-walk-desktop-2026-12-14 | 2026-12-15 | other branch | in main (ancestor)
+- release-walk-2026-12-14 | 2026-12-14 | other branch | in main (ancestor)
+- retry/failed-1797954328522-2026-12-24 | 2026-12-24 | other branch | in main (ancestor)
+- settings-sync-browser-check-2026-12-25 | 2026-12-25 | other branch | in main (ancestor)
+- spaghetti/animal-editor-split-2026-12-24 | 2026-12-25 | spaghetti split/lean walk | in main by patch (not ancestor; cherry 0+ of 1)
+- spaghetti/big-function-splits-2026-12-24 | 2026-12-25 | spaghetti split/lean walk | in main (ancestor)
+- spaghetti/breeding-bindings-split-2026-12-24 | 2026-12-25 | spaghetti split/lean walk | in main (ancestor)
+- spaghetti/breeding-tighten-2026-12-24 | 2026-12-24 | spaghetti split/lean walk | in main (ancestor)
+- spaghetti/dead-exports-third-2026-12-25 | 2026-12-25 | spaghetti split/lean walk | in main (ancestor)
+- spaghetti/dead-type-exports-2026-12-24 | 2026-12-24 | spaghetti split/lean walk | in main (ancestor)
+- spaghetti/dead-value-exports-2026-12-24 | 2026-12-24 | spaghetti split/lean walk | in main (ancestor)
+- spaghetti/divergent-helper-names-2026-12-24 | 2026-12-24 | spaghetti split/lean walk | in main (ancestor)
+- spaghetti/growth-lab-split-2026-12-24 | 2026-12-25 | spaghetti split/lean walk | in main (ancestor)
+- spaghetti/helper-names-2026-12-25 | 2026-12-25 | spaghetti split/lean walk | in main (ancestor)
+- spaghetti/home-species-split-2026-12-24 | 2026-12-25 | spaghetti split/lean walk | in main (ancestor)
+- spaghetti/merge-duplicate-helpers-2026-12-24 | 2026-12-24 | spaghetti split/lean walk | in main (ancestor)
+- spaghetti/settings-sync-split-2026-12-24 | 2026-12-25 | spaghetti split/lean walk | in main (ancestor)
+- spaghetti/species-dashboard-split-2026-12-25 | 2026-12-25 | spaghetti split/lean walk | in main (ancestor)
+- spaghetti/species-editor-split-2026-12-25 | 2026-12-25 | spaghetti split/lean walk | in main (ancestor)
+- tag-walk-2026-12-14 | 2026-12-15 | other branch | in main (ancestor)
+- test-weight-cut-prep-1 | 2026-12-21 | other branch | in main (ancestor)
+- test/inbreeding-phone-2026-12-15 | 2026-12-15 | other branch | in main (ancestor)
+- v3-bar-recheck-2026-12-14 | 2026-12-15 | other branch | in main (ancestor)
+- walk/390-search-and-bulk-2026-12-24 | 2026-12-24 | walk: 390-search-and-bulk-2026-12-24 | in main (ancestor)
+- walk/animal-breeding-390-2026-12-24 | 2026-12-25 | walk: animal-breeding-390-2026-12-24 | in main (ancestor)
+- walk/hidden-modules-390-2026-12-24 | 2026-12-24 | walk: hidden-modules-390-2026-12-24 | in main (ancestor)
+- walk/keeper-1280-2026-12-24 | 2026-12-24 | walk: keeper-1280-2026-12-24 | in main (ancestor)
+- walk/keeper-390-dark-2026-12-24 | 2026-12-24 | walk: keeper-390-dark-2026-12-24 | in main (ancestor)
+- walk/keeper-390-light-2026-12-24 | 2026-12-24 | walk: keeper-390-light-2026-12-24 | in main (ancestor)
+- walk/module-seams-2026-12-16 | 2026-12-16 | walk: module-seams-2026-12-16 | in main (ancestor)
+- walk/settings-backup-390-2026-12-24 | 2026-12-25 | walk: settings-backup-390-2026-12-24 | in main (ancestor)
+- walk/species-dashboard-2026-12-26 | 2026-12-26 | walk: species-dashboard-2026-12-26 | in main by patch (not ancestor; cherry 0+ of 1)
+- walks/calendar-export-dialog-2026-12-25 | 2026-12-25 | walk: calendar-export-dialog-2026-12-25 | in main (ancestor)
+- walks/growth-heavy-2026-12-25 | 2026-12-25 | walk: growth-heavy-2026-12-25 | in main (ancestor)
+- walks/herd-heavy-2026-12-25 | 2026-12-25 | walk: herd-heavy-2026-12-25 | in main (ancestor)
+- walks/reports-heavy-2026-12-25 | 2026-12-25 | walk: reports-heavy-2026-12-25 | in main (ancestor)
+- walks/zoom-200-2026-12-25 | 2026-12-25 | walk: zoom-200-2026-12-25 | in main (ancestor)
+- wire/casey-2026-12-15 | 2026-12-15 | other branch | in main (ancestor)
+- wire/casey-install-hint-2026-12-15 | 2026-12-15 | other branch | in main (ancestor)
+- wo/f14-external-importer-parse-signal | 2026-12-17 | other branch | in main (ancestor)
+
+## parked, keep
+- failed-1797174786868-2df7169 | 2026-12-13 | failed-* Merge Train job | feat(gates): add the hands-off list so two chats never~ | off main 1c/1+ | gate: `push to main`; named always-keep
+- failed-1797425408934-022acf1 | 2026-12-16 | failed-* Merge Train job | docs: log lesson 8 recovery-keys decision row | off main 1c/1+ | gate: `merge conflict`; named always-keep
+- failed-1798040189965-9584a7e | 2026-12-23 | failed-* Merge Train job | BACKUP-COPY-RESTORE-1 copy: avoid vault word in keeper~ | off main 1c/1+ | gate: `merge conflict`
+- failed-1798055666045-9a705bc79 | 2026-12-23 | failed-* Merge Train job | fix(settings): give checkboxes a 44 px hit area and ma~ | off main 1c/1+ | gate: `verify:bundle-budget`
+- failed-1798072630076-c7afb462b | 2026-12-24 | failed-* Merge Train job | chore: regenerate KNOWLEDGE_BASE after merging main | off main 4c/3+ | gate: `verify:bundle-budget`
+- failed-1798088726155-e9781c89c | 2026-12-24 | failed-* Merge Train job | refactor(ui): extract shared DialogFooter for eight mo~ | off main 1c/1+ | gate: `audit:docs`
+- failed-1798094313504-ecf18df | 2026-12-24 | failed-* Merge Train job | Merge remote-tracking branch 'origin/main' into freebu~ | off main 4c/2+ | gate: `verify:bundle-budget`
+- failed-1798098816500-e9e810e | 2026-12-24 | failed-* Merge Train job | fix(hardening): validate ZIP entry paths before extrac~ | off main 1c/1+ | gate: reason not recorded
+- failed-1798098816501-3808755 | 2026-12-24 | failed-* Merge Train job | fix(hardening): bound kindling CSV import and save as~ | off main 2c/2+ | gate: `lint`
+- failed-1798098816502-ae80372 | 2026-12-24 | failed-* Merge Train job | fix(hardening): bound Evans XML and HerdBoss JSON impo~ | off main 3c/3+ | gate: `lint`
+- failed-1798098816503-4007983 | 2026-12-24 | failed-* Merge Train job | fix(hardening): reject backups with one integrity stam~ | off main 4c/4+ | gate: `lint`
+- failed-1798098816504-3d591ce | 2026-12-24 | failed-* Merge Train job | fix(hardening): roll back partial share-target cache w~ | off main 5c/5+ | gate: `lint`
+- failed-1798098816505-228d577 | 2026-12-24 | failed-* Merge Train job | fix(hardening): roll back in-memory snapshot when repl~ | off main 6c/6+ | gate: `lint`
+- failed-1798099393157-634cac5 | 2026-12-24 | failed-* Merge Train job | fix(hardening): validate ZIP entry paths before extrac~ | off main 1c/1+ | gate: `verify:bundle-budget`
+- failed-1798099393158-4523b19 | 2026-12-24 | failed-* Merge Train job | fix(hardening): bound kindling CSV import and save as~ | off main 2c/2+ | gate: `verify:bundle-budget`
+- failed-1798099393159-9d7860e | 2026-12-24 | failed-* Merge Train job | fix(hardening): bound Evans XML and HerdBoss JSON impo~ | off main 3c/3+ | gate: reason not recorded
+- failed-1798099393160-91d0ad7 | 2026-12-24 | failed-* Merge Train job | fix(hardening): reject backups with one integrity stam~ | off main 4c/4+ | gate: `verify:bundle-budget`
+- failed-1798099393161-3516e8b | 2026-12-24 | failed-* Merge Train job | fix(hardening): roll back partial share-target cache w~ | off main 5c/5+ | gate: `verify:bundle-budget`
+- failed-1798099393162-097fd14 | 2026-12-24 | failed-* Merge Train job | fix(hardening): roll back in-memory snapshot when repl~ | off main 6c/6+ | gate: reason not recorded
+- failed-1798099396334-da195bf | 2026-12-24 | failed-* Merge Train job | fix(hardening): reject failed IndexedDB deletes instea~ | off main 7c/7+ | gate: `verify:bundle-budget`
+- failed-1798099396335-162a9f8 | 2026-12-24 | failed-* Merge Train job | fix(hardening): report backup and diagnostics failures~ | off main 8c/8+ | gate: `verify:bundle-budget`
+- failed-1798099396336-9647735 | 2026-12-24 | failed-* Merge Train job | fix(hardening): handle refused install prompts without~ | off main 9c/9+ | gate: `verify:bundle-budget`
+- failed-1798099396337-08d98c1 | 2026-12-24 | failed-* Merge Train job | fix(hardening): bring public HTML sinks within the §5~ | off main 10c/10+ | gate: `verify:bundle-budget`
+- failed-1798099396338-809b111 | 2026-12-24 | failed-* Merge Train job | docs(hardening): correct threat-model egress and parse~ | off main 11c/10+ | gate: `verify:bundle-budget`
+- failed-1798099396339-b279cf8 | 2026-12-24 | failed-* Merge Train job | fix(hardening): clone fallback snapshot without struct~ | off main 12c/11+ | gate: `verify:bundle-budget`
+- failed-1798102816719-27c7157 | 2026-12-24 | failed-* Merge Train job | docs(shape-2): add changed-screens 200/400 zoom state~ | off main 1c/1+ | gate: `merge conflict`
+- failed-1798103622204-0ab3f52 | 2026-12-24 | failed-* Merge Train job | fix(backup): use keeper word Backup Copy in size refus~ | off main 2c/2+ | gate: `merge conflict`
+- failed-1798111054796-3848c01 | 2026-12-24 | failed-* Merge Train job | fix(pedigree): fit 4-generation cards at 320 px and sn~ | off main 1c/1+ | gate: `verify:silent-catches`
+- failed-1798111494130-813b40d | 2026-12-24 | failed-* Merge Train job | fix(pedigree): fit 4-generation cards at 320 px and sn~ | off main 1c/1+ | gate: `verify:bundle-budget`
+- failed-1798111799879-46c8f42 | 2026-12-24 | failed-* Merge Train job | docs(shape-12): stress counts walk and one Tasks Clear~ | off main 1c/1+ | gate: `merge conflict`
+- failed-1798111846634-b6c1a4c | 2026-12-24 | failed-* Merge Train job | fix(pedigree): fit 4-generation cards at 320 px and sn~ | off main 1c/1+ | gate: `verify:bundle-budget`
+- failed-1798114519208-719219f | 2026-12-24 | failed-* Merge Train job | Merge remote-tracking branch 'origin/main' into fix/ad~ | off main 2c/1+ | gate: `verify:bundle-budget`
+- failed-1798129626431-a0b3e69 | 2026-12-24 | failed-* Merge Train job | fix(a11y): raise Host Telemetry Summary disclosure to~ | off main 1c/1+ | gate: `merge conflict`
+- failed-1798131396985-d3ed402 | 2026-12-24 | failed-* Merge Train job | fix(ui): register the shared primitives in docs and th~ | off main 4c/3+ | gate: `verify:test-baseline`
+- failed-1798131579864-f923f373e | 2026-12-24 | failed-* Merge Train job | fix(backup): stop destructive actions when no safety c~ | off main 1c/1+ | gate: reason not recorded
+- failed-1798132063669-39c51f9 | 2026-12-24 | failed-* Merge Train job | test(inventory): update Status count expectations for~ | off main 6c/4+ | gate: reason not recorded
+- failed-1798137326067-cc1628ecd | 2026-12-24 | failed-* Merge Train job | fix(storage): stamp database lanes by write epoch and~ | off main 1c/1+ | gate: reason not recorded
+- failed-1798141671562-8deebed54 | 2026-12-24 | failed-* Merge Train job | fix(storage): scope factory wipe to this deployment an~ | off main 1c/1+ | gate: `verify:test-baseline`
+- failed-1798142996666-226c5d53b | 2026-12-24 | failed-* Merge Train job | fix(storage): scope factory wipe to this deployment an~ | off main 1c/1+ | gate: reason not recorded
+- failed-1798143878010-74a6c8a73 | 2026-12-24 | failed-* Merge Train job | fix(storage): scope factory wipe to this deployment an~ | off main 1c/1+ | gate: reason not recorded
+- failed-1798154279531-e39115d | 2026-12-24 | failed-* Merge Train job | fix(sample): sample animals stay sample, reload preser~ | off main 1c/1+ | gate: reason not recorded
+- failed-1798157040768-6b7b4c4 | 2026-12-24 | failed-* Merge Train job | fix(sample): sample animals stay sample, reload preser~ | off main 1c/1+ | gate: reason not recorded
+- failed-1798157601197-5e88892 | 2026-12-24 | failed-* Merge Train job | fix(sample): sample animals stay sample, reload preser~ | off main 1c/1+ | gate: `verify:test-baseline`
+- failed-1798158322914-fac5e5f | 2026-12-25 | failed-* Merge Train job | fix(reusability): import formatUtcStamp and sliceUtf16~ | off main 1c/1+ | gate: reason not recorded
+- failed-1798158324209-19489b7c8 | 2026-12-24 | failed-* Merge Train job | fix(sample): sample animals stay sample, reload preser~ | off main 1c/1+ | gate: `verify:test-baseline`
+- failed-1798158941463-a878a25 | 2026-12-25 | failed-* Merge Train job | fix(reusability): import formatUtcStamp and sliceUtf16~ | off main 1c/1+ | gate: reason not recorded
+- failed-1798169128703-0882d86 | 2026-12-25 | failed-* Merge Train job | docs(shape64): compare keeper day with engine verbs | off main 1c/1+ | gate: `merge conflict`
+- failed-1798169532044-44454fa | 2026-12-25 | failed-* Merge Train job | docs(shape64): compare keeper day with engine verbs | off main 1c/1+ | gate: `verify:naming`
+- failed-1798170860402-4c6de5a | 2026-12-24 | failed-* Merge Train job | fix(storage): batch 1 — primary preservation, checksum~ | off main 1c/1+ | gate: reason not recorded
+- failed-1798173329878-4c6de5a | 2026-12-24 | failed-* Merge Train job | fix(storage): batch 1 — primary preservation, checksum~ | off main 1c/1+ | gate: reason not recorded
+- failed-1798175632958-e44f248 | 2026-12-25 | failed-* Merge Train job | Add 2026-12-25 release-depth security scorecard entry | off main 1c/1+ | gate: `preflight:lint`
+- failed-1798179216336-41e91a9 | 2026-12-25 | failed-* Merge Train job | fix: batch 1+2 stack — storage HIGH + concurrency HIGH~ | off main 1c/1+ | gate: reason not recorded
+- failed-1798184593-a3ca3b18f | 2026-12-25 | failed-* Merge Train job | Show full-storage refusal on first run and name storag~ | off main 1c/1+ | gate: `verify:test-baseline`
+- failed-1798185487436-a3ca3b18f | 2026-12-25 | failed-* Merge Train job | Show full-storage refusal on first run and name storag~ | off main 1c/1+ | gate: `verify:test-baseline`
+- failed-1798193861441-b5ecfff26 | 2026-12-25 | failed-* Merge Train job | docs(state): mark shape 19 rows 40, 41, 42 and 61 walk~ | off main 1c/1+ | gate: `merge conflict`
+- failed-1798194627817-21c11c276 | 2026-12-25 | failed-* Merge Train job | Merge remote-tracking branch 'origin/main' into spaghe~ | off main 5c/4+ | gate: `verify:test-baseline`
+- failed-1798195212636-eac7cb5c3 | 2026-12-25 | failed-* Merge Train job | fix(merge): restore the App.tsx boot hash in EXTRACTIO~ | off main 6c/4+ | gate: `verify:audit-budget`
+- failed-1798195499031-a26cb806f | 2026-12-25 | failed-* Merge Train job | Merge remote-tracking branch 'origin/main' into spaghe~ | off main 7c/4+ | gate: `verify:audit-budget`
+- failed-1798195903851-d52f38ebb | 2026-12-25 | failed-* Merge Train job | Merge remote-tracking branch 'origin/main' into spaghe~ | off main 8c/4+ | gate: `verify:audit-budget`
+- failed-1798196216627-d52f38ebb | 2026-12-25 | failed-* Merge Train job | Merge remote-tracking branch 'origin/main' into spaghe~ | off main 8c/4+ | gate: `verify:audit-budget`
+- failed-1798212805787-fa5f1b1 | 2026-12-25 | failed-* Merge Train job | fix: remaining-fix batches 1-7 — storage/security/gene~ | off main 1c/1+ | gate: `verify:test-baseline`
+
+## needs a look
+- AskKim-patch-1 | 2026-12-09 | other branch | Add workflow to clean up failed branches | off main 1c/+1 (1 new)
+- backup/nightly-upkeep-state | 2026-12-26 | nightly upkeep backup | chore(nightly-upkeep): state for 2026-12-26 | off main 1c/+1 (1 new)
+- bo-capabilities | 2026-12-13 | other branch | docs(agent): what Buffy can do without spending an age~ | off main 1c/+1 (1 new)
+- check/untested-area-2026-12-16 | 2026-12-16 | check branch: untested-area-2026-12-16 | docs: record idle job 18 half-backup worker check and~ | off main 2c/+2 (2 new)
+- dependabot/npm_and_yarn/dev-dependencies-bc39583901 | 2026-12-26 | dependabot | chore(deps): bump the dev-dependencies group across 1~ | off main 1c/+1 (1 new)
+- docs/assistant-round-2026-12-15 | 2026-12-15 | docs branch | docs(rules): add the assistant-round rule page (AR: sh~ | off main 1c/+1 (1 new)
+- docs/handoff-and-titles | 2026-12-13 | docs branch | fix(agent): match a deferred-split name as a whole phr~ | off main 6c/+5 (part-merged 1 same, 5 new)
+- fix/add-rabbit-reference-label-2026-12-24 | 2026-12-24 | fix branch | Merge remote-tracking branch 'origin/main' into fix/ad~ | off main 2c/+1 (part-merged 1 same, 1 new)
+- fix/f10-6-doors | 2026-12-15 | fix branch | fix(print-preview): name the four export doors for wha~ | off main 1c/+1 (1 new)
+- fix/main-boot-hash-2026-12-24 | 2026-12-24 | fix branch | fix(backup): use keeper word Backup Copy in size refus~ | off main 2c/+2 (2 new)
+- fix/merge-button-weights | 2026-12-15 | fix branch | docs(import): record why the merge button names no wei~ | off main 1c/+1 (1 new)
+- fix/offline-notice-words | 2026-12-15 | fix branch | fix(offline): say Manual Offline the same way in the p~ | off main 1c/+1 (1 new)
+- freebuff/0b7b38448c6638cd3bd5a21d | 2026-12-16 | freebuff chat 0b7b3844 | Merge branch 'main' of https://github.com/AskKim/A3-5~ | off main 3c/+2 (part-merged 1 same, 2 new)
+- freebuff/322d9227a579a1482bb63702 | 2026-12-17 | freebuff chat 322d9227 | docs(wire): record Gradle 8.14.9 bump and CI evidence | off main 2c/+1 (part-merged 1 same, 1 new)
+- freebuff/4e018c9c8363387a4deca2c6 | 2026-12-18 | freebuff chat 4e018c9c | chore(plans): release M7 X5 claim | off main 2c/+2 (2 new)
+- freebuff/793a84fc0c75bce7c84e20f9 | 2026-12-26 | freebuff chat 793a84fc | refactor(hooks): split 28 over-threshold hook clusters~ | off main 1c/+1 (1 new)
+- freebuff/7bfe398231596693a90e7d1b | 2026-12-21 | freebuff chat 7bfe3982 | docs(restore): record merged-tree keeper boot bytes on~ | off main 3c/+2 (part-merged 1 same, 2 new)
+- freebuff/8dd42d2a26ddaf95a69dd87a | 2026-12-19 | freebuff chat 8dd42d2a | docs(reading-cycle): add fresh-assistant walkthrough s~ | off main 1c/+1 (1 new)
+- freebuff/b3c6b27ae53bdf5af06a258c | 2026-12-22 | freebuff chat b3c6b27a | docs(budget): record dev preview precache at 133 entri~ | off main 1c/+1 (1 new)
+- freebuff/b6331b9bc16907b3592bbfae | 2026-12-16 | freebuff chat b6331b9b | docs(lessons): add lesson 10 on the power to look and~ | off main 1c/+1 (1 new)
+- freebuff/half-write-notice-1 | 2026-12-21 | freebuff chat half-wri | feat(store): add cut-off save, import and backup notic~ | off main 1c/+1 (1 new)
+- hold/plan-lifecycle-2026-12-20 | 2026-12-20 | hold: plan-lifecycle-2026-12-20 | docs(prompt): replace master prompt Plan Lifecycle bul~ | off main 1c/+1 (1 new)
+- perf/entry-chunk-room | 2026-12-15 | perf branch | perf(chunks): take 1,251 B out of the entry chunk, not~ | off main 1c/+1 (1 new)
+- perf/entry-chunk-room-final | 2026-12-15 | perf branch | perf(chunks): find 1,251 B for the entry chunk and put~ | off main 1c/+1 (1 new)
+- queue-tidy-resubmit | 2026-12-21 | queue-* Merge Train | chore(register): tidy owner queue — split decisions in~ | off main 1c/+1 (1 new)
+- queue-tidy-resubmit2 | 2026-12-21 | queue-* Merge Train | chore(register): tidy owner queue — split decisions in~ | off main 1c/+1 (1 new)
+- remove-startup-entry | 2026-12-24 | other branch | Remove Startup entry from home screen strip | off main 1c/+1 (1 new)
+- spaghetti/animal-editor-split-2026-12-25 | 2026-12-25 | spaghetti split/lean walk | chore(docs): refresh generated indexes after merge | off main 2c/+1 (part-merged 1 same, 1 new)
+- spaghetti/dead-exports-2-2026-12-24 | 2026-12-24 | spaghetti split/lean walk | docs(agent): record main red at close | off main 1c/+1 (1 new)
+- spaghetti/keeper-lean-2026-12-25 | 2026-12-25 | spaghetti split/lean walk | Merge remote-tracking branch 'origin/main' into spaghe~ | off main 8c/+4 (part-merged 4 same, 4 new)
+- spaghetti/shared-modal-footer-2026-12-24 | 2026-12-24 | spaghetti split/lean walk | refactor(ui): extract shared RecordField for record fo~ | off main 3c/+3 (3 new)
+- spaghetti/type-only-cycles-2026-12-24 | 2026-12-24 | spaghetti split/lean walk | refactor(hooks): move shared breeding types into a lea~ | off main 1c/+1 (1 new)
+- spaghetti/workspace-store-split-2026-12-24 | 2026-12-25 | spaghetti split/lean walk | Port main workspace store fixes into split modules | off main 3c/+2 (part-merged 1 same, 2 new)
+- team/state-of-play | 2026-12-12 | other branch | Add the team folder: state of play for teammates and t~ | off main 1c/+1 (1 new)
+- tmp-merge-train-pairs-2 | 2026-12-20 | temporary merge-train branch | tmp: pair drain with status-catch and owner hold | off main 1c/+1 (1 new)
+- tmp-merge-train-pairs-bccb8746e | 2026-12-20 | temporary merge-train branch | tmp: pair drain with owner hold on queue- and protecte~ | off main 1c/+1 (1 new)
+- walk/growth-2026-12-26 | 2026-12-26 | walk: growth-2026-12-26 | docs(growth): record fixes, index rows and wire entry~ | off main 9c/+8 (part-merged 1 same, 8 new)
+- walk/messy-data-2026-12-16 | 2026-12-16 | walk: messy-data-2026-12-16 | docs(import): record MESSY-1 fix | off main 2c/+2 (2 new)
+- walk/reports-settings-390-2026-12-24 | 2026-12-24 | walk: reports-settings-390-2026-12-24 | Add settings-200 screenshot | off main 12c/+12 (12 new)
+- walks/species-dashboard-heavy-2026-12-25 | 2026-12-25 | walk: species-dashboard-heavy-2026-12-25 | docs(walks): add Species Dashboard heavy walk (2026-12~ | off main 1c/+1 (1 new)
+
+## Excluded (not listed above)
+92 failed-*/queue-* branches whose tip commit was younger than 24 hours at 2026-12-26 17:02 UTC are left out by rule.
+
