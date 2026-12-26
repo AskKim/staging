@@ -1,1 +1,36 @@
-__CONTENT__
+# Preflight warts order — row status (kept by Nora)
+
+Last edit: 2026-12-26T05:40Z. The claim notes in `claims/` are the live record; this page is the plain table.
+
+| Row | State | Evidence |
+| --- | --- | --- |
+| R1 | done | commit `cdc37258c`, merge `9b318326a` |
+| R2 | done | commit `97b189ff3`, resubmit merge `e0e8b3dc3` |
+| R3 | waits on Bo | report refresh into a gitignored folder; needs Bo's word first |
+| R4 | dropped | overtaken: the prune `78c9839bf` (merge `4e2a1580a`) deleted `scripts/verify-agent-config.ts` |
+| R5 | done | docs-only page; commit `1f30b8104`, merge `f986c29d9` |
+| R6 | done | commit `39132338e`, merge `be1142fb5` |
+| R7 | done | commit `5a21a3473`, resubmit `58fd85134`, merge `2e24c5b85`. Option 2: no code changed; 9 of 9 visible routes |
+| R8 | done | commit `79b3b032d`, merge `17278a046`; the file edits were already on main in `bf7c0c8f7` (Bo). `release.yml` held |
+| R9 | done | commit `6323a8e32`, merge `4984604af`; `HUM-3` row `device-real-device-smoke` still covers all six |
+| R10 | done | commit `8067e5e01`, merge `c19844ddf` |
+| R11-A | done (Bo) | `bf7102ec8`, merge `8e430ed66`; a confirmation run changed nothing |
+| R11-B | done (Bo) | `600104427`, `e71d2a9dc`, `23f127257`, merge `4e4b58866`; my chat `93f43ec9` stopped on the duplicate and changed nothing |
+| R11-C, R11-D, R11-E | ready | child orders `-c.yaml`, `-d.yaml`, `-e.yaml`, each its own run. C pair 1 (BreedingScreen <-> useBreedingBindings) already passes one `props` object and the panels take `BreedingBindings`, so re-measure before editing |
+| R12 | done | commit `1c22b012d`, merge `02c7f4447`; INFO counts recorded, unverified against the absent reports. The Node choice waits on Kim |
+
+## Held on Kim or Bo
+
+The `AGENTS.md` trim sign-off (R4 row), the `release.yml` `--legacy-peer-deps` removal (R8 row), the Node choice in R12, and the HIGH owner row `account-verification-strings` inside R6.
+
+## New wart found 2026-12-26 04:27Z: the live-docs verifier is gone but still documented
+
+`78c9839bf` deleted `scripts/verify-live-docs.ts` and its `package.json` entry, so `npm run verify:live-docs` cannot run. `scripts/README.md:162` still described it as a live check.
+Landed: `b3ac3e168`, merge `c5c97b878` (row `LIVE-DOCS-1`, chat `b4fe0cc3`).
+Premise correction from the run: the R6, R7 and R8 state pages on `origin/main` did not carry a false pass line; the R12 page already said the script does not exist. Only the README row was wrong, so no withdrawal note was needed. The earlier reply text in the R6 and R7 chats did name the check, which is what the order was written from.
+Still stale: `docs/agent/LIVE_DOCS.txt:17`, `docs/agent/rules/MEASURING.md:214`, `docs/agent/state/ARCHIVE.md:22`. Follow-up sent 2026-12-26T05:39Z to the same chat `b4fe0cc3`, paper only, watched.
+
+## Carried out of R2
+
+The R2 200% zoom probe found two clipped Settings header buttons at 390 wide. Child order: `plans/workorder-resize-200-header-clip-2026-12-26.yaml`, row `RESIZE-200-1`.
+Done: commit `2dc63a709`, merge `78eaa2a80`. One file, `src/components/SettingsAndSyncScreen.tsx`, 23 lines added; the header row and back control wrap inside 390 wide. Manual proof at 200/150/100: both buttons inside, reading order kept, `scrollWidth` = `clientWidth` = 390. State page `docs/agent/state/RESIZE-200-1-2026-12-26.md` with rows in `docs/README.md` and `docs/agent/LIVE_DOCS.txt` in the same commit. `verify:live-docs` not run or claimed.
