@@ -2,7 +2,7 @@ id: RESIZE-200-HEADER-CLIP-2026-12-26
 title: Two Settings header buttons clip at 200% text resize on a 390 wide screen
 repo: AskKim/A3-5
 tier: child
-status: open, written 2026-12-26 by Nora
+status: DONE 2026-12-26 05:44 (closed by Dana; the row landed and its state page is on main)
 source: >
   `docs/agent/state/PREFLIGHT-WARTS-R2-2026-12-25.md:29`, the 200% zoom probe: "Settings at
   390 x 844 with root font size set to 200%: document scrollWidth 390 = clientWidth 390 (no
@@ -21,7 +21,13 @@ finding: >
 
 row:
   id: RESIZE-200-1
-  state: ready
+  state: DONE
+  result: >
+    Commit `2dc63a709`, merge `78eaa2a80` on A3-5 main (2026-12-26). The Settings header now
+    marks the root above 150% text and lets the header row and Settings back control wrap, so
+    both buttons stay inside 390 x 844 at 200% text with no sideways scroll. State page
+    `docs/agent/state/RESIZE-200-1-2026-12-26.md`, and `docs/README.md` plus
+    `docs/agent/LIVE_DOCS.txt` were updated in the same commit.
   build: >
     In the Settings screen header (`src/components/SettingsAndSyncScreen.tsx`; start from the R2
     `footer` change near line 308 in the same file), let the two header buttons wrap or shrink at
