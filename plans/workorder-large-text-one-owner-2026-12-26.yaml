@@ -1,0 +1,49 @@
+# LARGE-TEXT-ONE-OWNER-1 — one writer and one CSS home for <html data-large-text>.
+# Staged 2026-12-26 by dana from her own check on main (commit 12da5b574).
+
+id: workorder-large-text-one-owner-2026-12-26
+title: One writer and one CSS home for data-large-text
+owner: chats
+repo: AskKim/A3-5
+state: ready
+rows:
+  - id: LARGE-TEXT-ONE-OWNER-1
+    state: ready
+    build: >
+      Two places mark <html data-large-text> and two places carry the same wrapping rules. App.tsx
+      owns the mark for the whole app; SettingsAndSyncScreen.tsx also sets it in its own useEffect
+      and removes it on unmount, and repeats three CSS rules in an inline <style> block that
+      src/index.css already carries globally. Remove the duplicate writer and the duplicate CSS from
+      SettingsAndSyncScreen.tsx so one place owns each. No behaviour change.
+    facts: >
+      App.tsx lines 151-167: a useEffect toggles data-large-text when the computed root font size is
+      above 24 px, observes the root attributes and head childList, and runs while the app is
+      mounted. SettingsAndSyncScreen.tsx lines 54-68: a second useEffect toggles the same attribute
+      and calls root.removeAttribute('data-large-text') on unmount; the App observer puts it straight
+      back, so today the two owners agree. SettingsAndSyncScreen.tsx lines 210-216: an inline
+      <style> block with html[data-large-text] .safe-area-header, its > div:last-child rule, and
+      html[data-large-text] .settings-screen header > [data-back-control]. src/index.css lines
+      1585-1599 carry the same three rules plus one more for [data-back-control] > span. src/index.css
+      is global; no test file mentions data-large-text (checked on main).
+    where: >
+      SettingsAndSyncScreen.tsx only: drop the second useEffect and the inline <style> block, and
+      drop any import the removal leaves unused (check useEffect, useMemo and friends across the
+      whole file; keep every import still used).
+    proof: >
+      Before the edit, run `npm run build` and grep the built CSS in dist/ for data-large-text and
+      record what it finds. After the edit, build again and grep again. Every rule that was there
+      must still be there through index.css, and none may come only from the removed block. Run
+      `npx tsc --noEmit`, the Settings render tests under src/components/__tests__, and
+      `npm run verify:gates`; report each exit code and pass count. If any check fails, or if a
+      rule turns out to exist only in the removed block, put it back and report instead of adding a
+      new home for it.
+    acceptance:
+      - The only writer of data-large-text is App.tsx, and the only CSS home is index.css.
+      - Built CSS still holds the rules; tsc, Settings tests and verify:gates exit 0.
+      - No test file, budget, ceiling, gate, AGENTS.md, workflow file, prompt or engine change.
+    not_in_scope: >
+      Do not touch App.tsx, index.css, any test file, any other screen, any styling beyond the two
+      removed blocks, any gate, cap, ceiling, budget, workflow, AGENTS.md, prompt or engine file.
+      No new test. The SettingsAndSyncScreen component markup, classes and behaviour stay as they are.
+    landing: >
+      One branch and one Merge Train landing, then the wire entry with both UTC times and the wait.
