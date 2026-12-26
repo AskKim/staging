@@ -1,6 +1,6 @@
 # Preflight warts order — row status (kept by Nora)
 
-Last edit: 2026-12-26T02:24Z. The claim notes in `claims/` are the live record; this page is the plain table.
+Last edit: 2026-12-26T02:42Z. The claim notes in `claims/` are the live record; this page is the plain table.
 
 | Row | State | Evidence |
 | --- | --- | --- |
@@ -18,3 +18,7 @@ Last edit: 2026-12-26T02:24Z. The claim notes in `claims/` are the live record; 
 | R12 | ready | see the order |
 
 Held on Kim or Bo: the `AGENTS.md` trim sign-off (R4 row), the `release.yml` `--legacy-peer-deps` removal (R8 row).
+
+## Carried out of R2
+
+The R2 200% zoom probe found two clipped Settings header buttons (`Settings`, `Back to All Species`) at 390 wide. That finding now has its own child order, `plans/workorder-resize-200-header-clip-2026-12-26.yaml`, row `RESIZE-200-1`. It changes no parent row state.

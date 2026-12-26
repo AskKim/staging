@@ -1,0 +1,45 @@
+id: RESIZE-200-HEADER-CLIP-2026-12-26
+title: Two Settings header buttons clip at 200% text resize on a 390 wide screen
+repo: AskKim/A3-5
+tier: child
+status: open, written 2026-12-26 by Nora
+source: >
+  `docs/agent/state/PREFLIGHT-WARTS-R2-2026-12-25.md:29`, the 200% zoom probe: "Settings at
+  390 x 844 with root font size set to 200%: document scrollWidth 390 = clientWidth 390 (no
+  horizontal page scroll), but 2 header buttons extend past the right viewport edge: `Settings`
+  and `Back to All Species`. Recorded, not fixed in R2." Line 39 carries the finding forward:
+  "The 200% zoom probe found two clipped header buttons and leaves that finding carried for a
+  later row." This is that row. It belongs to the reflow work that a11y-setup and a11y-check
+  raised in the parent order `workorder-preflight-warts-2026-12-25.yaml`, so it needs no new
+  sweep.
+
+finding: >
+  At 200% text resize the page itself does not scroll sideways, so the reflow rule holds at the
+  page level. The header row of Settings is the failure: two buttons run past the right edge of
+  the 390 wide viewport, so a keeper who uses large text cannot see or reach them. The clipping
+  is inside the header row, not the page.
+
+row:
+  id: RESIZE-200-1
+  state: ready
+  build: >
+    In the Settings screen header (`src/components/SettingsAndSyncScreen.tsx`; start from the R2
+    `footer` change near line 308 in the same file), let the two header buttons wrap or shrink at
+    large text instead of running off the right edge. Use a flex row with `flex-wrap` and the
+    app's existing wrapping header layout. No new colour token, no new button style, no change to
+    the button words. If the header row cannot wrap without moving the page title, stack the
+    buttons under the title when the root font size is above 150%. Do not change the words
+    `Settings` or `Back to All Species`. No new test. No gate change.
+  proof: >
+    Manual check at 390 x 844 with root font size at 200%: both `Settings` and `Back to All
+    Species` sit fully inside the viewport, each is at least 48 px tall, tap order still runs left
+    to right in reading order, and the page still has no sideways scroll
+    (`scrollWidth` = `clientWidth` = 390). Repeat at 100% and 150% to show nothing moved there.
+    Write the result on a state page and add its row to `docs/README.md` and
+    `docs/agent/LIVE_DOCS.txt` in the same commit, or `verify:live-docs` quarantines the train.
+
+notes:
+  - Written by Nora from the R2 page. The owner does not need to answer anything for this row.
+  - Keep it small: one file, no test, no gate, no prompt, no `AGENTS.md`, no workflow file.
+  - The parent order `workorder-preflight-warts-2026-12-25.yaml` stays with Bo. This child order
+    does not change any parent row state.
