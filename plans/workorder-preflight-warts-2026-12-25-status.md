@@ -1,6 +1,6 @@
 # Preflight warts order — row status (kept by Nora)
 
-Last edit: 2026-12-26T09:05Z. The claim notes in `claims/` are the live record; this page is the plain table.
+Last edit: 2026-12-26T09:18Z. The claim notes in `claims/` are the live record; this page is the plain table.
 
 | Row | State | Evidence |
 | --- | --- | --- |
@@ -18,12 +18,12 @@ Last edit: 2026-12-26T09:05Z. The claim notes in `claims/` are the live record; 
 | R11-B | done (Bo) | `600104427`, `e71d2a9dc`, `23f127257`, merge `4e4b58866`; my chat `93f43ec9` stopped on the duplicate and changed nothing |
 | R11-C | done, measured 2026-12-26 06:45Z | commit `6cce037f8` (2026-12-26 05:44Z), on `origin/main`. I checked all three pairs myself on main: `BreedingScreen.tsx:46` takes `BreedingScreenDeps` from `useBreedingBindings(props)`; `HerdScreen.tsx:1747` passes `<HerdOverlays deps={{...}}>` and the receiver reads `deps` at `HerdOverlays.tsx:149`; `HerdScreen.tsx:1255` passes `<AnimalProfileView deps={{...}}>` and `AnimalProfileView.tsx:173` takes `deps: AnimalProfileViewDeps`. No pair passes a long list twice, so no child order needed. `-c.yaml` stays closed |
 | R11-D | done | chat `b4fe0cc3`; commit `45cedb617`, merge `ae41b64d4`, auto-claim `fb89d3d14`, all read back on `origin/main`. Candidates 77 before, 18 kept: 23 names deleted, 41 un-exported. `tsc --noEmit` PASS, `verify:test-baseline` PASS (7,414 tests), `verify:gates`, audit-budget and bundle-budget PASS. State page `docs/agent/state/PREFLIGHT-WARTS-R11-D-2026-12-26.md` |
-| R11-E | built, not landed: waits on Kim | chat `89142388`. All 28 hooks above the audit threshold are split into concern units. Precache 4685 KiB (budget 4686) to 4691 KiB FAIL; boot 1216 KiB to 1219 KiB FAIL; main has only 1 to 2 KiB slack. The split work is kept on branch `freebuff/793a84fc0c75bce7c84e20f9`, commit `6982700a`, pushed. Budget not changed. Kim's call: re-record the budget and land, or keep the budget |
+| R11-E | done | cluster E landed on `main` by another run while my chat `89142388` was measuring: commits `2fcb83b67` and `d5084377c` from branch `freebuff/ffaff05d561a2a2248bfe942`, threshold 20 imports, four hooks split and `useWorkspaceStore` kept whole, keeper precache 4682.47 KiB, all chunk budgets hold and `verify:chunks` PASS. Budget unchanged. State page `docs/agent/state/PREFLIGHT-WARTS-R11-E-2026-12-26.md`. My chat measured with its own higher threshold (28 hooks) and its split went over budget, so it never landed; that duplicate is kept on branch `freebuff/793a84fc0c75bce7c84e20f9`, commit `6982700a`, and is superseded |
 | R12 | done | commit `1c22b012d`, merge `02c7f4447`; INFO counts recorded, unverified against the absent reports. The Node choice waits on Kim |
 
 ## Held on Kim or Bo
 
-The R11-E chunk and boot budget raise (split hooks add about 5 KiB), the `AGENTS.md` trim sign-off (R4 row), the `release.yml` `--legacy-peer-deps` removal (R8 row), the Node choice in R12, and the HIGH owner row `account-verification-strings` inside R6.
+The `AGENTS.md` trim sign-off (R4 row), the `release.yml` `--legacy-peer-deps` removal (R8 row), the Node choice in R12, and the HIGH owner row `account-verification-strings` inside R6.
 
 ## New wart found 2026-12-26 04:27Z: the live-docs verifier is gone but still documented
 
@@ -36,3 +36,7 @@ All three stale mentions are fixed: `docs/agent/LIVE_DOCS.txt:17`, `docs/agent/r
 
 The R2 200% zoom probe found two clipped Settings header buttons at 390 wide. Child order: `plans/workorder-resize-200-header-clip-2026-12-26.yaml`, row `RESIZE-200-1`.
 Done: commit `2dc63a709`, merge `78eaa2a80`. One file, `src/components/SettingsAndSyncScreen.tsx`, 23 lines added; the header row and back control wrap inside 390 wide. Manual proof at 200/150/100: both buttons inside, reading order kept, `scrollWidth` = `clientWidth` = 390. State page `docs/agent/state/RESIZE-200-1-2026-12-26.md` with rows in `docs/README.md` and `docs/agent/LIVE_DOCS.txt` in the same commit. `verify:live-docs` not run or claimed.
+
+## R11-E ran twice, 2026-12-26
+
+Two runs measured cluster E at the same time with different thresholds. My chat `89142388` (sent 07:17Z) measured 28 hooks above its threshold, split all of them, and came in 5 KiB over precache and 3 KiB over boot, so I held it and asked Kim about the budget. While it ran, a second run landed cluster E on `main` at 07:57Z (`2fcb83b67`, page `d5084377c`) with a 20-import threshold, four hooks split, and precache 4682.47 KiB inside the budget. So the row is closed, the budget stays as it is, and Kim has no decision to make. Lesson: read the state page for the row on `main` again before a long run reports, not only before it starts.
