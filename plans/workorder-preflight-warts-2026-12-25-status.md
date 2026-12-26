@@ -1,6 +1,6 @@
 # Preflight warts order — row status (kept by Nora)
 
-Last edit: 2026-12-26T06:45Z. The claim notes in `claims/` are the live record; this page is the plain table.
+Last edit: 2026-12-26T07:18Z. The claim notes in `claims/` are the live record; this page is the plain table.
 
 | Row | State | Evidence |
 | --- | --- | --- |
@@ -17,8 +17,8 @@ Last edit: 2026-12-26T06:45Z. The claim notes in `claims/` are the live record; 
 | R11-A | done (Bo) | `bf7102ec8`, merge `8e430ed66`; a confirmation run changed nothing |
 | R11-B | done (Bo) | `600104427`, `e71d2a9dc`, `23f127257`, merge `4e4b58866`; my chat `93f43ec9` stopped on the duplicate and changed nothing |
 | R11-C | done, measured 2026-12-26 06:45Z | commit `6cce037f8` (2026-12-26 05:44Z), on `origin/main`. I checked all three pairs myself on main: `BreedingScreen.tsx:46` takes `BreedingScreenDeps` from `useBreedingBindings(props)`; `HerdScreen.tsx:1747` passes `<HerdOverlays deps={{...}}>` and the receiver reads `deps` at `HerdOverlays.tsx:149`; `HerdScreen.tsx:1255` passes `<AnimalProfileView deps={{...}}>` and `AnimalProfileView.tsx:173` takes `deps: AnimalProfileViewDeps`. No pair passes a long list twice, so no child order needed. `-c.yaml` stays closed |
-| R11-D | running | chat `b4fe0cc3`, sent 2026-12-26T05:42Z; child order `-d.yaml`, dead-export candidates, measure before editing since `2a2875261` removed 87 names |
-| R11-E | ready, the last open child order | `-e.yaml`, import fan-out hooks. Needs the audit's own measuring command first; if no hook is above its threshold the run records that and closes with no code change |
+| R11-D | done | chat `b4fe0cc3`; commit `45cedb617`, merge `ae41b64d4`, auto-claim `fb89d3d14`, all read back on `origin/main`. Candidates 77 before, 18 kept: 23 names deleted, 41 un-exported. `tsc --noEmit` PASS, `verify:test-baseline` PASS (7,414 tests), `verify:gates`, audit-budget and bundle-budget PASS. State page `docs/agent/state/PREFLIGHT-WARTS-R11-D-2026-12-26.md` |
+| R11-E | running, the last open child order | chat `89142388`, sent 2026-12-26T07:17Z; `-e.yaml`, import fan-out hooks. Measure first; if no hook is above its threshold the run records that and closes with no code change |
 | R12 | done | commit `1c22b012d`, merge `02c7f4447`; INFO counts recorded, unverified against the absent reports. The Node choice waits on Kim |
 
 ## Held on Kim or Bo
