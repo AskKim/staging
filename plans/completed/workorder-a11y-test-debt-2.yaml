@@ -1,0 +1,16 @@
+# A11Y test debt 2 — the F2 footer landmark test. CLOSED 2026-12-26 02:48 CST.
+
+id: workorder-a11y-test-debt-2
+title: A11Y F2 footer contentinfo landmark test
+owner: chats
+repo: AskKim/A3-5
+state: DONE 2026-12-26 02:48 CST
+rows:
+  - id: A11Y-F2-FOOTER-LANDMARK-TEST-1
+    state: DONE
+    result: >
+      New test src/components/__tests__/appFooterLandmark.render.test.tsx: real App, stubbed
+      @utils/lazyRoute, finished sample-workspace useWorkspaceStore. Asserts one contentinfo node,
+      its "Shortcuts:" text, no <main> ancestor and no role attribute of its own. Red-first proven:
+      1 failed then 1 passed, tsc exit 0. Commit 8735701a5, merge 0f5f85fbe; docs-only follow-up
+      9373a18a0, merge e12ed6e44. No app code changed.

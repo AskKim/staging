@@ -1,0 +1,44 @@
+# A11Y test debt 3 — the F4 hidden file input names test
+# (row: `A11Y F4 hidden file inputs test`, owner chats).
+# Staged 2026-12-26 by dana. Send to a work chat only when one is free.
+
+id: workorder-a11y-test-debt-3
+title: A11Y F4 hidden file input accessible names test
+owner: chats
+repo: AskKim/A3-5
+state: ready
+rows:
+  - id: A11Y-F4-HIDDEN-FILE-INPUT-NAMES-1
+    state: ready
+    build: >
+      The A11Y sweep's F4 finding: four hidden import file inputs carry an accessible name that no
+      test pins, so a later change could drop the name and nothing would notice. Add assertions
+      only. The app code is correct on origin/main and must not change.
+    facts: >
+      Four hidden file inputs on main carry an aria-label:
+      src/components/AdminScreen.tsx:428 "Restore backup file";
+      src/components/UnifiedBackupVaultPanel.tsx:420 "Downloaded Backup Copy file";
+      src/components/WipedStorageRecoveryModal.tsx:523 "Choose a backup file to recover from";
+      src/components/HealthReferencePanel.tsx:764 "Open local veterinary PDF files directly".
+      Each component already has a render test that mounts it and that input:
+      adminRescueRestore.render.test.tsx, tierARecoveryAndEditor.render.test.tsx,
+      wipedStorageRecoveryReport.render.test.tsx and healthReferencePanel.deep.render.test.tsx.
+    where: >
+      One new assertion in each of those four existing render test files: find the hidden file input by
+      its exact accessible name, for example getByLabelText('Restore backup file'), and check that the
+      same node's accept attribute still names the file types it takes. Do not add a new test file.
+    proof: >
+      RED FIRST: in a scratch edit remove one aria-label, run that file, see the case fail on the label
+      query, put the aria-label back, run again and see it pass. Report both pass and fail counts and
+      both exit codes. Leave no scratch edit behind: git diff on src/ must show only the four test files.
+    acceptance:
+      - The four label assertions pass in their four files.
+      - npx tsc --noEmit exits 0.
+      - No app file and no other test file changed.
+    not_in_scope: >
+      No app code change, no new component render harness, no heavy new mocks: if a file's existing
+      setup does not render its input, skip that one and say so in the report. No styling, gate, cap,
+      ceiling, budget, boot lock, workflow file, AGENTS.md, prompt or engine change. Row 72
+      TAB-CLOSE-SAVE-TEST-GAP-1 and Nora's LIVE-DOCS-1 row are not part of this order.
+    landing: >
+      One branch and one Merge Train landing. No state page for a test-only row; the wire entry is the record.
