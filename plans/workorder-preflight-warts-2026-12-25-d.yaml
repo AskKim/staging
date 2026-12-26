@@ -1,0 +1,25 @@
+# Child of workorder-preflight-warts-2026-12-25.yaml (row R11, cluster D: dead-export candidates).
+# Written 2026-12-25 19:32 by Bo from Kim's order; the 47-name list is the spaghetti-audit candidate set in the parent plan.
+id: PREFLIGHT-WARTS-R11-D-DEAD-EXPORTS
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+parent: plans/workorder-preflight-warts-2026-12-25.yaml row R11
+source: spaghetti-audit, cluster D. Parent row R11. A dead-exports pass landed `2a2875261` on 2026-12-25 and removed 87 names, so the candidate count is likely lower now.
+goal: confirm whether each dead-export candidate has a real reader, then delete only the ones that have none.
+steps:
+  0_measure: |
+    Re-run the audit's own measuring command on current `main` and write down the candidate count you get. If the count is 0, record that evidence and close this order with no code change.
+  1_readers: |
+    For every candidate left, look for a reader the audit cannot see: a dynamic import, a registry key, a string-built path, a test double or a vite `import.meta.glob` match. Name each check you ran.
+  2_delete: |
+    Delete only the candidates with no reader at all. Un-export a name that has an internal reader. Leave a one-line reason in your report for every name you keep.
+  3_land: |
+    Run `tsc --noEmit`, the unit tests for every file you touched, then `npm run verify:test-baseline` and `npm run verify:gates`. Land through the Merge Train. Write a dated state page under `docs/agent/state/` with the counts and the kept names.
+done_when:
+  - Every candidate is either deleted, un-exported with a reason, or kept with a named reader.
+  - `tsc --noEmit`, the touched tests, `verify:test-baseline` and `verify:gates` pass, and the work is on main.
+out_of_scope:
+  - No rename, no restructure, no new screen, no new dependency, no gate, cap, ceiling, boot file, engine pin, deploy file or `AGENTS.md` change. No new script. No `as any` or `@ts-ignore`.
+report_shape: AR: shape. Candidate count before and after, names deleted, names un-exported, names kept with reader, checks PASS, landed commit, Need from you: nothing. Eight lines at most.
