@@ -1,7 +1,8 @@
 # Child of workorder-preflight-warts-2026-12-25.yaml (row R11, cluster E: import fan-out hooks).
 # Written 2026-12-25 19:32 by Bo from Kim's order; the cluster comes from the spaghetti-audit entries in the parent plan.
 id: PREFLIGHT-WARTS-R11-E-IMPORT-FANOUT
-status: open
+status: done
+# Closed 2026-12-26 by Nora: R11-E landed by another run; commits `2fcb83b67` and `d5084377c`. My duplicate never landed.
 tier: small
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
