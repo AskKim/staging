@@ -1,7 +1,8 @@
 # Child of workorder-preflight-warts-2026-12-25.yaml (row R11, cluster C: duplicated prop plumbing).
 # Written 2026-12-25 19:32 by Bo from Kim's order; pairs come from the spaghetti-audit entries in the parent plan.
 id: PREFLIGHT-WARTS-R11-C-PROP-PLUMBING
-status: open
+status: done
+# Closed 2026-12-26 by Nora: R11-C needed no run; all three pairs already pass one typed deps object under `6cce037f8`.
 tier: small
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
