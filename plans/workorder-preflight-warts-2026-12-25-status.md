@@ -1,6 +1,6 @@
 # Preflight warts order — row status (kept by Nora)
 
-Last edit: 2026-12-26T05:02Z. The claim notes in `claims/` are the live record; this page is the plain table.
+Last edit: 2026-12-26T05:22Z. The claim notes in `claims/` are the live record; this page is the plain table.
 
 | Row | State | Evidence |
 | --- | --- | --- |
@@ -15,8 +15,8 @@ Last edit: 2026-12-26T05:02Z. The claim notes in `claims/` are the live record; 
 | R9 | done | commit `6323a8e32`, merge `4984604af`; `HUM-3` row `device-real-device-smoke` still covers all six |
 | R10 | done | commit `8067e5e01`, merge `c19844ddf` |
 | R11-A | done (Bo) | `bf7102ec8`, merge `8e430ed66`; a confirmation run changed nothing |
-| R11-B | claimed | chat `93f43ec9`, three switch dispatchers to handler tables, one behaviour test per table |
-| R11-C, R11-D, R11-E | ready | child orders `-c.yaml`, `-d.yaml`, `-e.yaml`, each its own run |
+| R11-B | done (Bo) | `600104427`, `e71d2a9dc`, `23f127257`, merge `4e4b58866`; my chat `93f43ec9` stopped on the duplicate and changed nothing |
+| R11-C, R11-D, R11-E | ready | child orders `-c.yaml`, `-d.yaml`, `-e.yaml`, each its own run. C pair 1 (BreedingScreen <-> useBreedingBindings) already passes one `props` object and the panels take `BreedingBindings`, so re-measure before editing |
 | R12 | done | commit `1c22b012d`, merge `02c7f4447`; INFO counts recorded, unverified against the absent reports. The Node choice waits on Kim |
 
 ## Held on Kim or Bo
@@ -25,8 +25,8 @@ The `AGENTS.md` trim sign-off (R4 row), the `release.yml` `--legacy-peer-deps` r
 
 ## New wart found 2026-12-26 04:27Z: the live-docs verifier is gone but still documented
 
-`78c9839bf` deleted `scripts/verify-live-docs.ts` and its `package.json` entry, so `npm run verify:live-docs` cannot run. `scripts/README.md:162` still describes it as a live check, and the R6 and R7 state pages say it passed. Child order: `plans/workorder-live-docs-verifier-gap-2026-12-26.yaml`, row `LIVE-DOCS-1`, ready.
+`78c9839bf` deleted `scripts/verify-live-docs.ts` and its `package.json` entry, so `npm run verify:live-docs` cannot run. `scripts/README.md:162` still describes it as a live check, and the R6 and R7 state pages say it passed. Child order: `plans/workorder-live-docs-verifier-gap-2026-12-26.yaml`, row `LIVE-DOCS-1`, running in chat `b4fe0cc3`; its README fix landed as `b3ac3e168`.
 
 ## Carried out of R2
 
-The R2 200% zoom probe found two clipped Settings header buttons at 390 wide. Child order: `plans/workorder-resize-200-header-clip-2026-12-26.yaml`, row `RESIZE-200-1`, ready.
+The R2 200% zoom probe found two clipped Settings header buttons at 390 wide. Child order: `plans/workorder-resize-200-header-clip-2026-12-26.yaml`, row `RESIZE-200-1`, running in chat `aea3c485`.
