@@ -1,6 +1,6 @@
 # Preflight warts order — row status (kept by Nora)
 
-Last edit: 2026-12-26T07:18Z. The claim notes in `claims/` are the live record; this page is the plain table.
+Last edit: 2026-12-26T09:05Z. The claim notes in `claims/` are the live record; this page is the plain table.
 
 | Row | State | Evidence |
 | --- | --- | --- |
@@ -18,12 +18,12 @@ Last edit: 2026-12-26T07:18Z. The claim notes in `claims/` are the live record; 
 | R11-B | done (Bo) | `600104427`, `e71d2a9dc`, `23f127257`, merge `4e4b58866`; my chat `93f43ec9` stopped on the duplicate and changed nothing |
 | R11-C | done, measured 2026-12-26 06:45Z | commit `6cce037f8` (2026-12-26 05:44Z), on `origin/main`. I checked all three pairs myself on main: `BreedingScreen.tsx:46` takes `BreedingScreenDeps` from `useBreedingBindings(props)`; `HerdScreen.tsx:1747` passes `<HerdOverlays deps={{...}}>` and the receiver reads `deps` at `HerdOverlays.tsx:149`; `HerdScreen.tsx:1255` passes `<AnimalProfileView deps={{...}}>` and `AnimalProfileView.tsx:173` takes `deps: AnimalProfileViewDeps`. No pair passes a long list twice, so no child order needed. `-c.yaml` stays closed |
 | R11-D | done | chat `b4fe0cc3`; commit `45cedb617`, merge `ae41b64d4`, auto-claim `fb89d3d14`, all read back on `origin/main`. Candidates 77 before, 18 kept: 23 names deleted, 41 un-exported. `tsc --noEmit` PASS, `verify:test-baseline` PASS (7,414 tests), `verify:gates`, audit-budget and bundle-budget PASS. State page `docs/agent/state/PREFLIGHT-WARTS-R11-D-2026-12-26.md` |
-| R11-E | running, the last open child order | chat `89142388`, sent 2026-12-26T07:17Z; `-e.yaml`, import fan-out hooks. Measure first; if no hook is above its threshold the run records that and closes with no code change |
+| R11-E | built, not landed: waits on Kim | chat `89142388`. All 28 hooks above the audit threshold are split into concern units. Precache 4685 KiB (budget 4686) to 4691 KiB FAIL; boot 1216 KiB to 1219 KiB FAIL; main has only 1 to 2 KiB slack. The split work is kept on branch `freebuff/793a84fc0c75bce7c84e20f9`, commit `6982700a`, pushed. Budget not changed. Kim's call: re-record the budget and land, or keep the budget |
 | R12 | done | commit `1c22b012d`, merge `02c7f4447`; INFO counts recorded, unverified against the absent reports. The Node choice waits on Kim |
 
 ## Held on Kim or Bo
 
-The `AGENTS.md` trim sign-off (R4 row), the `release.yml` `--legacy-peer-deps` removal (R8 row), the Node choice in R12, and the HIGH owner row `account-verification-strings` inside R6.
+The R11-E chunk and boot budget raise (split hooks add about 5 KiB), the `AGENTS.md` trim sign-off (R4 row), the `release.yml` `--legacy-peer-deps` removal (R8 row), the Node choice in R12, and the HIGH owner row `account-verification-strings` inside R6.
 
 ## New wart found 2026-12-26 04:27Z: the live-docs verifier is gone but still documented
 
