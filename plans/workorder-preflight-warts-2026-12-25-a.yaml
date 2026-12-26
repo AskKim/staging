@@ -1,7 +1,8 @@
 # Child of workorder-preflight-warts-2026-12-25.yaml (row R11, cluster A: split hook and component bloat).
 # Written 2026-12-25 19:30 by Bo from Kim's order; facts come from the spaghetti-audit HIGH findings in the parent plan.
 id: PREFLIGHT-WARTS-R11-A-HOOK-SPLIT
-status: open
+status: done
+# Closed 2026-12-26 by Nora: R11-A landed; proof row in plans/workorder-preflight-warts-2026-12-25-status.md (`bf7102ec8`, merge `8e430ed66`).
 tier: small
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
