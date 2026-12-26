@@ -1,0 +1,18 @@
+# LARGE-TEXT-ONE-OWNER-1 — one writer and one CSS home for <html data-large-text>. CLOSED 2026-12-26 05:14 CST.
+
+id: workorder-large-text-one-owner-2026-12-26
+title: One writer and one CSS home for data-large-text
+owner: chats
+repo: AskKim/A3-5
+state: DONE 2026-12-26 05:14 CST
+rows:
+  - id: LARGE-TEXT-ONE-OWNER-1
+    state: DONE
+    result: >
+      Removed from src/components/SettingsAndSyncScreen.tsx: the second useEffect that set
+      data-large-text and removed it on unmount, the inline <style> block with three duplicated
+      rules, and the now-unused useEffect import. 0 additions, 23 deletions. Built CSS on main still
+      holds the same 4 rules through src/index.css, and the Settings route bundle now has 0
+      data-large-text hits, so App.tsx is the only writer. tsc exit 0, 4 Settings render test files
+      (70 tests) exit 0, verify:gates PASS. Commit 39c263619, merge 3439f8c6f; docs-only follow-up
+      24f4ecde0, merge 7cbec43ae. No other file changed, no new test.
