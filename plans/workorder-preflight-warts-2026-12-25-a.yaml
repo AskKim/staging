@@ -1,0 +1,32 @@
+# Child of workorder-preflight-warts-2026-12-25.yaml (row R11, cluster A: split hook and component bloat).
+# Written 2026-12-25 19:30 by Bo from Kim's order; facts come from the spaghetti-audit HIGH findings in the parent plan.
+id: PREFLIGHT-WARTS-R11-A-HOOK-SPLIT
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+parent: plans/workorder-preflight-warts-2026-12-25.yaml row R11
+source: spaghetti-audit HIGH 4, MED 2, LOW 1, cluster A. Parent row R11.
+goal: cut the three worst bloat sites into smaller units by concern, with no change to what any screen does, says or loads.
+sites:
+  - src/components/HerdScreen.tsx (about 40 state values and 14 effects; the audit's top finding)
+  - useSettingsSyncBindings (find it with `grep -rn "useSettingsSyncBindings" src`)
+  - useBreedingBindings (find it with `grep -rn "useBreedingBindings" src`)
+steps:
+  0_read: |
+    Read the parent plan's row R11 and the spaghetti-audit report's `## Unresolved` entry for these three sites. Name the files and the lines you read in your report. Check each site on current `main` first: if a site is already split, record the evidence and leave it alone.
+  1_measure: |
+    Record before you edit, per site: file lines, state values, effects, and hook length. These numbers are the proof that the split worked.
+  2_herd: |
+    Split `HerdScreen.tsx` into units by concern. Keep the same props, the same rendered output and the same keeper words. Move one concern per commit inside the branch. Do not add a new dependency and do not change a route, a store shape or a saved field.
+  3_bindings: |
+    Split `useSettingsSyncBindings` and `useBreedingBindings` each into units by concern, keeping each hook's public return shape identical, so no caller changes.
+  4_land: |
+    Run `tsc --noEmit`, the unit tests for every file you touched, then `npm run verify:test-baseline` and `npm run verify:gates`. Land through the Merge Train. Write a dated state page under `docs/agent/state/` naming each file, its new units and the before/after counts.
+done_when:
+  - Each of the three sites is split by concern, with the before and after counts written down.
+  - The same screens render the same thing and no caller of either hook changes.
+  - `tsc --noEmit`, the touched tests, `verify:test-baseline` and `verify:gates` pass, and the work is on main.
+out_of_scope:
+  - No keeper wording, no new screen, no new dependency, no store or saved-field change, no gate, cap, ceiling, boot file, engine pin, deploy file or `AGENTS.md` change. No new script. No `as any` or `@ts-ignore`.
+report_shape: AR: shape. Per site the file, the units it now holds, before and after counts, checks PASS, landed commit, Need from you: nothing. Eight lines at most.
