@@ -1,0 +1,24 @@
+# TAB-CLOSE-SAVE-TEST-GAP-1, part B — the backup mark case. CLOSED 2026-12-26 03:22 CST.
+# Part A of row 72 still waits on Kim: see below.
+
+id: workorder-tab-close-save-backup-mark-2026-12-26
+title: TAB-CLOSE-SAVE-TEST-GAP-1 part B - backup mark case
+owner: chats
+repo: AskKim/A3-5
+state: DONE 2026-12-26 03:22 CST (part B only)
+rows:
+  - id: TAB-CLOSE-SAVE-BACKUP-MARK-1
+    state: DONE
+    result: >
+      One new it() in src/hooks/__tests__/interruptedActionStartup.test.tsx: writes the backup mark with
+      beginPendingKeeperAction('backup', null), boots with bootStore and the memory adapter, asserts
+      statusMessage equals INTERRUPTED_ACTION_NOTICES.backup and the mark key is null after boot.
+      Red-first proven (1 failed | 6 passed, then 7 passed), tsc exit 0. Commit b7ea4d853, merge
+      7b63dfff8; docs-only follow-up be751d9e9, merge 12da5b574. No app code changed.
+  - id: TAB-CLOSE-SAVE-OPFS-HALF-1
+    state: WAITS ON KIM
+    build: >
+      The other half of row 72: a named test that cuts a real OPFS write, closes and reopens the tab
+      and renders the notice. A3-5 has playwright as a dev dependency but no e2e or spec test file and
+      no browser test harness, so this cannot be a repo test without building one. Kim's call is
+      whether that harness is worth its keep, or whether the manual walk is the check.
