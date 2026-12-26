@@ -1,0 +1,28 @@
+id: LIVE-DOCS-VERIFIER-GAP-2026-12-26
+title: The live-docs verifier is gone but scripts/README.md still documents it
+owner: nora
+repo: AskKim/A3-5
+state: ready
+rows:
+  - id: LIVE-DOCS-1
+    state: ready
+    build: >
+      The prune `78c9839bf` deleted `scripts/verify-live-docs.ts` and its `package.json` entry, so
+      `npm run verify:live-docs` cannot run. `scripts/README.md:162` still lists it as a live check.
+      Three state pages (R6, R7, R8) each say `verify:live-docs` passed; only R8 noticed the script
+      was missing, so at least two reports claim a check that cannot run on main. Fix the paper:
+      (a) correct the runner row in `scripts/README.md` to say the verifier was pruned in `78c9839bf`
+      and that `docs/agent/LIVE_DOCS.txt` is kept by hand, read only by `move-no-reader-docs.ts` and
+      `cleanup-failed-branches.ts`; (b) add a short note to the R6 and R7 state pages that the
+      `verify:live-docs` line in each is withdrawn, because the script no longer exists, and say
+      which check did run; leave the rest of each page as it is.
+    not_in_scope: >
+      Do not restore the deleted script and do not add a gate or a test. Do not touch `AGENTS.md`,
+      prompts, workflows, the engine pin or the deploy scripts. Do not edit the R8 page: its own
+      wording already says the script was absent.
+    proof: >
+      `scripts/README.md` no longer claims a live `verify:live-docs` run; the R6 and R7 pages each
+      carry the withdrawal note; `npm run verify:docs` passes.
+    why_now: >
+      The v4 tag is close and the scorecard reads these state pages. A report that claims a check
+      that cannot run is worse than one that names a gap.
