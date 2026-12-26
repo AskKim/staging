@@ -1,0 +1,16 @@
+# A11Y test debt 3 — the F4 hidden file input names test. CLOSED 2026-12-26 03:12 CST.
+
+id: workorder-a11y-test-debt-3
+title: A11Y F4 hidden file input accessible names test
+owner: chats
+repo: AskKim/A3-5
+state: DONE 2026-12-26 03:12 CST
+rows:
+  - id: A11Y-F4-HIDDEN-FILE-INPUT-NAMES-1
+    state: DONE
+    result: >
+      One label assertion added to each of four existing render tests: adminRescueRestore (5 passed),
+      tierARecoveryAndEditor (29), wipedStorageRecoveryReport (2), healthReferencePanel.deep (21), all
+      exit 0, each finding its hidden file input by exact label and checking its accept list.
+      Red-first proven on the Restore backup label (1 file, 5 failed). tsc exit 0. Commit 42e18008e,
+      merge 6a1d24e5c; docs-only follow-up 882b395d5, merge 7908adca6. No app code changed.

@@ -1,0 +1,43 @@
+# TAB-CLOSE-SAVE-TEST-GAP-1, part B — the backup mark case.
+# Staged 2026-12-26 by dana. Row 72 of the pre-v4 list, owner chats.
+
+id: workorder-tab-close-save-backup-mark-2026-12-26
+title: TAB-CLOSE-SAVE-TEST-GAP-1 part B - backup mark case
+owner: chats
+repo: AskKim/A3-5
+state: ready
+rows:
+  - id: TAB-CLOSE-SAVE-BACKUP-MARK-1
+    state: ready
+    build: >
+      The half-write notice carries three sentences: save, import and backup. The startup test file
+      covers the save cases only, so a change could drop the backup line and nothing would notice.
+      Add one case for the backup mark. Add no app code.
+    facts: >
+      INTERRUPTED_ACTION_NOTICES.backup in src/domain/interruptedActionNotice.ts reads "Your last
+      backup did not finish. Nothing was changed. Open Recovery & Backups and save again." The backup
+      mark type is PendingBackupMark { v: 1, action: 'backup', startedAtIso, beforeBackupSignature,
+      tabId? } in src/hooks/workspaceStore/pendingKeeperAction.ts, and its storage key is
+      PENDING_KEEPER_ACTION_STORAGE_KEY. The existing cases in
+      src/hooks/__tests__/interruptedActionStartup.test.tsx cover save old state, save new state, a
+      corrupt mark, a recovered boot, a wiped boot and priority over a landing notice.
+    where: >
+      One new it() in src/hooks/__tests__/interruptedActionStartup.test.tsx, using that file's own
+      bootStore helper and memory storage adapter. Write the backup mark through the module's own
+      writer in pendingKeeperAction.ts; do not hand-write localStorage keys.
+    proof: >
+      RED FIRST: in a scratch edit make the boot path ignore the backup action (a temporary early
+      return for action === 'backup'), run the file, see the new case fail on the exact backup line,
+      put the early return back, run again and see every case pass. Report both counts and both exit
+      codes. Leave no scratch edit behind: git diff on app source must be empty at the end.
+    acceptance:
+      - The new case passes and every case already in the file still passes.
+      - npx tsc --noEmit exits 0.
+      - No app file and no other test file changed.
+    not_in_scope: >
+      No app code change, no new test file, no new harness, no Playwright, no browser test, no OPFS
+      work. The other half of row 72 (cut a real OPFS write, close and reopen the tab, render the
+      notice) needs a browser harness and is not in this order; it waits on Kim. No styling, gate,
+      cap, ceiling, budget, workflow file, AGENTS.md, prompt or engine change.
+    landing: >
+      One branch and one Merge Train landing. The wire entry is the record.
