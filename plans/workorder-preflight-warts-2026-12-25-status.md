@@ -1,6 +1,6 @@
 # Preflight warts order — row status (kept by Nora)
 
-Last edit: 2026-12-26T05:22Z. The claim notes in `claims/` are the live record; this page is the plain table.
+Last edit: 2026-12-26T05:26Z. The claim notes in `claims/` are the live record; this page is the plain table.
 
 | Row | State | Evidence |
 | --- | --- | --- |
@@ -25,7 +25,10 @@ The `AGENTS.md` trim sign-off (R4 row), the `release.yml` `--legacy-peer-deps` r
 
 ## New wart found 2026-12-26 04:27Z: the live-docs verifier is gone but still documented
 
-`78c9839bf` deleted `scripts/verify-live-docs.ts` and its `package.json` entry, so `npm run verify:live-docs` cannot run. `scripts/README.md:162` still describes it as a live check, and the R6 and R7 state pages say it passed. Child order: `plans/workorder-live-docs-verifier-gap-2026-12-26.yaml`, row `LIVE-DOCS-1`, running in chat `b4fe0cc3`; its README fix landed as `b3ac3e168`.
+`78c9839bf` deleted `scripts/verify-live-docs.ts` and its `package.json` entry, so `npm run verify:live-docs` cannot run. `scripts/README.md:162` still described it as a live check.
+Landed: `b3ac3e168`, merge `c5c97b878` (row `LIVE-DOCS-1`, chat `b4fe0cc3`).
+Premise correction from the run: the R6, R7 and R8 state pages on `origin/main` did not carry a false pass line; the R12 page already said the script does not exist. Only the README row was wrong, so no withdrawal note was needed. The earlier reply text in the R6 and R7 chats did name the check, which is what the order was written from.
+Still stale and queued to the same chat: `docs/agent/LIVE_DOCS.txt:17`, `docs/agent/rules/MEASURING.md:214`, `docs/agent/state/ARCHIVE.md:22`. The follow-up send was refused once for `sessions_in_use` (RESIZE-200-1 holds the slot) and goes out when it ends.
 
 ## Carried out of R2
 
