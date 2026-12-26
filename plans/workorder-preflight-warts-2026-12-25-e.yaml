@@ -1,0 +1,26 @@
+# Child of workorder-preflight-warts-2026-12-25.yaml (row R11, cluster E: import fan-out hooks).
+# Written 2026-12-25 19:32 by Bo from Kim's order; the cluster comes from the spaghetti-audit entries in the parent plan.
+id: PREFLIGHT-WARTS-R11-E-IMPORT-FANOUT
+status: open
+tier: small
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+parent: plans/workorder-preflight-warts-2026-12-25.yaml row R11
+source: spaghetti-audit, cluster E. Parent row R11.
+goal: split the hooks that pull in too many modules, one unit per concern, so a screen loads only the hooks it uses.
+steps:
+  0_measure: |
+    Run the audit's own measuring command and list each hook above its import threshold, with its import count. Name the command and the numbers in your report. If no hook is above the threshold, record that evidence and close this order with no code change.
+  1_split: |
+    For each listed hook, split it by concern into smaller hooks or modules in the same folder, and keep one small barrel where callers already import from. Keep each public name and its return shape the same.
+  2_check: |
+    Show that no caller changed and that no new dependency was added. Do not move a file out of its folder in this order.
+  3_land: |
+    Run `tsc --noEmit`, the unit tests for every file you touched, then `npm run verify:test-baseline`, `npm run verify:gates` and `npm run verify:chunks`. Land through the Merge Train. Write a dated state page under `docs/agent/state/` naming each hook and its new units, with the import counts before and after.
+done_when:
+  - Each hook above the threshold is split by concern, with import counts before and after written down.
+  - No caller changes and no new dependency enters the bundle.
+  - The checks pass, including `verify:chunks`, and the work is on main.
+out_of_scope:
+  - No new screen, no keeper wording, no dependency, no barrel outside the hook's own folder, no gate, cap, ceiling, boot file, engine pin, deploy file or `AGENTS.md` change. No new script. No `as any` or `@ts-ignore`.
+report_shape: AR: shape. Per hook the file, units, import count before and after, checks PASS, landed commit, Need from you: nothing. Eight lines at most.
