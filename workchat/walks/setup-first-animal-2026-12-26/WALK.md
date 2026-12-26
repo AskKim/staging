@@ -3,6 +3,7 @@
 Date: 2026-12-26 01:45 CST. Widths 390x844 and 1280x900. Text only, no images.
 No A3-5 page written (reporting rules, 2026-12-25). This folder is the record; deleted once the fixes are on main and Kim has looked.
 21 findings: 5 are real defects (rows 1, 2, 3, 4, 20), 16 are controls under 44 px.
+Verified 2026-12-26 10:58 CST: row 1 landed on main in merge 31eb0c8f3. A work chat re-ran every row on main c5de5b1b5 and reports rows 2 to 21 no longer reproduce. Two spot checks agree: "Image & Backup Settings", "device-real-device-smoke" and "More details (optional)" are gone from the tree. No A3-5 page was written. Delete this folder after Kim reads it.
 
 ## Real defects
 
