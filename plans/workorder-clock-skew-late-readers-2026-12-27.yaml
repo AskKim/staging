@@ -1,0 +1,41 @@
+spdx: AGPL-3.0-or-later
+id: CLOCK-SKEW-LATE-READERS-1
+title: Forms and print footers opened before the load-time clock check keep the wrong device day
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+tier: single
+written_by: Nora
+written: 2026-12-27 06:07 CT
+source: revealed by the R11-E turn (chat `89142388`), row `CLOCK-SKEW-UNSEEN-OFFLINE-1`. R11-E fixed the warning and the care date guard; this is the part it named as next.
+base: fetch `origin/main` yourself and work from its tip. `main` was `72f19630c` when this order was written.
+status:
+  - "open, written 2026-12-27 by Nora. Not claimed."
+
+problem:
+  - "The load-time clock check learns the device clock is wrong only after the app has started. A form or print footer that built its default date before that check keeps the wrong device day for the rest of that open screen. The keeper can save a record, or print a pedigree, with a date that is off by the skew."
+
+what_to_read_first:
+  - "`src/domain/models/helpers.ts` lines 162-168: `setCoreClockSkewMs` and `getCoreClockSkewMs`, the skew the app records."
+  - "`src/storage/storageProtection.ts` lines 664 and 684: `getRecordedClockSkewMs` and `formatClockSkewHuman`."
+  - "Wherever new-record defaults are built (animal, breeding, care log) and where the print footer date is built. Find them from the skew readers; do not guess by file name."
+  - "The care date guard R11-E just changed, so you keep its behaviour."
+
+fix:
+  - "Make every default-date read go through the skew-aware helper at the moment the value is read, not at the moment the screen mounts. A screen opened before the check returns must show and save the corrected day once the skew is known."
+  - "If a screen already showed a date the keeper could have edited, do not overwrite their typed value. Only an untouched default may be corrected."
+  - "Print footer dates use the same corrected day."
+  - "If the skew is unknown, keep today's behaviour exactly. No new sentence on screen unless the keeper would otherwise save a wrong date; then one plain sentence: the device date looks wrong, so this date uses the corrected day."
+
+rules:
+  - "No test unless a test file already covers that path; then extend it. No dated state page, no screenshots, no index rows. Report as numbered findings in the chat reply."
+  - "Do not touch `src/App.tsx`, boot files, the engine pin, workflows, deploy files or `scripts/chunk-budget.json`. Keep the keeper precache under the unchanged 4686 KiB ceiling."
+  - "Plain keeper English in any new words, no jargon, no error codes, no em dash."
+
+proof:
+  - "With a device clock set 3 hours ahead and a slow clock check, open Add Rabbit, then let the check return: the untouched care or record date shows the corrected day."
+  - "Type a date before the check returns: the typed date stays."
+  - "Print a pedigree after the check: the footer shows the corrected day."
+
+report:
+  - "Numbered findings in the chat reply: what changed, files and lines, the words the keeper sees, proof results, commit and merge, checks run."
+  - "Say what you need from Kim, or `nothing`."
