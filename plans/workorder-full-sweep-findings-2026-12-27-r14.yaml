@@ -2,7 +2,7 @@ id: FULL-SWEEP-R14-2026-12-27
 title: Small keeper annoyances from the Import/Export and Settings/Developer walks
 repo: AskKim/A3-5
 tier: single
-status: done 2026-12-27; T1 landed c64c401ec (a412808f5), T3 landed ed7b63cd0 (30094de7f); T2, T4, T5, T6 already fixed on main
+status: landed 2026-12-27 on A3-5 main 69589465c (merge e9cd8e51c)
 parent: plans/workorder-full-sweep-findings-2026-12-27.yaml, row R14
 source: >
   Two walks, both on main at the sweep commit: `workchat/walks/import-export-2026-12-26/WALK.md`
