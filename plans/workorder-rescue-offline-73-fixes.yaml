@@ -3,11 +3,14 @@ id_prefix_form: rescue-offline-73-fixes-2026-12-26
 title: Three rescue paths fail when the network is already off (Admin blank, Developer link 404, Emergency Cache Reset dead end)
 repo: AskKim/A3-5
 tier: single
-status: waiting on Kim, written 2026-12-26 22:40 by Nora
+status: waiting on Kim for row 1 only, written 2026-12-26 22:40 by Nora, updated 2026-12-26 23:05 by Nora (rows 2 and 3 are fixed)
 blocked: >
-  Every fix here touches a boot-locked file (`src/App.tsx`, `public/boot/guard.js`) or pins a route,
-  so none of them starts without Kim's clear yes. When she says yes, hand this order to one work chat
-  and fix only the rows she approves.
+  Only row 1 is left (`RESCUE-OFFLINE-73-1`, the blank Admin screen). It touches the boot-locked
+  `src/App.tsx`, so it does not start without Kim's clear yes. When she says yes, hand this order
+  to one work chat and fix only what she approves.
+fixed:
+  - "`RESCUE-OFFLINE-73-2`: fixed in `19aa7288e`, merge `8fd765a32` (Dana, plan `workorder-rescue-offline-developer-link-2026-12-27`). `/development/` is now a real path route. Finding page row 2 says FIXED."
+  - "`RESCUE-OFFLINE-73-3`: fixed in `3abbda152`, merge `4dbc65905` (the emergency reset card keeps its caches offline and stays usable). Still owed: the finding page row 3 cell still says OPEN and needs that one status cell updated to FIXED with those commits."
 source: >
   Shape 73 walk, `docs/agent/findings/RESCUE-OFFLINE-73.md` (commit `41bc3cfc6`, on `main` as
   `1ae5497c0`). Walked on the production keeper build at 390 x 844 and desktop, network cut before
@@ -15,6 +18,7 @@ source: >
 
 findings:
   - id: RESCUE-OFFLINE-73-1
+    state: open, waiting on Kim
     what: >
       The top-bar `Admin` button opens a screen with the title `Admin — The Free Pedigree Project`
       and no heading, no sentence and no controls. `admin` is hidden in the keeper build and
@@ -25,30 +29,21 @@ findings:
       every other hidden screen behaves. B: ship Admin and its precache entries, which costs bytes
       the budget does not have. Prefer A.
   - id: RESCUE-OFFLINE-73-2
+    state: fixed 2026-12-26 in `19aa7288e`, merge `8fd765a32`
     what: >
       The `Open the Developer page` rescue link, from the 404 document, `CrashErrorBoundary`,
-      `DevelopmentErrorBoundary` and `WipedStorageRecoveryModal`, goes to `/development/`, which
-      returns `Page not found` and shows the same link again. The Developer screen opens only from
-      Settings, then Tools for troubleshooting.
-    options: >
-      A: send the rescue link to the real path the Developer screen uses, so the keeper lands on a
-      screen that exists. B: add `/development/` to the deep-linkable routes and build a page for
-      it, which pins route and precache lists. Prefer A, and change the words to say where the link
-      goes if the target is a query route.
+      `DevelopmentErrorBoundary` and `WipedStorageRecoveryModal`, went to `/development/`, which
+      answered `Page not found` and showed the same link again.
   - id: RESCUE-OFFLINE-73-3
+    state: fixed 2026-12-26 in `3abbda152`, merge `4dbc65905`
     what: >
-      `/settings/?emergency_reset=true` loads from cache, unregisters the worker and purges caches,
-      and its only action `Launch Fresh App` then lands on the browser `ERR_INTERNET_DISCONNECTED`
-      page. The card promises a clean startup and never says the network is needed.
-    options: >
-      A: give that card an offline branch, the way the crash-loop card has one, so it says plainly
-      that a fresh app needs a connection and what to do instead. B: keep `Launch Fresh App`
-      pressable only when the network is there and say so on the card. Prefer A; do both if the
-      second is two lines.
+      `/settings/?emergency_reset=true` loaded from cache, unregistered the worker and purged caches,
+      and its only action `Launch Fresh App` then landed on the browser `ERR_INTERNET_DISCONNECTED`
+      page. The card promised a clean startup and never said the network was needed.
 
 rows:
   - id: S1
-    state: waiting on Kim
+    state: waiting on Kim for row 1 only
     build: >
       Fix the rows Kim approves and nothing else. A row she does not approve stays open with its
       cause recorded. Do not ship Admin, do not add a new deep-linkable route without her word, and
@@ -57,12 +52,16 @@ rows:
       deploy files or `package.json` gates. If a budget or gate pin stops you, stop and report it
       instead of editing it.
     proof: >
-      For each approved row, with the network off and the service worker on, walk the path the keeper
+      For the approved row, with the network off and the service worker on, walk the path the keeper
       takes at 390 x 844 and desktop and record what is on screen. The Admin button must be gone or
-      lead to a screen that works; the Developer link must land on a screen that exists; the
-      emergency reset card must say in plain words what a fresh app needs. Then run `npm run
-      verify:gates`, `npm run verify:live-docs`, `npm run verify:landing-tree` and `git diff --check`.
-      Land through the Merge Train with `npm run land -- --no-wait`.
+      lead to a screen that works. Then run `npm run verify:gates`, `npm run verify:live-docs`,
+      `npm run verify:landing-tree` and `git diff --check`. Land through the Merge Train with
+      `npm run land -- --no-wait`.
+  - id: S2
+    state: docs only, queued with Nora
+    build: >
+      In `docs/agent/findings/RESCUE-OFFLINE-73.md`, change row 3's Status cell from `**OPEN**` to
+      the fixed form row 2 uses, naming `3abbda152` and merge `4dbc65905`. Change nothing else.
 
 notes: >
   Report as numbered rows in the reply with the landed commit and merge. No screenshots and no new
