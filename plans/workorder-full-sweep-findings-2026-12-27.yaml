@@ -159,9 +159,9 @@ rows:
     build: >
       Split the three oversized units, one child work order each: `src/hooks/useWorkspaceStore.ts:172-1486`
       (1,315-line function) behind its existing slices; `src/components/HerdScreen.tsx` (1,918
-      lines, 10 `useState`, 17 `useEffect`) by extracting data/effects hooks;
-      `src/App.tsx` (boot-locked, 1,716 lines, 13 `useState`, 15 `useEffect`) only with the
-      owner's word because of `BOOT_ENTRY_LOCK_CHECKSUMS`. Behaviour must not change.
+      lines, 10 `useState`, 17 `useEffect`) by extracting data/effects hooks; `src/App.tsx`
+      (boot-locked, 1,716 lines, 13 `useState`, 15 `useEffect`) only with the owner's word because of
+      `BOOT_ENTRY_LOCK_CHECKSUMS`. Behaviour must not change.
     proof: >
       Per child: function/component line and state counts down, focused tests and `verify:gates`
       pass, no budget regression; App split only after owner approval.
@@ -249,7 +249,7 @@ rows:
       (c) still open; recorded measurements for the audit build if run.
 
   - id: R12
-    state: ready (CI1 log read needs a token)
+    state: waiting on Kim (CI1 logs need a token; CI2 gate needs Kim's yes); (c) INFO re-checked 2026-12-27
     severity: MED + LOW + INFO×4 (CI1-CI4, M1-M2)
     build: >
       (a) Merge Train runs `52062901227` and `52063186198` failed at `drain-queue` on this SHA
@@ -263,8 +263,28 @@ rows:
       memory audit is code-path only with no heap profile (boot 1216 KiB, largest 373 KiB,
       precache 4686 KiB).
     proof: >
-      Merge Train cause is named or a transient-race conclusion is recorded; CI2 decision is
-      written down; INFO rows are carried unchanged.
+      (a) BLOCKED ON KIM'S TOKEN 2026-12-27. Re-checked on `main` at `36b3eb421`.
+      Unauthenticated GitHub API jobs/annotations read: both runs are on old SHA `aa5ae6d1e`,
+      and only step 9 `Drain queue-* branches onto main` failed with exit code 1; annotations
+      carry no cause. The Actions logs endpoint returns HTTP 403 "Must have admin rights to
+      Repository"; the workflow job page is signed out. On `aa5ae6d1e` the CI run `52062499367`
+      was green at 05:25:11Z before both failed runs (so not a red-main hold), no `failed-*`
+      branch exists from 05:29/05:36 (nearest are 05:55), and later Merge Train runs on the
+      same SHA (`52063495685`, `52064406479`) succeeded. Cause stays UNVERIFIED until the two
+      logs are read with a token. No repo fix attempted.
+      (b) NEEDS KIM'S YES, NOT CHANGED 2026-12-27. `.github/workflows/ci-reusable.yml:62-70`
+      still runs `pwa-audit` with `max-gzip-kb: 2900`, `fail-on-exceed: false`,
+      `require-local-only: false`; `scripts/gates.json` has no PWA/gzip/external-origin gate.
+      Adding a blocking check is a workflow/gate change. Reference numbers from `aa5ae6d1e`:
+      2,602.1 KiB gzip vs 2,900 KiB advisory; 20 third-party origins as strings only, none
+      live. Left for Kim to decide.
+      (c) INFO CARRIED UNCHANGED 2026-12-27. Perf baseline: cold LCP 1,584 ms, cached
+      268-276 ms, CLS 0.0029, TBT 558 ms (4x CPU, 390x844), heap 7.05 -> 7.84 MiB in
+      `ci-health.md`; no performance budget exists. Docs-only merge `aa5ae6d1e` skipped
+      `Test, Typecheck & Build` and `Build & Size Checks` by design. Memory audit is
+      code-path only by design and measured no heap; `verify:memory` PASS (boot 1216 KiB,
+      largest 373 KiB, precache 4686 KiB). No ceiling, budget, workflow, gate threshold,
+      source or docs file changed; no A3-5 commit or merge for this row.
 
   - id: R13
     state: open; O1 and O2 are already tracked by their own staging orders
