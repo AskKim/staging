@@ -1,0 +1,63 @@
+id: UPDATE-KEEPS-VISIT-CACHES-2026-12-27
+title: A new build wipes every visit cache, so a page the update never touched must be downloaded again
+repo: AskKim/A3-5
+tier: single
+status: ready, written 2026-12-27 00:22 by Nora. No owner gate: nothing boot-locked, no route pin, no budget change.
+source: Kim, 2026-12-27 00:14. "We need to evaluate a way so that if our update doesn't touch a page, that the page's existing visit based cache holds."
+blocked_when: >
+  If the only honest fix needs a raised budget or a boot-lock change, stop and report the numbers instead.
+
+the_problem: >
+  The app has three visit caches that fill the first time a keeper opens the screen that uses them:
+  `diagnostics-chunks` (the improvement registry and rationales chunks the Developer panel asks for),
+  `on-demand-chunks` (the Developer route view chunk) and `ocr-engine` (the OCR worker, core and
+  English data). They are runtime caches on purpose, because those files are too big or too rarely
+  used to sit in the precache.
+  On every new build the worker's `activate` listener deletes all three whole, without looking at
+  what the new build still ships: `src/sw.ts` line ~302 declares `RUNTIME_CACHE_NAMES`, and the
+  `activate` listener at line ~640 does `Promise.all(RUNTIME_CACHE_NAMES.map((name) => caches.delete(name)))`.
+  So a keeper on a slow barn connection who visited the Developer console once loses it on every
+  update, including updates that change nothing on that screen, and the next offline open fails
+  until it is visited online again. The precache's own `cleanupOutdatedCaches()` is not the cause;
+  it already reasons per entry and only drops revisions that changed.
+
+what_to_build: >
+  Replace the whole-cache delete with a per-entry prune, so an entry whose file the new build still
+  ships stays cached and an entry the new build no longer ships is dropped. The cached names carry a
+  build hash (`DevelopmentRouteView-<hash>.js`, `improvement-registry-<hash>.js`), so a file the
+  update did not touch keeps exactly the name it was cached under; the OCR file names are stable and
+  are the one place a content check is needed.
+  One way that holds and is the preferred shape: have the build emit a small machine-readable list of
+  the lazy names it ships (beside `build.json`, the way `hidden-omitted.json` is emitted, and small
+  enough to sit in the precache so the worker can read it offline), then prune each runtime cache at
+  `activate` against that list. If you find a shorter honest route, take it and say why in the reply.
+  The prune must be its own pure function so it can be read and tested without a browser.
+
+guards:
+  - Never serve a stale chunk: only an entry whose name the current build still ships may be kept.
+    Anything else is deleted.
+  - Keep the existing behaviour that a failed fetch is not cached, and keep the manual-offline
+    switch checks exactly as they are.
+  - If the list file is missing or unreadable (an old worker, a cleared cache), fall back to today's
+    behaviour: delete the runtime caches whole. Never leave an unknown entry in place.
+  - Do not touch `src/main.tsx`, `src/App.tsx`, `index.html`, `AGENTS.md`, `GEMINI.md`, the engine
+    pin, any workflow, any deploy file, `scripts/chunk-budget.json` or `public/boot/guard.js`.
+  - No new dependency. No new gate, no new workflow, no screenshot, no dated state page.
+
+proof:
+  - `npx vitest run` on the focused files for the pure prune function and the worker: PASS.
+    The prune function needs one test file only: a changed name is dropped, an unchanged name is
+    kept, an unreadable list falls back to a full delete.
+  - `npx tsc --noEmit`, `npm run lint`, `npm run verify:gates` and `npm run verify:live-docs`: PASS.
+    If a precache or bundle number moves, report the before and after numbers.
+  - Manual browser check, and this is the one that settles it: build A, open the Developer console
+    online so `on-demand-chunks` and `diagnostics-chunks` fill, deploy build B that changes nothing
+    those chunks contain, update, then go offline and open the Developer console again. It must
+    render from the kept entries with no network. Then a build C that does change the Developer chunk
+    must replace it, still with no stale file served.
+  - Land through the Merge Train with `npm run land -- --no-wait`.
+
+report: >
+  Numbered rows in the reply: the cause confirmed, the shape chosen, the before and after cache
+  entries seen in the browser, the commit and the merge. Say plainly what could not be checked.
+  No walk page. End with `Need from you: nothing` only when that is true.
