@@ -350,7 +350,7 @@ rows:
       own orders.
 
   - id: R14
-    state: done 2026-12-27; T1 c64c401ec (a412808f5), T3 ed7b63cd0 (30094de7f); T2/T4/T5/T6 already fixed on main (e81a74650, 09b543faf, 98b935350d)
+    state: done 2026-12-27; T1 c64c401ec (a412808f5), T3 ed7b63cd0 (30094de7f); T2/T4/T5/T6 already fixed on main (e81a74650, 09b543faf, 98b935350d); (c) setup walk rows 4 and 20 already fixed on main by 3e30337d2 (merge 53bb19dde), walk rows closed
     severity: MED + LOW (O6-O7)
     build: >
       (a) Import/Export walk `workchat/walks/import-export-2026-12-26/WALK.md` open rows:
