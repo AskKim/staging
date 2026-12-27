@@ -1,0 +1,316 @@
+id: SWEEP-2026-12-27
+title: Resolve the unresolved findings of the 2026-12-27 full sweep (minus coverage)
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+tier: parent
+status: open, written 2026-12-27 00:30 by Buffy from the freebuff full sweep
+source: >
+  Free Pedigree Project full sweep (minus coverage) on `AskKim/A3-5` at `aa5ae6d1e`
+  (`origin/main`, 0.1.0-alpha.4), branch `freebuff/7d050cba209dce268691e522`, Node 22.22.0,
+  2026-12-27. 26 sweep steps completed (Phase A 15/15, Phase B 11/11); 5 release-track steps
+  not run. Wart totals: CRIT 0, HIGH 12, MED 16, LOW 22, INFO 15. Reports:
+  `prompts/preflight/uni/reports/` (all step reports, `_triage.md`, `final-report.md`);
+  full detail in `plans/reports/full-sweep-2026-12-27.md` and the two sweep artifacts.
+
+finding: >
+  The unresolved findings of this sweep, less those fixed outright or closed by a decision.
+  Each row names its report step, file and lines. Re-check every row on current `main` first:
+  if it is already fixed, record the evidence and close the row instead of redoing it.
+  Rows O1 and O2 are already tracked by open staging work orders; this order carries them so
+  nothing is lost, not to duplicate their fix work.
+
+rows:
+  - id: R1
+    state: ready (engine repo change)
+    severity: HIGH + LOW (G1, G5)
+    build: >
+      `verify:extraction` fails on the declared Node 22.22.0 (only red gate in `verify:gates`,
+      30/31 PASS). In `AskKim/offline-pwa-engine`, `src/engine/codecs/archiveAndCsvUtils.ts:136`
+      `decodeTextBytes` relies on `new TextDecoder('windows-1252')`, which on Node 22 maps
+      0x80/0x93/0x99 to C1 controls instead of U+20AC/U+201C/U+2122; the assertion at
+      `packages/engine/src/engine/__tests__/engineBacklogResiduals.test.ts:492` expects `€`.
+      Replace the runtime label with an explicit CP1252 table (0x80-0x9F), release the engine,
+      then bump the `packages/engine` pin in A3-5. Also fix `EXTRACTION_INVENTORY.md` §1/§1.1
+      saying 61 engine files while listing 62 (engine submodule has 62 non-test `.ts` files).
+    proof: >
+      `npm run verify:extraction` passes on Node 22.22.0 and 24.x; `npm run verify:gates` is
+      31/31 on Node 22; inventory heading and bullet count agree.
+
+  - id: R2
+    state: ready; gate/workflow changes need Kim's yes
+    severity: HIGH + MED×2 (G2, G3, G4)
+    build: >
+      (a) `verify:sweep-parity` (`scripts/verify-sweep-parity.ts`, its test, npm script) is cited
+      by runbook, `SCRIPT_GATE_MAP.md`, `scripts/README.md`, `run-gates.ts`, `knowledge-base.ts`,
+      `verify-dev-preview-admin.ts` but absent: restore it and wire it into `gates.json`/`ci.yml`,
+      or remove every reference and record the drift risk.
+      (b) `verify:contract` and `verify:agent-config` are cited but absent; restore or remove
+      references together with R3.
+      (c) `verify:coverage` has `continue-on-error: true` in CI; decide with Kim whether CI
+      enforces the floor or the runbook states it is local/Merge-Train only.
+    proof: >
+      Every cited gate either runs (`npm run <gate>` exits 0) or has no remaining citation;
+      `gates.json`, `ci.yml` and the sweep table list the same set of sweep gates; the coverage
+      decision is written down where the step lives.
+
+  - id: R3
+    state: ready; AGENTS.md is owner-protected, ask before editing
+    severity: HIGH×3 + WARN×5 (A1-A7)
+    build: >
+      (a) Restore or replace the rule-file enforcement gate: `scripts/verify-agent-config.ts` was
+      deleted in `78c9839bf`; no gate checks rule-file agreement (staging R4 was closed as
+      overtaken, this is the remaining gap).
+      (b) Fix the 8 absent `npm run` commands cited in route/rule docs: `verify:poll-list`,
+      `verify:ask`, `check:doc-claims`, `verify:agent-doc-links`, `verify:changelog-modules`,
+      `verify:field-owners`, `verify:claims`, `verify:agent-config`.
+      (c) Add the wire-claim protocol needle to `ENGINE_DIGEST.md` and re-render the primers.
+      (d) Trim `AGENTS.md` from 21,393 B (89.1% of 24,000) to <= 85% of cap behind a pointer.
+      (e) Cut the `GEMINI.md` transitive read set below 60 KB.
+      (f) Refresh the two stale header stamps, align the reading map's "three" with the four
+      files `rules:load` checks, refresh `.github/structure.txt` (stale `IMPROVEMENTS.md`,
+      missing primers/scoped files).
+      (g) Decide whether Aider `auto-lint` typecheck cost is acceptable.
+    proof: >
+      `npm run verify:agent-config` exits 0 with the wire-claim needle; `regen:agent-config
+      -- --check` and `verify:agent-doc-links` pass; every cited npm command exists; `AGENTS.md`
+      <= 20,400 B; GEMINI transitive set < 60 KB; stamps and structure.txt match `main`.
+
+  - id: R4
+    state: ready
+    severity: HIGH + LOW + WARN + INFO (H1-H4)
+    build: >
+      (a) `docs/THREAT_MODEL.md` §4 allowlist names 15 hosts but production reference links use
+      16 more: extension.psu.edu, inspection.canada.ca, www.wur.nl, veterinarypartner.vin.com,
+      www.wormx.info, arba.net, blueseal.com, kentfeeds.com, mazuri.com,
+      www.admanimalnutrition.com, www.kalmbachfeeds.com, www.mannapro.com, www.nutrenaworld.com,
+      www.purinamills.com, www.safetyreporting.hhs.gov, www.standleeforage.com,
+      www.tractorsupply.com, github.com (sources: `src/domain/healthReference.ts`,
+      `src/domain/feedManufacturerDirectory.ts`, `src/app/installerBuilds.ts`, `AboutModal.tsx`,
+      `settingsSyncTypes.tsx`). Add them as link-kind egress or replace the generic row with a
+      pointer to those two content directories.
+      (b) §5 line ref `desktop-print.js:65` drifted to `public/desktop-print.js:426`.
+      (c) Vendored `public/ocr/worker.min.js` keeps a dormant `cdn.jsdelivr.net` fallback; current
+      callers pass same-origin `OCR_ENGINE_PATHS`. Add a check or record accepted risk.
+    proof: >
+      Hardening property 1 can be judged from §4; hardening-check report shows 0 unresolved HIGH
+      from the host list; line ref matches the tree.
+
+  - id: R5
+    state: ready; P2/P3 stay owner rows
+    severity: HIGH + LOW×2 (P1-P3)
+    build: >
+      (a) iOS `WKWebView` without the native storage port falls back to `new WebSqliteAdapter()`
+      at `src/app/pedigreeAppWiring.ts:264-281` while `createPedigreeStorageRuntime` refuses
+      (`IOS_STORAGE_BRIDGE_MISSING`). Make the wiring refuse on iOS without a usable
+      `invokeStorageBridge` (or record an owner decision), and update the pinned expectation in
+      `src/app/__tests__/pedigreeAppWiringRefusals.test.ts:407-443`.
+      (b) Upgrade row UNVERIFIED: no prior release tag in this dev copy; run in a copy that has
+      the released tag or a prior `dist/`.
+      (c) Native backup vault encryption and TalkBack pass remain owner row
+      `device-real-device-smoke` (HUM-3).
+    proof: >
+      iOS-without-bridge test expects the refusal, not `Local IndexedDB Store`; focused tests and
+      `verify:gates` pass; unverified rows stay named in the report.
+
+  - id: R6
+    state: ready; ruleset edit is human-only
+    severity: HIGH + MED + INFO (D1, S1-S3)
+    build: >
+      (a) Include `sf-d` in `isOwnDeploymentStorageName` (`src/storage/factoryWipe.ts:75-81`, exact
+      `sf` or `^sf(-d)?$`) so factory wipe removes the storage-full dismissed marker on `/` and
+      `/Pedigree/`; add a `factoryWipe.test.ts` assertion.
+      (b) Human-only: rulesets on `main` (`28299945`) and `release` (`28502785`) lack required PR
+      review and required status checks; edit GitHub → Settings → Rules → Rulesets.
+      (c) Native vault plaintext stays owner row `hold-native-backup-vault-plaintext`.
+      (d) Blocked reads (secret scanning, Dependabot, Actions policy, Environments 401) and the
+      Android release certificate fingerprint (no JDK 17/Android SDK) stay human/release checks.
+    proof: >
+      A factory wipe with the unprefixed deployment leaves no `sf` or `sf-d` key; focused
+      `factoryWipe` tests pass; ruleset change recorded, owner items listed.
+
+  - id: R7
+    state: owner only
+    severity: HIGH (C1)
+    build: >
+      Search Console / Bing verification and sitemap submission are not done (`account-verification-strings`;
+      no `public/BingSiteAuth.xml`). Kim adds `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION`,
+      `INDEXNOW_KEY` as Actions secrets, verifies both properties and submits the sitemap, then
+      closes the owner row. No agent code change.
+    proof: >
+      Owner row shows signed evidence; crawl-guide no longer reports the HIGH.
+
+  - id: R8
+    state: ready (report-only sweep did not edit)
+    severity: MED + LOW×2 (T1-T3)
+    build: >
+      (a) Regenerate the component table from `package-lock.json` so
+      `THIRD_PARTY_NOTICES.md` and `public/THIRD_PARTY_NOTICES.txt` list `lucide-react 1.96.0`
+      (currently 1.89.0) and refresh the "25 packages on 2026-12-24" stamp.
+      (b) Add SPDX headers to `src/main.tsx` (boot-locked; regenerate checksum in the same
+      commit), `src/components/DeveloperRescueLink.tsx`, `.github/workflows/deploy-pages.yml`
+      and `.github/workflows/release.yml`.
+    proof: >
+      Notices version matches lockfile; `verify:attribution` (or equivalent) passes; the boot
+      lock checksum matches.
+
+  - id: R9
+    state: needs child orders before editing
+    severity: HIGH×3 (SP1-SP3)
+    build: >
+      Split the three oversized units, one child work order each: `src/hooks/useWorkspaceStore.ts:172-1486`
+      (1,315-line function) behind its existing slices; `src/components/HerdScreen.tsx` (1,918
+      lines, 10 `useState`, 17 `useEffect`) by extracting data/effects hooks;
+      `src/App.tsx` (boot-locked, 1,716 lines, 13 `useState`, 15 `useEffect`) only with the
+      owner's word because of `BOOT_ENTRY_LOCK_CHECKSUMS`. Behaviour must not change.
+    proof: >
+      Per child: function/component line and state counts down, focused tests and `verify:gates`
+      pass, no budget regression; App split only after owner approval.
+
+  - id: R10
+    state: read-only findings from the sweep; at least one focused check per finding; every row over three steps gets a child order
+    severity: MED×8 + LOW×5 (SP4-SP15, R1 reusability)
+    build: >
+      (a) 49 production files >1,000 lines (top: `humanAttentionRegister.ts` 2943, `helpers.ts`
+      1933, `webSqliteAdapter.ts` 1834, `StorageStressPage.tsx` 1754, `sampleData.ts` 1707,
+      `backupArchive.ts` 1530). Split by concern, one file per change.
+      (b) 133 `.tsx` >300 lines, 8 with 20+ `useState` (`ImportExportHubScreen.tsx` 35,
+      `EconomicsLedgerScreen.tsx` 33, `useFeedLedgerBindings.tsx` 30, `DevelopmentScreen.tsx` 27,
+      `JudgeNotebookScreen.tsx` 23, `HealthReferencePanel.tsx` 22, `BenchScreen.tsx` 20,
+      `SchedulerGantt.tsx` 20). Extract state to hooks/reducers.
+      (c) 23 functions >300 lines (`buildSampleDataForSpecies` 975, `PrintPreviewModal.tsx:190` 815,
+      `LitterOutcomeModal.tsx:323` 756, `CalendarSection.tsx:86` 745, `ImportReviewSection.tsx:70`
+      706). Split by section.
+      (d) Share one 19-field breeding outcome patch type (`useBreedingBindings.tsx:81-104`,
+      `useBreedingOutcomeModal.ts:53-75`, `useBreeding.ts:88-110`); extract the CRM client picker
+      (`ReservationFormDialog.tsx:104-124` / `WaitlistFormDialog.tsx:70-90`); share diagnostics
+      types and prop bundle (`developmentTypes.ts:64-84` / `diagnosticsTypes.ts:24-44`;
+      `LogsSupportWorkspace.tsx:91-105` / `MaintenanceWorkspace.tsx:58-71`).
+      (e) `ImportExportHubScreen.tsx` imports 10 sync/backup/vault modules (`HubSyncPanel` 7,
+      `hubBackupArchiveActions.ts` 6): route through one hook/facade.
+      (f) Dead `src/components/home/HomeSummaryStrip.tsx` (no importer): wire in or delete.
+      (g) LOW: share the outbox task-delete helper (`useBreeding.ts:322-338` /
+      `breedingPairingEdit.ts:336-350`); share the print button
+      (`BreedingTickSheetPrintButton.tsx:95-107` / `TasksPrintButton.tsx:67-79`); delete four
+      unused param interfaces in `useAnimalEditorConflictState.ts:36`,
+      `useAnimalEditorFieldInputs.ts:52`, `useAnimalEditorModalUnits.ts:32,104`; confirm readers
+      then remove candidate dead export `updateBreedingPairingAction`.
+      (h) `formatKeeperBreedingStatus` is redefined in 5 files (`alternativeCertificates.ts:40`,
+      `binderSections.ts:24`, `pdf/breedingCertificatePdf.ts:28`,
+      `reportGenerators/reports/birthCalendarReports.ts:15`, `reportGenerators/reports/breedingReports.ts:16`);
+      use canonical `src/domain/pairingLabel.ts:20`.
+    proof: >
+      Each change: count before/after, `tsc --noEmit`, touched tests, `verify:test-baseline`,
+      `verify:gates` pass; no behaviour change; no new `as any`/`@ts-ignore`.
+
+  - id: R11
+    state: ready
+    severity: WARN×2 + INFO (B1-B3)
+    build: >
+      (a) `verify:chunks` warns the configured ceilings (112 chunks / 641 edges / 133 precache
+      entries / 29 boot chunks) sit far above actual (106 / 575 / 121 / 18) and the boot allowlist
+      is stale. Refresh the allowlist; tighten ceilings only with Kim's yes and re-measure.
+      (b) `verify:hidden-omission` warns 7 hidden content modules with no route still ship code
+      and 2 declared stubs are unused (`AdminHeaderButton`, `CageOccupantChips`): route, remove or
+      record as accepted.
+      (c) INFO: 8 `?route=`-blocked screens were not measured by `verify:reflow-browser` and 16
+      hidden routes were not in the a11y baseline. Run them with `npm run build:audit` if a full
+      baseline is wanted.
+    proof: >
+      `verify:chunks` and `verify:hidden-omission` pass with no stale allowlist warning, or the
+      warnings are listed as accepted; recorded measurements for the audit build if run.
+
+  - id: R12
+    state: ready (CI1 log read needs a token)
+    severity: MED + LOW + INFO×4 (CI1-CI4, M1-M2)
+    build: >
+      (a) Merge Train runs `52062901227` and `52063186198` failed at `drain-queue` on this SHA
+      while later runs on the same SHA passed; read the failed logs with `GH_TOKEN`/
+      `actions:read` to name the cause, or confirm transient queue-drain races.
+      (b) Built-output external URLs / gzip total have no blocking gate (advisory PWA audit; 20
+      third-party origins appear only as strings in `dist/`). Decide whether a blocking check is
+      wanted; do not add it without Kim's yes.
+      (c) INFO only: first perf baseline recorded (cold LCP 1,584 ms, cached 268-276 ms, CLS
+      0.0029, TBT 558 ms at 4x CPU/390x844), no budget; docs-only merge skipped suite/build; the
+      memory audit is code-path only with no heap profile (boot 1216 KiB, largest 373 KiB,
+      precache 4686 KiB).
+    proof: >
+      Merge Train cause is named or a transient-race conclusion is recorded; CI2 decision is
+      written down; INFO rows are carried unchanged.
+
+  - id: R13
+    state: open; O1 and O2 are already tracked by their own staging orders
+    severity: HIGH×4 + MED (O1-O5)
+    build: >
+      (a) O1 offline static pages (`UPDATE-CHAIN-PRIVACY-OFFLINE-1`,
+      `UPDATE-CHAIN-NOTICES-OFFLINE-1`, `UPDATE-CHAIN-PRINT-PAGE-OFFLINE-1`,
+      `UPDATE-CHAIN-UNLINKED-STATIC-OFFLINE-1`): already tracked in
+      `plans/workorder-offline-static-pages-2026-12-26.yaml`, blocked on Kim's yes to raise the
+      precache ceiling from 4686 KiB to ~4710 KiB and update `rescuePrecache.test.ts`. Do not
+      duplicate the fix here.
+      (b) O2 `RESCUE-OFFLINE-73-1` Admin button opens a blank screen offline in the keeper build:
+      already tracked in `plans/workorder-rescue-offline-73-fixes.yaml`, waiting on Kim (preferred
+      option A: hide the button). Rows 2 and 3 of that page are FIXED. Do not duplicate.
+      (c) O3 `NET-ROW-72-1`: Developer Sync Outbox shows 0 ops while queued ops exist; open in
+      `docs/agent/findings/NET-ROW-72-1.md`.
+      (d) O4 `NET-ROW-77-1/2/3`: emergency reset offline, crash-screen Clear Cache offline, boot
+      guard on a 30 s slow connection; open in `docs/agent/findings/NETWORK-WHAT-ELSE-77.md`.
+      (e) O5 `NET-ROW-77` row 9 (inline local Backup Copy Confirm Restore unproven), row 13
+      (Android native print offline unverified), and `OFFLINE-SW-BROWSER-UPDATE-1` (known
+      browser-owned worker update limit; open in
+      `docs/agent/findings/OFFLINE-SWITCH-RELOAD-REQUESTS-1.md`).
+    proof: >
+      For (c)-(e): each row re-walked on current `main` offline, fixed rows recorded with the
+      landed commit and merge, still-open rows keep their cause and owner; O1/O2 stay with their
+      own orders.
+
+  - id: R14
+    state: open; imported from staging walks
+    severity: MED + LOW (O6-O7)
+    build: >
+      (a) Import/Export walk `workchat/walks/import-export-2026-12-26/WALK.md` open rows:
+      1 Remove sample data has no confirm dialog; 2 Remove sample data 157x36 and Dismiss 56x36
+      under 44 px; 3 hub header Settings 99x38 under 44 px; 5 CSV mapping review `Samples:` lines
+      cut by ellipsis (7 lines at 390, Notes at 1280); 6 Review a Calendar (.ICS) File dialog
+      controls under 44 px; 8 Dismiss label does not say what it does (accessible name
+      `Keep sample animals in this backup`). Row 4 (printable Binder pages checkbox in keeper
+      backup) waits on Kim.
+      (b) Settings/Developer walk `workchat/walks/settings-developer-2026-12-26/WALK.md` open
+      rows: 14 Open Sync & Delta Channel UI promises a sync channel but opens Import/Export with
+      no sync UI; 15 Host Telemetry Summary has no heading element; 16 Testing Fixture Generator
+      has no heading element; 21 Purge Stale Caches + Retain Backup has no confirm step; 71
+      controls under 44 px (one systemic fix). Rows 12/13 closed by disabled-contrast ruling;
+      rows 17-20 fixed in `4bdd9be80`.
+      (c) Setup walk `workchat/walks/setup-first-animal-2026-12-26/WALK.md` open rows: 4 the
+      Device Setup card shows the internal placeholder "Waiting for the owner row
+      device-real-device-smoke"; 20 Add Rabbit `More details (optional)` toggle flips state but
+      the panel height never changes and fields stay hit-testable; plus its under-44 px list.
+      (d) O7 200% zoom walk `workchat/walks/TODO-zoom-200-2026-12-25.md` is owed on Home,
+      Animals list, one animal detail, Breeding, Calendar and Settings at 640 px.
+    proof: >
+      Each fixed row re-walked at 390 and 1280; the walk folder is removed only after the fix is
+      on main; the 200% zoom walk lands as `workchat/walks/zoom-200-<date>/WALK.md` with the A3-5
+      merge sha.
+
+constraints:
+  - Report-only sweep: no source was changed. Re-check every row on current `main` first; if an
+    item is already fixed, record the evidence and close the row instead of redoing it.
+  - No gate, ceiling, boot-lock, workflow or `AGENTS.md` change without Kim's written yes
+    (R2, R3(d), R6(b), R9 App.tsx, R11(a), R12(b)). If the yes is absent, finish the other rows
+    and report what is left.
+  - Rows R9, R10 and R14 each span more than three steps or a control-flow change: give each
+    cluster its own child work order before editing, beside this file, named
+    `workorder-full-sweep-findings-2026-12-27-<letter>.yaml`, and claim them with this plan.
+  - Follow `docs/user-terms/WORK_ORDER_PROTOCOL.md`; one row per commit; land through the Merge
+    Train; no new dependency; no `as any` or `@ts-ignore`; keep boot files, engine pin and
+    protected files untouched.
+  - Do not carry forward items fixed or closed by a decision: disabled-control contrast rows,
+    the small homepage arrows (`2026-12-26-home-up-down-arrows-stay-small`), action tag pins
+    (`2026-12-09-no-action-sha-pinning`), RESCUE-OFFLINE-73 rows 2 and 3, OFFLINE-FAVICON-1,
+    HOME-UPDATE-READY-TWICE-1, RESIZE-200-1, Import/Export row 7, Setup rows 17-20 and the
+    cleared preflight lint run-state items.
+
+verified: pending
+next_action: >
+  Read `plans/reports/full-sweep-2026-12-27.md`, then check R1 (only red gate, needs the engine
+  repo) and R6(a) (`sf-d` factory-wipe one-line fix) first; R13(c)-(e) and R14 need fresh walks
+  before editing. Ask Kim for the gate/workflow yes list in `constraints` before touching R2/R3.
