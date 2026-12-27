@@ -2,12 +2,15 @@ id: RESCUE-OFFLINE-DEVELOPER-LINK-2026-12-27
 title: The Developer rescue link lands on Page not found, online and offline
 owner: dana
 repo: AskKim/A3-5
-state: open, written 2026-12-27 by Dana (row 2 of finding RESCUE-OFFLINE-73)
+state: closed 2026-12-27 04:53Z, written 2026-12-27 by Dana (row 2 of finding RESCUE-OFFLINE-73)
 base: read `git log --oneline -1 origin/main` yourself; the finding was walked on `915411cc2` and row 3 landed as merge `4dbc65905`
 finding: AskKim/A3-5 `docs/agent/findings/RESCUE-OFFLINE-73.md`, row 2 (`RESCUE-OFFLINE-73-2`)
+status:
+  - "[DONE 2026-12-27 04:53Z] DEVELOPER-DEEPLINK-1 and DEVELOPER-DEEPLINK-DOCS-1 | /development/ is now a real path route; the rescue link opens the Developer screen."
+landed: AskKim/A3-5 code commit 19aa7288e, merge 8fd765a32 (verified ancestor of origin/main); docs commit 9b5041329, merge b2aac743d (verified ancestor). Keeper build 121 precache entries, 4656.07 KiB, under the 4686 KiB ceiling; boot 1216 KiB budget met with 12 B spare after the description was shortened. Wire line DEVELOPER-DEEPLINK-1. Offline walk not run (no Chromium in the work chat); Dana owes it.
 rows:
   - id: DEVELOPER-DEEPLINK-1
-    state: open
+    state: closed 2026-12-27 04:53Z
     build: >
       Make the Developer screen open from its own path. Today every rescue link that says
       `Open the Developer page` points at `/development/`, and that path is not in
@@ -49,7 +52,7 @@ rows:
       Developer screen with its four tabs, not the 404 document. If you cannot run a real offline
       walk, say so plainly and leave the walk to Dana rather than claiming it.
   - id: DEVELOPER-DEEPLINK-DOCS-1
-    state: open
+    state: closed 2026-12-27 04:53Z
     build: >
       Record it. In `docs/agent/findings/RESCUE-OFFLINE-73.md`, change row 2's Status cell from
       `**OPEN**` to the fixed form the other closed findings use, naming the commit and the merge.
