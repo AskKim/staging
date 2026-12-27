@@ -167,7 +167,7 @@ rows:
       lock checksum matches.
 
   - id: R9
-    state: needs child orders before editing
+    state: in progress 2026-12-27; store child landed T1 711ac7205 (merge 9212d0c76), T2 b3dfbe5ba (merge dfd044cab), T3 2a314b772 (merge 83353708b); HerdScreen.tsx and App.tsx children still owed
     severity: HIGH×3 (SP1-SP3)
     build: >
       Split the three oversized units, one child work order each: `src/hooks/useWorkspaceStore.ts:172-1486`

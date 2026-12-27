@@ -2,7 +2,7 @@ id: FULL-SWEEP-R9-2026-12-27
 title: Split the useWorkspaceStore function into three action clusters
 repo: AskKim/A3-5
 tier: single
-status: in progress 2026-12-27
+status: landed 2026-12-27 on A3-5 main ab4001adf (T1 711ac7205 merge 9212d0c76; T2 b3dfbe5ba merge dfd044cab; T3 2a314b772 merge 83353708b)
 parent: plans/workorder-full-sweep-findings-2026-12-27.yaml, row R9
 source: >
   Full sweep 2026-12-27 row R9 and scorecard: `src/hooks/useWorkspaceStore.ts` is about 1,490 lines
@@ -39,7 +39,11 @@ steps:
     proof: >
       `npx tsc --noEmit` passes. Focused hook tests for the store contract, boundary, persistence
       failure reporting, outbox honesty and store ports pass. The function's line count is lower
-      and the store returns the same keys.
+      and the store returns the same keys. Landed as `711ac7205` (merge `9212d0c76`): the four
+      persistence primitives moved to `useStorePersistence.ts`; `useSyncOutbox`, `notify`, the
+      storage-write effect and `useStorageStatus` stayed in the store because moving them grew the
+      keeper precache over its 4686 KiB ceiling. Small equivalent trims in the moved bodies kept
+      the keeper precache at 4683.92 KiB.
   - id: T2
     build: >
       Pull the animal and breeding action wiring out of `useWorkspaceStore` into a new slice
@@ -51,7 +55,11 @@ steps:
     proof: >
       `npx tsc --noEmit` passes. Focused hook tests for animals CRUD, entity adapters, breeding,
       breeding and tasks, and the store contract pass. The function's line count is lower and no
-      screen file changed.
+      screen file changed. Landed as `b3dfbe5ba` (merge `dfd044cab`) after one quarantine for
+      keeper precache (4687 KiB > 4686 KiB when main reached the ceiling): `useEntityAdapters` and
+      `useBreedingAndTasks` now build their ports with the same `Object.values(deps)` memo that
+      `useTaskCalendarActions` already uses. No behaviour change; keeper precache fell to
+      4683.00 KiB.
   - id: T3
     build: >
       Pull the memo and task action wiring out of `useWorkspaceStore` into a new slice
@@ -62,7 +70,8 @@ steps:
     proof: >
       `npx tsc --noEmit` passes. Focused hook tests for task and care-log writes, calendar export
       and Google sync, and the store contract pass. The function's line count is lower and the 212
-      returned keys are unchanged.
+      returned keys are unchanged. Landed as `2a314b772` (merge `83353708b`); with T1 and T2 the
+      keeper precache is 4683.86 KiB, under the 4686 KiB ceiling.
 
 rules:
   - One commit per step, in the order above, each landed through the Merge Train on a `queue-*` branch.
