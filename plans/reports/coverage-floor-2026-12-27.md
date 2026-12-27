@@ -33,3 +33,5 @@ The floors were set on 2026-12-12 from a measured whole-suite run, minus one poi
 2. Re-record the floors to today's measurement minus one point and ratchet up from there. That lowers the bar, so it is Kim's call, not an assistant's.
 
 The first option is the honest one and needs no ruling. The second is the other way to get a green full run.
+
+State: 2026-12-27 — first two area floors closed with tests only. src/app: statements 92.26% (floor 89), lines 94.97 (89), branches 83.52 (76), functions 94.07 (87). src/utils: statements 97.31% (floor 92), lines 98.06 (93), branches 89.66 (83), functions 97.45. Five new test files, 47 tests (7,680 -> 7,727); no production change. Tests commit 991ff64, merge a3f61fe; wire commit 993cb7c, merge 5d8c0b5. Full verify:coverage now fails only the domain, storage, components and hooks floors.
