@@ -203,7 +203,7 @@ rows:
       `verify:gates` pass; no behaviour change; no new `as any`/`@ts-ignore`.
 
   - id: R11
-    state: ready
+    state: in progress; (a) done 2026-12-27 (commit b7b6f2f05, merge 87f52c2f7); (b) and (c) open
     severity: WARN×2 + INFO (B1-B3)
     build: >
       (a) `verify:chunks` warns the configured ceilings (112 chunks / 641 edges / 133 precache
@@ -216,8 +216,19 @@ rows:
       hidden routes were not in the a11y baseline. Run them with `npm run build:audit` if a full
       baseline is wanted.
     proof: >
-      `verify:chunks` and `verify:hidden-omission` pass with no stale allowlist warning, or the
-      warnings are listed as accepted; recorded measurements for the audit build if run.
+      (a) DONE 2026-12-27. `scripts/chunk-budget.json` boot allowlist now names the 18 chunks
+      the keeper build emits; 11 stale names removed (calendarExport, calendarImportSettings,
+      deviceCapability, deviceCapabilityProfile, genotypeParsing, herdRecords,
+      inputSanitization, ledgerAndModules, primitives, sanitization, vendor-zip). No ceiling
+      changed. Measured on `main` at `b7b6f2f05`: 106 chunks, 575 static edges, 0 cycles,
+      largest code chunk 363 KiB (index-DogPGdgB.js), precache 121 entries / 4660 KiB, boot
+      18 chunks / 1216 KiB. `npm run verify:chunks` PASS with no stale allowlist warning.
+      Commit `b7b6f2f05`, merge `87f52c2f7`. Loose ceilings left for Kim: chunkCount 112 vs 106
+      (suggest 106), staticEdges 641 vs 575 (suggest 575), precacheEntries 133 vs 121 (suggest
+      121), boot.maxChunks 29 vs 18 (suggest 18); also largestChunkKiB 373 vs 363, precacheKiB
+      4686 vs 4660. Dev-preview ceilings unchanged.
+      (b)-(c) still open: `verify:chunks` and `verify:hidden-omission` warnings for those parts
+      stay as recorded; recorded measurements for the audit build if run.
 
   - id: R12
     state: ready (CI1 log read needs a token)
