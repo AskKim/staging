@@ -76,7 +76,7 @@ rows:
       <= 20,400 B; GEMINI transitive set < 60 KB; stamps and structure.txt match `main`.
 
   - id: R4
-    state: ready
+    state: done 2026-12-27 (10d129872, 3d57d7ad7)
     severity: HIGH + LOW + WARN + INFO (H1-H4)
     build: >
       (a) `docs/THREAT_MODEL.md` §4 allowlist names 15 hosts but production reference links use
@@ -92,8 +92,21 @@ rows:
       (c) Vendored `public/ocr/worker.min.js` keeps a dormant `cdn.jsdelivr.net` fallback; current
       callers pass same-origin `OCR_ENGINE_PATHS`. Add a check or record accepted risk.
     proof: >
-      Hardening property 1 can be judged from §4; hardening-check report shows 0 unresolved HIGH
-      from the host list; line ref matches the tree.
+      DONE 2026-12-27. Re-checked on `main` at `98198410a`. (a) §4 now names the 16 production
+      reference-link hosts: extension.psu.edu, www.wormx.info, veterinarypartner.vin.com
+      (`src/domain/healthReference.ts`); arba.net, blueseal.com, kentfeeds.com, mazuri.com,
+      www.admanimalnutrition.com, www.kalmbachfeeds.com, www.mannapro.com, www.nutrenaworld.com,
+      www.purinamills.com, www.safetyreporting.hhs.gov, www.standleeforage.com,
+      www.tractorsupply.com (`src/domain/feedManufacturerDirectory.ts`); github.com
+      (`AboutModal.tsx`, `settingsSyncTypes.tsx`, `installerBuilds.ts`, `index.html`,
+      `public/privacy.html`). The audit's inspection.canada.ca and www.wur.nl are wiki-source
+      filter domains in healthReference.ts, not link hosts; §4 notes they are not egress.
+      (b) §5 now cites `public/desktop-print.js:426` (confirmed the innerHTML write);
+      `PrintPreviewModal.tsx:691`/`:740` still match. (c) The dormant `cdn.jsdelivr.net` fallback
+      in the vendored `public/ocr/worker.min.js` is recorded in §4 as accepted risk (re-check by
+      2027-03-27) with the same-origin `OCR_ENGINE_PATHS` guard; the vendored file was not edited.
+      `verify:docs`, `gen-preflight --check` and `verify:landing-tree` pass. Commit `10d129872`,
+      merge `3d57d7ad7`. No gate, budget, workflow or source change.
 
   - id: R5
     state: ready; P2/P3 stay owner rows
