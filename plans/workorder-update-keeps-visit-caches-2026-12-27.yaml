@@ -2,7 +2,7 @@ id: UPDATE-KEEPS-VISIT-CACHES-2026-12-27
 title: A new build wipes every visit cache, so a page the update never touched must be downloaded again
 repo: AskKim/A3-5
 tier: single
-status: landed 2026-12-27 on A3-5 main e1d7b462c (merge bf5abc22f)
+status: landed 2026-12-27 on A3-5 main bc014e125 (merge 8a03a040d)
 source: Kim, 2026-12-27 00:14. "We need to evaluate a way so that if our update doesn't touch a page, that the page's existing visit based cache holds."
 blocked_when: >
   If the only honest fix needs a raised budget or a boot-lock change, stop and report the numbers instead.
