@@ -1,0 +1,56 @@
+id: OFFLINE-STATIC-PAGES-2026-12-26
+title: Keeper links that fail with a browser error while offline (privacy, notices, print page)
+repo: AskKim/A3-5
+tier: single
+status: ready, written 2026-12-26 by Nora
+source: >
+  Shape 71 walk, `docs/agent/findings/UPDATE-CHAIN-NETWORK-71.md` (commit `ebadbb78e`, on `main`
+  as `72abfe697`). Defects `UPDATE-CHAIN-PRIVACY-OFFLINE-1`,
+  `UPDATE-CHAIN-NOTICES-OFFLINE-1`, `UPDATE-CHAIN-PRINT-PAGE-OFFLINE-1` and
+  `UPDATE-CHAIN-UNLINKED-STATIC-OFFLINE-1`. Walked in a late build-B-offline state with the
+  service worker on, at 390 x 844 and desktop.
+
+finding: >
+  Four keeper links open a static file that is not in the precache, so offline they fail with the
+  browser's own `net::ERR_INTERNET_DISCONNECTED` page and no plain sentence. Settings -> "Read the
+  Privacy Policy" and About -> "Privacy and data map" open `/privacy.html`; About ->
+  "Third-party notices" opens `/THIRD_PARTY_NOTICES.txt`; the Windows desktop print flow opens
+  `/desktop-print.html`. `/robots.txt`, `/llms.txt` and `/desktop-sandbox-chooser.html` fail the
+  same way but no keeper screen links them. Cause: `vite.config.ts:762-776` leaves these files out
+  of `globPatterns` on purpose (the comment at line 770 says the privacy page "is opened online
+  from Settings and About; it is not a screen"), and `src/sw.ts:248` leaves any path with a file
+  extension to the network.
+
+direction: >
+  Prefer the cheapest fix that removes the browser error: put the three keeper-reachable files, and
+  `desktop-print.js` with the print page, into the precache. They are small and change rarely, and
+  the privacy page and the notices are exactly what a keeper wants to read when there is no signal.
+  Leave `/robots.txt`, `/llms.txt` and `/desktop-sandbox-chooser.html` out; no keeper screen links
+  them, so they stay a recorded limit. Do not add a new worker fallback page: that needs new
+  wording and new tests, and it is not needed if the files are cached.
+
+rows:
+  - id: S1
+    state: ready
+    build: >
+      In `vite.config.ts` move `privacy.html`, `THIRD_PARTY_NOTICES.txt`, `desktop-print.html` and
+      `desktop-print.js` out of the `globIgnores` list and into what `globPatterns` picks up, and
+      update the comment at line 770 so it says the page is cached for offline reading and is still
+      not an app screen. If `THIRD_PARTY_NOTICES.txt` is not matched by the extension list, add
+      `txt` to `globPatterns`. Change nothing else in the precache set. Do not touch `package.json`
+      gates, budgets, workflows, `AGENTS.md`, the master prompt or deploy files. If a budgeted test
+      pins the precache manifest or its size, stop and report the pin instead of editing the budget;
+      that one needs the owner's yes.
+    proof: >
+      Offline with the service worker on and build B waiting, Settings -> "Read the Privacy Policy",
+      About -> "Privacy and data map", About -> "Third-party notices" and the desktop print page all
+      render from the cache at 390 x 844 and at desktop size, with no browser error page. Record the
+      walk as numbered rows in the chat reply. Run `npm run verify:gates`, `npm run verify:live-docs`,
+      `npm run verify:landing-tree` and `git diff --check`. Land through the Merge Train with
+      `npm run land -- --no-wait`.
+
+notes: >
+  Report as numbered rows in the reply with the landed commit and merge. No screenshots and no new
+  dated state page. Mark each of the three keeper defects fixed in
+  `docs/agent/findings/UPDATE-CHAIN-NETWORK-71.md` when the proof holds, and leave the unlinked
+  four recorded as a limit. Say `Need from you: nothing` only when that is true.
