@@ -3,7 +3,7 @@ title: Factory wipe misses the `sf-d` storage-full marker on the unprefixed depl
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
 tier: single
-status: ready, written 2026-12-27 by Dana as child row R6(a) of `plans/workorder-full-sweep-findings-2026-12-27.yaml`
+status: landed 2026-12-27 on A3-5 main cf216c29f (merge d783abba2)
 source: >-
   Full sweep 2026-12-27, row R6(a). Report: `plans/reports/full-sweep-2026-12-27.md`.
   The sweep owner wrote it as a one-line fix and put it first with R1.
@@ -16,8 +16,6 @@ the_problem: >-
   `src/storage/factoryWipe.ts` `isOwnDeploymentStorageName` returns `name === 'sf' || /^(pedigree|app[._])/.test(name)`
   when the prefix is empty, at about lines 78 to 81. The dismissed-marker code writes `sf-d` for a
   deployment that carries the `-d` suffix, so that key survives a wipe while `sf` does not.
-
-status: landed 2026-12-27 on A3-5 main cf216c29f (merge d783abba2)
 
 guards:
   - One row, one commit. No gate, ceiling, budget, boot-lock, workflow or deploy change.
