@@ -9,7 +9,7 @@ written: 2026-12-27 05:22 CT
 source_finding: AskKim/A3-5 `docs/agent/findings/NETWORK-WHAT-ELSE-77.md`, rows 18, 19 and 20 (new cases `NET-ROW-77-1`, `NET-ROW-77-2`, `NET-ROW-77-3`)
 base: read `git log --oneline -1 origin/main` yourself and rebase right before you land. The finding was walked on `b2aac743d`; main has moved since.
 status:
-  - "open, written 2026-12-27 by Nora. One row per chat. Row order: 77-3, then 77-1, then 77-2 (smallest risk first)."
+  - "landed 2026-12-27 on A3-5 main 93d522aaf (77-3 fabf97674 merge d61d9165b; 77-1 b943269e7 merge 4fc494364; 77-2 33c7a99f5 merge 9941fb2b5)"
 
 common_rules:
   - "Plain keeper English only. Every new sentence names what happened and what the keeper can do next. No jargon, no error codes, no em dash."
