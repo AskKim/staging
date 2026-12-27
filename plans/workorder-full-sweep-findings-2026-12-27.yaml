@@ -216,7 +216,7 @@ rows:
       `verify:gates` pass; no behaviour change; no new `as any`/`@ts-ignore`.
 
   - id: R11
-    state: in progress; (a) done 2026-12-27 (b7b6f2f05, 87f52c2f7); (b) done 2026-12-27 (3eec4a64b, 36b3eb421); (c) open
+    state: in progress; (a) done 2026-12-27 (b7b6f2f05, 87f52c2f7); (b) done 2026-12-27 (3eec4a64b, 36b3eb421); (c) done 2026-12-27 (no repo change)
     severity: WARN×2 + INFO (B1-B3)
     build: >
       (a) `verify:chunks` warns the configured ceilings (112 chunks / 641 edges / 133 precache
@@ -259,7 +259,31 @@ rows:
       `verify:hidden-omission` PASS (16 hidden screens absent, 121/133 precache entries,
       106/112 chunks); `verify:chunks`, `verify:module-hidability`, `verify:modules`, focused
       tests and `tsc --noEmit` pass. Commit `3eec4a64b`, merge `36b3eb421`.
-      (c) still open; recorded measurements for the audit build if run.
+      (c) DONE 2026-12-27. Audit build (`npm run build:audit`, auditBuild true, 154
+      precache entries / 6207.97 KiB). `REFLOW_AUDIT=1 npm run verify:reflow-browser`:
+      33/33 keeper link-openable route x viewport measurements passed; 0 of the 8
+      `?route=`-blocked screens were measured by the gate itself: its seed step still
+      clicks `Confirm & Merge Into Workspace` while the current hub button is
+      `Confirm & Merge Into App Data` (15 s click timeout on all 8), and the prompts /
+      suggestions doors match `Prompts directory` / `Suggestion backlog` while the Admin
+      cards read `Prompts Directory` / `Suggestion Backlog` — named reflow-gate finding.
+      Re-measured the 8 blocked screens with a temporary audit-build script using the
+      same doors and layout criteria (corrected labels, audit overrides
+      feed/crm/judge/genetics/calendar/admin active, seed fixture except empty-species
+      for genetics): 8/8 screens x 4 viewports = 32/32 measurements passed
+      (320/360/640/390 px, scroll=viewport width, no blank render, no clipped content,
+      correct titles): feed, crm, judge, genetics, admin, prompts, suggestions,
+      workflows. A11y baseline over the 16 hidden routes (all hidden module overrides
+      active; 7 deep-linkable opened via `?route=` after setup plus 9 via seeded doors):
+      16/16 measured. Pass on all 16: `lang="en-US"`, title matches ROUTE_TITLES, 1 H1
+      first, 0 heading skips, 1 main + 1 footer outside main, no unnamed nav, 0 unnamed
+      controls, 0 visible images/tables, 0 positive tabindex, skip link present and
+      moves focus to #main-content, 320 px scroll 320/320, 0 uncaught page errors.
+      FAILING: judge — 1 target under 24 px at 320 (`select "Filter by year"` 83x16);
+      admin — 8 targets under 24 px at 320 (doc file links ~15 px tall:
+      WORK_ORDER_PROTOCOL.md 188x15, LANDING.md 76x15, AGENTS.md 70x15,
+      bootEntryLocks.ts 106x15, decisions.json 82x15, HUMAN_QUEUE.md 114x15,
+      AGENTS.md 70x15, ENGINE_DIGEST.md 116x15). No repo change; no commit or merge.
 
   - id: R12
     state: waiting on Kim (CI1 logs need a token; CI2 gate needs Kim's yes); (c) INFO re-checked 2026-12-27
