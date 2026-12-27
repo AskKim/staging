@@ -10,8 +10,8 @@ Verified 2026-12-26 10:58 CST: row 1 landed on main in merge 31eb0c8f3. A work c
 - 1 OPEN | step 1, Been here before sub-views | 390 | the answers "Your browser's backups", "Load a backup file" and "Move to a new phone" have no Back to "What happened?" | only 2 buttons, 0 back
 - 2 OPEN | step 2, Device Setup card "Image & Backup Settings" | 390 and 1280 | click does nothing on screen: URL goes /A3-5/ to /A3-5/settings/, heading stays "Welcome to The Free Pedigree Project", card stays | 0 visible change
 - 3 OPEN | step 2, Device Setup card "Close" | 390 and 1280 | card is removed (count 1 to 0, homeDismissed flag 1) and there is no reopen control during setup, because header Settings is hidden at both widths | 0 reopen controls
-- 4 OPEN | step 2, Device Setup card "Measured ladder" Result column | 390 and 1280 | all 5 rows show the internal placeholder "Waiting for the owner row device-real-device-smoke"; at 390 the token splits across lines | 5 rows, Result cell 362 px at 1280
-- 20 OPEN | step 3, Add Rabbit dialog "More details (optional)" toggle | 390 and 1280 | pressing the summary flips details false, true, false but the panel height never changes and the fields stay hit-testable while closed | 464 px at 390, 317 px at 1280, unchanged
+- 4 DONE | step 2, Device Setup card "Measured ladder" Result column | 390 and 1280 | all 5 rows show the internal placeholder "Waiting for the owner row device-real-device-smoke"; at 390 the token splits across lines | 5 rows, Result cell 362 px at 1280; now reads "Not measured" in all 5 rows; landed 3e30337d2 (merge 53bb19dde)
+- 20 DONE | step 3, Add Rabbit dialog "More details (optional)" toggle | 390 and 1280 | pressing the summary flips details false, true, false but the panel height never changes and the fields stay hit-testable while closed | 464 px at 390, 317 px at 1280, unchanged; closed panels now hide their div body so the fields are hidden and unreachable until opened; landed 3e30337d2 (merge 53bb19dde)
 
 ## Under 44 px
 
