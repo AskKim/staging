@@ -2,7 +2,7 @@ id: FULL-SWEEP-R9-HERD-2026-12-27
 title: Split HerdScreen into data and effects hooks
 repo: AskKim/A3-5
 tier: single
-status: in progress 2026-12-27
+status: landed 2026-12-27 on A3-5 main f88763ffd (H1 16d9959 merge 098195abd; H2 42249f8 merge 650a86792; H3 6694d9dba merge f88763ffd)
 parent: plans/workorder-full-sweep-findings-2026-12-27.yaml, row R9
 source: >
   Full sweep 2026-12-27 row R9 and scorecard: `src/components/HerdScreen.tsx` is about 1,918 lines

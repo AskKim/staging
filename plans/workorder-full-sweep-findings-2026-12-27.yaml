@@ -167,7 +167,7 @@ rows:
       lock checksum matches.
 
   - id: R9
-    state: in progress 2026-12-27; store child landed T1 711ac7205 (merge 9212d0c76), T2 b3dfbe5ba (merge dfd044cab), T3 2a314b772 (merge 83353708b); HerdScreen child order added (plans/workorder-full-sweep-findings-2026-12-27-r9-herd.yaml); App.tsx child still waits on Kim's word
+    state: in progress 2026-12-27; store child landed T1 711ac7205 (merge 9212d0c76), T2 b3dfbe5ba (merge dfd044cab), T3 2a314b772 (merge 83353708b); HerdScreen child landed H1 16d9959 (merge 098195abd), H2 42249f8 (merge 650a86792), H3 6694d9dba (merge f88763ffd), HerdScreen.tsx 1,918→1,271 lines with 1 useState and 4 useEffect; App.tsx child still waits on Kim's word
     severity: HIGH×3 (SP1-SP3)
     build: >
       Split the three oversized units, one child work order each: `src/hooks/useWorkspaceStore.ts:172-1486`
