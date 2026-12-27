@@ -203,7 +203,7 @@ rows:
       `verify:gates` pass; no behaviour change; no new `as any`/`@ts-ignore`.
 
   - id: R11
-    state: in progress; (a) done 2026-12-27 (commit b7b6f2f05, merge 87f52c2f7); (b) and (c) open
+    state: in progress; (a) done 2026-12-27 (b7b6f2f05, 87f52c2f7); (b) done 2026-12-27 (3eec4a64b, 36b3eb421); (c) open
     severity: WARN×2 + INFO (B1-B3)
     build: >
       (a) `verify:chunks` warns the configured ceilings (112 chunks / 641 edges / 133 precache
@@ -227,8 +227,26 @@ rows:
       (suggest 106), staticEdges 641 vs 575 (suggest 575), precacheEntries 133 vs 121 (suggest
       121), boot.maxChunks 29 vs 18 (suggest 18); also largestChunkKiB 373 vs 363, precacheKiB
       4686 vs 4660. Dev-preview ceilings unchanged.
-      (b)-(c) still open: `verify:chunks` and `verify:hidden-omission` warnings for those parts
-      stay as recorded; recorded measurements for the audit build if run.
+      (b) DONE 2026-12-27. The 9 warnings decided from code and the module hider rules; no
+      module switched hidden/unhidden. REMOVED: `AdminHeaderButton` was dead code (App.tsx
+      inlines its own header button and nothing imports the component), so its file, its
+      `MODULE_MOUNTED_PANELS.admin` stub, its README row and its two test pins were deleted and
+      MODULES.md was regenerated. ACCEPTED (8): `CageOccupantChips` is only imported by
+      `SpeciesCagesList`, itself a stubbed mounted panel for `cages`, so the child stub never
+      applies in a keeper build and the source stays live for dev/audit builds; `healthReference`
+      (modal stubbed, reminder/wiki engine shared with App.tsx); `binder` (option bar stubbed,
+      HTML generator shared by species dashboard, exporter registry, sync/export facade and backup
+      archive); `qr-codes` (no standalone panel; QR codec/payload rendered inside cage-card,
+      pedigree and binder documents); `youth-4h-books` and `youth-ffa-books` (slices of the
+      economics ledger, whose route screen `economics` is already omitted, with ledger code
+      shared via `collectionFinanceActions.ts` and stored data); `wool` (WoolHarvestPanel
+      stubbed, stored wool fields/schema and backup/CSV paths stay readable per WOOL-HIDE-1);
+      `cages` (cage panels stubbed, stored cage assignments, backups and CSV import/export stay
+      per HIDE-CAGES-1). Warnings left: 8 (1 unused stub + 7 route-less content modules).
+      `verify:hidden-omission` PASS (16 hidden screens absent, 121/133 precache entries,
+      106/112 chunks); `verify:chunks`, `verify:module-hidability`, `verify:modules`, focused
+      tests and `tsc --noEmit` pass. Commit `3eec4a64b`, merge `36b3eb421`.
+      (c) still open; recorded measurements for the audit build if run.
 
   - id: R12
     state: ready (CI1 log read needs a token)
