@@ -350,7 +350,7 @@ rows:
       own orders.
 
   - id: R14
-    state: open; imported from staging walks
+    state: done 2026-12-27; T1 c64c401ec (a412808f5), T3 ed7b63cd0 (30094de7f); T2/T4/T5/T6 already fixed on main (e81a74650, 09b543faf, 98b935350d)
     severity: MED + LOW (O6-O7)
     build: >
       (a) Import/Export walk `workchat/walks/import-export-2026-12-26/WALK.md` open rows:
