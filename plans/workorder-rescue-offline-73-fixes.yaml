@@ -1,0 +1,70 @@
+id: RESCUE-OFFLINE-73-FIXES
+id_prefix_form: rescue-offline-73-fixes-2026-12-26
+title: Three rescue paths fail when the network is already off (Admin blank, Developer link 404, Emergency Cache Reset dead end)
+repo: AskKim/A3-5
+tier: single
+status: waiting on Kim, written 2026-12-26 22:40 by Nora
+blocked: >
+  Every fix here touches a boot-locked file (`src/App.tsx`, `public/boot/guard.js`) or pins a route,
+  so none of them starts without Kim's clear yes. When she says yes, hand this order to one work chat
+  and fix only the rows she approves.
+source: >
+  Shape 73 walk, `docs/agent/findings/RESCUE-OFFLINE-73.md` (commit `41bc3cfc6`, on `main` as
+  `1ae5497c0`). Walked on the production keeper build at 390 x 844 and desktop, network cut before
+  every open.
+
+findings:
+  - id: RESCUE-OFFLINE-73-1
+    what: >
+      The top-bar `Admin` button opens a screen with the title `Admin — The Free Pedigree Project`
+      and no heading, no sentence and no controls. `admin` is hidden in the keeper build and
+      `AdminScreen` is stubbed to `() => null`, but `src/App.tsx` still renders the button and routes
+      to it, and the Admin chunk is not built or precached.
+    options: >
+      A: hide the `Admin` button in the keeper build, which is the smallest change and matches how
+      every other hidden screen behaves. B: ship Admin and its precache entries, which costs bytes
+      the budget does not have. Prefer A.
+  - id: RESCUE-OFFLINE-73-2
+    what: >
+      The `Open the Developer page` rescue link, from the 404 document, `CrashErrorBoundary`,
+      `DevelopmentErrorBoundary` and `WipedStorageRecoveryModal`, goes to `/development/`, which
+      returns `Page not found` and shows the same link again. The Developer screen opens only from
+      Settings, then Tools for troubleshooting.
+    options: >
+      A: send the rescue link to the real path the Developer screen uses, so the keeper lands on a
+      screen that exists. B: add `/development/` to the deep-linkable routes and build a page for
+      it, which pins route and precache lists. Prefer A, and change the words to say where the link
+      goes if the target is a query route.
+  - id: RESCUE-OFFLINE-73-3
+    what: >
+      `/settings/?emergency_reset=true` loads from cache, unregisters the worker and purges caches,
+      and its only action `Launch Fresh App` then lands on the browser `ERR_INTERNET_DISCONNECTED`
+      page. The card promises a clean startup and never says the network is needed.
+    options: >
+      A: give that card an offline branch, the way the crash-loop card has one, so it says plainly
+      that a fresh app needs a connection and what to do instead. B: keep `Launch Fresh App`
+      pressable only when the network is there and say so on the card. Prefer A; do both if the
+      second is two lines.
+
+rows:
+  - id: S1
+    state: waiting on Kim
+    build: >
+      Fix the rows Kim approves and nothing else. A row she does not approve stays open with its
+      cause recorded. Do not ship Admin, do not add a new deep-linkable route without her word, and
+      do not widen the precache set beyond what the approved rows need. Keep Buffy terms and
+      workflow out of the app and its docs. Do not touch `AGENTS.md`, the master prompt, workflows,
+      deploy files or `package.json` gates. If a budget or gate pin stops you, stop and report it
+      instead of editing it.
+    proof: >
+      For each approved row, with the network off and the service worker on, walk the path the keeper
+      takes at 390 x 844 and desktop and record what is on screen. The Admin button must be gone or
+      lead to a screen that works; the Developer link must land on a screen that exists; the
+      emergency reset card must say in plain words what a fresh app needs. Then run `npm run
+      verify:gates`, `npm run verify:live-docs`, `npm run verify:landing-tree` and `git diff --check`.
+      Land through the Merge Train with `npm run land -- --no-wait`.
+
+notes: >
+  Report as numbered rows in the reply with the landed commit and merge. No screenshots and no new
+  dated state page. Update `docs/agent/findings/RESCUE-OFFLINE-73.md` to mark each approved row fixed
+  when the proof holds. Say `Need from you: nothing` only when that is true.
