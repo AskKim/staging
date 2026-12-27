@@ -3,7 +3,7 @@ title: Threat model egress list names a generic row, so 18 real reference hosts 
 repo: AskKim/A3-5
 plans_repo: AskKim/staging
 tier: single
-status: ready, written 2026-12-27 by Dana as child row R4 of `plans/workorder-full-sweep-findings-2026-12-27.yaml`
+status: landed 2026-12-27 on A3-5 main 70b7dad27 (merge 547562211)
 source: >-
   Full sweep 2026-12-27, row R4. Report: `plans/reports/full-sweep-2026-12-27.md`.
 
@@ -22,11 +22,6 @@ the_problem: >-
   `inspection.canada.ca` and `www.wur.nl` in the health reference set, and `github.com` in
   `src/app/installerBuilds.ts`. Row R4(b) is already correct on `main`: §5 cites
   `public/desktop-print.js:426`.
-
-status:
-  - [TODO] docs/THREAT_MODEL.md | §4 table: replace the generic `manufacturer and retailer sites` entry with the named reference hosts, one row per source file, each marked as a link the owner clicks inside help, health or feed content, initiated by the owner. Keep every existing row and its wording as it is.
-  - [TODO] docs/THREAT_MODEL.md | §4 note under the table: one sentence that the named reference hosts are content links only and no fetch is made from them until the owner clicks; keep the "no font, script, style, image or analytics origin" paragraph unchanged.
-  - [TODO] docs/THREAT_MODEL.md | a short subsection after §4 recording the accepted risk row R4(c): the vendored `public/ocr/worker.min.js` keeps a dormant `cdn.jsdelivr.net` fallback string, every current caller passes the same-origin `OCR_ENGINE_PATHS`, and the risk is accepted with that reason and the date. State plainly that no check enforces it and that adding one is a gate change waiting on Kim.
 
 guards:
   - Docs only. No source, no `public/ocr` edit, no new gate, no workflow, no deploy file, no ceiling, budget, boot-lock or engine pin change.
