@@ -5,7 +5,8 @@ written: 2026-12-27 04:05Z
 source_finding: AskKim/A3-5 docs/agent/findings/RESCUE-OFFLINE-73.md, row 1 of the defects table (defect id RESCUE-OFFLINE-73-3)
 base: AskKim/A3-5 origin/main 1ae5497c0
 status:
-  - "[TODO] public/boot/guard.js, src/storage/__tests__/bootGuardOfflineCard.test.ts | R1 the emergency reset card must not strand an offline keeper."
+  - "[DONE 2026-12-27 04:25Z] public/boot/guard.js, src/storage/__tests__/bootGuardOfflineCard.test.ts | R1 the emergency reset card must not strand an offline keeper."
+landed: AskKim/A3-5 commit 3abbda152, merge 4dbc65905 (2026-12-27 04:17:45Z to 04:25:37Z, one retry on an unrelated test); wire follow-up ea4453416, merge 8998e0ce7. Offline: the card skips clearBootMarkers, the cache purge and the service-worker unregister, keeps ?emergency_reset=true, and says the network is needed. Online path unchanged.
 
 defect:
   what_the_keeper_sees: The keeper opens ?emergency_reset=true offline. The card loads from cache and the guard unregisters the service worker and purges the app caches on arrival. Its one button, Launch Fresh App, then lands on the browser offline page ERR_INTERNET_DISCONNECTED. The app is gone until the network returns. The card never says the network is needed.
