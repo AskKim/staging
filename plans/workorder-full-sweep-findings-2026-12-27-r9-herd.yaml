@@ -1,0 +1,80 @@
+id: FULL-SWEEP-R9-HERD-2026-12-27
+title: Split HerdScreen into data and effects hooks
+repo: AskKim/A3-5
+tier: single
+status: in progress 2026-12-27
+parent: plans/workorder-full-sweep-findings-2026-12-27.yaml, row R9
+source: >
+  Full sweep 2026-12-27 row R9 and scorecard: `src/components/HerdScreen.tsx` is about 1,918 lines
+  with 10 `useState` and 17 `useEffect` calls. Report:
+  `plans/reports/full-sweep-2026-12-27.md`. The store child order
+  `plans/workorder-full-sweep-findings-2026-12-27-r9.yaml` has landed; `src/App.tsx` is a
+  separate child that waits on Kim's word.
+
+why_now: >
+  The herd screen already has presentational subcomponents and a few small hooks under
+  `src/components/herd/`, but its derived data and effects still sit in the screen body. Moving
+  those clusters into data and effects hooks shrinks the component with no behaviour change and no
+  screen layout change. Splitting `src/App.tsx` is not in this order.
+
+scope:
+  in:
+    - `HerdScreen` body: herd list and animal-view derivations move to one data hook file.
+    - `HerdScreen` body: the four photo-hydration effects move to one effects hook file.
+    - `HerdScreen` body: the modal and draft state with its own effects moves to one state hook file.
+  out:
+    - `src/App.tsx` is boot-locked and needs Kim's word first; do not touch it.
+    - No screen layout, wording or behaviour change. If a screen must change to follow a move,
+      stop and report it.
+    - No public store shape change: the 212 returned keys stay the same.
+
+steps:
+  - id: H1
+    build: >
+      Pull the herd view data out of `HerdScreen.tsx` into a new hook
+      `src/components/herd/useHerdViewData.ts`: the withdrawal and whole-herd counts, hidden-count
+      sentence, genetics and carrier derivations, filtered and breed-scoped lists, visible facet
+      counts, active-animal logs and show summary, wool and weight points, offspring, allele and
+      carrier analysis, virtual window slice, COI and carrier maps, checked-id sets, the e-leg
+      lightbox and visible-care-log state with their locks, and the selection, care-log-reset and
+      scroll effects. Call the hook at the same point in the component so hook order is unchanged.
+  - id: H2
+    build: >
+      Pull the four photo-hydration effects out of `HerdScreen.tsx` into a new hook
+      `src/components/herd/useHerdPhotoHydration.ts`: the formal pedigrees photo, family-portrait
+      photos, batch-print photos and showcase photos effects, unchanged. Call the hook where the
+      first of those effects stood.
+    proof: >
+      `npx tsc --noEmit` passes. Focused HerdScreen render tests for print, batch print, cold store,
+      modals and filters pass. The component's `useEffect` count is lower, hook order is unchanged,
+      the keeper precache stays under its ceiling and no screen file changed.
+  - id: H3
+    build: >
+      Pull the animal editor, sample-data question, pending draft, first-animal ask, cold-store
+      modal and species-settings state and effects out of `HerdScreen.tsx` into a new hook
+      `src/components/herd/useHerdScreenInteraction.ts`. Call the hook where the first of those
+      state calls stood.
+    proof: >
+      `npx tsc --noEmit` passes. Focused HerdScreen render tests for registry, bulk and filters,
+      modals, print and cold store pass. The component's `useState` and `useEffect` counts are
+      lower, hook order is unchanged, the 212 returned store keys are unchanged, the keeper
+      precache is under its ceiling and no screen file changed.
+
+rules:
+  - One commit per step, in the order above, each landed through the Merge Train on a `queue-*` branch.
+  - Keep the public shape of the store hook and the `HerdScreen` props identical, so no screen
+    changes.
+  - No new dependency, no behaviour change, no new test file unless an existing hook test already
+    needs a path update.
+  - Do not touch `src/App.tsx`, boot files (`src/main.tsx`, `index.html`), the engine pin,
+    `AGENTS.md`, `GEMINI.md`, `.ai-studio-slim-meta.json`, workflows, deploy files or
+    `scripts/chunk-budget.json`.
+  - No `as any`, `@ts-ignore`, `@ts-expect-error`, `alert` or `confirm` global.
+  - Fetch `origin/main` and rebase right before each landing; other chats are landing in A3-5.
+  - No screenshot and no dated state page.
+
+done_when: >
+  All three steps are on `main`, each with its own small commit and merge, `HerdScreen.tsx` is
+  shorter with lower `useState` and `useEffect` counts, its props are unchanged, the focused checks,
+  build, chunk budget and `npm run verify:gates` pass, and the report lists each step, the files it
+  moved, the chunk numbers and the checks that passed.
