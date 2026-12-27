@@ -1,0 +1,47 @@
+id: SWEEP-2026-12-27-R4
+title: Threat model egress list names a generic row, so 18 real reference hosts are not on it
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+tier: single
+status: ready, written 2026-12-27 by Dana as child row R4 of `plans/workorder-full-sweep-findings-2026-12-27.yaml`
+source: >-
+  Full sweep 2026-12-27, row R4. Report: `plans/reports/full-sweep-2026-12-27.md`.
+
+goal: >-
+  `docs/THREAT_MODEL.md` §4 lists every origin the shipped app may send the owner to, so a link that
+  points somewhere new is a visible finding instead of a hidden drift.
+
+the_problem: >-
+  §4's table carries one generic row, `manufacturer and retailer sites`. Eighteen real hosts are
+  reached from the shipped reference content and are named nowhere: `veterinarypartner.vin.com`
+  and `www.wormx.info` (`src/domain/healthReference.ts`), the feed and safety hosts in
+  `src/domain/feedManufacturerDirectory.ts` (`arba.net`, `blueseal.com`, `kentfeeds.com`,
+  `mazuri.com`, `www.admanimalnutrition.com`, `www.kalmbachfeeds.com`, `www.mannapro.com`,
+  `www.nutrenaworld.com`, `www.purinamills.com`, `www.safetyreporting.hhs.gov`,
+  `www.standleeforage.com`, `www.tractorsupply.com`), plus `extension.psu.edu`,
+  `inspection.canada.ca` and `www.wur.nl` in the health reference set, and `github.com` in
+  `src/app/installerBuilds.ts`. Row R4(b) is already correct on `main`: §5 cites
+  `public/desktop-print.js:426`.
+
+status:
+  - [TODO] docs/THREAT_MODEL.md | §4 table: replace the generic `manufacturer and retailer sites` entry with the named reference hosts, one row per source file, each marked as a link the owner clicks inside help, health or feed content, initiated by the owner. Keep every existing row and its wording as it is.
+  - [TODO] docs/THREAT_MODEL.md | §4 note under the table: one sentence that the named reference hosts are content links only and no fetch is made from them until the owner clicks; keep the "no font, script, style, image or analytics origin" paragraph unchanged.
+  - [TODO] docs/THREAT_MODEL.md | a short subsection after §4 recording the accepted risk row R4(c): the vendored `public/ocr/worker.min.js` keeps a dormant `cdn.jsdelivr.net` fallback string, every current caller passes the same-origin `OCR_ENGINE_PATHS`, and the risk is accepted with that reason and the date. State plainly that no check enforces it and that adding one is a gate change waiting on Kim.
+
+guards:
+  - Docs only. No source, no `public/ocr` edit, no new gate, no workflow, no deploy file, no ceiling, budget, boot-lock or engine pin change.
+  - Do not touch `AGENTS.md`, `GEMINI.md`, `src/main.tsx`, `src/App.tsx`, `index.html`, `public/boot/guard.js` or `scripts/chunk-budget.json`.
+  - Do not add a host the sources do not reach, and do not drop a host they do. Check each name against the sources before you write it.
+  - No new file, no new page, no screenshot, no dated state page.
+
+proof:
+  - `npm run verify:live-docs` PASS, and name the ending line; `docs/THREAT_MODEL.md` stays the page it already is.
+  - `npm run verify:docs` and `npm run verify:gates` PASS.
+  - `npx tsc --noEmit` PASS.
+  - Land through the Merge Train with `npm run land -- --no-wait`; confirm the commit is an ancestor of `origin/main`.
+
+report: >-
+  Numbered text rows: the hosts you named and the source file each comes from, the risk record's
+  wording in one line, any host you left out and why, the proof ending lines, the commit and the
+  merge. Update this file's `status:` to `landed <date> on A3-5 main <sha> (merge <sha>)`. End with
+  `Need from you: nothing` only when that is true.
