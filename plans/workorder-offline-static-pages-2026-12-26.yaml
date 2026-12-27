@@ -2,7 +2,19 @@ id: OFFLINE-STATIC-PAGES-2026-12-26
 title: Keeper links that fail with a browser error while offline (privacy, notices, print page)
 repo: AskKim/A3-5
 tier: single
-status: ready, written 2026-12-26 by Nora
+status: blocked on Kim, written 2026-12-26 by Nora
+blocked: >
+  2026-12-26 21:26, chat `547bf36d`. The S1 build is clean and `npm run build` passes, but
+  `npm run verify:chunks` measures the keeper precache at 126 entries / 4699 KiB against the
+  `scripts/chunk-budget.json` ceiling of 4686 KiB, so the four files add 13 KiB more than the
+  budget allows. `src/app/__tests__/rescuePrecache.test.ts` also pins `privacy.html`,
+  `desktop-print.html` and `desktop-print.js` in `globIgnores`, so it must change with the budget.
+  Adding `txt` to `globPatterns` would also match `robots.txt` and `llms.txt`, which need their own
+  `globIgnores` rows to stay out. All edits were reverted; the tree is clean at `72abfe697` and the
+  three keeper defects are still open. Kim's yes is needed to raise the ceiling to about 4710 KiB and
+  to update that test's expected list. If she says no, the next option is to drop `desktop-print.js`
+  and the print page from the set and keep only `privacy.html` and `THIRD_PARTY_NOTICES.txt`, which
+  may fit under 4686.
 source: >
   Shape 71 walk, `docs/agent/findings/UPDATE-CHAIN-NETWORK-71.md` (commit `ebadbb78e`, on `main`
   as `72abfe697`). Defects `UPDATE-CHAIN-PRIVACY-OFFLINE-1`,
@@ -31,23 +43,23 @@ direction: >
 
 rows:
   - id: S1
-    state: ready
+    state: blocked, needs Kim's yes on the precache ceiling
     build: >
       In `vite.config.ts` move `privacy.html`, `THIRD_PARTY_NOTICES.txt`, `desktop-print.html` and
       `desktop-print.js` out of the `globIgnores` list and into what `globPatterns` picks up, and
       update the comment at line 770 so it says the page is cached for offline reading and is still
       not an app screen. If `THIRD_PARTY_NOTICES.txt` is not matched by the extension list, add
-      `txt` to `globPatterns`. Change nothing else in the precache set. Do not touch `package.json`
-      gates, budgets, workflows, `AGENTS.md`, the master prompt or deploy files. If a budgeted test
-      pins the precache manifest or its size, stop and report the pin instead of editing the budget;
-      that one needs the owner's yes.
+      `txt` to `globPatterns` and add `robots.txt` and `llms.txt` to `globIgnores`. Change nothing
+      else in the precache set. Do not touch `package.json` gates, workflows, `AGENTS.md`, the
+      master prompt or deploy files. The precache ceiling in `scripts/chunk-budget.json` and the
+      expected list in `src/app/__tests__/rescuePrecache.test.ts` change only with Kim's yes.
     proof: >
       Offline with the service worker on and build B waiting, Settings -> "Read the Privacy Policy",
       About -> "Privacy and data map", About -> "Third-party notices" and the desktop print page all
       render from the cache at 390 x 844 and at desktop size, with no browser error page. Record the
       walk as numbered rows in the chat reply. Run `npm run verify:gates`, `npm run verify:live-docs`,
-      `npm run verify:landing-tree` and `git diff --check`. Land through the Merge Train with
-      `npm run land -- --no-wait`.
+      `npm run verify:landing-tree`, `npm run verify:chunks` and `git diff --check`. Land through the
+      Merge Train with `npm run land -- --no-wait`.
 
 notes: >
   Report as numbered rows in the reply with the landed commit and merge. No screenshots and no new
