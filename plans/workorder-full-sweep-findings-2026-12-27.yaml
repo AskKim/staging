@@ -292,18 +292,18 @@ rows:
       merge sha.
 
 constraints:
-  - Report-only sweep: no source was changed. Re-check every row on current `main` first; if an
+  - Report-only sweep. No source was changed. Re-check every row on current `main` first; if an
     item is already fixed, record the evidence and close the row instead of redoing it.
   - No gate, ceiling, boot-lock, workflow or `AGENTS.md` change without Kim's written yes
     (R2, R3(d), R6(b), R9 App.tsx, R11(a), R12(b)). If the yes is absent, finish the other rows
     and report what is left.
-  - Rows R9, R10 and R14 each span more than three steps or a control-flow change: give each
+  - Rows R9, R10 and R14 each span more than three steps or a control-flow change. Give each
     cluster its own child work order before editing, beside this file, named
     `workorder-full-sweep-findings-2026-12-27-<letter>.yaml`, and claim them with this plan.
   - Follow `docs/user-terms/WORK_ORDER_PROTOCOL.md`; one row per commit; land through the Merge
     Train; no new dependency; no `as any` or `@ts-ignore`; keep boot files, engine pin and
     protected files untouched.
-  - Do not carry forward items fixed or closed by a decision: disabled-control contrast rows,
+  - Do not carry forward items fixed or closed by a decision. Disabled-control contrast rows,
     the small homepage arrows (`2026-12-26-home-up-down-arrows-stay-small`), action tag pins
     (`2026-12-09-no-action-sha-pinning`), RESCUE-OFFLINE-73 rows 2 and 3, OFFLINE-FAVICON-1,
     HOME-UPDATE-READY-TWICE-1, RESIZE-200-1, Import/Export row 7, Setup rows 17-20 and the
