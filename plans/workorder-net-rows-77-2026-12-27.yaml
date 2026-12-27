@@ -1,0 +1,85 @@
+spdx: AGPL-3.0-or-later
+id: NET-ROWS-77-1-2-3
+title: Three network corners found by shape 77 fail with no plain sentence (reset card after the network drops, crash reset offline, slow first load over 30 s)
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+tier: single
+written_by: Nora
+written: 2026-12-27 05:22 CT
+source_finding: AskKim/A3-5 `docs/agent/findings/NETWORK-WHAT-ELSE-77.md`, rows 18, 19 and 20 (new cases `NET-ROW-77-1`, `NET-ROW-77-2`, `NET-ROW-77-3`)
+base: read `git log --oneline -1 origin/main` yourself and rebase right before you land. The finding was walked on `b2aac743d`; main has moved since.
+status:
+  - "open, written 2026-12-27 by Nora. One row per chat. Row order: 77-3, then 77-1, then 77-2 (smallest risk first)."
+
+common_rules:
+  - "Plain keeper English only. Every new sentence names what happened and what the keeper can do next. No jargon, no error codes, no em dash."
+  - "Do not change the online behaviour of any of these three cards. Each fix is about the offline or slow path only."
+  - "Do not raise a bundle, boot or precache ceiling. If a row needs more bytes, stop and report the numbers instead."
+  - "`src/App.tsx` is boot-locked: do not touch it. `public/boot/guard.js` may be touched only for the row named below."
+  - "No new automated test unless the repo already has a test file for that path; then extend it. No dated state page, no screenshots, no index rows: report as numbered findings in the chat reply."
+
+rows:
+  - id: NET-ROW-77-3
+    state: open
+    first: true
+    surface: first open on a slow connection
+    keeper_today: "On a slow connection the app waited 30 seconds, then showed `App Modules Could Not Finish Loading` and told the keeper to reload, even though the modules were still arriving."
+    cause: >
+      `public/boot/guard.js` lines 585-590 run a 30-second timer. When `!window.__PEDIGREE_BOOT_OK__`
+      and the load is not blocked, it calls `handlePreBootTransientFetchFailure(..., true)`, which sets
+      `preBootSyntaxHandled = true` and renders the `App Script Reload Needed` / `App Modules Could Not
+      Finish Loading` card (lines 505-514). `renderNoticeCard` sets
+      `window.__PEDIGREE_PREFLIGHT_BLOCKED__ = true` and hides `#root` (lines 203-206). `src/main.tsx`
+      line 25 boots only when that flag is false, so a module that arrives after 30 seconds finds the
+      flag set, skips `createRoot`, and leaves the failure card up.
+    fix:
+      - "Make the 30-second timer a first warning, not a verdict. When the entry modules arrive after the card is up, the app must still boot: either clear `__PEDIGREE_PREFLIGHT_BLOCKED__` and boot from the arriving module, or make the card's one action a reload that the arriving module can pre-empt. Pick the smaller change."
+      - "Keep the card's words plain and keep its `Reload App` action working as it does today. If you add a sentence, say the connection is slow and the app is still loading, in the keeper's own words."
+      - "Do not shorten the 30 seconds for a fast connection, and do not change the syntax-error and offline cards."
+    proof:
+      - "A simulated slow entry (delay the entry module past 30 s in the harness or with a throttled route) boots the app without a keeper press once the module arrives."
+      - "A genuinely missing entry module still shows the card and its action."
+    touched: "`public/boot/guard.js`, and only if unavoidable `src/main.tsx` boot guard flag."
+
+  - id: NET-ROW-77-1
+    state: open
+    surface: emergency reset card, network gone after the card is drawn
+    keeper_today: "The card said the cache was cleared and to launch fresh. Then the signal went away (or the Wi-Fi sign-in page came up). Tapping Launch Fresh App gave the browser error or portal page, and there is no app until the network returns. The records are still there."
+    cause: >
+      `public/boot/guard.js` line 246 checks `navigator.onLine === false` only when the page arrives. When
+      it is true, the online branch calls `purgeSwAndCachesPreservingDb(...)` straight away (lines
+      268-313) and draws `Launch Fresh App` (label at line 298). The button's `onAction` at line 300 sets
+      `window.location.href` with no second online or reachability check.
+    fix:
+      - "Keep the purge where it is when the card arrives online. Change the button: before it navigates, check `navigator.onLine`. If the device is now offline, do not navigate. Replace the footer with a plain sentence: the app needs the network to reopen, the records on this device are safe, reconnect and press the button again."
+      - "Do the same when a navigation attempt fails because the answer was a sign-in page or no network: leave the card up with that sentence instead of a dead browser page."
+      - "Do not change the offline-at-arrival card (row `RESCUE-OFFLINE-73-3`, fixed in `3abbda152`), the crash-loop card, or the pre-boot reload path."
+    proof:
+      - "Card drawn online (cache purged), then the route blocked, then the press: the card stays, shows the sentence, and does not navigate."
+      - "Card drawn online, network kept: pressing still lands on a fresh app."
+    touched: "`public/boot/guard.js` only."
+
+  - id: NET-ROW-77-2
+    state: open
+    surface: crash screen `Clear Cache and Reset` pressed while offline
+    keeper_today: "I was offline when the crash screen offered Clear Cache and Reset. I pressed it and got the browser's no-internet page. The app is gone until the network comes back, and no card told me to reconnect."
+    cause: >
+      `src/components/CrashErrorBoundary.tsx` lines 419-422 run `await purgeStaleBrowserCaches()` and then
+      set `window.location.href = ...?emergency_reset=true`. `purgeStaleBrowserCaches` in
+      `src/storage/sqliteIdbPersistence.ts` lines 273-284 deletes the fallback snapshot and calls
+      `clearDeploymentWorkerAndCaches(true, true)`, which unregisters the worker and deletes the caches
+      (`src/storage/storageNamespace.ts` lines 46-98). The guard's offline card can only render if the next
+      navigation is answered, and its sentence `nothing was cleared while you are offline` is then false.
+    fix:
+      - "Check `navigator.onLine` before the purge. When the device is offline, do not purge, do not unregister the worker and do not navigate. Show a plain message in place of the button: this reset needs the network, the records on this device are safe, reconnect and try again."
+      - "Keep the online path exactly as today: purge, then the same navigation to the emergency reset card."
+      - "If the navigation itself fails after an online press, do not leave a bare browser error: go back to the crash screen message."
+    proof:
+      - "Offline press: nothing is purged (caches and worker unchanged), the message shows, no navigation."
+      - "Online press: same behaviour as today, and the reset card opens."
+    touched: "`src/components/CrashErrorBoundary.tsx`, plus the smallest shared helper if a second file already owns the online check."
+
+report:
+  - "Numbered findings in the chat reply: what changed, files and lines, the exact sentence the keeper sees, the proof result, the commit and merge, and the checks you ran."
+  - "Set the row's status word on `docs/agent/findings/NETWORK-WHAT-ELSE-77.md` to `Fixed in <commit> (merge <merge>)` in the same turn you land it."
+  - "Say what you need from Kim, or `nothing`."
