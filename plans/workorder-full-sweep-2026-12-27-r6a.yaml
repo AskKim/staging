@@ -17,9 +17,7 @@ the_problem: >-
   when the prefix is empty, at about lines 78 to 81. The dismissed-marker code writes `sf-d` for a
   deployment that carries the `-d` suffix, so that key survives a wipe while `sf` does not.
 
-status:
-  - [TODO] src/storage/factoryWipe.ts | `isOwnDeploymentStorageName`: the unprefixed branch takes exact `sf` or `^sf(-d)?$`, keeping the `pedigree`/`app[._]` test as it is.
-  - [TODO] src/storage/__tests__/factoryWipe.test.ts | add assertions beside the existing own-name predicate case: `sf-d` with an empty prefix is true, `sf-d` with a prefix is false, `someone-elses-sf-d` is false, and a wipe over `{ sf, sf-d, pedigree_local_db }` leaves none of them.
+status: landed 2026-12-27 on A3-5 main cf216c29f (merge d783abba2)
 
 guards:
   - One row, one commit. No gate, ceiling, budget, boot-lock, workflow or deploy change.
