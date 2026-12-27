@@ -180,7 +180,7 @@ rows:
       pass, no budget regression; App split only after owner approval.
 
   - id: R10
-    state: read-only findings from the sweep; (h) landed on main in A3-5 commit 86d75de82 (merge 664989e28; wire dc0e81207, merge d1e21f0fe) — five local formatKeeperBreedingStatus copies replaced by the canonical src/domain/pairingLabel.ts export, local definitions 5 -> 0; (a) to (g) are still open
+    state: read-only findings from the sweep; (h) landed on main in A3-5 commit 86d75de82 (merge 664989e28; wire dc0e81207, merge d1e21f0fe) — five local formatKeeperBreedingStatus copies replaced by the canonical src/domain/pairingLabel.ts export, local definitions 5 -> 0; (g) first item landed in A3-5 commit b3c7a0b26 (merge a4a784430; wire 338eb0416, merge df22fe7bb) — four unused animalEditor hook param interfaces deleted (AnimalEditorConflictStateParams, AnimalEditorFieldInputsParams, AnimalEditorCloseGuardParams, AnimalEditorPhotoPickerParams), name count 4 -> 0; the other (g) items (shared outbox task-delete helper, shared print button) and (a) to (f) are still open
     severity: MED×8 + LOW×5 (SP4-SP15, R1 reusability)
     build: >
       (a) 49 production files >1,000 lines (top: `humanAttentionRegister.ts` 2943, `helpers.ts`
