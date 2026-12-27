@@ -9,7 +9,7 @@ written: 2026-12-27 06:07 CT
 source: revealed by the R11-E turn (chat `89142388`), row `CLOCK-SKEW-UNSEEN-OFFLINE-1`. R11-E fixed the warning and the care date guard; this is the part it named as next.
 base: fetch `origin/main` yourself and work from its tip. `main` was `72f19630c` when this order was written.
 status:
-  - "open, written 2026-12-27 by Nora. Not claimed."
+  - "landed 2026-12-27 on A3-5 main a7c8bc2b1 (merge a6c7ab3b1)."
 
 problem:
   - "The load-time clock check learns the device clock is wrong only after the app has started. A form or print footer that built its default date before that check keeps the wrong device day for the rest of that open screen. The keeper can save a record, or print a pedigree, with a date that is off by the skew."
