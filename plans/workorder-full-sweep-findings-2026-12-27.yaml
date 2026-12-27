@@ -21,7 +21,7 @@ finding: >
 
 rows:
   - id: R1
-    state: ready (engine repo change)
+    state: docs count done on main (commit 8330a912d, merge 0e7d3fe53; EXTRACTION_INVENTORY.md §1/§1.1 now say 62 and note src/engine/ lives in AskKim/offline-pwa-engine); only the Node patch half remains, which sits with R12 and Kim's yes
     severity: HIGH + LOW (G1, G5)
     build: >
       `verify:extraction` fails on the declared Node 22.22.0 (only red gate in `verify:gates`,
