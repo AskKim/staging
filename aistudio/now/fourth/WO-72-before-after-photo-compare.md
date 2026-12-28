@@ -1,6 +1,6 @@
 # WO-72: One-Tap "Before & After" Photo Compare Slider
 
-- **Status:** Open | **Source:** Brainstorm `#42`
+- **Status:** Done | **Source:** Brainstorm `#42`
 - **Bucket:** `Now` (build directly, no pause) | **Slices:** 1
 - **Baseline:** Read `WO-COMMON.md` once first. Below: WO-specific only.
 
