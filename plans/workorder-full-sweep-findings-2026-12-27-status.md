@@ -11,7 +11,15 @@ still the source for every row's full text.
   page `docs/agent/findings/NET-ROW-72-1.md` was retired in `8c6c26dc3`. Focused test
   `developmentScreen.deep.render.test.tsx -t "loads queued outbox ops"` passes.
   `QUEUE-STUCK-1`..`8` (no drain transport in the keeper build) stays open by design and is not part of it.
-- (d) O4 and (e) O5 still need a real offline re-walk. No fix has landed for them.
+- (d) O4 **closed**. All three rows were already fixed on `main` at `681eda567`:
+  `NET-ROW-77-1` emergency reset offline, commit `b943269` (merge `4fc494364`), `public/boot/guard.js`;
+  `NET-ROW-77-2` crash-screen Clear Cache offline, commit `33c7a99f5` (merge `9941fb2b5`),
+  `src/components/CrashErrorBoundary.tsx`;
+  `NET-ROW-77-3` 30-second slow boot guard, commit `fabf97674`, `public/boot/guard.js`.
+  Existing regression tests `bootGuardOfflineCard.test.ts` (9) and
+  `crashErrorBoundaryBundleFailure.render.test.tsx` (16) pass. No dev-preview offline walk was repeated.
+- (e) O5 still needs a real offline re-walk: `NET-ROW-77` row 9 (inline Backup Copy Confirm Restore),
+  row 13 (Android native print offline), and `OFFLINE-SW-BROWSER-UPDATE-1` (browser-owned worker update).
 
 ## R14 — done
 Re-checked tonight. Every walk row named in the order is already fixed or closed on `main`:
