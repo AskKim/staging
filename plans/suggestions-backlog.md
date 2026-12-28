@@ -15,12 +15,13 @@
 
 ---
 
-## Current App Suggestions & Remediation List (3 Remaining)
+## Current App Suggestions & Remediation List (4 Remaining)
 
 Round-2 report orphan sweep (2026-12-24) — work order: `plans/reports/workorder-round2-orphans-2026-12-24.md`. Each row names its report file.
 
 - **AGENT-OPT-ROUND2** — `prompts/preflight/uni/reports/agent-optimization-audit.md` — 4 WARN findings.
 - **PLATFORM-ROUND2** — `prompts/preflight/uni/reports/platform-audit.md` — 2 HIGH unverified rows and 1 INFO bridge documentation gap.
 - **SPAGHETTI-ROUND2** — `prompts/preflight/uni/reports/spaghetti-audit.md` — 3 HIGH, 2 MED and 1 LOW open rows, plus 3 engine-only helper pairs.
+- **COVERAGE-FLOOR-2026-12-27** — `plans/reports/coverage-floor-2026-12-27.md` — no workflow runs the whole-repo coverage floors: CI runs `verify:coverage` with `continue-on-error: true` scoped to changed files, so a floor can regress unseen until a local full run. All six area floors passed on `ee5eaebed` (2026-12-27).
 
 All older tracked suggestions on this backlog have been implemented and verified. Use the **Add New Idea** capture tool in the Suggestions Backlog screen to log future ideas locally.
