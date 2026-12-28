@@ -1,4 +1,4 @@
-# Sweep findings order — row state check, 2026-12-27 21:45 by Nora
+# Sweep findings order — row state check, 2026-12-27 22:00 by Nora
 
 The order is `plans/workorder-full-sweep-findings-2026-12-27.yaml`. This note only records rows re-checked
 on `AskKim/A3-5` `origin/main` tonight, so no chat has to re-open a stale row. The order file itself is
@@ -7,7 +7,13 @@ still the source for every row's full text.
 ## R10 — in progress
 - (f) **closed as not dead**. `src/components/home/HomeSummaryStrip.tsx` has one live reader:
   `src/components/HomeSpeciesScreen.tsx` line 36 imports it and line 299 renders it. Nothing was deleted.
-- (a), (b), (c) still open (oversized files, state-heavy screens, long functions).
+- (a) **in Dana's hands; do not start it in another chat.** Six over-1,000-line files are split on `main`
+  so far: `humanAttentionRegister.ts` (`2a35589e5`, merge `748060a8d`), `models/helpers.ts` (`a0f69fce1`,
+  merge `013d87b1a`), `StorageStressPage.tsx` (`681de6c85`, merge `d09e5c0a5`), `binderSections.ts` (merge
+  `4e4f737ae`), `JournalScreen.tsx` (`67370f5a3`, merge `cc237c647`) and `AnimalProfileView.tsx`
+  (`cdac5723a`, merge `705955f47`). Still big on `main`: `webSqliteAdapter.ts`, `sampleData.ts`,
+  `backupArchive.ts`. See `docs/agent/team/wire/dana.md` for the latest file.
+- (b) state-heavy screens and (c) long functions still open. Nobody has started them.
 
 ## R13 — open
 - (c) `NET-ROW-72-1` **closed**. Already fixed on `main` by `874d8cb27` (merge `61413be9f`).
