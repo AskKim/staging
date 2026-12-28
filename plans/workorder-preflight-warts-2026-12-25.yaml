@@ -5,7 +5,7 @@ tier: parent
 status: open, written 2026-12-25
 source: >
   `prompts/preflight/uni/reports/final-report.md`, Wart Report table (written 2026-12-25 from the
-  `freebuff/f1d9b6e80c84192353a194a3` run). 28 of 31 steps ran: sweap steps at `20a707d0d`,
+  `freebuff/f1d9b6e80c84192353a194a3` run). 28 of 31 steps ran: sweep steps at `20a707d0d`,
   `release-check-p1` and `release-check-p2` at `358f4fdd7`; `ver-update`, `release-recovery` and
   `release-plan` did not run. Totals: CRIT 0, HIGH 13, MED 12, LOW 24, INFO 41. The owner knows the
   run is stale and will deal with that separately.
@@ -70,7 +70,7 @@ rows:
       `npm run verify:agent-config` exits 0 with the new needle present; `AGENTS.md` is at or under
       24,000 B; `npm run regen:agent-config -- --check` and `npm run verify:agent-doc-links` pass.
   - id: R5
-    state: ready
+    state: done 2026-12-27 (already satisfied on main; docs evidence 1f30b8104, merge f986c29d9; big-herd fixture 2 of 7 failed only in the stale sweep before seals 03619a933, 14b71a772, d2f46b22c; now 7/7 passed three runs, prompt corpus 17/17; gzip 2,589.4 KB raw 6,744.4 KB under the unchanged 2,900 KB budget; prompts exclusion already landed in c8729abfb; no gate, ceiling, workflow, prompt or AGENTS.md change)
     build: >
       CI health (ci-guide HIGH 1, MED 2). Fix the failing/flaky
       `src/domain/__tests__/mockHerdsFixtures.test.ts` big-herd case (`BACKUP_MISMATCH_REFUSAL`,
