@@ -4,6 +4,11 @@ The order is `plans/workorder-full-sweep-findings-2026-12-27.yaml`. This note on
 on `AskKim/A3-5` `origin/main` tonight, so no chat has to re-open a stale row. The order file itself is
 still the source for every row's full text.
 
+## R10 — in progress
+- (f) **closed as not dead**. `src/components/home/HomeSummaryStrip.tsx` has one live reader:
+  `src/components/HomeSpeciesScreen.tsx` line 36 imports it and line 299 renders it. Nothing was deleted.
+- (a), (b), (c) still open (oversized files, state-heavy screens, long functions).
+
 ## R13 — open
 - (c) `NET-ROW-72-1` **closed**. Already fixed on `main` by `874d8cb27` (merge `61413be9f`).
   `src/components/DevelopmentScreen.tsx` now starts at `null` and loads the durable outbox from IndexedDB
