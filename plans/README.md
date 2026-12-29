@@ -10,4 +10,6 @@ Claims live in `claims/` on this repo. Read `claims/README.md`: write a claim fi
 
 A plan or work order inside an AI Studio folder on `main` belongs to AI Studio only and is not in this pool, so it cannot be claimed.
 
+The open AI Studio work orders (WO-55 to WO-121) moved from `aistudio/` to `plans/` on 2026-12-29, with `WO-COMMON.md`. They are in this pool and any chat may claim them.
+
 `plans/ai-studio-secrets-setup-guide.md` is the resume file for the AI Studio secrets and reusable dev repo setup. It moved here from `AskKim/buffy` on 2026-12-19, and this is its only home.
