@@ -1,0 +1,38 @@
+id: AUDIT-FIXES-2026-12-29
+title: Fix static audit bugs, stale configs, and dependency advisories
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+tier: small
+goal: Fix all agent-actionable bugs, stale references, and dependency advisories from the 2026-12-29 audit without touching workflows, boot locks, or owner-gated decisions.
+rules: "Follow plans/WO-COMMON.md, docs/user-terms/WORK_ORDER_PROTOCOL.md, AGENTS.md §5.3 & §8. Claim whole plan in AskKim/staging claims/ before first edit. 1 row = 1 commit; split any row >3 steps into plans/workorder-audit-fixes-2026-12-29-<letter>.yaml."
+status:
+  - "[TODO] R1 | src/storage/localSyncFolderHandles/folderSync.ts (pushBackupPayloadToSyncFolder:95-101, deltaWritable:251-257, masterWritable:287-293) | Call safeAwaitOpfsClose() only on try success; in catch call writable.abort() (guarded) and rethrow so failed writes never commit partial files."
+  - "[TODO] R2 | public/boot/guard.js:302 | Preserve cleanSearch (from lines 272-279) in Launch Fresh App target: loc.pathname + cleanSearch + (loc.hash || '')."
+  - "[TODO] R3 | src/domain/importers/csvPedigreeImporter.ts:128-205 | Cap JSON rootNodes at MAX_CSV_ROWS, lower rawName cap from 2e4 to 200, and build f with Object.create(null) + Object.keys(obj)."
+  - "[TODO] R4 | src/storage/cloudAppFolderSync/runner.ts:301,308-318 & src/storage/cloudAppFolderSync/httpHelpers.ts:126-146 | Hoist own-chunk RegExp out of loop; reject oversized download before full buffering when sizeBytes is missing (check Content-Length/stream cap); in listPagedFiles verify parsed.next has same origin as firstUrl before sending Bearer token."
+  - "[TODO] R5 | .oxlintrc.json:10-16 & public/desktop-print.js:9-10 | Remove stale src/features/document-export/printStagePresenters.ts override and update desktop-print.js comment to reference @askkim/offline-pwa-engine."
+  - "[TODO] R6 | src/app/pedigreeCalendarClient.ts:187-209 | Verify zero app callers via rg, remove obsolete Firebase-era initGoogleCalendarAuth & signInGoogleCalendar exports, and update src/app/__tests__/lazyGoogleCalendarClient.test.ts and src/hooks/__tests__/utilsFeaturesAppResiduals.test.tsx."
+  - "[TODO] R7 | android-wrapper/app/src/main/java/org/askkim/pedigree/wrapper/PedigreeAssetPathHandler.kt:40-44,52-62,79-94 | Add SPA fallback to index.html for trailing-slash non-asset routes that have no prerendered index.html; add build.json to Cache-Control: no-cache."
+  - "[TODO] R8 | android-wrapper/app/src/main/java/org/askkim/pedigree/wrapper/ExternalNavigationBridge.kt:37,140-158,206-209,295-307 & FileAndExportBridge.kt:61,83-90 | Persist pendingOAuthState across Activity recreation (SavedState/prefs + short TTL); replace obsolete .firebaseapp.com/.web.app /__/auth in isOAuthUri with login.microsoftonline.com; persist/stage SAF pendingSavePayload or surface explicit error instead of silent 0-byte write."
+  - "[TODO] R9 | desktop-wrapper/src-tauri/src/lib.rs:962-1044,1295-1333,1624 | Defer app.request_restart() in bridge_sandbox_create/switch until after IPC returns; gate/stop spawn_lan_responder UDP 0.0.0.0 listener and cap peers.len() (e.g. 64) in bridge_lan_discover_peers."
+  - "[TODO] R10 | package-lock.json & desktop-wrapper/src-tauri/Cargo.toml:15-26 | Bump undici to >=8.14.1 (fixes CVE-2026-141996/132045/144348/139849/135194) and run npm audit --audit-level=high; set zip floor >=2.3 in Cargo.toml and commit desktop-wrapper/src-tauri/Cargo.lock. (Note: node-fetch@2.7.0 is Node-only via tesseract.js, @sqlite.org/sqlite-wasm awaits >3.55.0, minimatch@5.1.9 GHSA-g3hv-75wg-m249 range is disputed.)"
+  - "[OWNER] O1 | .github/workflows/release.yml:102-115 | owner: hold-release-yml-npm-ci-fallback | Needs Kim's written yes to edit workflow: fix versionName check to read android-wrapper/wrapper.properties (matching scripts/verify-versions.ts:117-128) and decide npm ci fallback."
+  - "[OWNER] O2 | desktop-wrapper/src-tauri/tauri.conf.json:48-50 | owner: hold-release-time-checks | Needs Kim's yes on whether plugins.updater.endpoints stays AskKim/A3-5 (dev copy) or switches to AskKim/Pedigree at release cut."
+  - "[OWNER] O3 | src/native/pedigreeBridge/bridge.ts:511-522 | owner: decision-native-bridge-null-origin | Tracked owner decisions (also settings-rotate-leaked-key, settings-pedigree-advisories, decision-engine-importer-guards-publish, decision-engine-qr-guards-publish); do not alter without Kim's yes."
+verify:
+  web_ts: "npx vitest run src/storage/__tests__/cloudAppFolderSync.test.ts src/storage/__tests__/cloudAppFolderSyncRefusals.test.ts src/app/__tests__/lazyGoogleCalendarClient.test.ts && npm run verify:fast && npm run build && git diff --check"
+  android: "cd android-wrapper && ./gradlew testDebugUnitTest (report skipped if Android SDK absent)"
+  desktop: "cargo check --manifest-path desktop-wrapper/src-tauri/Cargo.toml (report skipped if Tauri/Windows deps absent)"
+constraints:
+  - "Do not edit boot-locked files (src/main.tsx, src/App.tsx, index.html), AGENTS.md, GEMINI.md, prompts/master_system_prompt.md, workflows, deploy files, or @askkim/offline-pwa-engine pin."
+  - "No new npm/Cargo dependencies, no as any / @ts-ignore / @ts-expect-error, no gate/cap/ceiling changes without Kim's written yes."
+  - "Stop and report the exact failing number/command if any budget, gate, or owner-gated block hits."
+  - "Land each block via queue-* branch + npm run land -- --no-wait; never push direct to main or AskKim/Pedigree."
+out_of_scope:
+  - "Keep intentional legacy clipboard fallback (src/utils/webFileActions.ts:649-665) and documented CSP directives (scripts/vite-plugin-csp.ts:52-56, tauri.conf.json:13)."
+  - "Do not edit [OWNER] rows O1-O3 without Kim's written approval."
+close_out:
+  - "When all [TODO] rows land on AskKim/A3-5 main, delete this chat's claim file in AskKim/staging claims/, then delete AskKim/staging plans/workorder-audit-fixes-2026-12-29.yaml."
+verified: "tsc=pending | test=pending | build=pending"
+next_action: "Claim this plan in AskKim/staging claims/, then start R1 at src/storage/localSyncFolderHandles/folderSync.ts:95."
+report_shape: "3-5 lines (row ids + files; exact verify commands + pass/skip; landed commit + merge sha; Verified: PASS|FAIL; Need from you:)."
