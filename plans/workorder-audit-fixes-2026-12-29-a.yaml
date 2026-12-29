@@ -1,0 +1,29 @@
+id: AUDIT-FIXES-2026-12-29-a
+parent: workorder-audit-fixes-2026-12-29.yaml
+title: Fix static audit bugs R1-R3
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+tier: small
+goal: Fix audit rows R1-R3 without touching workflows, boot locks, or owner-gated decisions.
+rules: "Follow plans/WO-COMMON.md, docs/user-terms/WORK_ORDER_PROTOCOL.md, AGENTS.md §5.3 & §8. 1 row = 1 commit; land through the Merge Train."
+status:
+  - "[TODO] R1 | src/storage/localSyncFolderHandles/folderSync.ts (pushBackupPayloadToSyncFolder:95-101, deltaWritable:251-257, masterWritable:287-293) | Call safeAwaitOpfsClose() only on try success; in catch call writable.abort() (guarded) and rethrow so failed writes never commit partial files."
+  - "[TODO] R2 | public/boot/guard.js:302 | Preserve cleanSearch (from lines 272-279) in Launch Fresh App target: loc.pathname + cleanSearch + (loc.hash || '')."
+  - "[TODO] R3 | src/domain/importers/csvPedigreeImporter.ts:128-205 | Cap JSON rootNodes at MAX_CSV_ROWS, lower rawName cap from 2e4 to 200, and build f with Object.create(null) + Object.keys(obj)."
+verify:
+  web_ts: "npx vitest run src/storage/__tests__/cloudAppFolderSync.test.ts src/storage/__tests__/cloudAppFolderSyncRefusals.test.ts src/app/__tests__/lazyGoogleCalendarClient.test.ts && npm run verify:fast && npm run build && git diff --check"
+  android: "skip — rows do not touch the android wrapper"
+  desktop: "skip — rows do not touch the desktop wrapper"
+constraints:
+  - "Do not edit boot-locked files (src/main.tsx, src/App.tsx, index.html), AGENTS.md, GEMINI.md, prompts/master_system_prompt.md, workflows, deploy files, or @askkim/offline-pwa-engine pin."
+  - "No new npm/Cargo dependencies, no as any / @ts-ignore / @ts-expect-error, no gate/cap/ceiling changes without Kim's written yes."
+  - "Stop and report the exact failing number/command if any budget, gate, or owner-gated block hits."
+  - "Land each block via queue-* branch + npm run land -- --no-wait; never push direct to main or AskKim/Pedigree."
+  - "New work must add zero new dev preview static edges (653 of 658 now)."
+out_of_scope:
+  - "Rows R4-R10 and [OWNER] rows O1-O3 belong to other chats and Kim; do not edit them or the parent yaml."
+close_out:
+  - "When rows R1-R3 land, delete this split yaml and this chat's claim file; leave the parent yaml in place."
+verified: "tsc=pending | test=pending | build=pending"
+next_action: "Start R1 at src/storage/localSyncFolderHandles/folderSync.ts:95."
+report_shape: "3-5 lines (row ids + files; exact verify commands + pass/skip; landed commit + merge sha; Verified: PASS|FAIL; Need from you:)."
