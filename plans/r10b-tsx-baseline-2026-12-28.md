@@ -1,7 +1,7 @@
 SPDX-FileCopyrightText: 2024-2026 AskKim
 SPDX-License-Identifier: AGPL-3.0-or-later
 
-**Last-Edited Timestamp:** 2026-12-28
+**Last-Edited Timestamp:** 2026-12-29
 
 # R10(b) component-size baseline, measured
 
@@ -34,6 +34,13 @@ Row R10(b) of SWEEP-2026-12-27 said "133 `.tsx` files over 300 lines". That numb
 - The work goes one file per landing through the Merge Train. Each order names one file, a byte cap of +5.0% of that file's own bytes on the base commit, and a parts-under-300-lines rule.
 - Nothing larger than 1,000 lines in this repo is a plain module any more: R10(a) closed on 2026-12-28, and the remaining large `.tsx` files are single components, so the splits take out sections and hooks rather than modules.
 - The first two orders sent under this measurement were `src/components/SpeciesMigrationModal.tsx` (633 lines / 28,772 B) and `src/components/economics/LedgerTab.tsx` (638 lines / 28,901 B), both 2026-12-28.
+
+## One cap raised: HealthReferencePanel (Kim, 2026-12-29)
+
+- Kim raised the byte cap for `src/components/HealthReferencePanel.tsx` alone to **65,000 B**.
+- Its split is on main (`af24ff237`): host 269 lines / 9,654 B plus five parts, 58,495 B in all, over the old 49,136 B cap. Three parts are over 300 lines: `HealthReferencePdfFolder.tsx` 335, `useHealthReferencePanelActions.ts` 425, `useHealthReferencePanelState.ts` 334.
+- For this file the +5.0% cap and the 300-line rule could not both hold: a dedupe pass gave 55,001 B with two parts still over 300 lines, and splitting under 300 lines gives about 63,838 B.
+- So a second pass splits those three parts under 300 lines, inside the raised 65,000 B cap. This applies to this one file only. Every other file keeps the +5.0% cap and the parts-under-300-lines rule.
 
 ## Record
 
