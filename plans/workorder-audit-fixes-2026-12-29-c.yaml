@@ -1,0 +1,29 @@
+id: AUDIT-FIXES-2026-12-29-c
+parent: workorder-audit-fixes-2026-12-29.yaml
+title: Fix Android wrapper asset fallback and bridge persistence (R7-R8)
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+tier: small
+goal: Fix audit rows R7-R8 without touching workflows, boot locks, release or deploy files, or owner-gated decisions.
+rules: "Follow plans/WO-COMMON.md, docs/user-terms/WORK_ORDER_PROTOCOL.md, AGENTS.md §5.3 & §8. 1 row = 1 commit; land through the Merge Train."
+status:
+  - "[TODO] R7 | android-wrapper/app/src/main/java/org/askkim/pedigree/wrapper/PedigreeAssetPathHandler.kt:40-44,52-62,79-94 | Add SPA fallback to index.html for trailing-slash non-asset routes that have no prerendered index.html; add build.json to Cache-Control: no-cache."
+  - "[TODO] R8 | android-wrapper/app/src/main/java/org/askkim/pedigree/wrapper/ExternalNavigationBridge.kt:37,140-158,206-209,295-307 and FileAndExportBridge.kt:61,83-90 | Persist pendingOAuthState across Activity recreation (SavedState/prefs plus short TTL); replace obsolete .firebaseapp.com and .web.app /__/auth in isOAuthUri with login.microsoftonline.com; persist or stage SAF pendingSavePayload, or surface an explicit error instead of a silent 0-byte write."
+verify:
+  web_ts: "npx vitest run src/storage/__tests__/cloudAppFolderSync.test.ts src/storage/__tests__/cloudAppFolderSyncRefusals.test.ts src/app/__tests__/lazyGoogleCalendarClient.test.ts && npm run verify:fast && npm run build && git diff --check"
+  android: "cd android-wrapper && ./gradlew testDebugUnitTest"
+  desktop: "skip — rows do not touch the desktop wrapper"
+constraints:
+  - "Do not edit boot-locked files (src/main.tsx, src/App.tsx, index.html), AGENTS.md, GEMINI.md, prompts/master_system_prompt.md, workflows, release or deploy files, or the @askkim/offline-pwa-engine pin."
+  - "No new npm or Cargo dependencies, no as any / @ts-ignore / @ts-expect-error, no gate, cap or ceiling changes without Kim's written yes."
+  - "Stop and report the exact failing number or command if any budget, gate, or owner-gated block hits."
+  - "Land each block via queue-* branch + npm run land -- --no-wait; never push direct to main or AskKim/Pedigree."
+  - "New work must add zero new dev preview static edges (654 of 658 now)."
+  - "Leave extracted plugin directories untouched."
+out_of_scope:
+  - "Rows R1-R6 are done; rows R9-R10 and owner rows O1-O3 belong to other chats and Kim. Do not edit the parent yaml."
+close_out:
+  - "When rows R7-R8 land, delete this split yaml and this chat's claim file; leave the parent yaml in place."
+verified: "tsc=pending | test=pending | build=pending"
+next_action: "Start R7 at android-wrapper/app/src/main/java/org/askkim/pedigree/wrapper/PedigreeAssetPathHandler.kt:40."
+report_shape: "3-5 lines (row ids + files; exact verify commands + pass/skip; landed commit + merge sha; Verified: PASS|FAIL; Need from you:)."
