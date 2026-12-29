@@ -38,9 +38,15 @@ Row R10(b) of SWEEP-2026-12-27 said "133 `.tsx` files over 300 lines". That numb
 ## One cap raised: HealthReferencePanel (Kim, 2026-12-29)
 
 - Kim raised the byte cap for `src/components/HealthReferencePanel.tsx` alone to **65,000 B**.
-- Its split is on main (`af24ff237`): host 269 lines / 9,654 B plus five parts, 58,495 B in all, over the old 49,136 B cap. Three parts are over 300 lines: `HealthReferencePdfFolder.tsx` 335, `useHealthReferencePanelActions.ts` 425, `useHealthReferencePanelState.ts` 334.
+- Its first split landed on main (`af24ff237`): host 269 lines / 9,654 B plus five parts, 58,495 B in all, over the old 49,136 B cap. Three parts were over 300 lines: `HealthReferencePdfFolder.tsx` 335, `useHealthReferencePanelActions.ts` 425, `useHealthReferencePanelState.ts` 334.
 - For this file the +5.0% cap and the 300-line rule could not both hold: a dedupe pass gave 55,001 B with two parts still over 300 lines, and splitting under 300 lines gives about 63,838 B.
 - So a second pass splits those three parts under 300 lines, inside the raised 65,000 B cap. This applies to this one file only. Every other file keeps the +5.0% cap and the parts-under-300-lines rule.
+
+## Closed: HealthReferencePanel second pass (2026-12-29 09:33)
+
+- The second pass landed on main `6a4218a03`: host 269 lines / 9,654 B, eleven files in all, **61,141 B** against the 65,000 B cap, every file under 300 lines (largest: `useHealthReferencePanelActionsFolder.ts`, 283).
+- Export path and props unchanged; render, gates, build, chunk, budget and module checks pass. Wire entry `ea80358cf`.
+- The row is closed. No further part of this file is open.
 
 ## Record
 
