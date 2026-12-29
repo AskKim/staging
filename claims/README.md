@@ -35,7 +35,7 @@ holds:
 
 - Everyone else leaves that plan alone.
 - When two live claim files name the same plan, both files are named by the check; neither chat starts, and one takes another plan.
-- Delete the claim when the plan lands. When the whole plan lands, move it to `plans/completed/`.
+- Delete the claim when the plan lands. When the whole plan lands, delete the plan file from `plans/` in the same run.
 - If you stop without finishing, delete the claim and say where you stopped in the plan itself.
 
 ## Old plan-named claim files
@@ -48,7 +48,7 @@ holds:
 
 - A plan or work order inside an AI Studio folder on `main` belongs to AI Studio only. Leave it alone. It is not claimed here.
 - Work chats keep a plan in `plans/`. Do not copy a plan into `AskKim/A3-5`.
-- `plans/completed/` is history for audits. Do not pick work from it.
+- A finished plan is deleted, not archived. Do not keep a copy of it.
 
 ## Before you pick work
 

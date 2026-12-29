@@ -5,4 +5,4 @@
 - `claims/` one small file per claimed plan. Read [`claims/README.md`](claims/README.md) before you pick work from `plans/`.
 
 Living docs and ideas live in `AskKim/buffy` (renamed from `AskKim/Docs` on 2026-12-16). Staging stays here. The recap template and the two audit reports that were in `staging/` moved to `AskKim/buffy` on 2026-12-16.
-- `plans/` is the permanent home for A3-5 work orders and handoffs. Work chats treat it as read-only; a plan edit goes on the wire for an assistant to apply. Finished plans move to `plans/completed/`.
+- `plans/` is the permanent home for A3-5 work orders and handoffs. Work chats treat it as read-only; a plan edit goes on the wire for an assistant to apply. A finished plan is deleted in the run that finishes it. `plans/completed/` is retired.
