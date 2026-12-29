@@ -7,7 +7,7 @@ tier: small
 goal: Fix audit rows R4-R6 without touching workflows, boot locks, or owner-gated decisions.
 rules: "Follow plans/WO-COMMON.md, docs/user-terms/WORK_ORDER_PROTOCOL.md, AGENTS.md §5.3 & §8. 1 row = 1 commit; land through the Merge Train."
 status:
-  - "[TODO] R4 | src/storage/cloudAppFolderSync/runner.ts:301,308-318 and src/storage/cloudAppFolderSync/httpHelpers.ts:126-146 | Hoist own-chunk RegExp out of loop; reject oversized download before full buffering when sizeBytes is missing (check Content-Length/stream cap); in listPagedFiles verify parsed.next has same origin as firstUrl before sending Bearer token."
+  - "[DONE] R4 | src/storage/cloudAppFolderSync/runner.ts:301,308-318 and src/storage/cloudAppFolderSync/httpHelpers.ts:126-146 | Hoist own-chunk RegExp out of loop; reject oversized download before full buffering when sizeBytes is missing (check Content-Length/stream cap); in listPagedFiles verify parsed.next has same origin as firstUrl before sending Bearer token — DONE 2026-12-29: commit `ff6816cc3`, merge `e0251ce55`."
   - "[TODO] R5 | .oxlintrc.json:10-16 and public/desktop-print.js:9-10 | Remove stale src/features/document-export/printStagePresenters.ts override and update desktop-print.js comment to reference @askkim/offline-pwa-engine."
   - "[TODO] R6 | src/app/pedigreeCalendarClient.ts:187-209 | Verify zero app callers via rg, remove obsolete Firebase-era initGoogleCalendarAuth and signInGoogleCalendar exports, and update src/app/__tests__/lazyGoogleCalendarClient.test.ts and src/hooks/__tests__/utilsFeaturesAppResiduals.test.tsx."
 verify:
