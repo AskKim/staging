@@ -1,18 +1,18 @@
 id: DEV-PRECACHE-ROOM-1
 id_prefix_form: dev-precache-room-2026-12-30
-title: Free real room in the dev precache without touching a budget file, then word the two blocked module rows
+title: Free real room in the dev precache without touching a budget file, then word the three blocked module rows
 repo: AskKim/A3-5
 tier: single
-status: open, written 2026-12-30 13:20 by Nora
+status: open, written 2026-12-30 13:20 by Nora, finding D added 13:30
 blocked: >
   Nothing external. This is ready for one work chat to claim. Do not raise a budget, a ceiling or a
   gate pin; the room has to come from real bytes.
 source: >
   The module-row chain (`src/app/moduleReferenceTable.ts`) walked `cages`, `wool`, `storage-forecast`
-  and `rescue-bundle` and fixed them. Two rows were then walked and found wrong, and could not be
-  worded: `withdrawal-poster` and `scoped-cache-reset`. The exact dev precache now measures
-  5,142,527 B of 5,142,528 B, so 1 B is all the room there is. The last two row fixes were paid for by
-  tightening other rows, and that well is now dry.
+  and `rescue-bundle` and fixed them. Three rows were then walked and found wrong, and could not be
+  worded: `withdrawal-poster`, `scoped-cache-reset` and `linebreeding-map`. The exact dev precache now
+  measures 5,142,527 B of 5,142,528 B, so 1 B is all the room there is. The last two row fixes were
+  paid for by tightening other rows, and that well is now dry.
 
 findings:
   - id: DEV-PRECACHE-ROOM-1-A
@@ -44,6 +44,16 @@ findings:
       `Database Health, Photo Pruner & Cache Recovery`, not `cache recovery card`. The hide note
       leaves out what stays: `Reset DB Connection (Keep Data)`,
       `Purge Stale Caches + Retain Backup` and `Purge & Rebuild Local DB (Auto-Backup First)`.
+  - id: DEV-PRECACHE-ROOM-1-D
+    state: open, added 2026-12-30 13:30 by Nora
+    what: >
+      `linebreeding-map` row gaps (walked 2026-12-30 at `fbcb5d388`): the row names badges, counts and
+      branch highlighting, but not the `Linebreeding Map` on/off toggle, the `Repeated ancestors`
+      legend, `Clear highlight` and Escape, the status messages, or the empty state `0 repeated` /
+      `No repeated ancestors in this 4-generation tree.` It also does not say the map has no launcher
+      and no Quick-Jump entry and is reached only from the Pedigree canvas. Separately, the row has
+      `hideEffect: 'launcher'` while this module has no launcher; hiding it removes in-canvas Pedigree
+      controls and the overlay, so the effect class is wrong.
 
 rows:
   - id: S1
@@ -60,17 +70,21 @@ rows:
       Record the exact precache number before and after, the file or files that paid for it, and why
       the trim is safe. Run `npm run verify:bundle-budget`, `npm run verify:gates -- --skip-build`,
       `npm run verify:live-docs`, `npm run verify:landing-tree` and `keeperSettingsSectionNames.test.ts`.
-      Land through the Merge Train and read the row back from `origin/main`.
+      Land through the Merge Train and read the number back from `origin/main`.
   - id: S2
     state: open, after S1 has landed and only if it left room
     build: >
-      Word the two rows above to match the app, using the app's own words and nothing invented. Keep
-      the existing row shape: a summary line and a hide note. Do not write a reason for a hidden
-      module in Kim's voice, and do not describe a feature that does not exist. Change those two rows
-      and no others.
+      Word the three rows above (`withdrawal-poster`, `scoped-cache-reset`, `linebreeding-map`) to
+      match the app, using the app's own words and nothing invented. Keep the existing row shape: a
+      summary line and a hide note. Fix `linebreeding-map`'s `hideEffect` class to match what hiding
+      really does. Do not write a reason for a hidden module in Kim's voice, and do not describe a
+      feature that does not exist. Change those three rows and no others.
     proof: >
-      Read both rows back from `origin/main` and quote them. Run the same checks as S1. If the words
-      do not fit even after S1, stop and report the byte cost of each sentence so Kim can choose.
+      Read all three rows back from `origin/main` and quote them. Run the same checks as S1. If the
+      words do not fit even after S1, stop and report the byte cost of each sentence so Kim can choose.
+
+held:
+  - "The letter-only hierarchy labels on the Pedigree canvas before Gen 4 is expanded are a real visible defect in app code. Not this order; held for Kim."
 
 notes:
   - "Wording of a row is Nora's call; a ceiling, budget or test gate is Kim's and is never edited here."
