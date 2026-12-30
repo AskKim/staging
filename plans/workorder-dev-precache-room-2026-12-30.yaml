@@ -1,0 +1,77 @@
+id: DEV-PRECACHE-ROOM-1
+id_prefix_form: dev-precache-room-2026-12-30
+title: Free real room in the dev precache without touching a budget file, then word the two blocked module rows
+repo: AskKim/A3-5
+tier: single
+status: open, written 2026-12-30 13:20 by Nora
+blocked: >
+  Nothing external. This is ready for one work chat to claim. Do not raise a budget, a ceiling or a
+  gate pin; the room has to come from real bytes.
+source: >
+  The module-row chain (`src/app/moduleReferenceTable.ts`) walked `cages`, `wool`, `storage-forecast`
+  and `rescue-bundle` and fixed them. Two rows were then walked and found wrong, and could not be
+  worded: `withdrawal-poster` and `scoped-cache-reset`. The exact dev precache now measures
+  5,142,527 B of 5,142,528 B, so 1 B is all the room there is. The last two row fixes were paid for by
+  tightening other rows, and that well is now dry.
+
+findings:
+  - id: DEV-PRECACHE-ROOM-1-A
+    state: open
+    what: >
+      The dev preview precache sits 1 B under its ceiling. Any honest row wording that adds a control
+      name, a warning sentence or a hide note cannot land. Earlier room came from real trims (the
+      shared generated filename lists in `scripts/vite-plugin-shared-map-deps.ts` saved 12,855 B), so
+      the ask here is for one more real trim of the same kind.
+  - id: DEV-PRECACHE-ROOM-1-B
+    state: open
+    what: >
+      `withdrawal-poster` row gaps (walked 2026-12-30 at `fbcb5d388`): the row says only
+      `Active withdrawal hold barn poster.` The app shows a Species Hub strip labelled
+      `Rabbit withdrawal holds` with a `Print Hold Board` button, a preview modal titled
+      `Withdrawal Hold Board — Rabbit` with `Share HTML File`, `Save HTML File` and `Print`, a clean
+      empty-state sheet when no holds are active, and `CLEAR DATE MISSING — HOLD` when a clear date is
+      missing. Herd keeps `Sort: Withdrawal Clear Date` while hidden. The row also calls it a poster
+      where the app says board.
+  - id: DEV-PRECACHE-ROOM-1-C
+    state: open
+    what: >
+      `scoped-cache-reset` row gaps (walked 2026-12-30 at `fbcb5d388`): the row claims it lists the
+      service workers for this deployment path, but the app only counts them
+      (`Service workers for this path: 1 to unregister; 1 other-scope worker(s) stay.`). It names no
+      buttons (`Clear App Shell Cache`, `Confirm Clear App Cache`, `Cancel`), does not say clearing is
+      two-step and cancellable with Escape, and leaves out the confirmation warning, the result
+      sentence and the skipped `pedigree-manual-offline` cache. The card is titled
+      `Database Health, Photo Pruner & Cache Recovery`, not `cache recovery card`. The hide note
+      leaves out what stays: `Reset DB Connection (Keep Data)`,
+      `Purge Stale Caches + Retain Backup` and `Purge & Rebuild Local DB (Auto-Backup First)`.
+
+rows:
+  - id: S1
+    state: open
+    build: >
+      Find and land real dev-precache savings, without changing any budget file, ceiling, floor or gate
+      pin. Ideas that match what already worked here: another build-only plugin that shares generated
+      data, a lazy import that moves a rarely opened panel out of the precache set, a duplicated
+      string table, or a small module folded into its only caller. Measure before and after with the
+      real build. Aim for at least 1,200 B of spare room so wording has somewhere to go. Keep the app
+      working: no feature may leave the keeper build, no route may break, and no hidden module may
+      start shipping to save bytes.
+    proof: >
+      Record the exact precache number before and after, the file or files that paid for it, and why
+      the trim is safe. Run `npm run verify:bundle-budget`, `npm run verify:gates -- --skip-build`,
+      `npm run verify:live-docs`, `npm run verify:landing-tree` and `keeperSettingsSectionNames.test.ts`.
+      Land through the Merge Train and read the row back from `origin/main`.
+  - id: S2
+    state: open, after S1 has landed and only if it left room
+    build: >
+      Word the two rows above to match the app, using the app's own words and nothing invented. Keep
+      the existing row shape: a summary line and a hide note. Do not write a reason for a hidden
+      module in Kim's voice, and do not describe a feature that does not exist. Change those two rows
+      and no others.
+    proof: >
+      Read both rows back from `origin/main` and quote them. Run the same checks as S1. If the words
+      do not fit even after S1, stop and report the byte cost of each sentence so Kim can choose.
+
+notes:
+  - "Wording of a row is Nora's call; a ceiling, budget or test gate is Kim's and is never edited here."
+  - "No finding page and no finding index rows: `docs/agent/findings/` is under Kim's ruling after the 2026-12-30 sweep deleted it."
