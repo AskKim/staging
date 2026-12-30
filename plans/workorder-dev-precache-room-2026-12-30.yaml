@@ -3,7 +3,7 @@ id_prefix_form: dev-precache-room-2026-12-30
 title: Free real room in the dev precache without touching a budget file, then word the three blocked module rows
 repo: AskKim/A3-5
 tier: single
-status: open, written 2026-12-30 13:20 by Nora, finding D added 13:30
+status: DONE 2026-12-30 15:30 CT by Nora. S1 and S2 landed on A3-5 main at `6722e395e`; dev precache 5,104,985 B of 5,142,528 B, 37,543 B spare. Written 13:20 by Nora, finding D added 13:30.
 blocked: >
   Nothing external. This is ready for one work chat to claim. Do not raise a budget, a ceiling or a
   gate pin; the room has to come from real bytes.
@@ -16,14 +16,14 @@ source: >
 
 findings:
   - id: DEV-PRECACHE-ROOM-1-A
-    state: open
+    state: DONE 2026-12-30 15:30 (S1 `4cfc08469` merged `c53d9256d`, 2,299 B saved, plus other main landings)
     what: >
       The dev preview precache sits 1 B under its ceiling. Any honest row wording that adds a control
       name, a warning sentence or a hide note cannot land. Earlier room came from real trims (the
       shared generated filename lists in `scripts/vite-plugin-shared-map-deps.ts` saved 12,855 B), so
       the ask here is for one more real trim of the same kind.
   - id: DEV-PRECACHE-ROOM-1-B
-    state: open
+    state: DONE 2026-12-30 15:30 (S2 `cadb2b1c64` merged `6722e395e`)
     what: >
       `withdrawal-poster` row gaps (walked 2026-12-30 at `fbcb5d388`): the row says only
       `Active withdrawal hold barn poster.` The app shows a Species Hub strip labelled
@@ -33,7 +33,7 @@ findings:
       missing. Herd keeps `Sort: Withdrawal Clear Date` while hidden. The row also calls it a poster
       where the app says board.
   - id: DEV-PRECACHE-ROOM-1-C
-    state: open
+    state: DONE 2026-12-30 15:30 (S2 `cadb2b1c64` merged `6722e395e`)
     what: >
       `scoped-cache-reset` row gaps (walked 2026-12-30 at `fbcb5d388`): the row claims it lists the
       service workers for this deployment path, but the app only counts them
@@ -45,7 +45,7 @@ findings:
       leaves out what stays: `Reset DB Connection (Keep Data)`,
       `Purge Stale Caches + Retain Backup` and `Purge & Rebuild Local DB (Auto-Backup First)`.
   - id: DEV-PRECACHE-ROOM-1-D
-    state: open, added 2026-12-30 13:30 by Nora
+    state: DONE 2026-12-30 15:30 (S2; new `controls` hide effect class added, `Hides its controls`), added 2026-12-30 13:30 by Nora
     what: >
       `linebreeding-map` row gaps (walked 2026-12-30 at `fbcb5d388`): the row names badges, counts and
       branch highlighting, but not the `Linebreeding Map` on/off toggle, the `Repeated ancestors`
@@ -57,7 +57,7 @@ findings:
 
 rows:
   - id: S1
-    state: open
+    state: DONE 2026-12-30 15:30, landed `4cfc08469` (merge `c53d9256d`): 16 manual chunk labels trimmed in `vite.config.ts`, 5,142,527 B -> 5,140,228 B
     build: >
       Find and land real dev-precache savings, without changing any budget file, ceiling, floor or gate
       pin. Ideas that match what already worked here: another build-only plugin that shares generated
@@ -72,7 +72,7 @@ rows:
       `npm run verify:live-docs`, `npm run verify:landing-tree` and `keeperSettingsSectionNames.test.ts`.
       Land through the Merge Train and read the number back from `origin/main`.
   - id: S2
-    state: open, after S1 has landed and only if it left room
+    state: DONE 2026-12-30 15:30, landed `cadb2b1c64` (merge `6722e395e`): three rows worded, read back at 5,104,985 B with 37,543 B spare
     build: >
       Word the three rows above (`withdrawal-poster`, `scoped-cache-reset`, `linebreeding-map`) to
       match the app, using the app's own words and nothing invented. Keep the existing row shape: a
