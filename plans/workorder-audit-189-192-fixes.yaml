@@ -1,0 +1,23 @@
+id: AUDIT-189-192-FIXES
+title: Fix Kim's answers to audits 189-192
+repo: AskKim/A3-5
+plans_repo: AskKim/staging
+tier: small
+goal: Fix the six audit rows from Kim's 2026-12-30 answers, stopping rows that moved to an extracted plugin and rows already on main.
+rules: "Follow docs/user-terms/WORK_ORDER_PROTOCOL.md, AGENTS.md §5.3 & §8. Claim whole plan in AskKim/staging claims/ before first edit. 1 row = 1 commit; stop a row whose fix lives in an extracted plugin."
+status:
+  - "[TODO] 1 | src/domain/reportGenerators/reportHelpers.ts:79 | formatWeightRatePerDay shows oz/day for lbs_oz/lbs_oz_hash like Growth lab."
+  - "[TODO] 2 | src/domain/economicsLedger.ts:179 | STOP: now in extracted plugin @askkim/pedigree-economics (AskKim/pedigree-economics)."
+  - "[TODO] 3 | src/domain/economicsLedger.ts:603 | Already fixed on main in aa3e7e7d8; code now in extracted plugin @askkim/pedigree-economics."
+  - "[TODO] 4 | src/domain/calendarImportApply.ts:249 & src/components/CalendarImportModal.tsx:589 | Due back-calculation and review chores use dam-first effective breed profile."
+  - "[TODO] 5 | src/domain/models/helpers.ts:1213 | Already on main in 064aecce4 (calendar-month junior age)."
+  - "[TODO] 6 | src/domain/reportGenerators/reportHelpers.ts:22 & healthReports.ts:356 | Age at loss uses calendar months via month-shift helper."
+verify:
+  web_ts: "npx tsc --noEmit && npx vitest run src/domain/__tests__/reportModules.test.ts src/domain/__tests__/weightUnitSingleSource.test.ts src/domain/__tests__/reportGenerators.test.ts src/domain/__tests__/calendarImportApply.test.ts src/domain/__tests__/calendarImportTasks.test.ts src/domain/__tests__/modelsHelpers.test.ts && npm run verify:test-baseline"
+constraints:
+  - "Do not edit boot-locked files (src/main.tsx, src/App.tsx, index.html), AGENTS.md, GEMINI.md, prompts/master_system_prompt.md, workflows, deploy files, or @askkim/offline-pwa-engine pin."
+  - "No new dependencies, no as any / @ts-ignore / @ts-expect-error, no gate/cap/ceiling changes, no new dev preview edges."
+  - "Do not touch extracted plugin repos (AskKim/pedigree-economics lives outside A3-5)."
+  - "Land each row via queue-* branch + npm run land -- --no-wait; never push direct to main or AskKim/Pedigree."
+verified: "tsc=pending | test=pending | build=pending"
+next_action: "Start row 1 at src/domain/reportGenerators/reportHelpers.ts:79."
