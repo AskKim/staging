@@ -1,7 +1,10 @@
 <!-- SPDX-FileCopyrightText: 2024-2026 AskKim -->
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- DO_NOT_REMOVE_WITHOUT_CONFIRMATION: true -->
 
 # AI Studio Snapshot State (`state-aistudio.md`)
+
+> **DO NOT DELETE** — Keep this file across rounds (protected by owner instruction, 2026-12-30).
 
 > **⚠️ SCOPE NOTICE — AI Studio Lean Snapshot Only:**  
 > This file describes the **temporary lean AI Studio snapshot** (`.ai-studio-slim-meta.json` present) where the brainstorming session ran.  

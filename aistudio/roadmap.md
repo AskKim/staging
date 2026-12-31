@@ -1,7 +1,10 @@
 <!-- SPDX-FileCopyrightText: 2024-2026 AskKim -->
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- DO_NOT_REMOVE_WITHOUT_CONFIRMATION: true -->
 
 # Product Roadmap & Standing Decisions — The Free Pedigree Project
+
+> **DO NOT DELETE** — Keep this file across rounds (protected by owner instruction, 2026-12-30).
 
 **Last updated:** 2026-12-30  
 **Scope:** Durable, **repo-wide** product direction, release stages, owner philosophies, confirmed decisions, and brainstorming progress. *(For temporary AI Studio lean-snapshot metadata & gotchas, see `aistudio-io/state-aistudio.md` — ignore that file if you are working in the full repository.)*

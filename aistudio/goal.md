@@ -1,7 +1,10 @@
 <!-- SPDX-FileCopyrightText: 2024-2026 AskKim -->
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- DO_NOT_REMOVE_WITHOUT_CONFIRMATION: true -->
 
 # Brainstorming Session Goal
+
+> **DO NOT DELETE** — Keep this file across rounds (protected by owner instruction, 2026-12-30).
 
 For the durable product roadmap, release stages, owner philosophies, confirmed decisions, and brainstorming progress, see **`aistudio-io/roadmap.md`**. For temporary AI Studio lean-snapshot metadata and gotchas (AI Studio only — ignore in the full repo), see **`aistudio-io/state-aistudio.md`**.
 
