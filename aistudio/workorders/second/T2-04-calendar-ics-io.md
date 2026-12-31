@@ -41,9 +41,10 @@
   - `src/app/pedigreeCalendarClient.ts:37` & `src/components/settings-sync/calendarSection/CalendarSectionPart4.tsx:16` — import `.ics` builders from `@askkim/pedigree-calendar/calendarExport`.
   - `src/app/ports/incomingFile.tsx` — incoming-file intake contract (`IDEA-288`).
 - **`[PACKED]` (read on `A3-5`):** `src/domain/calendarImportMatching.ts`, `src/domain/calendarImportSettings.ts`, `src/domain/calendarImportApply.ts`, `src/domain/calendarImportTasks.ts`, `src/domain/calendarImportSample.ts` *(note: `calendarImport.ts` and `calendarImportPlan.ts` do NOT exist)*.
-- **External / Submodule packages:**
-  - `.ics` parser: `@features/ics-calendar/icsReader` (`packages/engine/src/features/ics-calendar/icsReader.ts` & `index.ts`).
-  - `.ics` export builders: `@askkim/pedigree-calendar/calendarExport` (`src/domain/calendarExport.ts` was extracted here).
+- **External / Submodule packages (see `README.md` §4):**
+  - `.ics` parser: `@features/ics-calendar/icsReader`, home repo `AskKim/offline-pwa-engine` `src/features/ics-calendar/` (`icsReader.ts` & `index.ts`).
+  - `.ics` export builders: `@askkim/pedigree-calendar/calendarExport`, home repo `AskKim/pedigree-calendar` `src/plugin/src/domain/calendarExport.ts` + `calendarExport/*.ts` (`src/domain/calendarExport.ts` was extracted here).
+  - Still local code in `AskKim/A3-5`: `calendarImportMatching.ts`, `calendarImportSettings.ts` and `calendarImportApply.ts`. `calendarImportTasks.ts` also lives in `AskKim/pedigree-tasks` at `src/plugin/src/domain/calendarImportTasks.ts`; change the plugin copy and the `AskKim/A3-5` copy together, then bump, publish and re-pin.
 
 ---
 
@@ -72,7 +73,7 @@
 4. **Checkpoint:** Parser unit tests covering every format above (with/without prefix, `x`/`×`, extra spaces, case-sensitive ear IDs, reversed Sire/Dam). Run `npx tsc --noEmit && npx vitest run --changed --passWithNoTests`.
 
 ## Slice T2-04c — NEW: Parse Non-Pairing Dated Titles Into Species Tasks
-**Edit (3–4 files):** `src/domain/calendarImportMatching.ts` `[PACKED]`, `src/domain/calendarImportApply.ts` `[PACKED]`, `src/domain/calendarImportTasks.ts` `[PACKED]` + unit test *(check `icsReader.ts` for `CATEGORIES` support; keep `@features/ics-calendar` livestock-free!)*
+**Edit (A3-5 + plugin):** `src/domain/calendarImportMatching.ts` `[PACKED]` and `src/domain/calendarImportApply.ts` `[PACKED]` on `AskKim/A3-5`; `AskKim/pedigree-tasks` `src/plugin/src/domain/calendarImportTasks.ts` with its `AskKim/A3-5` copy + unit test *(check `icsReader.ts` for `CATEGORIES` support; keep `@features/ics-calendar` livestock-free!)*
 
 1. Extend `calendarImportMatching.ts`, `calendarImportApply.ts`, and `calendarImportTasks.ts` so non-pairing `VEVENT` entries classify as **candidate tasks** instead of dropping into `counts.notPairing`:
    - Parse species from leading `calendarCode` (`RAB - …`), trailing bracket tag (`… [Rabbit]`), or `CATEGORIES` from `icsReader.ts`.
@@ -103,7 +104,7 @@
 ## Slice T2-04e — Export Round-Trip & Incoming-File Hookup (`IDEA-266`, `IDEA-272`, `IDEA-288`)
 **Edit (1–2 files):** `src/app/ports/incomingFile.tsx` (only if `.cal` / `VCALENDAR` hookup needed) + round-trip test
 
-1. Verify round-trip symmetry across `@askkim/pedigree-calendar/calendarExport` (`src/app/pedigreeCalendarClient.ts:37`, `CalendarSectionPart4.tsx:16`) and `CalendarSectionPart3.tsx:248`: export tasks → import back into `CalendarImportModal` → **every** task matches its original species and starts on `Skip` (zero duplicates).
+1. Verify round-trip symmetry across `@askkim/pedigree-calendar/calendarExport` (home repo `AskKim/pedigree-calendar`; `src/app/pedigreeCalendarClient.ts:37`, `CalendarSectionPart4.tsx:16`) and `CalendarSectionPart3.tsx:248`: export tasks → import back into `CalendarImportModal` → **every** task matches its original species and starts on `Skip` (zero duplicates).
 2. Confirm `src/app/pedigreeTasksIcsFeed.ts` stays intact and off the boot path (`hq-m-retire-tasks-ics`).
 3. Verify `src/app/ports/incomingFile.tsx` (`IDEA-288` / `IDEA-208`) recognizes `.ics`/`.cal` cleanly for `fourth/T2-05-file-converter-intake.md`.
 4. **End-of-WO Check:**

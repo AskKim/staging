@@ -13,6 +13,7 @@
 
 ## Ground Truth (Verified Paths)
 
+- **Plugin home (see `README.md` §4):** the Tasks code lives in `AskKim/pedigree-tasks` at `src/plugin/src/` (`@askkim/pedigree-tasks` `0.1.0-alpha.4`), including `domain/importers/taskCsvImport.ts`, `domain/recurringChore.ts`, `domain/calendarImportTasks.ts`, `domain/taskSnooze.ts` and `components/tasks/TasksCsvImportCard.tsx`. `recurringChore.ts` in `AskKim/A3-5` is already a shim; the other files are still local copies there. Change the plugin repo copy and the `AskKim/A3-5` copy together, then bump, publish and re-pin.
 - **On disk:**
   - `src/components/tasks/TasksCsvImportCard.tsx` (176 lines) — previews Task List Spreadsheet (`.csv`) before saving via `planTaskCsvImport` (`@domain/importers/taskCsvImport`), enforces `MAX_CSV_TEXT_BYTES`, uses `useAsyncSubmitLock`. Preview shows only first 5 rows (`:136–144`) without surfacing skipped/duplicate row counts.
   - `src/components/ImportExportHubScreen.tsx:89` — wires `'tasks-csv'` export (`csv-exporter`).
@@ -21,12 +22,12 @@
   - `src/components/settings-sync/calendarSection/CalendarSectionPart3.tsx:248` — previews task `.ics` title format (`... [${spLabel}]`).
   - `src/app/pedigreeCalendarClient.ts:37` — imports `.ics` builders from `@askkim/pedigree-calendar/calendarExport`.
 - **`[PACKED]` (read on `A3-5`):** `src/domain/importers/taskCsvImport.ts`, `src/domain/csvExport.ts` (Task List CSV exporter), `src/domain/recurringChore.ts` (`FIX-040` sidecar backup risk).
-- **External package (NOT `src/domain/calendarExport.ts`):** `@askkim/pedigree-calendar/calendarExport` (`node_modules/@askkim/pedigree-calendar/src/calendarExport.ts` + `calendarExport/taskIcsBuilder.ts`, `taskTitlesAndDeepLinks.ts`).
+- **External package (NOT `src/domain/calendarExport.ts`):** `@askkim/pedigree-calendar/calendarExport`, home repo `AskKim/pedigree-calendar` `src/plugin/src/domain/calendarExport.ts` + `calendarExport/taskIcsBuilder.ts`, `taskTitlesAndDeepLinks.ts`.
 
 ---
 
 ## Slice T2-03a — Tasks CSV Round-Trip Parity & Preview Reporting
-**Edit (2–3 files):** `src/domain/importers/taskCsvImport.ts` `[PACKED]`, `src/domain/csvExport.ts` `[PACKED]` (if export columns missing), `src/components/tasks/TasksCsvImportCard.tsx` + test
+**Edit (plugin + A3-5):** `AskKim/pedigree-tasks` `src/plugin/src/domain/importers/taskCsvImport.ts` and `src/plugin/src/components/tasks/TasksCsvImportCard.tsx` with their `AskKim/A3-5` copies; `src/domain/csvExport.ts` `[PACKED]` on `AskKim/A3-5` only (if export columns missing) + test
 
 1. Read `[PACKED]` `src/domain/importers/taskCsvImport.ts` and the Task List CSV exporter in `[PACKED]` `src/domain/csvExport.ts` on `A3-5`.
 2. Verify every exported Task column (title, species, due date, category, priority, status/completed, linked animal ID/name, notes, recurrence if present) re-imports with zero silent loss and zero `'Rabbit'` fallback.
@@ -34,7 +35,7 @@
 4. **Checkpoint:** Round-trip test: export tasks (open, completed, dated, undated, multi-species, linked animal, quotes/commas) → re-import → verify counts, species tags, and dates match. Run `npx tsc --noEmit && npx vitest run --changed --passWithNoTests`.
 
 ## Slice T2-03b — Recurring Chore Sidecar Backup Check (`FIX-040`)
-**Edit (1–3 files):** `src/domain/recurringChore.ts` `[PACKED]` + backup envelope wiring on `A3-5` + test *(verify/skip if already fixed in `first/T1-12c`)*
+**Edit (plugin):** `AskKim/pedigree-tasks` `src/plugin/src/domain/recurringChore.ts` (the `AskKim/A3-5` file is a shim; leave it) + backup envelope wiring on `AskKim/A3-5` + test *(verify/skip if already fixed in `first/T1-12c`)*
 
 1. Read `[PACKED]` `src/domain/recurringChore.ts` on `A3-5`.
 2. Check whether recurrence rules sit in a sidecar outside the main JSON/SQLite backup envelope (`FIX-040`).
@@ -42,7 +43,7 @@
 4. **Checkpoint:** Test backup → wipe → restore preserves recurring chores and their next-due dates; restore-preview count stays exact (`FIX-092`). Run `npx tsc --noEmit && npx vitest run --changed --passWithNoTests`.
 
 ## Slice T2-03c — `.ics` Task Output Alignment & `pedigreeTasksIcsFeed.ts` Gate (`IDEA-266`, `hq-m-retire-tasks-ics`)
-**Edit (1–2 files):** `src/app/pedigreeTasksIcsFeed.ts` + `@askkim/pedigree-calendar` / wrapper test *(verify/skip `'pedigree Tasks'` if already fixed in `first/T1-11d` `FIX-166`)*
+**Edit (A3-5 + plugin):** `src/app/pedigreeTasksIcsFeed.ts` on `AskKim/A3-5` + `AskKim/pedigree-calendar` `src/plugin/src/domain/calendarExport*` (package `@askkim/pedigree-calendar`) / wrapper test *(verify/skip `'pedigree Tasks'` if already fixed in `first/T1-11d` `FIX-166`)*
 
 1. **Do NOT delete `src/app/pedigreeTasksIcsFeed.ts`** (owner lock until both `calendar` and `shows` plugins ship together).
 2. Inspect `buildIcsCalendarForTasks` in `@askkim/pedigree-calendar/calendarExport` (note: `src/domain/calendarExport.ts` was extracted there) and compare its emitted `SUMMARY`, `DESCRIPTION`, `CATEGORIES`, `DTSTART`, and `VALARM` fields against:
