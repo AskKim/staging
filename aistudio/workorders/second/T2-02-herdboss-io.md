@@ -14,6 +14,7 @@
 
 ## Ground Truth (Verified Paths)
 
+- **Plugin home (see `README.md` §4):** the Herd Boss code lives in `AskKim/pedigree-herdboss` at `src/plugin/src/domain/importers/` (`@askkim/pedigree-herdboss` `0.1.0-alpha.1`), including `herdBossNormalization.ts`, `herdBossSecondaryAndPhotos.ts` and `importerTypes.ts`. `AskKim/A3-5` still has local copies; change both copies together, then bump, publish and re-pin.
 - **On disk:**
   - `src/domain/importers/herdBossImporter.ts` (75 lines) — multi-ZIP importer accepting `.zip`, `.csv`, `.tsv`, `.json` (`:44`).
     - Stale comment (`:12–13`) falsely says *"skips binary photos per Phase 1 guardrails"*, contradicting `:46–48` (*"multi-photo animal galleries with automatic storage optimization"* — `FIX-147`, `FIX-112`).
@@ -24,7 +25,7 @@
 ---
 
 ## Slice T2-02H-a — Clean Stale Comment & Audit Multi-ZIP Passes (`FIX-147`, `FIX-112`)
-**Edit (1–3 files):** `src/domain/importers/herdBossImporter.ts`, `src/domain/importers/herdBossTables.ts` `[PACKED]` (if needed), `src/domain/importers/herdBossRunState.ts` `[PACKED]` (if needed) + test *(verify/skip comment fix if already done in `first/T1-05d` or `first/T1-12d`)*
+**Edit (plugin + A3-5):** `AskKim/pedigree-herdboss` `src/plugin/src/domain/importers/` `herdBossImporter.ts`, `herdBossTables.ts` (if needed), `herdBossRunState.ts` (if needed) and the `AskKim/A3-5` copies + test *(verify/skip comment fix if already done in `first/T1-05d` or `first/T1-12d`)*
 
 1. Fix the contradicting comment in `src/domain/importers/herdBossImporter.ts:12–13` so it matches actual multi-photo staging (`:46–48`).
 2. Read `[PACKED]` `src/domain/importers/herdBossRunState.ts` and `src/domain/importers/herdBossTables.ts` on `A3-5`.
@@ -35,7 +36,7 @@
 4. **Checkpoint:** Unit test `runHerdBossImport` with synthetic 1-ZIP and 2-ZIP archives covering duplicate IDs, cross-archive Sire/Dam refs, weights, treatments, herd locations, and 2 photos (1 valid, 1 corrupt). Run `npx tsc --noEmit && npx vitest run --changed --passWithNoTests`.
 
 ## Slice T2-02H-b — Real Goat Export Parity Verification (`IDEA-230`)
-**Edit (1–2 files):** `src/domain/importers/herdBossTables.ts` `[PACKED]` (only if column gaps found) + redacted-header fixture test
+**Edit (plugin + A3-5):** `AskKim/pedigree-herdboss` `src/plugin/src/domain/importers/herdBossTables.ts` and the `AskKim/A3-5` copy (only if column gaps found) + redacted-header fixture test
 
 1. Inspect real Herd Boss goat export column headers/tables against `herdBossTables.ts`. *(Keep ONLY a synthetic/redacted column-header fixture in tests — **never** commit real breeder personal data!)*
 2. Verify field-by-field parity for:
@@ -47,7 +48,7 @@
 4. **Checkpoint:** Assert `table rows in === previewed count === committed count + explicitly-listed skipped rows with plain-language reason`. Run `npx tsc --noEmit && npx vitest run --changed --passWithNoTests`.
 
 ## Slice T2-02H-c — Herd Boss → CSV / Backup / Binder Bridge Out
-**Edit (1–2 files):** Integration round-trip test + any minimal key-cleanup in `src/domain/importers/herdBossTables.ts` `[PACKED]` / `src/app/animalProfileSchema.ts`
+**Edit (A3-5, plus plugin if needed):** Integration round-trip test + any minimal key-cleanup in `src/app/animalProfileSchema.ts` or `AskKim/pedigree-herdboss` `src/plugin/src/domain/importers/herdBossTables.ts` and its `AskKim/A3-5` copy
 
 1. Verify records imported from Herd Boss export cleanly back out through:
    - Full lossless CSV (`T2-01` `src/app/animalCsvConfig.ts`) with exact species, tags, weights + `weightUnit`, and parents.
@@ -57,7 +58,7 @@
 3. **Checkpoint:** Automated pipeline test: `Herd Boss fixture` → import → `serializeAnimalProfiles` / CSV export → re-import → zero lost animals, breedings, weights, or treatments. Run `npx tsc --noEmit && npx vitest run --changed --passWithNoTests`.
 
 ## Slice T2-02H-d — Singleton vs. Litter Language Check (`IDEA-245`)
-**Edit (1–2 files):** Herd Boss preview/summary copy in `src/domain/importers/herdBossRunState.ts` `[PACKED]` and/or `src/components/external-importer/useExternalImporterBindings.tsx` *(reuse `formatCountNoun` from `@domain/models`; pair with `first/T1-11`)*
+**Edit (A3-5, plus plugin if needed):** Herd Boss preview/summary copy in `src/components/external-importer/useExternalImporterBindings.tsx` and/or `AskKim/pedigree-herdboss` `src/plugin/src/domain/importers/herdBossRunState.ts` with its `AskKim/A3-5` copy *(reuse `formatCountNoun` from `@domain/models`; pair with `first/T1-11`)*
 
 1. Check Herd Boss birth/breeding records when `liveCount === 1` (single kid/lamb/calf) vs multi-offspring litter.
 2. Ensure import summary, preview rows, and downstream species breeding copy never print broken plurals (`"1 live kids"`, `"1 hatchs"`) or rabbit-only `"litter"` wording for singleton-birthing species (use `formatCountNoun` from `@domain/models`).

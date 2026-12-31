@@ -18,6 +18,7 @@
 
 ## Ground Truth (Verified Paths)
 
+- **Plugin home (see `README.md` §4):** the Evans code lives in `AskKim/pedigree-evans` at `src/plugin/src/domain/importers/evans/` (`@askkim/pedigree-evans` `0.1.0-alpha.2`). `evansXml.ts` in `AskKim/A3-5` is already a shim; `evansReader.ts`, `evansWriter.ts`, `evansImporter.ts` and `evansPreview.ts` are still local copies there. Change the plugin repo copy and the `AskKim/A3-5` copy together, then bump, publish and re-pin.
 - **On disk:**
   - `src/domain/importers/evans/evansWriter.ts` (139 lines):
     - `:27–36` defines 8 `EMPTY_SECTIONS`: `Contacts`, `Winnings`, `Litters`, `CritterWeights`, `LitterWeights`, `Mileage`, `PictureMap`, `Wool` — all emitted empty today.
@@ -32,7 +33,7 @@
 ---
 
 ## Slice T2-02E-a — Audit `evansReader.ts` Against `evansWriter.ts`
-**Edit (1–2 files):** `src/domain/importers/evans/evansWriter.ts` (if control-char escaping needs fix) + Evans round-trip test *(read `[PACKED]` `src/domain/importers/evans/evansReader.ts` first)*
+**Edit (plugin + A3-5):** `AskKim/pedigree-evans` `src/plugin/src/domain/importers/evans/evansWriter.ts` and the `AskKim/A3-5` copy (if control-char escaping needs fix) + Evans round-trip test *(read `[PACKED]` `src/domain/importers/evans/evansReader.ts` first)*
 
 1. Read `[PACKED]` `src/domain/importers/evans/evansReader.ts` on `A3-5` and compare every tag, date format, weight unit, `Storage_Area` string, and sex string (`Buck`/`Doe` vs other species) against `evansWriter.ts`.
 2. Flag any unconfirmed/ambiguous XML tag under **`hq-j-evans-xml-tags`** instead of guessing.
@@ -40,7 +41,7 @@
 4. **Checkpoint:** Automated round-trip test (`buildEvansXml` → `evansReader`) confirms 100% of current 18 `Animals` fields survive unchanged. Run `npx tsc --noEmit && npx vitest run --changed --passWithNoTests`.
 
 ## Slice T2-02E-b — Populate Matching Non-Empty Sections (Keep `Wool` Empty)
-**Edit (1–2 files):** `src/domain/importers/evans/evansWriter.ts` + Evans round-trip test
+**Edit (plugin + A3-5):** `AskKim/pedigree-evans` `src/plugin/src/domain/importers/evans/evansWriter.ts` and the `AskKim/A3-5` copy + Evans round-trip test
 
 1. For each section in `EMPTY_SECTIONS` (`evansWriter.ts:27–36`) that matches data this app stores **and** whose exact tags are confirmed by `evansReader.ts` / real Evans XML (`Contacts`, `Winnings`, `Litters`, `CritterWeights`, `LitterWeights`, `Mileage`, `PictureMap`), emit matching `<Record>` entries sparsely (omitting empty values).
 2. **Keep `<Wool></Wool>` parked/empty** (non-negotiable owner lock).
@@ -48,7 +49,7 @@
 4. **Checkpoint:** Round-trip test verifies populated sections import cleanly back in with zero dropped animals or broken `SireKey`/`DamKey` parent links. Run `npx tsc --noEmit && npx vitest run --changed --passWithNoTests`.
 
 ## Slice T2-02E-c — Species Safety & Export Gate Verification
-**Edit (1–2 files):** `src/domain/importers/evans/evansWriter.ts`, `src/domain/importers/evans/evansImporter.ts` (if needed) + test
+**Edit (plugin + A3-5):** `AskKim/pedigree-evans` `src/plugin/src/domain/importers/evans/evansWriter.ts`, `evansImporter.ts` (if needed) and the `AskKim/A3-5` copies + test
 
 1. Remove silent `'Rabbit'` fallback (`evansWriter.ts:107`) — require an explicit species or return an honest refusal/prompt when workspace has no species configured.
 2. Verify multi-species exports write one species per file cleanly without forcing rabbit-only sex labels if `evansReader.ts` supports neutral terms (confirm against `evansReader.ts` / `hq-j-evans-xml-tags`).
