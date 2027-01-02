@@ -6,22 +6,26 @@ Written 2027-01-02 by Casey for Kim. Pick this up: Helium, Neon, or any teammate
 
 Kim reported a risk: repo files must not say the teammates are "Buffy" (or "Buffy's") and must not name Freebuff. The one exception is the name of the repository `AskKim/buffy` itself, and paths into it.
 
+Kim's wording rules (2027-01-02):
+- Write it the way a human teammate would write it. Kim talks to the team as people, never as "the chat". **Never write "the chat" or "the bot".**
+- A teammate is written as a person: "a teammate", "the author", "the reviewer", or a plain role that fits the sentence.
+- The product is written as "the app" or "the runner".
+- Personal names (Casey, Bea, Bo, Dana, Nora, Buffy) do not belong in A3-5 or Pedigree. Names are allowed only in `AskKim/buffy` and in Kim's artifacts.
+
 ## Scope
 
 - Only `AskKim/Pedigree`. Do not touch `AskKim/A3-5`, `AskKim/A3-6` (Kim is deleting it), or the AI Studio repo (Kim is wiping and recutting it from A3-5).
 - Survey of Pedigree `main` on 2027-01-02: **254 files** carry at least one hit. 177 files contain `freebuff` (any case, 1,603 lines); 121 files contain `buffy` wording, most of which is the allowed repo name.
 - Re-scan after the patch must show **zero** hits for `freebuff` (any case) and for `buffy`/`Buffy`/`Buffy's` outside the allowed repo-name forms (`AskKim/buffy`, `` `buffy` `` as a repo path, `buffy repo`, `buffy clone`).
 
-## STOP: words Kim must give first
+## Words to use
 
-Do not invent replacement words. Ask Kim (through Casey) for these four, and put them in the table at the top of the commit message:
-
-| Placeholder | What it replaces | Example shape |
+| Placeholder | What it replaces | Use |
 | --- | --- | --- |
-| TEAMMATE | a person/assistant name: "Buffy", "Buffy's", "Buffy E" | "the assistant", "the chat" |
-| PLATFORM | the product name in prose: "Freebuff", "Freebuff runner rules", "Freebuff Sites" | "the app", "the cloud runner" |
-| PLATFORM_ID | the lowercase runner id in code and prompts: `freebuff` | e.g. `cloud` (must not collide with existing ids) |
-| PRIMER | the generated primer file name `FREEBUFF.md` and docs page `docs/agent/platforms/freebuff.md` | e.g. `RUNNER.md` / `runner.md` |
+| TEAMMATE | a person name: "Buffy", "Buffy's", "Buffy E" | "a teammate", "the author", "the reviewer" (fit the sentence; never "the chat") |
+| PLATFORM | the product name in prose: "Freebuff", "Freebuff runner rules", "Freebuff Sites" | "the app", "the runner" |
+| PLATFORM_ID | the lowercase runner id in code and prompts: `freebuff` | `cloud` (a plain runner id; check it does not collide with an existing id) |
+| PRIMER | the generated primer `FREEBUFF.md` and the page `docs/agent/platforms/freebuff.md` | `RUNNER.md` and `docs/agent/platforms/runner.md` |
 
 ## Categories and exact work
 
@@ -46,19 +50,19 @@ Work:
 
 - **53 files** contain branch/chat labels shaped `freebuff/<24 hex>` (team wire/ask logs, findings, state pages), e.g. `docs/agent/team/wire/bo.md`, `docs/agent/findings/BRANCH_TRIAGE_2026-12-20.md`.
 - Fixtures in tests: `freebuff/abc` (`src/app/__tests__/startHere.test.ts`), `freebuff-fixture` and `freebuff/1a2b3c4d5e6f708192a3b4c5` (`agentWirePlainTextProof.test.ts`, `orphanDocsRetiredCards.test.ts`), `freebuff/e05d8ada` (`teamWirePerAuthor.test.ts`).
-- Work: rewrite only the label prefix (`freebuff/<hex>` -> PLATFORM_ID/<hex>, or a neutral `chat/<hex>` if Kim prefers). Keep the hex id, every date and every fact. Do not change code parsing rules unless the label grammar requires it; if a parser or gate matches `freebuff/`, change it in the same commit and run its tests.
+- Work: rewrite only the label prefix (`freebuff/<hex>` -> PLATFORM_ID/<hex>). Keep the hex id, every date and every fact. Do not change code parsing rules. If a parser or gate matches `freebuff/`, change it in the same commit and run its tests.
 
 ### 4. Teammate name in prose (hits that are NOT the repo name)
 
-Confirmed non-repo uses to reword to TEAMMATE:
+Confirmed non-repo uses to reword to a human TEAMMATE word:
 
 - `docs/README.md:404` "Bea's and Buffy's lessons log"
 - `docs/agent/team/ask/bo.md:70` and `:74` "wired into Buffy's polling"
 - `docs/agent/team/wire/bo.md:1352`, `:1381`, `:1383` "needs Buffy's go-ahead"
 - `docs/app/admin/spaghetti-w6-coat-explorer-allele-options.md:13` and `:62` "needs Buffy's ..."
-- `scripts/move-no-reader-docs.ts:9` "records them in buffy's ..." (comment; reword to TEAMMATE or to "the team repo")
-- `docs/agent/findings/BRANCH_TRIAGE_2026-12-20.md:228` commit title "What Buffy can do without spending an agent hour" (historic commit subject; reword, keep date and SHA)
-- `docs/agent/findings/CODE_REVIEW_IMAGES_2026-12-20.md` many rows "Buffy-linked root screenshots" (reword to TEAMMATE-linked or "team-linked")
+- `scripts/move-no-reader-docs.ts:9` "records them in buffy's ..." (comment)
+- `docs/agent/findings/BRANCH_TRIAGE_2026-12-20.md:228` commit title "What Buffy can do without spending an agent hour" (reword, keep date and SHA)
+- `docs/agent/findings/CODE_REVIEW_IMAGES_2026-12-20.md` many rows "Buffy-linked root screenshots"
 - `docs/archive/agent/LESSONS_BUFFY_B_2026-12-13.md` (file name and body)
 - Any other `Buffy` that is a person, not the repo path. Search with `grep -rnE "Buffy|buffy's"` and judge each line: `AskKim/buffy`, `` `buffy` `` as repo/path, "buffy repo", "buffy clone" stay; everything else changes.
 - File names containing the name: rename and fix every link that points at them.
@@ -70,13 +74,16 @@ Confirmed non-repo uses to reword to TEAMMATE:
 - `docs/agent/rules/AGENT_READING_MAP.md`, `docs/agent/rules/GUARDRAILS.md`, `docs/agent/platforms/*`, `prompts/README.md`, and every other prose mention -> PLATFORM. The platform page keeps its facts; only names change.
 - `public/privacy.html` mentions `AskKim/buffy` only as a repo name: allowed, leave it.
 
+### 6. Other personal names (separate pass; confirm with Kim first)
+
+Kim said personal names, Casey's included, do not belong in A3-5 or Pedigree. The names Bea, Bo, Dana, Nora and Casey appear all through the team wire/ask logs, which are one file per author (`docs/agent/team/wire/bo.md`, `ask/bea.md`, and so on) and are parsed by `teamWirePerAuthor` / `teamAskPerAuthor`. Removing them renames files and changes parsers. Do NOT fold this into this patch. Ask Kim, then write a second spec.
+
 ## Order of work
 
-1. Get the four words from Kim.
-2. Commit 1: category 1 (generator, verifier, primer rename, regen, decisions, tests).
-3. Commit 2: category 2 (runner id in prompts, manifest, code, tests).
-4. Commit 3: category 4 and 5 (prose in docs, archive, worker.js, .gitignore; file renames and their links).
-5. Commit 4: category 3 (history labels and fixtures).
+1. Commit 1: category 1 (generator, verifier, primer rename, regen, decisions, tests).
+2. Commit 2: category 2 (runner id in prompts, manifest, code, tests).
+3. Commit 3: category 4 and 5 (prose in docs, archive, worker.js, .gitignore; file renames and their links).
+4. Commit 4: category 3 (history labels and fixtures).
 
 One category per commit so a failure can be bisected. Do not mix a rename with a content edit.
 
@@ -87,8 +94,8 @@ One category per commit so a failure can be bisected. Do not mix a rename with a
 - `git ls-files | grep -iE "buff(y|ies)"` -> only allowed paths.
 - `npm run regen:agent-config -- --check` (or the repo's check) PASS.
 - `npm run rules:load`, then `MERGE_INTEGRITY_SINCE=origin/main npm run verify:gates -- --skip-build` PASS (init `packages/engine` first).
-- `npm run preflight:lint` PASS. If the change touches preflight prompts, run the preflight check the repo names.
-- Penultimate review: read 20 random changed lines by eye and confirm no meaning, date or decision was lost.
+- `npm run preflight:lint` PASS.
+- Read 20 random changed lines by eye and confirm no meaning, date or decision was lost, and no line says "the chat".
 
 ## Risks
 
