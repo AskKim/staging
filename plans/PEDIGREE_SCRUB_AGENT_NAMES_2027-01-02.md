@@ -8,9 +8,10 @@ Kim reported a risk: repo files must not say the teammates are "Buffy" (or "Buff
 
 Kim's wording rules (2027-01-02):
 - Write it the way a human teammate would write it. Kim talks to the team as people, never as "the chat". **Never write "the chat" or "the bot".**
-- A teammate is written as a person: "a teammate", "the author", "the reviewer", or a plain role that fits the sentence.
+- A teammate is written as a person, with a human-style name or a plain role.
+- **The five human-style names stay: Casey, Bea, Bo, Dana and Nora.** They are the team's names and they do not change anywhere.
+- Where "Buffy" means the teammate who writes as Casey ("Buffy's go-ahead", "Buffy's polling", "What Buffy can do"), write "Casey". Where it means the whole team or the product persona, write "the team".
 - The product is written as "the app" or "the runner".
-- Personal names (Casey, Bea, Bo, Dana, Nora, Buffy) do not belong in A3-5 or Pedigree. Names are allowed only in `AskKim/buffy` and in Kim's artifacts.
 
 ## Scope
 
@@ -22,7 +23,7 @@ Kim's wording rules (2027-01-02):
 
 | Placeholder | What it replaces | Use |
 | --- | --- | --- |
-| TEAMMATE | a person name: "Buffy", "Buffy's", "Buffy E" | "a teammate", "the author", "the reviewer" (fit the sentence; never "the chat") |
+| TEAMMATE | a person name: "Buffy", "Buffy's", "Buffy E" | "Casey" when it means the assistant teammate (the author of this file); "the team" when it means the team |
 | PLATFORM | the product name in prose: "Freebuff", "Freebuff runner rules", "Freebuff Sites" | "the app", "the runner" |
 | PLATFORM_ID | the lowercase runner id in code and prompts: `freebuff` | `cloud` (a plain runner id; check it does not collide with an existing id) |
 | PRIMER | the generated primer `FREEBUFF.md` and the page `docs/agent/platforms/freebuff.md` | `RUNNER.md` and `docs/agent/platforms/runner.md` |
@@ -54,7 +55,7 @@ Work:
 
 ### 4. Teammate name in prose (hits that are NOT the repo name)
 
-Confirmed non-repo uses to reword to a human TEAMMATE word:
+Confirmed non-repo uses to reword:
 
 - `docs/README.md:404` "Bea's and Buffy's lessons log"
 - `docs/agent/team/ask/bo.md:70` and `:74` "wired into Buffy's polling"
@@ -64,8 +65,9 @@ Confirmed non-repo uses to reword to a human TEAMMATE word:
 - `docs/agent/findings/BRANCH_TRIAGE_2026-12-20.md:228` commit title "What Buffy can do without spending an agent hour" (reword, keep date and SHA)
 - `docs/agent/findings/CODE_REVIEW_IMAGES_2026-12-20.md` many rows "Buffy-linked root screenshots"
 - `docs/archive/agent/LESSONS_BUFFY_B_2026-12-13.md` (file name and body)
-- Any other `Buffy` that is a person, not the repo path. Search with `grep -rnE "Buffy|buffy's"` and judge each line: `AskKim/buffy`, `` `buffy` `` as repo/path, "buffy repo", "buffy clone" stay; everything else changes.
+- Any other `Buffy` that is a person, not the repo path. Search with `grep -rnE "Buffy|buffy's"` and judge each line: `AskKim/buffy`, `` `buffy` `` as repo/path, "buffy repo", "buffy clone" stay; everything else changes to TEAMMATE.
 - File names containing the name: rename and fix every link that points at them.
+- Do NOT rename Casey, Bea, Bo, Dana or Nora, or any file named after them.
 
 ### 5. Product name in prose
 
@@ -73,10 +75,6 @@ Confirmed non-repo uses to reword to a human TEAMMATE word:
 - `.gitignore:34` comment "uploaded to Freebuff Sites" -> PLATFORM
 - `docs/agent/rules/AGENT_READING_MAP.md`, `docs/agent/rules/GUARDRAILS.md`, `docs/agent/platforms/*`, `prompts/README.md`, and every other prose mention -> PLATFORM. The platform page keeps its facts; only names change.
 - `public/privacy.html` mentions `AskKim/buffy` only as a repo name: allowed, leave it.
-
-### 6. Other personal names (separate pass; confirm with Kim first)
-
-Kim said personal names, Casey's included, do not belong in A3-5 or Pedigree. The names Bea, Bo, Dana, Nora and Casey appear all through the team wire/ask logs, which are one file per author (`docs/agent/team/wire/bo.md`, `ask/bea.md`, and so on) and are parsed by `teamWirePerAuthor` / `teamAskPerAuthor`. Removing them renames files and changes parsers. Do NOT fold this into this patch. Ask Kim, then write a second spec.
 
 ## Order of work
 
@@ -95,7 +93,7 @@ One category per commit so a failure can be bisected. Do not mix a rename with a
 - `npm run regen:agent-config -- --check` (or the repo's check) PASS.
 - `npm run rules:load`, then `MERGE_INTEGRITY_SINCE=origin/main npm run verify:gates -- --skip-build` PASS (init `packages/engine` first).
 - `npm run preflight:lint` PASS.
-- Read 20 random changed lines by eye and confirm no meaning, date or decision was lost, and no line says "the chat".
+- Read 20 random changed lines by eye and confirm no meaning, date or decision was lost, no line says "the chat", and Casey, Bea, Bo, Dana and Nora are still there.
 
 ## Risks
 
