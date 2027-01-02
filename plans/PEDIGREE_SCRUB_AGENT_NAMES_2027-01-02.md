@@ -44,7 +44,7 @@ Files on `main` (hit count): `FREEBUFF.md` (5), `docs/agent/platforms/freebuff.m
 
 Work:
 - Rename the primer (`FREEBUFF.md` -> PRIMER) and the platform page (`docs/agent/platforms/freebuff.md` -> `docs/agent/platforms/<PLATFORM_ID>.md`).
-- Update the generator `scripts/regen-agent-config.ts` (entry list, titles, prose), the verifier `scripts/verify-agent-config.ts` (the 32 KiB cap constants `FREEBUFF_BUDGET_BYTES`, `FREEBUFF_HEADROOM_BYTES`, messages), `scripts/check-generated-files.ts` (generated file list), `scripts/merge-integrity.json` (regex `^FREEBUFF\\.md$`), `.gitattributes`, the post-merge hook, and the file lists in the two AI Studio workflows and `.github/workflows/ci.yml` (the `AskKim/buffy` admin-doc copy check is allowed to stay: repo name only).
+- Update the generator `scripts/regen-agent-config.ts` (entry list, titles, prose), the verifier `scripts/verify-agent-config.ts` (the 32 KiB cap constants `FREEBUFF_BUDGET_BYTES`, `FREEBUFF_HEADROOM_BYTES`, messages), `scripts/check-generated-files.ts` (generated file list), `scripts/merge-integrity.json` (regex `^FREEBUFF\.md$`), `.gitattributes`, the post-merge hook, and the file lists in the two AI Studio workflows and `.github/workflows/ci.yml` (the `AskKim/buffy` admin-doc copy check is allowed to stay: repo name only).
 - Update the tests that hard-code the primer name or platform id: `src/domain/__tests__/regenAgentConfig.test.ts`, `skipTable.test.ts`, `postGitMergeHook.test.ts`.
 - Regenerate with the repo's own command (`npm run regen:agent-config`) and land the regenerated primer. Never hand-edit a generated file.
 - Update the decision records in `docs/decisions/decisions.json` that quote the old names; keep the decision meaning and dates, change only the words.
