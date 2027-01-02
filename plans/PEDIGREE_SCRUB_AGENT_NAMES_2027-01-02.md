@@ -2,6 +2,14 @@
 
 Written 2027-01-02 by Casey for Kim. Pick this up: Helium, Neon, or any teammate.
 
+## Step 0: add the wording rule to AGENTS.md
+
+Owner-approved wording, the same block that now sits in every AskKim repo's `AGENTS.md`. Add it to Pedigree's `AGENTS.md` under section 1, beside the other stand-alone bullets, before any scrub rename:
+
+- **Vendor-Neutral Wording (Every Repository):** write teammates as people: by their names (Casey, Bea, Bo, Dana, Nora, Frank) or by role. Call the tool that runs them "the app" or "the runner". Do not use brand, vendor or retired team names for the tool or the team. Check your text for those names before you commit.
+
+Do it as its own commit, before the category commits, so a failure can be bisected. Because `AGENTS.md` is the canonical source of the platform primers, run the repo's `regen:agent-config` afterwards and commit the regenerated primer outputs and byte counts with it. It must not push `AGENTS.md` over its 24 KB cap: the block is about 550 bytes, so check the new size and stop and report if it does not fit.
+
 ## Why
 
 Kim reported a risk: repo files must not say the teammates are "Buffy" (or "Buffy's") and must not name Freebuff. The one exception is the name of the repository `AskKim/buffy` itself, and paths into it.
@@ -36,7 +44,7 @@ Files on `main` (hit count): `FREEBUFF.md` (5), `docs/agent/platforms/freebuff.m
 
 Work:
 - Rename the primer (`FREEBUFF.md` -> PRIMER) and the platform page (`docs/agent/platforms/freebuff.md` -> `docs/agent/platforms/<PLATFORM_ID>.md`).
-- Update the generator `scripts/regen-agent-config.ts` (entry list, titles, prose), the verifier `scripts/verify-agent-config.ts` (the 32 KiB cap constants `FREEBUFF_BUDGET_BYTES`, `FREEBUFF_HEADROOM_BYTES`, messages), `scripts/check-generated-files.ts` (generated file list), `scripts/merge-integrity.json` (regex `^FREEBUFF\.md$`), `.gitattributes`, the post-merge hook, and the file lists in the two AI Studio workflows and `.github/workflows/ci.yml` (the `AskKim/buffy` admin-doc copy check is allowed to stay: repo name only).
+- Update the generator `scripts/regen-agent-config.ts` (entry list, titles, prose), the verifier `scripts/verify-agent-config.ts` (the 32 KiB cap constants `FREEBUFF_BUDGET_BYTES`, `FREEBUFF_HEADROOM_BYTES`, messages), `scripts/check-generated-files.ts` (generated file list), `scripts/merge-integrity.json` (regex `^FREEBUFF\\.md$`), `.gitattributes`, the post-merge hook, and the file lists in the two AI Studio workflows and `.github/workflows/ci.yml` (the `AskKim/buffy` admin-doc copy check is allowed to stay: repo name only).
 - Update the tests that hard-code the primer name or platform id: `src/domain/__tests__/regenAgentConfig.test.ts`, `skipTable.test.ts`, `postGitMergeHook.test.ts`.
 - Regenerate with the repo's own command (`npm run regen:agent-config`) and land the regenerated primer. Never hand-edit a generated file.
 - Update the decision records in `docs/decisions/decisions.json` that quote the old names; keep the decision meaning and dates, change only the words.
